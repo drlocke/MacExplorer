@@ -23,7 +23,8 @@ MacExplorer can be opened and controlled from other apps, scripts and launchers.
 
 `mxopen` opens folders in MacExplorer from the command line, like `explorer.exe` on Windows or `open` for Finder.
 
-**To install it**, run this in the MacExplorer source folder:
+**To install it**: if you installed MacExplorer with Homebrew, `mxopen` is already in Homebrew's
+`bin` folder. Otherwise run this in the MacExplorer source folder:
 
 ```sh
 make install-cli                         # installs /usr/local/bin/mxopen

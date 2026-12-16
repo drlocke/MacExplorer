@@ -20,13 +20,15 @@ Solutions for the problems people run into most often with MacExplorer, plus how
 
 ## Installing and starting
 
-**macOS says MacExplorer can't be opened or can't be checked.** The disk images on the [releases page](https://github.com/drlocke/MacExplorer/releases) are signed with the project's own certificate but not yet notarized by Apple (that needs a paid Apple Developer Program membership), so macOS blocks the first launch of each new version once. The same happens with a copy built on another Mac (`make dmg`):
+**macOS says MacExplorer can't be opened or can't be checked.** The disk images on the [releases page](https://github.com/drlocke/MacExplorer/releases), which Homebrew also installs, are signed with the project's own certificate but not yet notarized by Apple (that needs a paid Apple Developer Program membership), so macOS blocks the first launch of each new version once. The same happens with a copy built on another Mac (`make dmg`):
 
 1. Try to open MacExplorer once and choose **Done**.
 2. Open **System Settings ▸ Privacy & Security** and scroll to **Security**.
 3. Click **Open Anyway** next to the message about MacExplorer and confirm with your password.
 
 Every release is signed with the same certificate, so Full Disk Access and the other permissions you granted stay in place after an update. Donations toward the Apple Developer Program membership remove this step for everyone ([Support MacExplorer](../README.md#support-macexplorer)). A copy you build and install yourself with `make install` is not affected.
+
+**Homebrew refuses to install MacExplorer** with *Refusing to load cask drlocke/tap/macexplorer from untrusted tap*. Homebrew loads casks from taps outside its own repository only after you trust them: run `brew trust --cask drlocke/tap/macexplorer`, then `brew install --cask macexplorer` again. `brew uninstall` removes that trust, so run `brew trust` again before you reinstall. If Homebrew reports that an app already exists in Applications, move the copy you installed from the disk image to the Trash first.
 
 **MacExplorer runs from the disk image or from Downloads.** MacExplorer then offers **Move to Applications**. Accept it: a copy that runs from a disk image or from a temporary location can't open at login and can't become the default file manager (*MacExplorer is running from a disk image or a temporary location. Move it to the Applications folder to make it the default file manager.*). You can also drag MacExplorer from the disk image into the Applications folder yourself.
 
@@ -114,7 +116,7 @@ MacExplorer searches with Spotlight, the index of macOS, and scans folders that 
 |---|---|
 | **Make Default** is not available | MacExplorer runs from a disk image or a temporary location. Move it to the Applications folder. |
 | *MacExplorer is only partly the default file manager. Another app changed a setting.* | macOS keeps two settings (folders and reveal requests), and another app changed one of them. Click **Make Default** again in **Settings ▸ Advanced ▸ Default file manager**. |
-| *macOS didn’t allow MacExplorer to become the default file manager.* | macOS checks the copy before it accepts a new folder handler. Delete other copies of MacExplorer, also those in the Trash, empty the Trash and click **Make Default** again. If you installed a release signed without an Apple Developer ID from the disk image and it still fails, remove the download marker in Terminal with `xattr -dr com.apple.quarantine /Applications/MacExplorer.app`, then try again. |
+| *macOS didn’t allow MacExplorer to become the default file manager.* | macOS checks the copy before it accepts a new folder handler. Delete other copies of MacExplorer, also those in the Trash, empty the Trash and click **Make Default** again. If you installed a release signed without an Apple Developer ID from the disk image or with Homebrew and it still fails, remove the download marker in Terminal with `xattr -dr com.apple.quarantine /Applications/MacExplorer.app`, then try again. |
 | *Another copy of MacExplorer opens folders.* | Click **Use This Copy** when MacExplorer offers it, or **Make Default** in Settings ▸ Advanced, then delete the other copy. |
 | One app still opens Finder | The app talks to Finder by name instead of using the macOS function. Use MacExplorer's **Services** or the app's "copy path" and **Go ▸ Go to Folder…** (⇧⌘G). |
 | The desktop, the Dock's Finder icon, AirDrop, Open/Save dialogs | These always belong to Finder, see [Using MacExplorer instead of Finder](guide/11-mac-and-finder.md#what-stays-with-finder). |
@@ -255,6 +257,14 @@ The uninstall runs these steps; a failing step never stops the others:
 6. Reset MacExplorer's privacy permissions
 7. With *Also remove my data*: remove your data (settings, pins, history, caches). Passwords saved in your keychain stay; remove them first with **Tools ▸ Network ▸ Forget Password…** or in Keychain Access.
 8. Move MacExplorer to the Trash
+
+### With Homebrew
+
+```sh
+brew uninstall --zap --cask macexplorer
+```
+
+`--zap` quits MacExplorer, runs the same reset as the in-app uninstall (steps 1–6) with the installed app, then removes the app, the `mxopen` link and the data locations listed [above](#where-macexplorer-keeps-its-data). A plain `brew uninstall --cask macexplorer` removes only the app and `mxopen`, because Homebrew also runs those steps for every upgrade; if MacExplorer was your default file manager, folders then no longer open anywhere until you reinstall it and uninstall with `--zap`, or follow the `NSFileViewer` row in [Folders still open in Finder](#folders-still-open-in-finder).
 
 ### From the source folder
 
