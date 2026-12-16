@@ -157,8 +157,9 @@ summary.
 
 ### Quality gates
 
-The app has no CI service (decision D-81 in [PLAN.md](../PLAN.md)). The gates are the make targets,
-run on the developer's Mac before every merge and on the release machine before a release.
+The gates are the make targets (decision D-81 in [PLAN.md](../PLAN.md)). The CI workflow
+(`.github/workflows/ci.yml`) runs `make lint`, `make l10n-check`, `make build` and `make test` for
+every push to `main` and every pull request; run them locally before you open a pull request.
 
 | Gate | Fails on |
 |---|---|
@@ -470,8 +471,8 @@ before a release.
 
 ## Release process
 
-The steps to build and publish a release, and the optional local signing and notarization, are in
-[RELEASING.md](RELEASING.md); this is the engineering side.
+The steps to build and publish a release, and the one-time signing setup of the release workflow,
+are in [RELEASING.md](RELEASING.md); this is the engineering side.
 
 1. **Bump the version**: `make bump VERSION=x.y.z` sets `MARKETING_VERSION` (semantic version,
    shown in About and in the DMG name) and `CURRENT_PROJECT_VERSION` (build number, the highest
@@ -497,10 +498,12 @@ The steps to build and publish a release, and the optional local signing and not
    the macOS 26 recordings), the keyboard-layout and collision matrices, the VoiceOver, Voice
    Control and Switch Control procedures, the display settings, and the hardware, network and
    cloud checks. Tick the CHECK.md items they verify and run step 5 again.
-8. **Publish**: commit and tag the release and attach the disk image to a GitHub Release at
+8. **Publish**: commit, tag the release commit `vx.y.z` and push the tag. The release workflow
+   builds, signs, notarizes and publishes the GitHub Release at
    https://github.com/drlocke/MacExplorer/releases ([RELEASING.md](RELEASING.md)).
 
-The disk image of `make dmg` is neither signed with a Developer ID nor notarized; on another Mac,
-macOS asks the user to confirm its first launch (see the [README](../README.md#installation)). Signing
-and notarization are optional and done by the maintainer locally with their own Developer ID; no
-secrets are kept in the repository. There is no self-updater and no update check (decision D-16).
+The disk image of `make dmg` is for testing: it is neither signed with a Developer ID nor
+notarized. Published releases come only from the release workflow, signed with a Developer ID and
+notarized, so users open them without a Gatekeeper prompt. The signing credentials are GitHub
+Actions secrets, never part of the repository. There is no self-updater and no update check
+(decision D-16).

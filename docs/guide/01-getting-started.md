@@ -49,11 +49,13 @@ https://github.com/drlocke/MacExplorer/releases, or create it from the source co
 Always start MacExplorer from the Applications folder, not from the disk image. Some features
 (the default file manager, opening at login) refuse to work from a disk image and tell you so.
 
-> **If macOS refuses to open the app.** MacExplorer is not notarized by Apple. When you got the
-> disk image from another Mac or from a download, macOS may block the first launch with a
-> message that it cannot check the app for malicious software. Click **Done**, open **System
-> Settings ▸ Privacy & Security**, scroll down to the message about MacExplorer and click
-> **Open Anyway**. macOS asks once more; after that MacExplorer opens normally.
+> **If macOS refuses to open the app.** The disk images on the
+> [releases page](https://github.com/drlocke/MacExplorer/releases) are signed and notarized and
+> open directly. A copy that someone built on their own Mac and passed on is not notarized: macOS
+> may block its first launch with a message that it cannot check the app for malicious software.
+> Click **Done**, open **System Settings ▸ Privacy & Security**, scroll down to the message about
+> MacExplorer and click **Open Anyway**. macOS asks once more; after that MacExplorer opens
+> normally.
 
 ### From the source code
 

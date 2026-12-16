@@ -20,7 +20,7 @@ Solutions for the problems people run into most often with MacExplorer, plus how
 
 ## Installing and starting
 
-**macOS says MacExplorer can't be opened or can't be checked.** MacExplorer is signed on the Mac it was built on, not by a registered developer, so macOS blocks a copy that was downloaded or copied from another Mac the first time:
+**macOS says MacExplorer can't be opened or can't be checked.** The disk images on the [releases page](https://github.com/drlocke/MacExplorer/releases) are signed with a Developer ID and notarized, so this should not happen with them; download the disk image again if it does. A copy built on another Mac (`make dmg`) is signed only on that Mac, so macOS blocks it the first time:
 
 1. Try to open MacExplorer once and close the message.
 2. Open **System Settings ▸ Privacy & Security** and scroll to **Security**.

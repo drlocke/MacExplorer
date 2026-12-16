@@ -79,6 +79,17 @@ platform integration. Newest entries at the top of each section.
 - `/usr/bin/tar` is bsdtar 3.5 / libarchive 3.7: it reads and writes zip, 7z, tar, tar.gz/bz2/xz
   (`tar -a -cf x.7z …`) — no third-party archiver is needed. `ditto -c -k --sequesterRsrc` creates
   Finder-compatible zips.
+- Scripts run with `set -euo pipefail`: a `grep` without a match inside `$(… | grep … | awk …)`
+  fails the pipeline, and an assignment from that substitution ends the script **without any
+  message**. Add `|| true` inside the substitution when "no match" is a valid answer and report it
+  afterwards (`scripts/sign-release.sh`, identity lookup).
+- Release signing (`scripts/sign-release.sh`): the only Mach-O in the bundle is
+  `Contents/MacOS/MacExplorer`; the SwiftPM `*.bundle` folders in `Contents/Resources` hold no code
+  and are sealed by the app's signature, and `mxopen` is a zsh script, also sealed as a resource.
+  Do not `codesign` scripts or resource files separately: their signature would go into extended
+  attributes, which copies can drop, and the app's resource seal already covers them.
+- In CI, `scripts/make-dmg.sh` runs with `DMG_LAYOUT=0`: the Finder layout step needs Apple Events
+  permission, which a hosted runner cannot grant.
 
 ## Localization
 

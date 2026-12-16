@@ -11,20 +11,23 @@ that go with it. The engineering steps (version bump, release notes, quality gat
 - [Build](#build)
 - [Test image (DMG)](#test-image-dmg)
 - [Publishing a GitHub Release](#publishing-a-github-release)
-- [Optional: signing and notarization](#optional-signing-and-notarization)
+- [Signing and notarization](#signing-and-notarization)
 - [Checklist](#checklist)
 
 ## Overview
 
 ```text
 make bump VERSION=x.y.z ─► notes in CHANGELOG.md and the in-app help ─► make lint, make test,
-make docs, l10n release gate ─► make dmg ─► manual checklist ─► tag ─► GitHub Release with the DMG
+make docs, l10n release gate ─► make dmg ─► manual checklist ─► push tag vx.y.z ─► release workflow:
+build, Developer ID signature, notarization, GitHub Release with the DMG
 ```
 
-MacExplorer is open source under the GPL-3.0. A release is a tagged commit with a disk image
-attached. The app has no update feed or self-updater: users update by installing the new disk
-image (or by building from source with `make install`). The repository
-holds no credentials or signing keys.
+MacExplorer is open source under the GPL-3.0. A release is a tagged commit with a signed and
+notarized disk image attached, produced by the release workflow
+([`.github/workflows/release.yml`](../.github/workflows/release.yml)). The app has no update feed
+or self-updater: users update by installing the new disk image (or by building from source with
+`make install`). The repository holds no credentials or signing keys; the workflow takes them from
+GitHub Actions secrets.
 
 ## Build
 
@@ -34,7 +37,8 @@ holds no credentials or signing keys.
 | `make install` | `make build`, then installs the app into /Applications (quits a running instance first). |
 | `make dmg` | `make build`, then `build/MacExplorer-<version>.dmg` (see below). |
 | `make debug` | Debug build for development. |
-| `DISTRIBUTION=1 make dmg` | The same disk image, built with the `DISTRIBUTION` compilation condition: the snapshot mode and the test-only launch arguments are compiled out. Use it for published builds. |
+| `DISTRIBUTION=1 make dmg` | The same disk image, built with the `DISTRIBUTION` compilation condition: the snapshot mode and the test-only launch arguments are compiled out. Use it for the manual checklist. |
+| `make signed-dmg` | What the release workflow publishes: a `DISTRIBUTION=1` build, Developer ID signed, app and disk image notarized and stapled (`scripts/sign-release.sh`). Needs a Developer ID and notary credentials, see [Signing and notarization](#signing-and-notarization). |
 
 The app is signed ad hoc, or with the stable local identity "MacExplorer Local Signing" when it
 exists (`make signing-identity`, [DEVELOPMENT.md](DEVELOPMENT.md)). A stable signature keeps the
@@ -44,10 +48,9 @@ privacy permissions (Full Disk Access, Desktop, Documents, Downloads) across reb
 
 `make dmg` builds the Release app and packs it into `build/MacExplorer-<version>.dmg` with the
 background window and an Applications link, then verifies the image with `hdiutil verify`. The
-image is **not** signed with a Developer ID and **not** notarized. It is fine for testing and for
-publishing as an unsigned build; on another Mac, Gatekeeper asks the user to confirm the first
-launch (System Settings ▸ Privacy & Security ▸ Open Anyway), as described in the
-[README](../README.md#installation).
+image is **not** signed with a Developer ID and **not** notarized. It is for testing only; on
+another Mac, Gatekeeper asks to confirm the first launch (System Settings ▸ Privacy & Security ▸
+Open Anyway). Published releases come from the release workflow, signed and notarized.
 
 ## Publishing a GitHub Release
 
@@ -55,41 +58,88 @@ launch (System Settings ▸ Privacy & Security ▸ Open Anyway), as described in
    the notes in [CHANGELOG.md](../CHANGELOG.md) and the *What's new* section of the in-app help,
    run `make lint`, `make test`, `scripts/render-docs.sh --check` and
    `swift scripts/l10n-check.swift --release`.
-2. `DISTRIBUTION=1 make dmg`, then work through the [checklist](#checklist) on that build and commit the release
-   record.
-3. Give the version its date in CHANGELOG.md (`scripts/bump-version.sh --mark-released YYYY-MM-DD`),
-   commit, and tag the commit `vx.y.z`.
-4. Push the tag and create a GitHub Release for it at
-   https://github.com/drlocke/MacExplorer/releases: the CHANGELOG.md section as the description,
-   `build/MacExplorer-<version>.dmg` and its checksum (`shasum -a 256 build/MacExplorer-<version>.dmg`)
-   as assets. Say in the description whether the image is signed and notarized.
+2. `DISTRIBUTION=1 make dmg`, then work through the [checklist](#checklist) on that build and commit
+   the release record.
+3. Give the version its date in CHANGELOG.md (`scripts/bump-version.sh --mark-released YYYY-MM-DD`)
+   and commit.
+4. Tag the commit and push the tag:
 
-## Optional: signing and notarization
+   ```sh
+   git tag -a vx.y.z -m "MacExplorer x.y.z"
+   git push origin vx.y.z
+   ```
 
-Signing with a Developer ID and notarization are optional. A maintainer who has an Apple Developer
-Program membership can do them locally, with their own certificate and credentials, after
-`make dmg`. Nothing of it lives in the repository: the Developer ID key stays in the maintainer's
-login keychain and the notary credentials in a keychain profile.
+5. The [release workflow](../.github/workflows/release.yml) starts on its own. It checks that the tag
+   matches `MARKETING_VERSION` in `project.yml`, builds with `DISTRIBUTION=1`, signs the app with the
+   Developer ID (hardened runtime, secure timestamp), notarizes and staples the app and the disk
+   image, checks both with `spctl` like Gatekeeper on a user's Mac, and publishes the GitHub Release
+   with `MacExplorer-x.y.z.dmg`, its `.sha256` file and the CHANGELOG.md section of the version.
+   Notarization usually takes a few minutes; the whole run about half an hour.
+6. Open the release page, download the disk image on a second Mac (or a fresh user account) and
+   check that it opens without any Gatekeeper prompt.
+
+If a run fails, fix the cause, delete the tag (`git push --delete origin vx.y.z`,
+`git tag -d vx.y.z`), and tag again. The *Upload logs* step attaches the build log and Apple's
+notary log to the failed run.
+
+**Dry run.** *Actions ▸ Release ▸ Run workflow* runs the same build, signature and notarization
+without a tag and attaches the disk image to the workflow run instead of publishing a release. Use
+it once after the [setup](#signing-and-notarization) and whenever the signing secrets change.
+
+## Signing and notarization
+
+Users can open a release without confirming anything only when it is signed with an Apple
+**Developer ID** and **notarized** by Apple. Both need a paid
+[Apple Developer Program](https://developer.apple.com/programs/) membership. The release workflow
+does everything else; it publishes nothing while a secret is missing.
+
+### One-time setup
+
+1. **Developer ID certificate.** In Xcode, *Settings ▸ Accounts ▸* your team *▸ Manage
+   Certificates ▸ + ▸ Developer ID Application* (only the Account Holder can create it). Then, in
+   *Keychain Access*, open *My Certificates*, select "Developer ID Application: …" with its private
+   key, *File ▸ Export Items…* as `.p12` and set a strong password.
+2. **App Store Connect API key** for notarization. At
+   [App Store Connect ▸ Users and Access ▸ Integrations ▸ Team Keys](https://appstoreconnect.apple.com/access/integrations/api),
+   generate a key with the *Developer* role. Download `AuthKey_<KEYID>.p8` (it can be downloaded
+   only once) and note the key ID and the issuer ID shown above the list.
+3. **Repository secrets.** At *GitHub ▸ the repository ▸ Settings ▸ Secrets and variables ▸
+   Actions ▸ New repository secret*, add:
+
+   | Secret | Value |
+   |---|---|
+   | `MACOS_CERTIFICATE` | the `.p12` file, base64-encoded: `base64 -i DeveloperID.p12 \| pbcopy` |
+   | `MACOS_CERTIFICATE_PASSWORD` | the password of the `.p12` export |
+   | `NOTARY_API_KEY` | the full text of `AuthKey_<KEYID>.p8`: `pbcopy < AuthKey_<KEYID>.p8` |
+   | `NOTARY_API_KEY_ID` | the key ID |
+   | `NOTARY_API_ISSUER_ID` | the issuer ID |
+
+4. Delete the exported `.p12` and keep the `.p8` file in a password manager (or delete it too; a new
+   key can be generated at any time). Never commit either of them.
+5. Run the [dry run](#publishing-a-github-release) and check its summary: "accepted" for both
+   notarizations and "Notarized Developer ID" for the app and the disk image.
+
+The workflow imports the certificate into a temporary keychain that it deletes at the end of the
+run, and secrets are never passed to pull-request runs from forks. The Developer ID certificate is
+valid for five years; renew it before it expires and replace `MACOS_CERTIFICATE` and
+`MACOS_CERTIFICATE_PASSWORD`.
+
+### Signing locally
+
+`make signed-dmg` does the same on the maintainer's Mac, with the Developer ID in the login
+keychain and the notary credentials in a keychain profile:
 
 ```sh
-# Once: store the notary credentials in a keychain profile (asks for an app-specific password).
-xcrun notarytool store-credentials "<profile>" --apple-id "<apple-id>" --team-id "<team-id>"
+# Once: store the notary credentials (an app-specific password or the API key).
+xcrun notarytool store-credentials "macexplorer-notary" --key AuthKey_<KEYID>.p8 \
+  --key-id <KEYID> --issuer <ISSUER-ID>
 
-# Sign the app with the hardened runtime, rebuild the image, sign it, notarize and staple.
-APP=build/Products.noindex/MacExplorer.app
-ID="Developer ID Application: <name> (<team-id>)"
-codesign --force --options runtime --timestamp --sign "$ID" "$APP/Contents/Resources/mxopen"
-codesign --force --options runtime --timestamp --entitlements App/MacExplorer.entitlements --sign "$ID" "$APP"
-SKIP_BUILD=1 DMG_LAYOUT=0 scripts/make-dmg.sh
-codesign --force --timestamp --sign "$ID" build/MacExplorer-<version>.dmg
-xcrun notarytool submit build/MacExplorer-<version>.dmg --keychain-profile "<profile>" --wait
-xcrun stapler staple build/MacExplorer-<version>.dmg
-spctl --assess --type open --context context:primary-signature -v build/MacExplorer-<version>.dmg
+NOTARY_PROFILE=macexplorer-notary make signed-dmg
 ```
 
-Sign nested code (the `mxopen` tool in `Contents/Resources`) before the app, and check the
-entitlements path against `project.yml`. Never commit a certificate,
-private key, provisioning profile or notary credential.
+`scripts/sign-release.sh` picks the only "Developer ID Application" identity of the keychain (or
+`SIGNING_IDENTITY`), signs nested code before the app, notarizes and staples the app, builds the
+disk image, signs, notarizes and staples it, and verifies both with `stapler` and `spctl`.
 
 ## Checklist
 

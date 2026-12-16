@@ -128,8 +128,8 @@ Intel, in English and German.
 #### Distribution and development
 
 - Open source under the GNU General Public License v3.0. Release disk images are published as
-  [GitHub Releases](https://github.com/drlocke/MacExplorer/releases) (docs/RELEASING.md); signing
-  and notarization are optional and done by the maintainer locally.
+  [GitHub Releases](https://github.com/drlocke/MacExplorer/releases), signed with a Developer ID
+  and notarized by Apple (docs/RELEASING.md).
 - `make install` and `make uninstall`, a local DMG for testing (`make dmg`) and *Help ▸ Uninstall
   MacExplorer…*.
 - A bundled help (*Help ▸ MacExplorer Help*, English) and *Help ▸ Coming from Windows*.
@@ -157,4 +157,6 @@ Intel, in English and German.
   VoiceOver's first look at 100,000 icons takes about 870 ms (200 ms). Details and the planned
   fixes are in [Troubleshooting ▸ Known limitations](docs/TROUBLESHOOTING.md#known-limitations)
   (decision D-79).
-- The app has no CI service; `make lint` and `make test` are its quality gates (decision D-81).
+- Continuous integration on GitHub Actions runs `make lint`, `make l10n-check`, `make build` and
+  `make test` for every push and pull request (decision D-81). Releases are built, signed with a
+  Developer ID and notarized by the release workflow (decision D-82).

@@ -119,19 +119,9 @@ time.
 3. Start MacExplorer from your Applications folder (only an installed copy can become the default
    file manager).
 
-> [!IMPORTANT]
-> Release builds are currently **not signed with an Apple Developer ID and not notarized**, so macOS
-> blocks the first launch. To open the app anyway:
->
-> 1. Try to open MacExplorer once and dismiss the warning.
-> 2. Open **System Settings ▸ Privacy & Security**, scroll to **Security** and click **Open Anyway**
->    next to the MacExplorer message, then confirm.
->
-> Alternatively, remove the quarantine flag in Terminal:
-> `xattr -dr com.apple.quarantine /Applications/MacExplorer.app`
->
-> Because such builds have no stable signature, macOS may ask again for privacy permissions
-> (for example Full Disk Access) after you install a new version.
+Release builds are signed with an Apple Developer ID and notarized by Apple, so they open without
+a Gatekeeper warning. Each release lists the SHA-256 checksum of its disk image
+(`shasum -a 256 MacExplorer-<version>.dmg`).
 
 To update, replace the app in Applications with the new version; your settings stay. MacExplorer does
 not update itself.
@@ -149,7 +139,7 @@ make install-cli           # optional: the mxopen command in /usr/local/bin
 ```
 
 `make build` only builds (`build/Products.noindex/MacExplorer.app`), `make run` builds and opens a
-Debug build, and `make dmg` creates a local, unnotarized disk image. See
+Debug build, and `make dmg` creates a local, unnotarized disk image for testing. See
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for every target.
 
 ### Uninstall
