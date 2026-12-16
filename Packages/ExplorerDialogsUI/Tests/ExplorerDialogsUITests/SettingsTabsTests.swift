@@ -360,6 +360,26 @@ struct SettingsSystemRowsTests {
         #expect(model.inlineErrors["advanced.defaultFileManager"] != nil)
     }
 
+    /// macOS 26.6.2 and later refuse every folder handler but Finder; the service still makes
+    /// MacExplorer the reveal handler and throws `protectedBySystem`. The row shows no error, an
+    /// alert explains the limit, and the state line says that reveal requests come to MacExplorer.
+    @Test func aRefusedFolderHandlerStillHandlesRevealRequests() async throws {
+        let fixture = try await SettingsFixture.make()
+        fixture.system.defaultFileManagerError = ExplorerError(.protectedBySystem, itemName: "MacExplorer.app")
+        let model = fixture.model
+        await model.refreshSystemState()
+        fixture.alertAnswers = ["confirm", "ok"]
+        await model.changeDefaultFileManager(makeDefault: true)
+        #expect(model.inlineErrors["advanced.defaultFileManager"] == nil)
+        #expect(fixture.alerts.last?.message == loc("settings.defaultFileManager.revealOnly"))
+        #expect(fixture.alerts.last?.informativeText == loc("settings.defaultFileManager.revealOnlyDetail"))
+        fixture.system.defaultFileManager = DefaultFileViewerStatus(folderHandler: .finder, fileViewer: "de.macexplorer.MacExplorer",
+                                                                    fileViewerIsMacExplorer: true)
+        await model.refreshSystemState()
+        #expect(model.defaultFileManagerStateLine == loc("settings.defaultFileManager.revealOnly"))
+        #expect(model.canRestoreFinder)
+    }
+
     /// LaunchServices refuses the folder handler with a generic Cocoa error ("can't be read");
     /// the inline error says that macOS refused instead.
     @Test func aRefusedDefaultChangeSaysMacOSRefused() async throws {

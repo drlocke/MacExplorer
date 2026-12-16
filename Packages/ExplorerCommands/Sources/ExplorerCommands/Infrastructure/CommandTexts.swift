@@ -13,6 +13,8 @@ nonisolated enum CommandTexts {
     static func makeDefaultDetail(changes: String, stays: String) -> String { loc("defaultBrowser.make.detail \(changes) \(stays)") }
     /// "Make Default".
     static var makeDefaultButton: String { loc("defaultBrowser.make.button") }
+    /// macOS refused the folder handler; MacExplorer handles reveal requests only.
+    static var makeDefaultRevealOnly: String { loc("defaultBrowser.make.revealOnly") }
     /// "Restore Finder as the default file browser?"
     static var restoreFinderQuestion: String { loc("defaultBrowser.restore.question") }
     /// What restoring Finder changes.

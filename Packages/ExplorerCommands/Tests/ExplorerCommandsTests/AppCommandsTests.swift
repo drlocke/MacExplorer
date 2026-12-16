@@ -75,6 +75,18 @@ import Testing
         #expect(fixture.defaultBrowser.isDefault == false)
     }
 
+    /// macOS 26.6.2 and later refuse every folder handler but Finder: MacExplorer still handles
+    /// reveal requests, and the feedback explains the limit instead of reporting an error.
+    @Test func aRefusedFolderHandlerIsReportedAsRevealOnly() async throws {
+        let fixture = try await CommandFixture.make()
+        fixture.defaultBrowser.makeDefaultError = ExplorerError(.protectedBySystem, itemName: "MacExplorer.app")
+        fixture.dialogs.alertResponse = { _ in AlertResponse(buttonID: "makeDefault") }
+        #expect(await fixture.perform(.appMakeDefaultFileBrowser) == .performed)
+        let messages = fixture.app.feedback.messages.values
+        #expect(messages.contains { $0.text == loc("defaultBrowser.make.revealOnly") && $0.kind == .information })
+        #expect(!messages.contains { $0.kind == .error })
+    }
+
     /// MAC-G077: a copy that runs from a disk image or an App Translocation path never changes
     /// system defaults: the menu item is dimmed with the info bar's reason, and performing it
     /// anyway (a script, a stale menu) asks nothing and changes nothing.

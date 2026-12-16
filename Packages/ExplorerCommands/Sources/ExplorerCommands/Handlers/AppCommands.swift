@@ -125,6 +125,9 @@ final class AppCommands: CommandHandler {
         guard answer.buttonID != AlertButton.cancel.id else { return .cancelled }
         do throws(ExplorerError) {
             if isDefault { try await browser.restoreFinder() } else { try await browser.makeDefault() }
+        } catch where !isDefault && error.kind == .protectedBySystem {
+            // macOS refuses other folder handlers (macOS 26.6.2 and later); reveal requests work.
+            context.report(CommandTexts.makeDefaultRevealOnly)
         } catch {
             context.report(error)
         }

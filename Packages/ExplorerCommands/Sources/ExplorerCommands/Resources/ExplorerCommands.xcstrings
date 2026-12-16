@@ -542,6 +542,23 @@
         }
       }
     },
+    "defaultBrowser.make.revealOnly": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer now opens “Show in Finder” requests from other apps. macOS no longer lets apps other than Finder open folders, so folders you open in the Dock, in Spotlight or with “open” in Terminal still open in Finder."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer öffnet jetzt „Im Finder zeigen“-Anfragen anderer Apps. macOS lässt Ordner nur noch vom Finder öffnen, deshalb öffnen sich Ordner aus dem Dock, aus Spotlight oder mit „open“ im Terminal weiterhin im Finder."
+          }
+        }
+      }
+    },
     "defaultBrowser.restore.button": {
       "extractionState": "manual",
       "localizations": {

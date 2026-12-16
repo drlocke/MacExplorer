@@ -52,6 +52,8 @@ final class FakeDefaultFileBrowser: DefaultFileBrowserControlling {
     var isDefault: Bool?
     /// Where this copy runs (MAC-G077); `nil` = an installed copy.
     var launchLocationIssue: LaunchLocationIssue?
+    /// Thrown by the next ``makeDefault()`` (for example `protectedBySystem`).
+    var makeDefaultError: ExplorerError?
     private(set) var calls: [String] = []
 
     init(isDefault: Bool) {
@@ -62,6 +64,7 @@ final class FakeDefaultFileBrowser: DefaultFileBrowserControlling {
 
     func makeDefault() async throws(ExplorerError) {
         calls.append("makeDefault")
+        if let makeDefaultError { throw makeDefaultError }
         isDefault = true
     }
 

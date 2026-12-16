@@ -73,6 +73,13 @@ public struct DefaultFileViewerStatus: Sendable, Hashable {
     /// Both mechanisms point at this copy: `advanced.defaultFileManager` is on.
     public var isDefault: Bool { folderHandler == .thisCopy && fileViewerIsMacExplorer }
 
+    /// MacExplorer handles reveal requests while Finder keeps opening folders: what
+    /// [Make Default] achieves where macOS refuses other folder handlers (macOS 26.6.2 and later).
+    public var handlesRevealRequestsOnly: Bool {
+        if case .finder = folderHandler { return fileViewerIsMacExplorer }
+        return false
+    }
+
     /// Only one of the two mechanisms points at MacExplorer (another app changed the other).
     public var isPartiallyDefault: Bool {
         let handlerIsOurs = if case .thisCopy = folderHandler { true } else { false }
@@ -217,6 +224,11 @@ public final class DefaultFileViewerService: Sendable {
     ///
     /// Throws `unsupported` (naming the reason) when running from a disk image or translocated
     /// path; LaunchServices refusals fall back to `LSSetDefaultRoleHandlerForContentType`.
+    ///
+    /// Since macOS 26.6.2 LaunchServices refuses `public.folder` for every app except Finder
+    /// ("bindable public.folder failed validation", INSIGHTS.md). Reveal requests still go to
+    /// `NSFileViewer`, so it is set anyway, and the method throws `protectedBySystem`: the caller
+    /// reports that MacExplorer handles reveal requests while folders stay with Finder.
     public func makeDefault() async throws(ExplorerError) {
         if let issue = launchLocationIssue() {
             throw ExplorerError(.unsupported, url: identity.bundleURL, itemName: identity.bundleURL.lastPathComponent,
@@ -229,8 +241,11 @@ public final class DefaultFileViewerService: Sendable {
             guard fallbackStatus == noErr else {
                 let mapped = ExplorerError(error, url: identity.bundleURL)
                 Log.error(mapped, category: .system,
-                          context: "Making MacExplorer the folder handler failed (role handler fallback: \(fallbackStatus))")
-                throw mapped
+                          context: "macOS refused MacExplorer as the folder handler (role handler fallback: \(fallbackStatus))")
+                try await setFileViewer(identity.bundleIdentifier)
+                Log.system.info("MacExplorer handles reveal requests; folders stay with Finder")
+                throw ExplorerError(.protectedBySystem, url: identity.bundleURL, itemName: identity.bundleURL.lastPathComponent,
+                                    domain: mapped.domain, code: mapped.code, underlyingDescription: mapped.underlyingDescription)
             }
         }
         try await setFileViewer(identity.bundleIdentifier)

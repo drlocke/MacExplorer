@@ -26750,6 +26750,40 @@
         }
       }
     },
+    "settings.defaultFileManager.revealOnly" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MacExplorer opens “Show in Finder” requests from other apps. macOS keeps Finder for opening folders."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MacExplorer öffnet „Im Finder zeigen“-Anfragen anderer Apps. Ordner öffnet macOS weiterhin im Finder."
+          }
+        }
+      }
+    },
+    "settings.defaultFileManager.revealOnlyDetail" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS no longer lets apps other than Finder open folders, so folders you open in the Dock, in Spotlight or with “open” in Terminal still open in Finder. Restore Finder undoes the change."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS lässt Ordner nur noch vom Finder öffnen, deshalb öffnen sich Ordner aus dem Dock, aus Spotlight oder mit „open“ im Terminal weiterhin im Finder. „Finder wiederherstellen“ macht die Änderung rückgängig."
+          }
+        }
+      }
+    },
     "settings.driveLetters.add" : {
       "extractionState" : "manual",
       "localizations" : {

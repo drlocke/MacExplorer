@@ -650,6 +650,7 @@ extension SettingsModel {
     public var defaultFileManagerStateLine: String {
         guard let status = defaultFileManager else { return loc("settings.defaultFileManager.reading") }
         if status.isDefault { return loc("settings.defaultFileManager.isDefault") }
+        if status.handlesRevealRequestsOnly { return loc("settings.defaultFileManager.revealOnly") }
         if status.isPartiallyDefault { return loc("settings.defaultFileManager.partial") }
         switch status.folderHandler {
         case .otherApp(let application): return loc("settings.defaultFileManager.otherApp \(application.name)")
@@ -701,6 +702,13 @@ extension SettingsModel {
         do throws(ExplorerError) {
             if makeDefault { try await environment.system.makeDefaultFileViewer() } else { try await environment.system.restoreFinderAsDefault() }
             setError(nil, for: row)
+        } catch where makeDefault && error.kind == .protectedBySystem {
+            // macOS refuses other folder handlers (macOS 26.6.2 and later), but reveal requests
+            // now come to MacExplorer; the state line says so, the alert explains why.
+            setError(nil, for: row)
+            _ = await environment.presentAlert(AlertContent(
+                message: loc("settings.defaultFileManager.revealOnly"), informativeText: loc("settings.defaultFileManager.revealOnlyDetail"),
+                buttons: [DialogButtonSpec(id: "ok", title: loc("dialog.ok"), role: .default)]))
         } catch {
             // LaunchServices refuses with a generic Cocoa error ("can't be read"); say what was refused.
             // A launch location issue (disk image, temporary folder) keeps its own message.

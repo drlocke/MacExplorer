@@ -107,11 +107,18 @@ struct DefaultFileViewerServiceTests {
         #expect(fixture.roleHandler.calls == ["de.macexplorer.MacExplorer|public.folder"])
         #expect(fixture.fileViewer == "de.macexplorer.MacExplorer")
 
-        let failing = try Fixture()
-        failing.workspace.refusedTypes = [UTType.folder.identifier]
-        failing.roleHandler.status = -50
-        await #expect(throws: ExplorerError.self) { try await failing.service().makeDefault() }
-        #expect(failing.fileViewer == nil, "nothing is half-changed")
+        // macOS 26.6.2 and later refuse public.folder for every app but Finder ("bindable
+        // public.folder failed validation", the fallback returns paramErr): reveal requests still
+        // come to MacExplorer, and the error says that macOS kept the folders.
+        let refused = try Fixture()
+        refused.workspace.refusedTypes = [UTType.folder.identifier]
+        refused.roleHandler.status = -50
+        let error = await #expect(throws: ExplorerError.self) { try await refused.service().makeDefault() }
+        #expect(error?.kind == .protectedBySystem)
+        #expect(refused.fileViewer == "de.macexplorer.MacExplorer", "reveal requests go to MacExplorer")
+        let status = DefaultFileViewerStatus(folderHandler: .finder, fileViewer: refused.fileViewer, fileViewerIsMacExplorer: true)
+        #expect(status.handlesRevealRequestsOnly)
+        #expect(!status.isDefault)
     }
 
     @Test func aDiskImageOrTranslocatedCopyNeverChangesDefaults() async throws {
