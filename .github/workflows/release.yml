@@ -17,6 +17,9 @@ name: Release
 #   NOTARY_API_KEY              optional, all three or none: the App Store Connect API key, the
 #   NOTARY_API_KEY_ID           full text of AuthKey_<ID>.p8, its key ID and the issuer ID shown
 #   NOTARY_API_ISSUER_ID        above the keys in App Store Connect. Needs a Developer ID.
+#   HOMEBREW_TAP_TOKEN          optional: a fine-grained token that may write the contents of the
+#                               Homebrew tap (drlocke/homebrew-tap, or the repository variable
+#                               HOMEBREW_TAP_REPOSITORY); the release then updates the cask there
 
 on:
   push:
@@ -150,6 +153,8 @@ jobs:
               echo "**♥ Help remove this step.** Notarization needs an Apple Developer Program membership (99 USD per year). Every donation goes exclusively toward this membership: [Sponsor on GitHub](https://github.com/sponsors/drlocke) · [Donate with PayPal](https://paypal.me/drlocke)"
             fi
             echo
+            echo "Install with [Homebrew](https://brew.sh): \`brew tap drlocke/tap\`, \`brew trust --cask drlocke/tap/macexplorer\`, \`brew install --cask macexplorer\` (update: \`brew upgrade --cask macexplorer\`)."
+            echo
             echo "SHA-256 of \`MacExplorer-$VERSION.dmg\`: \`$(cut -d' ' -f1 "build/MacExplorer-$VERSION.dmg.sha256")\`"
           } >> "$NOTES"
           cat "$NOTES"
@@ -163,6 +168,37 @@ jobs:
             "build/MacExplorer-$VERSION.dmg" "build/MacExplorer-$VERSION.dmg.sha256" \
             --repo "$GITHUB_REPOSITORY" --verify-tag \
             --title "MacExplorer $VERSION" --notes-file build/release-notes.md
+
+      # Updates Casks/macexplorer.rb in the Homebrew tap (packaging/homebrew/macexplorer.rb). Needs the
+      # secret HOMEBREW_TAP_TOKEN: a fine-grained token with "Contents: Read and write" on the tap
+      # repository only. Without it the step writes the cask into the run summary to copy by hand.
+      - name: Update the Homebrew tap
+        if: github.ref_type == 'tag'
+        env:
+          HOMEBREW_TAP_TOKEN: ${{ secrets.HOMEBREW_TAP_TOKEN }}
+          HOMEBREW_TAP_REPOSITORY: ${{ vars.HOMEBREW_TAP_REPOSITORY || 'drlocke/homebrew-tap' }}
+        run: |
+          SHA256=$(cut -d' ' -f1 "build/MacExplorer-$VERSION.dmg.sha256")
+          scripts/homebrew-cask.sh "$VERSION" "$SHA256" build/macexplorer.rb
+          if [[ -z "$HOMEBREW_TAP_TOKEN" ]]; then
+            echo "::notice::No HOMEBREW_TAP_TOKEN secret: copy the cask from the run summary to Casks/macexplorer.rb in $HOMEBREW_TAP_REPOSITORY."
+            { echo "### Homebrew cask for $HOMEBREW_TAP_REPOSITORY"; echo; echo '```ruby'; cat build/macexplorer.rb; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          TAP="$RUNNER_TEMP/homebrew-tap"
+          git clone --depth 1 "https://x-access-token:${HOMEBREW_TAP_TOKEN}@github.com/${HOMEBREW_TAP_REPOSITORY}.git" "$TAP"
+          mkdir -p "$TAP/Casks"
+          cp build/macexplorer.rb "$TAP/Casks/macexplorer.rb"
+          git -C "$TAP" add Casks/macexplorer.rb
+          if git -C "$TAP" diff --cached --quiet; then
+            echo "The tap already has the cask of MacExplorer $VERSION"
+            exit 0
+          fi
+          git -C "$TAP" -c user.name="github-actions[bot]" \
+            -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -m "feat(macexplorer): update to $VERSION"
+          git -C "$TAP" push origin HEAD
+          echo "Updated $HOMEBREW_TAP_REPOSITORY to MacExplorer $VERSION"
 
       - name: Attach the disk image to the run (dry run)
         if: github.ref_type != 'tag'
