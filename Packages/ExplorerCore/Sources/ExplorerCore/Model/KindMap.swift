@@ -210,6 +210,12 @@ public enum KindMap {
         for (kind, extensions) in extensionTable where extensions.contains(ext) {
             found.insert(kind)
         }
+        // Recorded TV is video, as in the Windows kind map ("tv;video"), also where macOS declares
+        // no movie type for .wtv or .dvr-ms (the system's .wtv type exists only on some installations).
+        if found.contains(.recordedTV) {
+            found.insert(.movie)
+            found.insert(.video)
+        }
         if itemKind == .file, isExecutable, ext.isEmpty, type == nil { found.insert(.program) }
         // A playlist is never Music, even when its type conforms to public.audio.
         if found.contains(.playlist) { found.remove(.music) }

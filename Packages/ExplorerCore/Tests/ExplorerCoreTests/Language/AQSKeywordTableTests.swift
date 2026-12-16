@@ -251,7 +251,7 @@ struct AQSKeywordTableTests {
         ("list.pls", .file, [.playlist]),
         ("list.wpl", .file, [.playlist]),
         ("show.wtv", .file, [.recordedTV, .movie, .video]),
-        ("show.dvr-ms", .file, [.recordedTV]),
+        ("show.dvr-ms", .file, [.recordedTV, .movie, .video]),
         ("Smart.savedSearch", .file, [.savedSearch]),
         ("query.search-ms", .file, [.savedSearch]),
         ("blob.xyzunknown", .file, [.unknown]),
