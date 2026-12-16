@@ -107,6 +107,12 @@ platform integration. Newest entries at the top of each section.
   (`make test-ci`), and `make test` stays a local gate. A step-level `timeout-minutes` below the job
   limit plus `if: failure() || cancelled()` diagnostics (screenshot, `ps`, `sample`, the log tail)
   told a slow run from a hang.
+- The first CI run of the CI plan found tests that only passed on a German Mac with real hardware:
+  `LocalizationOverride.withLanguage("de")` only covers what runs inside the closure, so a view that
+  loads later (in `ViewTesting.window(for:)`) or a `label` read afterwards is in the system language
+  (the runner is English); a FAT image attached with `-owners on` is not writable for the runner's
+  test process (`DiskImageFixture` now probes and skips); the runner's macOS declares no movie type
+  for `.wtv`; and a virtual machine lacks some System Settings extensions (skipped in the CI plan).
 
 ## Localization
 
