@@ -114,6 +114,7 @@ MacExplorer searches with Spotlight, the index of macOS, and scans folders that 
 |---|---|
 | **Make Default** is not available | MacExplorer runs from a disk image or a temporary location. Move it to the Applications folder. |
 | *MacExplorer is only partly the default file manager. Another app changed a setting.* | macOS keeps two settings (folders and reveal requests), and another app changed one of them. Click **Make Default** again in **Settings ▸ Advanced ▸ Default file manager**. |
+| *macOS didn’t allow MacExplorer to become the default file manager.* | macOS checks the copy before it accepts a new folder handler. Delete other copies of MacExplorer, also those in the Trash, empty the Trash and click **Make Default** again. If you installed a release signed without an Apple Developer ID from the disk image and it still fails, remove the download marker in Terminal with `xattr -dr com.apple.quarantine /Applications/MacExplorer.app`, then try again. |
 | *Another copy of MacExplorer opens folders.* | Click **Use This Copy** when MacExplorer offers it, or **Make Default** in Settings ▸ Advanced, then delete the other copy. |
 | One app still opens Finder | The app talks to Finder by name instead of using the macOS function. Use MacExplorer's **Services** or the app's "copy path" and **Go ▸ Go to Folder…** (⇧⌘G). |
 | The desktop, the Dock's Finder icon, AirDrop, Open/Save dialogs | These always belong to Finder, see [Using MacExplorer instead of Finder](guide/11-mac-and-finder.md#what-stays-with-finder). |
