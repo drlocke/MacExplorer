@@ -1,0 +1,11 @@
+# Known findings of scripts/lint.sh that are real defects waiting for their package owner's fix.
+#
+# This is not an allow-list for exceptions (those carry "// lint:allow <reason>" on the line).
+# Every entry here is a defect: fix it and delete the entry; never add an entry for new code.
+# The file shrinks to zero. scripts/lint.sh warns about entries that no longer match anything.
+#
+# Format: one finding per line, "RULE|path|code", where code is the source line as the finding
+# prints it (without its comment, trimmed). Each entry covers one occurrence, so identical lines
+# in one file need one entry each. Lines starting with # are comments.
+
+# No known findings at the moment.

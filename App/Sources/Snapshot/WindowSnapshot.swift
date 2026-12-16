@@ -1,0 +1,172 @@
+import AppKit
+import ExplorerCore
+import ExplorerDesign
+import Foundation
+
+/// Renders a window's content into a PNG (the snapshot mode of `make snapshots` and Debug ▸
+/// Render Window Snapshot).
+///
+/// Views are rendered through their layer trees (`CALayer.render(in:)`): unlike
+/// `cacheDisplay(in:to:)` this includes layer-hosted content such as `NSHostingView` and
+/// layer-backed controls. Materials that sample the screen behind the window (glass, vibrancy,
+/// backdrops) cannot be captured, and Core Animation skips the content they host: a view whose
+/// subtree holds such a material is therefore not rendered as a whole — the material itself is
+/// left out (the window background shows through) and its subviews are rendered one by one, each
+/// clipped to its visible part. Flipped views get the flip applied to the context, because a
+/// layer tree is laid out top-down only relative to its superlayer. The image starts with the
+/// window background colour.
+enum WindowSnapshot {
+    /// The PNG of a window, `nil` when it has no content or no bitmap could be allocated.
+    static func pngData(of window: NSWindow) -> Data? {
+        guard let image = image(of: window) else { return nil }
+        let bitmap = NSBitmapImageRep(cgImage: image)
+        bitmap.size = window.frame.size
+        return bitmap.representation(using: .png, properties: [:])
+    }
+
+    /// The rendered image of a window at its backing scale: the window background, the content
+    /// view's subtree, then the title-bar buttons.
+    static func image(of window: NSWindow) -> CGImage? {
+        guard let content = window.contentView, let frameView = content.superview ?? Optional(content) else { return nil }
+        frameView.layoutSubtreeIfNeeded()
+        frameView.displayIfNeeded()
+        let size = frameView.bounds.size
+        let scale = max(window.backingScaleFactor, 1)
+        let width = Int((size.width * scale).rounded())
+        let height = Int((size.height * scale).rounded())
+        guard width > 0, height > 0, let space = CGColorSpace(name: CGColorSpace.sRGB),
+              let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: 0, space: space,
+                                      bitmapInfo: CGImageAlphaInfo.premultipliedFirst.rawValue | CGBitmapInfo.byteOrder32Little.rawValue) else {
+            return nil
+        }
+        context.scaleBy(x: scale, y: scale)
+        let graphics = NSGraphicsContext(cgContext: context, flipped: false)
+        NSGraphicsContext.saveGraphicsState()
+        NSGraphicsContext.current = graphics
+        window.effectiveAppearance.performAsCurrentDrawingAppearance {
+            NSColor.windowBackgroundColor.setFill()
+            NSRect(origin: .zero, size: size).fill()
+            for view in content.subviews {
+                draw(view, in: context)
+            }
+            if let buttons = window.standardWindowButton(.closeButton)?.superview, buttons !== content, !buttons.isDescendant(of: content) {
+                draw(buttons, in: context)
+            }
+        }
+        NSGraphicsContext.restoreGraphicsState()
+        return context.makeImage()
+    }
+
+    /// Draws a view and its subviews at their window positions.
+    private static func draw(_ view: NSView, in context: CGContext) {
+        guard !view.isHidden, view.alphaValue > 0.01 else { return }
+        // Views do not clip to their bounds by default, so `visibleRect` alone can exceed them.
+        let visible = view.visibleRect.intersection(view.bounds)
+        guard !visible.isEmpty else { return }
+        let material = isMaterial(view)
+        if material || containsMaterial(view) {
+            if view is NSSearchField {
+                // The glass capsule of the system search field, approximated.
+                let rect = view.convert(view.bounds, to: nil)
+                context.saveGState()
+                context.addPath(CGPath(roundedRect: rect, cornerWidth: rect.height / 2, cornerHeight: rect.height / 2, transform: nil))
+                context.setFillColor(NSColor.quaternarySystemFill.cgColor)
+                context.fillPath()
+                context.restoreGState()
+            } else if !material, let background = view.layer?.backgroundColor {
+                fill(view.convert(visible, to: nil), with: background, in: context)
+            }
+            for subview in view.subviews where !(material && isMaterialRendering(subview)) {
+                draw(subview, in: context)
+            }
+        } else {
+            render(view, visible: visible, in: context)
+        }
+    }
+
+    /// Renders a view's whole subtree through its layer (or its drawing, without a layer),
+    /// clipped to its visible part.
+    private static func render(_ view: NSView, visible: NSRect, in context: CGContext) {
+        let frame = view.convert(view.bounds, to: nil)
+        context.saveGState()
+        context.clip(to: view.convert(visible, to: nil))
+        context.translateBy(x: frame.minX, y: frame.minY)
+        // A flipped view's layer tree is laid out top-down only relative to its superlayer; as
+        // the root of a render it needs the flip applied to the context.
+        if view.isFlipped {
+            context.translateBy(x: 0, y: frame.height)
+            context.scaleBy(x: 1, y: -1)
+        }
+        // A scrolled or inset view (clip views) has its bounds origin away from zero; the layer
+        // draws in its own coordinates, so its bounds origin goes to the view's corner.
+        context.translateBy(x: -view.bounds.minX, y: -view.bounds.minY)
+        if let layer = view.layer {
+            layer.render(in: context)
+        } else {
+            let graphics = NSGraphicsContext(cgContext: context, flipped: view.isFlipped)
+            let previous = NSGraphicsContext.current
+            NSGraphicsContext.current = graphics
+            view.displayIgnoringOpacity(view.bounds, in: graphics)
+            NSGraphicsContext.current = previous
+        }
+        context.restoreGState()
+    }
+
+    /// Whether a subview of a material draws the material itself (the glass's own hosting view).
+    private static func isMaterialRendering(_ view: NSView) -> Bool {
+        String(describing: type(of: view)).hasPrefix("_NSCoreHostingView")
+    }
+
+    private static func fill(_ rect: NSRect, with color: CGColor, in context: CGContext) {
+        context.saveGState()
+        context.setFillColor(color)
+        context.fill(rect)
+        context.restoreGState()
+    }
+
+    /// Whether a view is a material Core Animation cannot render (glass, vibrancy, backdrops).
+    static func isMaterial(_ view: NSView) -> Bool {
+        if view is NSVisualEffectView || view is NSGlassEffectView { return true }
+        // The system search field draws its glass capsule through a SwiftUI host.
+        if String(describing: type(of: view)).hasPrefix("_NSCoreHostingView<AppKitSearchField") { return true }
+        return view.layer.map { NSStringFromClass(type(of: $0)).contains("Backdrop") } ?? false
+    }
+
+    /// Whether a view's subtree holds such a material.
+    private static func containsMaterial(_ view: NSView) -> Bool {
+        view.subviews.contains { !$0.isHidden && (isMaterial($0) || containsMaterial($0)) }
+    }
+
+    /// Writes the PNG of a window to `url`; returns whether it was written.
+    @discardableResult
+    static func write(_ window: NSWindow, to url: URL) -> Bool {
+        guard let data = pngData(of: window) else {
+            Log.app.error("The window snapshot could not be rendered")
+            return false
+        }
+        do {
+            try FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try data.write(to: url, options: .atomic)
+            return true
+        } catch {
+            Log.app.error("Writing the window snapshot failed: \(error.localizedDescription, privacy: .public)")
+            return false
+        }
+    }
+}
+
+/// The accessibility state of the snapshot mode: the system's values with opaque chrome
+/// surfaces, because glass and vibrancy sample the screen and cannot be rendered into an image.
+final class SnapshotAccessibilitySource: AccessibilityEnvironment.Source {
+    private let system = AccessibilityEnvironment.SystemSource()
+
+    func snapshot() -> AccessibilityEnvironment.Snapshot {
+        var snapshot = system.snapshot()
+        snapshot.reduceTransparency = true
+        return snapshot
+    }
+
+    func observeChanges(_ handler: @escaping @MainActor () -> Void) -> AnyObject {
+        system.observeChanges(handler)
+    }
+}

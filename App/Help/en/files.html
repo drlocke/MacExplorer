@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><title>Copying, moving and renaming – MacExplorer Help</title><link rel="stylesheet" href="../style.css"></head>
+<body>
+<p><a href="index.html">MacExplorer Help</a></p>
+<h1>Copying, moving, dragging and renaming</h1>
+
+<h2 id="copy-move">Copying and moving</h2>
+<p>Select items and press <kbd data-mx-command="edit.copy">⌘C</kbd> to copy or <kbd data-mx-command="edit.cut">⌘X</kbd> to cut them, then open the destination and press <kbd data-mx-command="edit.paste">⌘V</kbd>. Cut items look faded until you paste them; <kbd>Esc</kbd> in the file list cancels a pending cut, and the items stay on the pasteboard as a copy.</p>
+<p>A copy in the same folder is named “Name - Copy”, the next one “Name - Copy (2)”. <kbd data-mx-command="file.duplicate">⌘D</kbd> duplicates the selection in place, <kbd data-mx-command="edit.pasteAlias">⌃⌘V</kbd> pastes aliases instead of copies, and <kbd data-mx-command="edit.undo">⌘Z</kbd> undoes the last file operation. Edit ▸ Move To and Edit ▸ Copy To list the folders of your other tabs, your pinned folders and your recent destinations.</p>
+<p>When the destination already has an item with the same name, MacExplorer asks whether to replace or skip it, or lets you compare both and keep either or both.</p>
+
+<h2 id="finder-clipboard">Cut and paste with Finder</h2>
+<p>MacExplorer and Finder share the pasteboard:</p>
+<ul>
+<li>Copy in MacExplorer, paste in Finder: Finder copies the items.</li>
+<li>Copy in Finder, paste in MacExplorer: <kbd data-mx-command="edit.paste">⌘V</kbd> copies the items, <kbd data-mx-command="edit.moveItemHere">⌥⌘V</kbd> moves them (Finder’s “Move Item Here”).</li>
+<li>Cut in MacExplorer, paste in Finder: Finder does not know about cutting, so it copies; the originals stay where they are. To move items between the two apps, paste them in MacExplorer with <kbd data-mx-command="edit.moveItemHere">⌥⌘V</kbd> or drag them.</li>
+<li>Items that another app put on the pasteboard after you cut in MacExplorer are always pasted as a copy, so nothing is moved by accident.</li>
+</ul>
+
+<h2 id="drag-and-drop">Dragging with modifier keys</h2>
+<p>Without a modifier key, dragging moves items within the same volume and copies them to another volume, as on Windows and in Finder. Hold a key <strong>when you release the mouse button</strong> to choose the operation yourself:</p>
+<table>
+<caption>Modifier keys at the moment of the drop</caption>
+<tr><th scope="col">Hold</th><th scope="col">Result</th><th scope="col">On Windows</th></tr>
+<tr><td><kbd>⌥</kbd> Option</td><td>Copy</td><td>Ctrl</td></tr>
+<tr><td><kbd>⌘</kbd> Command or <kbd>⇧</kbd> Shift</td><td>Move</td><td>Shift</td></tr>
+<tr><td><kbd>⌥⌘</kbd> Option-Command</td><td>Make an alias</td><td>Alt or Ctrl+Shift</td></tr>
+</table>
+<p>The label next to the pointer always names the operation that will happen. The keys count at the drop, so you can press or release them while you drag. To choose from a menu instead of holding keys, turn on Settings ▸ Keyboard ▸ Mouse and drag ▸ “Always ask what to do when dropping”; every drop then offers Move Here or Copy Here, Create Alias Here, Extract Here for archives, and Cancel. On a trackpad, holding <kbd>⌃⌥</kbd> while you drop shows the same menu (the Windows right-drag menu).</p>
+<p id="sticky-keys">With Sticky Keys, lock the modifier (press it twice) before you start dragging: a locked key stays active for the whole drag and counts at the drop. A key pressed only once may be released by the system when the drag begins; check the label next to the pointer, or use the drop menu above.</p>
+<p>You never have to drag: <kbd data-mx-command="edit.cut">⌘X</kbd> and <kbd data-mx-command="edit.paste">⌘V</kbd> move, <kbd data-mx-command="edit.copy">⌘C</kbd> and <kbd data-mx-command="edit.paste">⌘V</kbd> copy, and Paste Alias makes aliases.</p>
+
+<h2 id="dock-drop">Dropping onto the Dock icon</h2>
+<p>Windows lets you drag onto a taskbar button to reach another window. On the Mac, start dragging, press the Mission Control key to reach the other window, or drop the items onto the MacExplorer icon in the Dock: folders open in new tabs, and files are shown in their folder with the files selected.</p>
+
+<h2 id="rename">Renaming</h2>
+<p>Select an item and press <kbd data-mx-command="file.rename">F2</kbd> or choose File ▸ Rename. A slow second click on the name of a selected item renames it too (Settings ▸ Accessibility ▸ “Rename by clicking a selected name”). Press <kbd>Return</kbd> to keep the new name or <kbd>Esc</kbd> to cancel; <kbd data-mx-command="edit.undo">⌘Z</kbd> undoes a rename.</p>
+<p>The name is selected without its extension, so typing replaces only the name. If a name contains a character the volume does not allow, MacExplorer says which characters are invalid and keeps the field open. A slash in a name is fine on Mac volumes: it is shown as a slash, like in Finder, and copied paths show the colon that macOS stores.</p>
+<p id="no-autocorrect"><strong>Name fields never change what you type.</strong> MacExplorer never auto-corrects file names, paths or search text. Spelling correction, automatic capitalisation, smart quotes, smart dashes and text replacements are always off in the rename field, the address bar, the search field, New Folder names and Connect to Server, whatever your keyboard settings say.</p>
+</body>
+</html>

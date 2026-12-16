@@ -1,0 +1,247 @@
+<div align="center">
+
+<img src="docs/images/app-icon.png" width="128" height="128" alt="MacExplorer app icon: a frosted glass folder in front of a cyan folder on an ultramarine tile">
+
+# MacExplorer
+
+**The Windows File Explorer, rebuilt as a native Mac app.**
+
+Cut and paste with the keyboard, a breadcrumb address bar, tabs, eight view layouts and a preview pane,
+with the look and feel of macOS.
+
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
+[![Platform: macOS 26+](https://img.shields.io/badge/platform-macOS%2026%2B-lightgrey?logo=apple)](#requirements)
+[![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)](https://www.swift.org)
+[![CI](https://github.com/drlocke/MacExplorer/actions/workflows/ci.yml/badge.svg)](https://github.com/drlocke/MacExplorer/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/drlocke/MacExplorer?include_prereleases&sort=semver)](https://github.com/drlocke/MacExplorer/releases/latest)
+
+[Download](https://github.com/drlocke/MacExplorer/releases/latest) ·
+[Website](https://drlocke.github.io/MacExplorer/) ·
+[User Guide](docs/USER_GUIDE.md) ·
+[Keyboard Shortcuts](docs/KEYBOARD_SHORTCUTS.md) ·
+[Contributing](CONTRIBUTING.md)
+
+</div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/window-details-dark.png">
+  <img src="docs/images/window-details-light.png" alt="A MacExplorer window showing the Documents folder in the Details view, with tabs in the title bar, the address bar, the command bar, the navigation pane and the status bar">
+</picture>
+
+## Why MacExplorer
+
+Finder is a fine file manager, but it is not File Explorer. If you switched from Windows, or work on
+both systems every day, the differences cost time: there is no real Cut for files, no address bar you
+can type into, Return renames instead of opening, and the views and dialogs work differently.
+
+MacExplorer reproduces the behaviour of File Explorer in Windows 11 (commands, dialogs, naming rules,
+views, sorting, Cut and Paste) and presents it the Mac way: the menu bar, ⌘ shortcuts, Quick Look,
+tags, Dark Mode, Liquid Glass and VoiceOver all work as you expect. It is built from a
+feature-by-feature specification of File Explorer, and every Windows feature that cannot exist on the
+Mac is documented together with its closest Mac alternative ([Features](docs/FEATURES.md)).
+
+MacExplorer can become your default file manager, so folders that other apps open and their
+"Show in Finder" requests land in MacExplorer. Finder keeps the desktop, and you can switch back at any
+time.
+
+## Features
+
+**Files and the clipboard**
+
+- **Cut, Copy and Paste** with ⌘X, ⌘C and ⌘V. Cut items are dimmed until you paste them, copies get
+  Windows names ("Report - Copy (2).docx") and conflicts open the *Replace or Skip Files* dialog.
+  Interoperates with Finder: what you copy there pastes as a copy, and *Move Item Here* (⌥⌘V) moves it.
+- **Undo** for file operations, renaming many items at once, *Copy as Path*, new items from templates.
+- **ZIP, 7z and TAR archives**, the **Trash with Restore**, disk images and aliases.
+
+**Navigation**
+
+- **A breadcrumb address bar**: click any part of the path, open the folder menu behind each ›, or
+  type a path. Mac paths, Windows forms such as `%USERPROFILE%\Desktop` and `shell:Downloads`, and
+  web addresses all work.
+- **Tabs** with the Windows 11 behaviour: reopen, duplicate, reorder, drag a tab into its own window
+  or into another one. Windows and tabs come back at the next launch.
+- **Home, Gallery, This Mac and Network** pages and a navigation pane tree with Quick access.
+
+**Views and panes**
+
+- **All eight Windows layouts**: Extra large, Large, Medium and Small icons, List, Details, Tiles and
+  Content, with grouping, column filters and per-folder view settings.
+- **Preview pane** for images, PDF, audio and video, text and source code with syntax highlighting,
+  Markdown, CSV, JSON, XML, web pages, mail messages, fonts, 3D models, archives, and everything
+  Quick Look can show. Space opens Quick Look.
+- **Details pane**, **status bar** with counts, sizes and free space, and **Properties** windows.
+
+**Search**
+
+- **Windows search syntax** (`kind:document size:>10MB datemodified:this week`), powered by Spotlight,
+  plus a built-in crawler for drives Spotlight does not index, including search inside archives.
+
+**Mac integration**
+
+- **Two keyboard presets**: *Windows* (default, Return opens and F2 renames) and *Finder-compatible*,
+  with every shortcut customizable.
+- **Global shortcut** ⌥⌘E opens a new window from any app, like Win+E.
+- Network servers, iCloud Drive and other cloud storage, Finder tags, Services, AppleScript,
+  Shortcuts, the `mxopen` command-line tool and [launcher integrations](docs/integrations/README.md).
+- Full **VoiceOver** and keyboard-only support, Dark Mode, and **English and German** UI.
+
+<p align="center">
+  <img src="docs/images/preview-text-light.png" width="49%" alt="The preview pane showing a rendered Markdown file next to the Details view of the Documents folder">
+  <img src="docs/images/home-light.png" width="49%" alt="The Home page with Quick access folders, Favorites and Recent files">
+</p>
+
+### Coming from Windows or from Finder
+
+| You know | In MacExplorer |
+|---|---|
+| Ctrl+X, Ctrl+C, Ctrl+V, Ctrl+Z | ⌘X, ⌘C, ⌘V, ⌘Z: the ⌘ Command key does what Ctrl does on Windows. |
+| F2, Delete, Alt+Enter | F2 renames, ⌘⌫ moves to the Trash, ⌘I opens *Properties…*. |
+| Win+E | ⌥⌘E opens a MacExplorer window from any app (configurable in *Settings ▸ General*). |
+| Recycle Bin, This PC | The Trash (with *Restore*) and *This Mac*. |
+| Copy, then ⌥⌘V to move (Finder) | Still works, and ⌘X then ⌘V moves too. |
+| Return renames, ⌘I is Get Info (Finder) | Choose the *Finder-compatible* preset in *Settings ▸ Keyboard* to keep Finder's keys. |
+| Column view (Finder) | Not available; use the Details view, where folders expand in place. |
+
+## Requirements
+
+- macOS 26 (Tahoe) or later
+- Apple silicon or Intel Mac (release builds are universal)
+- Optional: Apple Intelligence for document summaries and natural-language search (Apple silicon)
+
+## Installation
+
+### Download
+
+1. Download `MacExplorer-<version>.dmg` from the
+   [latest release](https://github.com/drlocke/MacExplorer/releases/latest).
+2. Open the disk image and drag **MacExplorer** onto **Applications**.
+3. Start MacExplorer from your Applications folder (only an installed copy can become the default
+   file manager).
+
+> [!IMPORTANT]
+> Release builds are currently **not signed with an Apple Developer ID and not notarized**, so macOS
+> blocks the first launch. To open the app anyway:
+>
+> 1. Try to open MacExplorer once and dismiss the warning.
+> 2. Open **System Settings ▸ Privacy & Security**, scroll to **Security** and click **Open Anyway**
+>    next to the MacExplorer message, then confirm.
+>
+> Alternatively, remove the quarantine flag in Terminal:
+> `xattr -dr com.apple.quarantine /Applications/MacExplorer.app`
+>
+> Because such builds have no stable signature, macOS may ask again for privacy permissions
+> (for example Full Disk Access) after you install a new version.
+
+To update, replace the app in Applications with the new version; your settings stay. MacExplorer does
+not update itself.
+
+### Build from source
+
+You need Xcode 26.4 or later (macOS 26.4 SDK) and [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+
+```sh
+git clone https://github.com/drlocke/MacExplorer.git
+cd MacExplorer
+brew install xcodegen      # once
+make install               # Release build, installed to /Applications (PREFIX=~/Applications to change)
+make install-cli           # optional: the mxopen command in /usr/local/bin
+```
+
+`make build` only builds (`build/Products.noindex/MacExplorer.app`), `make run` builds and opens a
+Debug build, and `make dmg` creates a local, unnotarized disk image. See
+[docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for every target.
+
+### Uninstall
+
+Choose **Help ▸ Uninstall MacExplorer…** in the app: it restores Finder as the default file manager,
+removes its login item and moves itself to the Trash. From a source checkout, `make uninstall` does the
+same (`make uninstall PURGE=1` also removes settings and data).
+
+## Usage
+
+On first launch a short assistant explains Full Disk Access, offers to make MacExplorer the default
+file manager and introduces the global shortcut. Some essentials (Windows preset):
+
+| Action | Keys |
+|---|---|
+| Edit the address / go to a path | ⌘L |
+| Back / Up one level | ⌘[ / ⌘↑ |
+| New tab / reopen closed tab | ⌘T / ⇧⌘T |
+| Rename / Properties | F2 / ⌘I |
+| New folder | ⇧⌘N |
+| Preview pane / Details pane | ⇧⌘P / ⌥⌘I |
+| Quick Look | Space |
+| Search | ⌘F |
+
+The full list for both presets is in [Keyboard Shortcuts](docs/KEYBOARD_SHORTCUTS.md); inside the app,
+**Help ▸ Keyboard Shortcuts** and **Help ▸ Coming from Windows** have the same information.
+
+## Documentation
+
+| Document | Content |
+|---|---|
+| [User Guide](docs/USER_GUIDE.md) | The manual, task by task |
+| [Keyboard Shortcuts](docs/KEYBOARD_SHORTCUTS.md) | Every shortcut of both presets |
+| [Features](docs/FEATURES.md) | Every File Explorer feature and how MacExplorer handles it on the Mac |
+| [Troubleshooting](docs/TROUBLESHOOTING.md) | Permissions, default file manager, network, resetting, known limitations |
+| [Integrations](docs/integrations/README.md) | Launchers, automation tools and the Terminal |
+| [Architecture](docs/ARCHITECTURE.md) | Packages, concurrency, commands, file operations, search, preview |
+| [Development](docs/DEVELOPMENT.md) | Building, testing, extending, lint rules |
+| [Localization](docs/LOCALIZATION.md) | String Catalogs, terminology, adding a language |
+| [Releasing](docs/RELEASING.md) | How a release is built and published |
+| [Changelog](CHANGELOG.md) | What changed in each version |
+
+The full specification is in [PLAN.md](PLAN.md) and its acceptance checklist in [CHECK.md](CHECK.md).
+
+## Privacy
+
+MacExplorer has no telemetry, no analytics and no crash-report upload. It only goes on the network when
+you ask it to, for example when you connect to a server, open *Network* or load remote content in a web
+page preview. Settings and data stay on your Mac; **Settings ▸ Privacy** turns off and clears recent
+files, frequent folders and search history.
+
+## Project status
+
+MacExplorer is under active development towards its first public release, **1.0.0**
+([Changelog](CHANGELOG.md)).
+
+- About 1,200 specified features, each with an ID, an owning package and a Definition of Done in
+  [CHECK.md](CHECK.md); the acceptance run is still in progress.
+- Thousands of Swift Testing tests across the packages, plus hosted end-to-end tests inside the app.
+- Known limitations, such as performance with very large folders, are listed in
+  [Troubleshooting](docs/TROUBLESHOOTING.md#known-limitations).
+
+Bug reports and feature requests are welcome in the [issue tracker](https://github.com/drlocke/MacExplorer/issues);
+questions and ideas go to [Discussions](https://github.com/drlocke/MacExplorer/discussions).
+
+## Contributing
+
+Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first: it covers building,
+testing, the package layering rules, localization and the commit style. Everyone taking part is
+expected to follow the [Code of Conduct](CODE_OF_CONDUCT.md). Security issues go through
+[private vulnerability reporting](SECURITY.md), not public issues.
+
+### Localization
+
+The UI is available in **English** and **German** and follows your macOS language settings. Every
+user-facing string lives in the String Catalog of its package, and every change adds both languages.
+To add another language, see [Adding a language](docs/LOCALIZATION.md#adding-a-language).
+
+## License
+
+MacExplorer is free software, licensed under the [GNU General Public License v3.0](LICENSE).
+
+Copyright © MacExplorer contributors.
+
+## Acknowledgments
+
+- [XcodeGen](https://github.com/yonaskolb/XcodeGen) generates the Xcode project; the app itself uses
+  only Apple's frameworks and no third-party code.
+- The design follows File Explorer in Windows 11 and Apple's Human Interface Guidelines.
+- [Contributor Covenant](https://www.contributor-covenant.org) for the Code of Conduct, and
+  [Shields.io](https://shields.io) for the badges.
+
+MacExplorer is an independent project and is not affiliated with, endorsed by or sponsored by
+Microsoft or Apple. Windows and File Explorer are trademarks of Microsoft Corporation; Mac, macOS and
+Finder are trademarks of Apple Inc.

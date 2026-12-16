@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MacExplorer: the Windows File Explorer for the Mac</title>
+  <meta name="description" content="MacExplorer is a free, open-source file manager for macOS 26 or later that works like the Windows File Explorer and looks like a native Mac app.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111318" media="(prefers-color-scheme: dark)">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:title" content="MacExplorer">
+  <meta property="og:description" content="The Windows File Explorer, rebuilt as a native Mac app. Free and open source.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://drlocke.github.io/MacExplorer/assets/window-details-light.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="alternate" hreflang="en" href="./">
+  <link rel="alternate" hreflang="de" href="de/">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="./">
+        <img src="assets/app-icon.png" width="28" height="28" alt="">
+        <span>MacExplorer</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li class="optional"><a href="#features">Features</a></li>
+          <li class="optional"><a href="#screenshots">Screenshots</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="https://github.com/drlocke/MacExplorer">GitHub</a></li>
+          <li><a href="de/" hreflang="de" lang="de">Deutsch</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="hero">
+      <div class="container">
+        <img class="hero-icon" src="assets/app-icon.png" width="128" height="128" alt="MacExplorer app icon: a frosted glass folder in front of a cyan folder on an ultramarine tile">
+        <h1>MacExplorer</h1>
+        <p class="tagline">The Windows File Explorer, rebuilt as a native Mac app.</p>
+        <p class="lead">Cut and paste files with the keyboard, an address bar that always shows where you are,
+          tabs, eight view layouts and a preview pane, with the look and feel of macOS.</p>
+        <div class="buttons">
+          <a class="button button-primary" href="https://github.com/drlocke/MacExplorer/releases/latest">Download on GitHub</a>
+          <a class="button button-secondary" href="https://github.com/drlocke/MacExplorer">View on GitHub</a>
+        </div>
+        <p class="meta">Free and open source (GPL-3.0) · macOS 26 or later · Apple silicon and Intel · English and German</p>
+
+        <picture class="hero-shot">
+          <source srcset="assets/window-details-dark.png" media="(prefers-color-scheme: dark)" width="1400" height="878">
+          <img src="assets/window-details-light.png" width="1400" height="878" alt="A MacExplorer window showing the Documents folder in the Details view, with a tab in the title bar, the address bar, the command bar, the navigation pane and the status bar">
+        </picture>
+      </div>
+    </div>
+
+    <section id="why" class="alt" aria-labelledby="why-title">
+      <div class="container columns">
+        <div>
+          <h2 id="why-title">Your Windows habits, on the Mac</h2>
+          <p>If you switched from Windows, or work on both systems every day, Finder's differences cost time:
+            there is no real Cut for files, no address bar you can type into, and Return renames instead of
+            opening.</p>
+          <p>MacExplorer reproduces the behaviour of File Explorer in Windows 11 (commands, dialogs, naming
+            rules, views, sorting, Cut and Paste) and presents it the Mac way, with the menu bar,
+            ⌘ shortcuts, Quick Look, tags, Dark Mode and VoiceOver.</p>
+        </div>
+        <div>
+          <h3>Works alongside Finder</h3>
+          <p>MacExplorer can become your default file manager, so folders that other apps open and their
+            "Show in Finder" requests land in MacExplorer. Finder keeps the desktop, and you can switch
+            back at any time.</p>
+          <p>Prefer Finder's keys? Switch to the <em>Finder-compatible</em> keyboard preset, or change any
+            single shortcut.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 id="features-title">Features</h2>
+        <p class="section-intro">Built from a feature-by-feature specification of File Explorer. Windows features
+          that cannot exist on the Mac are documented together with their closest Mac alternative.</p>
+        <ul class="grid">
+          <li class="card">
+            <h3>Cut, Copy and Paste</h3>
+            <p>⌘X, ⌘C and ⌘V for files. Cut items are dimmed until you paste, copies get Windows names
+              ("Report - Copy (2)") and conflicts open the Replace or Skip Files dialog.</p>
+          </li>
+          <li class="card">
+            <h3>Address bar</h3>
+            <p>Click any part of the path, open the folder menu behind each ›, or type a path: Mac paths,
+              <code>%USERPROFILE%</code>, <code>shell:Downloads</code> and web addresses.</p>
+          </li>
+          <li class="card">
+            <h3>Tabs and sessions</h3>
+            <p>Reopen, duplicate and reorder tabs, drag a tab into its own window or another one. Windows and
+              tabs come back at the next launch.</p>
+          </li>
+          <li class="card">
+            <h3>All eight layouts</h3>
+            <p>Extra large, Large, Medium and Small icons, List, Details, Tiles and Content, with grouping,
+              column filters and per-folder view settings.</p>
+          </li>
+          <li class="card">
+            <h3>Preview pane</h3>
+            <p>Images, PDF, audio, video, source code with syntax highlighting, Markdown, CSV, JSON, fonts,
+              3D models, archives and everything Quick Look can show.</p>
+          </li>
+          <li class="card">
+            <h3>Powerful search</h3>
+            <p>The Windows search syntax, such as <code>kind:document size:&gt;10MB</code>, powered by
+              Spotlight and a crawler for drives Spotlight does not index.</p>
+          </li>
+          <li class="card">
+            <h3>Home, Gallery, This Mac</h3>
+            <p>Quick access, favorites and recent files, a photo gallery, drives and network locations, a
+              navigation pane tree, details pane and status bar.</p>
+          </li>
+          <li class="card">
+            <h3>Everything a file manager needs</h3>
+            <p>Undo, bulk rename, ZIP, 7z and TAR archives, the Trash with Restore, disk images, network
+              servers, iCloud Drive and Properties windows.</p>
+          </li>
+          <li class="card">
+            <h3>Truly native</h3>
+            <p>Swift and AppKit, Quick Look, Finder tags, Services, AppleScript, Shortcuts, VoiceOver and full
+              keyboard control. No telemetry, no third-party code.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="screenshots" class="alt" aria-labelledby="screenshots-title">
+      <div class="container">
+        <h2 id="screenshots-title">Screenshots</h2>
+        <p class="section-intro">Light and Dark Mode, following your system settings.</p>
+        <div class="shots">
+          <figure>
+            <img src="assets/preview-text-light.png" width="1400" height="740" loading="lazy" alt="The Documents folder in the Details view, with the preview pane showing a rendered Markdown file">
+            <figcaption>Details view with the preview pane</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/home-light.png" width="1400" height="878" loading="lazy" alt="The Home page with Quick access folders, a Favorites list and recent files">
+            <figcaption>Home with Quick access, Favorites and Recent</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/layout-tiles-light.png" width="1400" height="878" loading="lazy" alt="The Documents folder in the Tiles layout, showing folders and files with their type and size">
+            <figcaption>The Tiles layout, one of eight</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/this-mac-dark.png" width="1400" height="878" loading="lazy" alt="The This Mac page in Dark Mode, showing the standard folders and the Macintosh HD drive with its free space">
+            <figcaption>This Mac in Dark Mode</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" aria-labelledby="install-title">
+      <div class="container">
+        <h2 id="install-title">Install</h2>
+        <div class="columns">
+          <div>
+            <h3>Requirements</h3>
+            <ul class="checklist">
+              <li>macOS 26 (Tahoe) or later</li>
+              <li>Apple silicon or Intel Mac (universal app)</li>
+              <li>To build it yourself: Xcode 26.4 or later and XcodeGen</li>
+            </ul>
+
+            <h3>Download</h3>
+            <ol>
+              <li>Download <code>MacExplorer-&lt;version&gt;.dmg</code> from the
+                <a href="https://github.com/drlocke/MacExplorer/releases/latest">latest release</a>.</li>
+              <li>Open the disk image and drag MacExplorer onto Applications.</li>
+              <li>Start MacExplorer from your Applications folder.</li>
+            </ol>
+            <div class="note">
+              <p><strong>Builds are not notarized yet.</strong> macOS blocks the first launch. Try to open the
+                app once, then choose <em>System Settings ▸ Privacy &amp; Security ▸ Open Anyway</em> and
+                confirm. Alternatively run:</p>
+              <pre><code>xattr -dr com.apple.quarantine /Applications/MacExplorer.app</code></pre>
+            </div>
+          </div>
+          <div>
+            <h3>Build from source</h3>
+            <pre><code>git clone https://github.com/drlocke/MacExplorer.git
+cd MacExplorer
+brew install xcodegen
+make install        # builds and installs to /Applications</code></pre>
+            <p><code>make build</code> builds without installing, <code>make test</code> runs the tests. See
+              <a href="https://github.com/drlocke/MacExplorer/blob/main/docs/DEVELOPMENT.md">Development</a>
+              for every target.</p>
+
+            <h3>Learn more</h3>
+            <ul class="checklist">
+              <li><a href="https://github.com/drlocke/MacExplorer/blob/main/docs/USER_GUIDE.md">User Guide</a></li>
+              <li><a href="https://github.com/drlocke/MacExplorer/blob/main/docs/KEYBOARD_SHORTCUTS.md">Keyboard shortcuts</a></li>
+              <li><a href="https://github.com/drlocke/MacExplorer/blob/main/docs/FEATURES.md">All features</a></li>
+              <li><a href="https://github.com/drlocke/MacExplorer/blob/main/docs/TROUBLESHOOTING.md">Troubleshooting</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="open-source" class="alt" aria-labelledby="open-source-title">
+      <div class="container">
+        <h2 id="open-source-title">Free and open source</h2>
+        <p class="section-intro">MacExplorer is free software under the GNU General Public License v3.0. The source code,
+          the specification and the issue tracker are on GitHub. Bug reports, translations, documentation and code are
+          welcome.</p>
+        <div class="buttons buttons-start">
+          <a class="button button-primary" href="https://github.com/drlocke/MacExplorer/blob/main/CONTRIBUTING.md">Contribute</a>
+          <a class="button button-secondary" href="https://github.com/drlocke/MacExplorer/issues">Report a bug</a>
+          <a class="button button-secondary" href="https://github.com/drlocke/MacExplorer/discussions">Discussions</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="https://github.com/drlocke/MacExplorer">Source code</a></li>
+          <li><a href="https://github.com/drlocke/MacExplorer/releases">Releases</a></li>
+          <li><a href="https://github.com/drlocke/MacExplorer/blob/main/CHANGELOG.md">Changelog</a></li>
+          <li><a href="https://github.com/drlocke/MacExplorer/blob/main/LICENSE">License (GPL-3.0)</a></li>
+          <li><a href="https://github.com/drlocke/MacExplorer/blob/main/SECURITY.md">Security</a></li>
+          <li><a href="https://github.com/drlocke/MacExplorer/blob/main/CODE_OF_CONDUCT.md">Code of Conduct</a></li>
+          <li><a href="de/" hreflang="de" lang="de">Deutsch</a></li>
+        </ul>
+      </nav>
+      <p>© MacExplorer contributors. This site sets no cookies and loads nothing from third parties.</p>
+      <p>MacExplorer is not affiliated with Microsoft or Apple. Windows and File Explorer are trademarks of Microsoft
+        Corporation; Mac, macOS and Finder are trademarks of Apple Inc.</p>
+    </div>
+  </footer>
+</body>
+</html>

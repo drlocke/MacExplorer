@@ -1,0 +1,19 @@
+# Suites named in CHECK.md "Verified by:" lines that do not exist in Packages/*/Tests or AppTests
+# (A11Y-G136, PLAN.md §12.2, CHECK.md G-02). scripts/traceability.swift does not report the names
+# below; any other missing suite fails `make lint` and `make test`.
+#
+# This list only shrinks, to zero. For each entry the CHECK.md owner either corrects the reference
+# to the suite that really verifies the item, or the owner package writes the suite; then the
+# entry is deleted. scripts/traceability.swift warns about entries that exist by now or that
+# CHECK.md no longer names. Never add an entry to make a new reference pass.
+#
+# One entry per line: <TestTarget>/<SuiteName>, exactly as CHECK.md writes it. `swift
+# scripts/traceability.swift --suites` with this file emptied lists every entry with its CHECK.md
+# line numbers.
+
+# AppTests
+AppTests/DrivesE2ETests
+AppTests/VerbatimInputE2ETests
+
+# ExplorerDialogsUITests
+ExplorerDialogsUITests/SettingsKeyboardTabTests

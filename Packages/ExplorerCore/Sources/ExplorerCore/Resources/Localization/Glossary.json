@@ -1,0 +1,2028 @@
+{
+  "concepts": [
+    {
+      "english": "MacExplorer",
+      "forbidden": [],
+      "german": "MacExplorer",
+      "id": "app",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "This Mac",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [
+            "^address\\.name\\."
+          ],
+          "language": "en",
+          "onlyKeysMatching": [],
+          "pattern": "\\bThis PC\\b"
+        },
+        {
+          "exceptKeysMatching": [
+            "^address\\.name\\."
+          ],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bDieser PC\\b"
+        }
+      ],
+      "german": "Dieser Mac",
+      "id": "computer",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Home",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bStartseite\\b"
+        },
+        {
+          "exceptKeysMatching": [
+            "^shortcut\\."
+          ],
+          "language": "de",
+          "onlyKeysMatching": [
+            "((^|\\.)home(\\.title)?($|\\s)|showHome|customizeHome|^location\\.home\\.)"
+          ],
+          "pattern": "\\bBenutzerordner\\b"
+        },
+        {
+          "exceptKeysMatching": [
+            "^shortcut\\."
+          ],
+          "language": "de",
+          "onlyKeysMatching": [
+            "((^|\\.)home(\\.title)?($|\\s)|showHome|customizeHome|^location\\.home\\.)"
+          ],
+          "pattern": "\\bHome\\b"
+        }
+      ],
+      "german": "Start",
+      "id": "home",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Quick access",
+      "forbidden": [],
+      "german": "Schnellzugriff",
+      "id": "quickAccess",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Recent",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [
+            "^(address\\.name\\.recents$|command\\.go\\.recents\\.)"
+          ],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bZuletzt benutzt"
+        },
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [
+            "^(address\\.name\\.recents$|command\\.go\\.recents\\.)"
+          ],
+          "pattern": "\\bZuletzt verwendet"
+        }
+      ],
+      "german": "Zuletzt verwendet",
+      "id": "recent",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Gallery",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bGalerie\\b"
+        }
+      ],
+      "german": "Katalog",
+      "id": "gallery",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Trash",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [
+            "^address\\.name\\."
+          ],
+          "language": "en",
+          "onlyKeysMatching": [],
+          "pattern": "\\bRecycle Bin\\b"
+        },
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "Mülleimer"
+        }
+      ],
+      "german": "Papierkorb",
+      "id": "trash",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Move to Trash",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bIn den Papierkorb (verschieben|bewegen)\\b"
+        }
+      ],
+      "german": "In den Papierkorb legen",
+      "id": "moveToTrash",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Delete Permanently…",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "en",
+          "onlyKeysMatching": [],
+          "pattern": "(?i)\\bdelete forever\\b"
+        },
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "(?i)\\bdauerhaft löschen\\b"
+        }
+      ],
+      "german": "Endgültig löschen …",
+      "id": "deletePermanently",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Empty Trash…",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "en",
+          "onlyKeysMatching": [],
+          "pattern": "\\bEmpty Recycle Bin\\b"
+        },
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bPapierkorb leeren\\b"
+        }
+      ],
+      "german": "Papierkorb entleeren …",
+      "id": "emptyTrash",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Restore",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "en",
+          "onlyKeysMatching": [],
+          "pattern": "\\bPut Back\\b"
+        },
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bZurücklegen\\b"
+        }
+      ],
+      "german": "Wiederherstellen",
+      "id": "restore",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Properties…",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "en",
+          "onlyKeysMatching": [],
+          "pattern": "\\bGet Info\\b"
+        },
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [
+            "(?i)propert"
+          ],
+          "pattern": "\\bInformationen\\b"
+        }
+      ],
+      "german": "Eigenschaften …",
+      "id": "properties",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Navigation pane",
+      "forbidden": [],
+      "german": "Navigationsbereich",
+      "id": "navigationPane",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Details pane",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bDetailfenster\\b"
+        }
+      ],
+      "german": "Detailbereich",
+      "id": "detailsPane",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Preview pane",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "Vorschaufenster"
+        }
+      ],
+      "german": "Vorschaubereich",
+      "id": "previewPane",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Address bar",
+      "forbidden": [],
+      "german": "Adressleiste",
+      "id": "addressBar",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Command bar",
+      "forbidden": [],
+      "german": "Befehlsleiste",
+      "id": "commandBar",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Status bar",
+      "forbidden": [],
+      "german": "Statusleiste",
+      "id": "statusBar",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Tab",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "Registerkarte"
+        }
+      ],
+      "german": "Tab",
+      "id": "tab",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "folder",
+      "forbidden": [],
+      "german": "Ordner",
+      "id": "folder",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "item",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bElement(e|en|s|typ)?\\b"
+        }
+      ],
+      "german": "Objekt",
+      "id": "item",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Item check boxes",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "en",
+          "onlyKeysMatching": [],
+          "pattern": "(?i)\\bitem checkboxes\\b"
+        },
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "Element-?[Kk]ontrollkästchen|Kontrollkästchen für Elemente|Objekt-?[Kk]ontrollkästchen|Auswahlkästchen"
+        }
+      ],
+      "german": "Kontrollkästchen für Objekte",
+      "id": "itemCheckBoxes",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "alias",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "(?<!Windows-)Verknüpfung"
+        }
+      ],
+      "german": "Alias",
+      "id": "alias",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Create Alias",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bAlias anlegen\\b"
+        }
+      ],
+      "german": "Alias erstellen",
+      "id": "createAlias",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "file name extension",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bDateiendung(en)?\\b|\\bNamenserweiterung(en)?\\b"
+        }
+      ],
+      "german": "Dateinamenerweiterung",
+      "id": "fileNameExtension",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Copy as Path",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "en",
+          "onlyKeysMatching": [],
+          "pattern": "\\bCopy as path\\b"
+        },
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bPfad als Text kopieren\\b"
+        }
+      ],
+      "german": "Als Pfad kopieren",
+      "id": "copyAsPath",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Paste",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\b[Ee]infügen\\b"
+        }
+      ],
+      "german": "Einsetzen",
+      "id": "paste",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Move To…",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [
+            "(?i)moveTo"
+          ],
+          "pattern": "^Bewegen nach\\s*…"
+        }
+      ],
+      "german": "Verschieben nach …",
+      "id": "moveTo",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Move Item Here",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bObjekt hierher verschieben\\b"
+        }
+      ],
+      "german": "Objekt hierher bewegen",
+      "id": "moveItemHere",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Undo",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "Rückgängig"
+        }
+      ],
+      "german": "Widerrufen",
+      "id": "undo",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Redo",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [
+            "(?i)redo"
+          ],
+          "pattern": "Wiederherstellen"
+        }
+      ],
+      "german": "Wiederholen",
+      "id": "redo",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Try Again",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [
+            "(?i)redo"
+          ],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bWiederholen\\b"
+        }
+      ],
+      "german": "Erneut versuchen",
+      "id": "tryAgain",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Skip",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bAuslassen\\b"
+        }
+      ],
+      "german": "Überspringen",
+      "id": "skip",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Cancel",
+      "forbidden": [],
+      "german": "Abbrechen",
+      "id": "cancel",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Stop",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bStopp\\b"
+        }
+      ],
+      "german": "Stoppen",
+      "id": "stop",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Continue",
+      "forbidden": [],
+      "german": "Fortfahren",
+      "id": "continue",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Replace",
+      "forbidden": [],
+      "german": "Ersetzen",
+      "id": "replace",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Keep Both",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "en",
+          "onlyKeysMatching": [],
+          "pattern": "(?i)\\bkeep both files\\b"
+        },
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bBeides behalten\\b|\\bBeide Dateien behalten\\b"
+        }
+      ],
+      "german": "Beide behalten",
+      "id": "keepBoth",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Do this for all current items",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bFür alle aktuellen \\w+ übernehmen\\b"
+        }
+      ],
+      "german": "Für alle aktuellen Objekte wiederholen",
+      "id": "applyToAll",
+      "isWindowsVerbatim": true,
+      "notes": "OPS-G041, verified on 2026-10-13 from public sources: the check box of the Windows 10 and 11 file operation dialogs reads \"Do this for all current items\" / „Für alle aktuellen Elemente wiederholen“ (registry value ConfirmationCheckBoxDoForAll). MacExplorer keeps the Windows wording with the binding item term of D-12, „Objekte“ for „Elemente“ (dialog.applyToAll); the earlier proposal „Für alle aktuellen Objekte übernehmen“ was not the Windows text. Sources: https://www.heise.de/tipps-tricks/Windows-11-Temporaere-Dateien-loeschen-10478632.html (Windows 11, 2025); https://www.heise.de/tipps-tricks/Windows-10-Temporaere-Dateien-loeschen-4245240.html (Windows 10, 2023); https://www.windowspage.de/tipps/021703.html (label and registry value); https://elevenforum.com/t/check-or-uncheck-do-this-for-all-current-items-in-file-conflict-dialog-in-windows-11.26605 (English label, Windows 11).",
+      "status": "verified"
+    },
+    {
+      "english": "More details",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "en",
+          "onlyKeysMatching": [
+            "(?i)moreDetails$"
+          ],
+          "pattern": "^(?!More details$)"
+        },
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [
+            "(?i)moreDetails$"
+          ],
+          "pattern": "^(?!Mehr Details$)"
+        }
+      ],
+      "german": "Mehr Details",
+      "id": "moreDetails",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Fewer details",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "en",
+          "onlyKeysMatching": [
+            "(?i)fewerDetails$"
+          ],
+          "pattern": "^(?!Fewer details$)"
+        },
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [
+            "(?i)fewerDetails$"
+          ],
+          "pattern": "^(?!Weniger Details$)"
+        }
+      ],
+      "german": "Weniger Details",
+      "id": "fewerDetails",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "File Operations",
+      "forbidden": [],
+      "german": "Dateivorgänge",
+      "id": "fileOperations",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "New folder",
+      "forbidden": [],
+      "german": "Neuer Ordner",
+      "id": "newFolder",
+      "isWindowsVerbatim": true,
+      "notes": "OPS-G041, verified on 2026-10-13 from public sources: German Windows 11 File Explorer names a new folder „Neuer Ordner“ and the next one „Neuer Ordner (2)“, as MacExplorer does (name.newFolder, name.numbered.windows). Sources: https://www.microsoft.com/de-de/windows/tips/file-explorer (Microsoft: command „Neuer Ordner“); https://learn.microsoft.com/de-de/answers/questions/7874f0eb-83c7-4a05-9472-390bb14357bf/windows-explorer-ordner-kopieren-und-gleichzeitig?forum=windows-all (Microsoft Q&A: „Neuer Ordner“, „Neuer Ordner (2)“); https://www.windows-faq.de/2025/05/08/ordner-und-unterordner-erstellen-unter-windows/ (Windows 11: provisional name „Neuer Ordner“).",
+      "status": "verified"
+    },
+    {
+      "english": "Name - Copy (2)",
+      "forbidden": [],
+      "german": "Name - Kopie (2)",
+      "id": "copyName",
+      "isWindowsVerbatim": true,
+      "notes": "OPS-G041, verified on 2026-10-13 from public sources: Windows names a copy in the same folder „Name - Kopie“ and further copies „Name - Kopie (2)“ (CopyNameTemplate, English default \"%s - Copy\"), as MacExplorer does (name.copy.windows, name.copy.windows.numbered). Sources: https://www.heise.de/tipps-tricks/Doppelte-Dateien-finden-in-Windows-11-6228573.html (Windows 11: suffix „- Kopie“ plus a number); https://www.windowspage.de/tipps/021742.html (German suffix „- Kopie“, CopyNameTemplate); https://www.deskmodder.de/wiki/index.php?title=Kopie_im_Namen_einer_kopierten_Datei_oder_Ordner_entfernen_Windows_10 (default „Kopie“, number in parentheses); https://winaero.com/how-to-change-file-copy-name-template-in-windows-11/ (Windows 11: \"Filename - Copy\", \"Filename - Copy (2)\").",
+      "status": "verified"
+    },
+    {
+      "english": "Hidden items",
+      "forbidden": [],
+      "german": "Ausgeblendete Objekte",
+      "id": "hiddenItems",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Share…",
+      "forbidden": [],
+      "german": "Teilen …",
+      "id": "share",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Eject",
+      "forbidden": [],
+      "german": "Auswerfen",
+      "id": "eject",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Mount",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "(?i)\\bmounten\\b|\\beinhängen\\b"
+        }
+      ],
+      "german": "Aktivieren",
+      "id": "mount",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "drive (Windows concept) / volume",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bVolumen\\b"
+        }
+      ],
+      "german": "Laufwerk / Volume",
+      "id": "drive",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Quick Look",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "Schnellansicht"
+        }
+      ],
+      "german": "Übersicht",
+      "id": "quickLook",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Home Folder",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bHome-?Ordner\\b|\\bBasisordner\\b|\\bPrivatordner\\b|\\bStammordner\\b|\\bHome-?[Vv]erzeichnis\\b|\\bBenutzerverzeichnis\\b"
+        }
+      ],
+      "german": "Benutzerordner",
+      "id": "homeFolder",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Settings… (Tools menu: Folder Options…)",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [
+            "^command\\.app\\.settings\\.title\\.toolsMenu$"
+          ],
+          "language": "en",
+          "onlyKeysMatching": [],
+          "pattern": "\\bFolder Options\\b"
+        },
+        {
+          "exceptKeysMatching": [],
+          "language": "en",
+          "onlyKeysMatching": [],
+          "pattern": "\\bPreferences\\b"
+        },
+        {
+          "exceptKeysMatching": [
+            "^command\\.app\\.settings\\.title\\.toolsMenu$"
+          ],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bOrdneroptionen\\b"
+        },
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bVoreinstellungen\\b"
+        }
+      ],
+      "german": "Einstellungen … (Menü „Extras“: Ordneroptionen …)",
+      "id": "settings",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "Desktop, Applications (system names)",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bDesktop-Ordner\\b"
+        },
+        {
+          "exceptKeysMatching": [
+            "^property\\.value\\.perceivedType\\."
+          ],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bAnwendungen\\b"
+        }
+      ],
+      "german": "Schreibtisch, Programme (Systemnamen)",
+      "id": "standardFolders",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    },
+    {
+      "english": "⌘ ⌥ ⌃ ⇧",
+      "forbidden": [
+        {
+          "exceptKeysMatching": [
+            "^shortcut\\.windows\\."
+          ],
+          "language": "de",
+          "onlyKeysMatching": [],
+          "pattern": "\\bStrg\\b|\\bAlt-Taste\\b|\\bAlt\\+"
+        }
+      ],
+      "german": "Befehlstaste, Wahltaste, Control-Taste, Umschalttaste",
+      "id": "keys",
+      "isWindowsVerbatim": false,
+      "status": "verified"
+    }
+  ],
+  "messages": {
+    "ExplorerDialogsUI": {
+      "ops.conflict.compare": {
+        "status": "proposal"
+      },
+      "ops.conflict.compare.help": {
+        "status": "proposal"
+      },
+      "ops.conflict.decide": {
+        "status": "proposal"
+      },
+      "ops.conflict.decide.help": {
+        "status": "proposal"
+      },
+      "ops.conflict.detail.from %@": {
+        "status": "proposal"
+      },
+      "ops.conflict.detail.in %@": {
+        "status": "proposal"
+      },
+      "ops.conflict.detail.modified %@": {
+        "status": "proposal"
+      },
+      "ops.conflict.doThisForNext %lld": {
+        "status": "proposal"
+      },
+      "ops.conflict.instruction.many %lld": {
+        "status": "proposal"
+      },
+      "ops.conflict.instruction.one %@": {
+        "status": "proposal"
+      },
+      "ops.conflict.keepBoth": {
+        "source": "macOS 27.0.1 (26A434): AppKit.framework Revisions.loctable “Keep Both”",
+        "status": "finder-verified"
+      },
+      "ops.conflict.replace.help %lld %@": {
+        "status": "proposal"
+      },
+      "ops.conflict.replace.many": {
+        "status": "proposal"
+      },
+      "ops.conflict.replace.one": {
+        "status": "proposal"
+      },
+      "ops.conflict.skip.help %lld %@": {
+        "status": "proposal"
+      },
+      "ops.conflict.skip.many": {
+        "status": "proposal"
+      },
+      "ops.conflict.skip.one": {
+        "status": "proposal"
+      },
+      "ops.conflict.stop": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “BN62”",
+        "status": "finder-verified"
+      },
+      "ops.conflict.title": {
+        "status": "proposal"
+      },
+      "ops.conflict.typeMismatch.informative": {
+        "status": "proposal"
+      },
+      "ops.conflict.typeMismatch.message %@": {
+        "status": "proposal"
+      },
+      "ops.conflict.typeMismatch.title": {
+        "status": "proposal"
+      },
+      "ops.conflicts.column.existing %@": {
+        "status": "proposal"
+      },
+      "ops.conflicts.column.incoming %@": {
+        "status": "proposal"
+      },
+      "ops.conflicts.continue": {
+        "source": "macOS 27.0.1 (26A434): Disk Utility.app Localizable.loctable “Continue”",
+        "status": "finder-verified"
+      },
+      "ops.conflicts.hint": {
+        "status": "proposal"
+      },
+      "ops.conflicts.keep.existing %@ %@": {
+        "status": "proposal"
+      },
+      "ops.conflicts.keep.incoming %@ %@": {
+        "status": "proposal"
+      },
+      "ops.conflicts.question": {
+        "status": "proposal"
+      },
+      "ops.conflicts.skipIdentical %lld": {
+        "status": "proposal"
+      },
+      "ops.conflicts.summary %lld %lld %lld %lld": {
+        "status": "proposal"
+      },
+      "ops.conflicts.title %lld": {
+        "status": "proposal"
+      },
+      "ops.conflicts.value.larger %@": {
+        "status": "proposal"
+      },
+      "ops.conflicts.value.newer %@": {
+        "status": "proposal"
+      },
+      "ops.folderReplace.informative": {
+        "status": "proposal"
+      },
+      "ops.folderReplace.mergeThis": {
+        "status": "proposal"
+      },
+      "ops.folderReplace.message %@": {
+        "status": "proposal"
+      },
+      "ops.folderReplace.title": {
+        "status": "proposal"
+      },
+      "ops.folderReplace.withThis": {
+        "status": "proposal"
+      },
+      "ops.progress.activity": {
+        "status": "proposal"
+      },
+      "ops.progress.activity.empty": {
+        "status": "proposal"
+      },
+      "ops.progress.activity.entry %@ %@": {
+        "status": "proposal"
+      },
+      "ops.progress.cancel": {
+        "source": "macOS 27.0.1 (26A434): AppKit.framework Common.loctable “Cancel”",
+        "status": "finder-verified"
+      },
+      "ops.progress.cancel.compress %@": {
+        "status": "proposal"
+      },
+      "ops.progress.cancel.copy %@": {
+        "status": "proposal"
+      },
+      "ops.progress.cancel.delete": {
+        "status": "proposal"
+      },
+      "ops.progress.cancel.extract %@": {
+        "status": "proposal"
+      },
+      "ops.progress.cancel.move %@": {
+        "status": "proposal"
+      },
+      "ops.progress.cancel.other": {
+        "status": "proposal"
+      },
+      "ops.progress.cancel.restore": {
+        "status": "proposal"
+      },
+      "ops.progress.cancel.trash": {
+        "status": "proposal"
+      },
+      "ops.progress.dismiss": {
+        "status": "proposal"
+      },
+      "ops.progress.pause": {
+        "status": "proposal"
+      },
+      "ops.progress.pause.compress %@": {
+        "status": "proposal"
+      },
+      "ops.progress.pause.copy %@": {
+        "status": "proposal"
+      },
+      "ops.progress.pause.delete": {
+        "status": "proposal"
+      },
+      "ops.progress.pause.extract %@": {
+        "status": "proposal"
+      },
+      "ops.progress.pause.move %@": {
+        "status": "proposal"
+      },
+      "ops.progress.pause.other": {
+        "status": "proposal"
+      },
+      "ops.progress.pause.restore": {
+        "status": "proposal"
+      },
+      "ops.progress.pause.trash": {
+        "status": "proposal"
+      },
+      "ops.progress.resume": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “NE101”",
+        "status": "finder-verified"
+      },
+      "ops.progress.resume.compress %@": {
+        "status": "proposal"
+      },
+      "ops.progress.resume.copy %@": {
+        "status": "proposal"
+      },
+      "ops.progress.resume.delete": {
+        "status": "proposal"
+      },
+      "ops.progress.resume.extract %@": {
+        "status": "proposal"
+      },
+      "ops.progress.resume.move %@": {
+        "status": "proposal"
+      },
+      "ops.progress.resume.other": {
+        "status": "proposal"
+      },
+      "ops.progress.resume.restore": {
+        "status": "proposal"
+      },
+      "ops.progress.resume.trash": {
+        "status": "proposal"
+      },
+      "ops.progress.startNow": {
+        "status": "proposal"
+      },
+      "ops.progress.stopMoving.continue": {
+        "source": "macOS 27.0.1 (26A434): Disk Utility.app Localizable.loctable “Continue”",
+        "status": "finder-verified"
+      },
+      "ops.progress.stopMoving.informative %@": {
+        "status": "proposal"
+      },
+      "ops.progress.stopMoving.message": {
+        "status": "proposal"
+      },
+      "ops.progress.stopMoving.stop": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “BN62”",
+        "status": "finder-verified"
+      },
+      "ops.progress.windowTitle": {
+        "status": "proposal"
+      },
+      "ops.recovery.chosen %@": {
+        "status": "proposal"
+      },
+      "ops.recovery.close": {
+        "source": "macOS 27.0.1 (26A434): AppKit.framework Document.loctable “Close”",
+        "status": "finder-verified"
+      },
+      "ops.rename.conflict.existing": {
+        "status": "proposal"
+      },
+      "ops.rename.conflict.file": {
+        "status": "proposal"
+      },
+      "ops.rename.conflict.fileExists": {
+        "status": "proposal"
+      },
+      "ops.rename.conflict.folder %@": {
+        "status": "proposal"
+      },
+      "ops.rename.conflict.folderExists": {
+        "status": "proposal"
+      },
+      "ops.rename.conflict.item": {
+        "status": "proposal"
+      },
+      "ops.rename.conflict.merge": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “PE109”",
+        "status": "finder-verified"
+      },
+      "ops.rename.conflict.question %@ %@": {
+        "status": "proposal"
+      },
+      "ops.rename.conflict.renameTo %@": {
+        "status": "proposal"
+      },
+      "ops.rename.dot.use": {
+        "source": "macOS 27.0.1 (26A434): AppKit.framework Document.loctable “Use “.””",
+        "status": "finder-verified"
+      },
+      "ops.rename.extension.keep %@": {
+        "status": "proposal"
+      },
+      "ops.rename.extension.keepNone": {
+        "status": "proposal"
+      },
+      "ops.rename.extension.remove": {
+        "status": "proposal"
+      },
+      "ops.rename.extension.use %@": {
+        "status": "proposal"
+      },
+      "ops.rename.interrupted.button": {
+        "source": "macOS 27.0.1 (26A434): AppKit.framework Document.loctable “Rename\\U2026”",
+        "status": "finder-verified"
+      },
+      "ops.rename.interrupted.bytes %lld %lld": {
+        "status": "proposal"
+      },
+      "ops.rename.interrupted.characters %lld %lld": {
+        "status": "proposal"
+      },
+      "ops.rename.interrupted.commit": {
+        "source": "macOS 27.0.1 (26A434): Disk Utility.app Localizable.loctable “Rename”",
+        "status": "finder-verified"
+      },
+      "ops.rename.interrupted.fieldLabel": {
+        "status": "proposal"
+      },
+      "ops.summary.column.folder": {
+        "source": "macOS 27.0.1 (26A434): Finder.app InfoPlist.loctable “Folder”",
+        "status": "finder-verified"
+      },
+      "ops.summary.column.name": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “N220”",
+        "status": "finder-verified"
+      },
+      "ops.summary.column.reason": {
+        "status": "proposal"
+      },
+      "ops.summary.copyList": {
+        "status": "proposal"
+      },
+      "ops.summary.firstAid %@": {
+        "status": "proposal"
+      },
+      "ops.summary.hideList": {
+        "status": "proposal"
+      },
+      "ops.summary.notCopied %lld": {
+        "status": "proposal"
+      },
+      "ops.summary.notDeleted %lld": {
+        "status": "proposal"
+      },
+      "ops.summary.notMoved %lld": {
+        "status": "proposal"
+      },
+      "ops.summary.notProcessed %lld": {
+        "status": "proposal"
+      },
+      "ops.summary.notTrashed %lld": {
+        "status": "proposal"
+      },
+      "ops.summary.openDiskUtility": {
+        "status": "proposal"
+      },
+      "ops.summary.operationID %@": {
+        "status": "proposal"
+      },
+      "ops.summary.reportName": {
+        "status": "proposal"
+      },
+      "ops.summary.saveReport": {
+        "status": "proposal"
+      },
+      "ops.summary.show": {
+        "status": "proposal"
+      },
+      "ops.summary.showList": {
+        "status": "proposal"
+      },
+      "ops.summary.skipped": {
+        "status": "proposal"
+      },
+      "ops.undo.moveToTrash": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “AL13”",
+        "status": "finder-verified"
+      },
+      "ops.undo.redoRemaining": {
+        "status": "proposal"
+      },
+      "ops.undo.skipStep": {
+        "status": "proposal"
+      },
+      "ops.undo.undoRemaining": {
+        "status": "proposal"
+      }
+    },
+    "ExplorerOperations": {
+      "ops.attributes.clearExcludeFromBackup": {
+        "status": "proposal"
+      },
+      "ops.attributes.clearHidden": {
+        "status": "proposal"
+      },
+      "ops.attributes.clearHideExtension": {
+        "status": "proposal"
+      },
+      "ops.attributes.clearReadOnly": {
+        "status": "proposal"
+      },
+      "ops.attributes.confirm.folderOnly": {
+        "status": "proposal"
+      },
+      "ops.attributes.confirm.message %@": {
+        "status": "proposal"
+      },
+      "ops.attributes.confirm.recursive": {
+        "status": "proposal"
+      },
+      "ops.attributes.confirm.title": {
+        "status": "proposal"
+      },
+      "ops.attributes.error %@": {
+        "status": "proposal"
+      },
+      "ops.attributes.progress": {
+        "status": "proposal"
+      },
+      "ops.attributes.setExcludeFromBackup": {
+        "status": "proposal"
+      },
+      "ops.attributes.setHidden": {
+        "status": "proposal"
+      },
+      "ops.attributes.setHideExtension": {
+        "status": "proposal"
+      },
+      "ops.attributes.setReadOnly": {
+        "status": "proposal"
+      },
+      "ops.button.cancel": {
+        "source": "macOS 27.0.1 (26A434): AppKit.framework Common.loctable “Cancel”",
+        "status": "finder-verified"
+      },
+      "ops.button.continueAsAdministrator": {
+        "status": "proposal"
+      },
+      "ops.button.copyReadableParts": {
+        "status": "proposal"
+      },
+      "ops.button.enable": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “IN_S52”",
+        "status": "finder-verified"
+      },
+      "ops.button.ignore": {
+        "status": "proposal"
+      },
+      "ops.button.ignoreAll": {
+        "status": "proposal"
+      },
+      "ops.button.keepResumableCopy": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “NE109.1”",
+        "status": "finder-verified"
+      },
+      "ops.button.manageStorage": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “N167”",
+        "status": "finder-verified"
+      },
+      "ops.button.ok": {
+        "source": "macOS 27.0.1 (26A434): AppKit.framework Common.loctable “OK”",
+        "status": "finder-verified"
+      },
+      "ops.button.openAppManagementSettings": {
+        "status": "proposal"
+      },
+      "ops.button.openDiskUtility": {
+        "status": "proposal"
+      },
+      "ops.button.openPrivacySettings": {
+        "status": "proposal"
+      },
+      "ops.button.openProvider %@": {
+        "status": "proposal"
+      },
+      "ops.button.openStorageSettings": {
+        "status": "proposal"
+      },
+      "ops.button.rename": {
+        "source": "macOS 27.0.1 (26A434): AppKit.framework Document.loctable “Rename\\U2026”",
+        "status": "finder-verified"
+      },
+      "ops.button.showInProvider %@": {
+        "status": "proposal"
+      },
+      "ops.button.skip": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “AL6”",
+        "status": "finder-verified"
+      },
+      "ops.button.stop": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “BN62”",
+        "status": "finder-verified"
+      },
+      "ops.button.tryAgain": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “NE106”",
+        "status": "finder-verified"
+      },
+      "ops.choice.cancel": {
+        "source": "macOS 27.0.1 (26A434): AppKit.framework Common.loctable “Cancel”",
+        "status": "finder-verified"
+      },
+      "ops.choice.continue": {
+        "source": "macOS 27.0.1 (26A434): Disk Utility.app Localizable.loctable “Continue”",
+        "status": "finder-verified"
+      },
+      "ops.choice.copyAnyway": {
+        "status": "proposal"
+      },
+      "ops.choice.copyOnlySelected": {
+        "status": "proposal"
+      },
+      "ops.choice.copyWithoutProperties": {
+        "status": "proposal"
+      },
+      "ops.choice.delete": {
+        "source": "macOS 27.0.1 (26A434): AppKit.framework Common.loctable “Delete”",
+        "status": "finder-verified"
+      },
+      "ops.choice.includeThem": {
+        "status": "proposal"
+      },
+      "ops.choice.keep": {
+        "status": "proposal"
+      },
+      "ops.choice.keepCopy": {
+        "status": "proposal"
+      },
+      "ops.choice.keepResumableCopy": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “NE109.1”",
+        "status": "finder-verified"
+      },
+      "ops.choice.move": {
+        "source": "macOS 27.0.1 (26A434): AppKit.framework SavePanel.loctable “Move”",
+        "status": "finder-verified"
+      },
+      "ops.choice.moveAnyway": {
+        "status": "proposal"
+      },
+      "ops.choice.moveToTrash": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “AL13”",
+        "status": "finder-verified"
+      },
+      "ops.choice.no": {
+        "source": "macOS 27.0.1 (26A434): Disk Utility.app Localizable.loctable “No”",
+        "status": "finder-verified"
+      },
+      "ops.choice.openDiskUtility": {
+        "status": "proposal"
+      },
+      "ops.choice.renameAutomatically": {
+        "status": "proposal"
+      },
+      "ops.choice.restore": {
+        "source": "macOS 27.0.1 (26A434): AppKit.framework Revisions.loctable “Restore”",
+        "status": "finder-verified"
+      },
+      "ops.choice.skip": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “AL6”",
+        "status": "finder-verified"
+      },
+      "ops.choice.skipAllUnreadable": {
+        "status": "proposal"
+      },
+      "ops.choice.skipThese": {
+        "status": "proposal"
+      },
+      "ops.choice.stop": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “BN62”",
+        "status": "finder-verified"
+      },
+      "ops.choice.tryAgain": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “NE106”",
+        "status": "finder-verified"
+      },
+      "ops.choice.waitAndCopy": {
+        "status": "proposal"
+      },
+      "ops.choice.yes": {
+        "source": "macOS 27.0.1 (26A434): Disk Utility.app Localizable.loctable “Yes”",
+        "status": "finder-verified"
+      },
+      "ops.clean.button": {
+        "status": "proposal"
+      },
+      "ops.clean.confirm %@": {
+        "status": "proposal"
+      },
+      "ops.clean.done %@": {
+        "status": "proposal"
+      },
+      "ops.clean.preventIndexing": {
+        "status": "proposal"
+      },
+      "ops.cloud.delete.title.many %lld": {
+        "status": "proposal"
+      },
+      "ops.cloud.delete.title.one %@": {
+        "status": "proposal"
+      },
+      "ops.cloud.deletePermanently.text.many": {
+        "status": "proposal"
+      },
+      "ops.cloud.deletePermanently.text.one": {
+        "status": "proposal"
+      },
+      "ops.cloud.desktopDocuments": {
+        "status": "proposal"
+      },
+      "ops.cloud.moveOut.keptDownloaded.many": {
+        "status": "proposal"
+      },
+      "ops.cloud.moveOut.keptDownloaded.one": {
+        "status": "proposal"
+      },
+      "ops.cloud.moveOut.text.many": {
+        "status": "proposal"
+      },
+      "ops.cloud.moveOut.text.one": {
+        "status": "proposal"
+      },
+      "ops.cloud.moveOut.title.many %lld": {
+        "status": "proposal"
+      },
+      "ops.cloud.moveOut.title.one %@": {
+        "status": "proposal"
+      },
+      "ops.cloud.shared.containsShared": {
+        "status": "proposal"
+      },
+      "ops.cloud.shared.delete.owner": {
+        "status": "proposal"
+      },
+      "ops.cloud.shared.delete.participant": {
+        "status": "proposal"
+      },
+      "ops.cloud.shared.deleteFolder.title": {
+        "status": "proposal"
+      },
+      "ops.cloud.shared.deleteItem.title": {
+        "status": "proposal"
+      },
+      "ops.cloud.shared.move.title": {
+        "status": "proposal"
+      },
+      "ops.cloud.shared.moveInto %@": {
+        "status": "proposal"
+      },
+      "ops.cloud.shared.moveOut": {
+        "status": "proposal"
+      },
+      "ops.cloud.trash.text.many": {
+        "status": "proposal"
+      },
+      "ops.cloud.trash.text.one": {
+        "status": "proposal"
+      },
+      "ops.constraint.fileTooLarge": {
+        "status": "proposal"
+      },
+      "ops.constraint.hardLinks": {
+        "status": "proposal"
+      },
+      "ops.constraint.invalidName": {
+        "status": "proposal"
+      },
+      "ops.constraint.line %@ %@": {
+        "status": "proposal"
+      },
+      "ops.constraint.symbolicLinks": {
+        "status": "proposal"
+      },
+      "ops.delete.confirmTrash.many %lld": {
+        "status": "proposal"
+      },
+      "ops.delete.confirmTrash.one %@": {
+        "status": "proposal"
+      },
+      "ops.delete.emptyTrash.button": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “AL10”",
+        "status": "finder-verified"
+      },
+      "ops.delete.emptyTrash.disconnected": {
+        "status": "proposal"
+      },
+      "ops.delete.emptyTrash.many %lld": {
+        "status": "proposal"
+      },
+      "ops.delete.emptyTrash.one": {
+        "status": "proposal"
+      },
+      "ops.delete.openIn %@ %@": {
+        "status": "proposal"
+      },
+      "ops.delete.permanent.many %lld": {
+        "status": "proposal"
+      },
+      "ops.delete.permanent.one %@": {
+        "status": "proposal"
+      },
+      "ops.delete.removableTip %@": {
+        "status": "proposal"
+      },
+      "ops.diskUtility.name": {
+        "status": "proposal"
+      },
+      "ops.error.accessDenied.message": {
+        "status": "proposal"
+      },
+      "ops.error.administratorPermission.copy": {
+        "status": "proposal"
+      },
+      "ops.error.administratorPermission.create": {
+        "status": "proposal"
+      },
+      "ops.error.administratorPermission.deleteFile": {
+        "status": "proposal"
+      },
+      "ops.error.administratorPermission.deleteFolder": {
+        "status": "proposal"
+      },
+      "ops.error.administratorPermission.move": {
+        "status": "proposal"
+      },
+      "ops.error.administratorPermission.renameFile": {
+        "status": "proposal"
+      },
+      "ops.error.administratorPermission.renameFolder": {
+        "status": "proposal"
+      },
+      "ops.error.appManagement": {
+        "status": "proposal"
+      },
+      "ops.error.attempts %lld": {
+        "status": "proposal"
+      },
+      "ops.error.corrupt": {
+        "status": "proposal"
+      },
+      "ops.error.destinationAccessDenied.title": {
+        "status": "proposal"
+      },
+      "ops.error.destinationInsideSource": {
+        "status": "proposal"
+      },
+      "ops.error.deviceError": {
+        "status": "proposal"
+      },
+      "ops.error.diskFull %@": {
+        "status": "proposal"
+      },
+      "ops.error.diskFull.needed %@ %@": {
+        "status": "proposal"
+      },
+      "ops.error.fileAccessDenied.title": {
+        "status": "proposal"
+      },
+      "ops.error.fileInUse.message": {
+        "status": "proposal"
+      },
+      "ops.error.fileInUse.messageProcess %@": {
+        "status": "proposal"
+      },
+      "ops.error.fileInUse.recovery": {
+        "status": "proposal"
+      },
+      "ops.error.fileInUse.title": {
+        "status": "proposal"
+      },
+      "ops.error.fileTooLarge.message %@": {
+        "status": "proposal"
+      },
+      "ops.error.fileTooLarge.title": {
+        "status": "proposal"
+      },
+      "ops.error.finderCode %lld": {
+        "status": "proposal"
+      },
+      "ops.error.firstAid %@": {
+        "status": "proposal"
+      },
+      "ops.error.folderAccessDenied.title": {
+        "status": "proposal"
+      },
+      "ops.error.folderInUse.message": {
+        "status": "proposal"
+      },
+      "ops.error.folderInUse.title": {
+        "status": "proposal"
+      },
+      "ops.error.interrupted.title": {
+        "status": "proposal"
+      },
+      "ops.error.networkLost": {
+        "status": "proposal"
+      },
+      "ops.error.notFound.message %@": {
+        "status": "proposal"
+      },
+      "ops.error.notFound.messageNoFolder": {
+        "status": "proposal"
+      },
+      "ops.error.notFound.title": {
+        "status": "proposal"
+      },
+      "ops.error.offset %lld": {
+        "status": "proposal"
+      },
+      "ops.error.pathTooLong.message": {
+        "status": "proposal"
+      },
+      "ops.error.pathTooLong.title": {
+        "status": "proposal"
+      },
+      "ops.error.privacyDenied %@": {
+        "status": "proposal"
+      },
+      "ops.error.protectedBySystem %@": {
+        "status": "proposal"
+      },
+      "ops.error.readFailed %@ %@": {
+        "status": "proposal"
+      },
+      "ops.error.readOnlyVolume %@": {
+        "status": "proposal"
+      },
+      "ops.error.readOnlyVolume.ntfs": {
+        "status": "proposal"
+      },
+      "ops.error.sameSourceAndDestination": {
+        "status": "proposal"
+      },
+      "ops.error.specialFile %@": {
+        "status": "proposal"
+      },
+      "ops.error.systemFileTableFull": {
+        "status": "proposal"
+      },
+      "ops.error.tooManyOpenFiles": {
+        "status": "proposal"
+      },
+      "ops.error.tooManyOpenFiles.recovery": {
+        "status": "proposal"
+      },
+      "ops.error.undoInDropBox": {
+        "status": "proposal"
+      },
+      "ops.error.unexpected.copying": {
+        "status": "proposal"
+      },
+      "ops.error.unexpected.deleting": {
+        "status": "proposal"
+      },
+      "ops.error.unexpected.moving": {
+        "status": "proposal"
+      },
+      "ops.error.unexpected.renaming": {
+        "status": "proposal"
+      },
+      "ops.error.writeFailed": {
+        "status": "proposal"
+      },
+      "ops.name.damaged %@ %@": {
+        "status": "proposal"
+      },
+      "ops.name.damagedNoExtension %@": {
+        "status": "proposal"
+      },
+      "ops.partialCopy": {
+        "status": "proposal"
+      },
+      "ops.partialCopy.finder": {
+        "status": "proposal"
+      },
+      "ops.progress.discovering": {
+        "status": "proposal"
+      },
+      "ops.progress.downloadingItems %lld %@": {
+        "status": "proposal"
+      },
+      "ops.progress.finishing": {
+        "status": "proposal"
+      },
+      "ops.progress.waiting": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “ME23”",
+        "status": "finder-verified"
+      },
+      "ops.provider.authenticationNeeded": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “CS203”",
+        "status": "finder-verified"
+      },
+      "ops.provider.cannotDownload %@ %@": {
+        "status": "proposal"
+      },
+      "ops.provider.cannotSynchronize %@ %@": {
+        "status": "proposal"
+      },
+      "ops.provider.defaultName": {
+        "source": "macOS 27.0.1 (26A434): Finder.app Localizable.strings “iCloud Drive”",
+        "status": "finder-verified"
+      },
+      "ops.provider.deletionRejected %@ %@": {
+        "status": "proposal"
+      },
+      "ops.provider.domainDisabled %@": {
+        "status": "proposal"
+      },
+      "ops.provider.internalError": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “CS206”",
+        "status": "finder-verified"
+      },
+      "ops.provider.notRunning %@": {
+        "status": "proposal"
+      },
+      "ops.provider.notYetUploaded %@": {
+        "status": "proposal"
+      },
+      "ops.provider.readOnlyShare %@": {
+        "status": "proposal"
+      },
+      "ops.provider.signedOut %@": {
+        "status": "proposal"
+      },
+      "ops.provider.storageFull %@ %@": {
+        "status": "proposal"
+      },
+      "ops.provider.temporarilyUnavailable %@": {
+        "status": "proposal"
+      },
+      "ops.provider.waitingToUpload %@": {
+        "status": "proposal"
+      },
+      "ops.question.aliasOnDesktop": {
+        "status": "proposal"
+      },
+      "ops.question.andMore %lld": {
+        "status": "proposal"
+      },
+      "ops.question.busy %lld": {
+        "status": "proposal"
+      },
+      "ops.question.cannotUndo": {
+        "status": "proposal"
+      },
+      "ops.question.constraints.many %lld %@": {
+        "status": "proposal"
+      },
+      "ops.question.constraints.tooLarge %@": {
+        "status": "proposal"
+      },
+      "ops.question.copyWithoutProperties.message %@": {
+        "status": "proposal"
+      },
+      "ops.question.copyWithoutProperties.title": {
+        "status": "proposal"
+      },
+      "ops.question.databaseSiblings %@ %@": {
+        "status": "proposal"
+      },
+      "ops.question.deviceDisconnected %@": {
+        "status": "proposal"
+      },
+      "ops.question.deviceDisconnected.detail": {
+        "status": "proposal"
+      },
+      "ops.question.failingDisk %@": {
+        "status": "proposal"
+      },
+      "ops.question.invalidNames.many %lld": {
+        "status": "proposal"
+      },
+      "ops.question.invalidNames.one %@": {
+        "status": "proposal"
+      },
+      "ops.question.itemsInUseDuringMove": {
+        "status": "proposal"
+      },
+      "ops.question.locked.delete %@": {
+        "status": "proposal"
+      },
+      "ops.question.locked.move %@": {
+        "status": "proposal"
+      },
+      "ops.question.locked.rename %@": {
+        "status": "proposal"
+      },
+      "ops.question.locked.trash %@": {
+        "status": "proposal"
+      },
+      "ops.question.lockedInTrash": {
+        "status": "proposal"
+      },
+      "ops.question.packageInUse %@ %@": {
+        "status": "proposal"
+      },
+      "ops.question.providerRejects.message": {
+        "status": "proposal"
+      },
+      "ops.question.providerRejects.title %@": {
+        "status": "proposal"
+      },
+      "ops.question.restoreOtherUsers.many %lld": {
+        "status": "proposal"
+      },
+      "ops.question.restoreOtherUsers.one %@": {
+        "status": "proposal"
+      },
+      "ops.question.sourceChanged.message %@": {
+        "status": "proposal"
+      },
+      "ops.question.sourceChanged.title": {
+        "status": "proposal"
+      },
+      "ops.question.sourceChanged.writer %@ %@": {
+        "status": "proposal"
+      },
+      "ops.question.trashUnavailable.many %lld": {
+        "status": "proposal"
+      },
+      "ops.question.trashUnavailable.one %@": {
+        "status": "proposal"
+      },
+      "ops.question.undoModified %@": {
+        "status": "proposal"
+      },
+      "ops.recovery.button.decideLater": {
+        "status": "proposal"
+      },
+      "ops.recovery.button.deletePartialCopy": {
+        "status": "proposal"
+      },
+      "ops.recovery.button.discard": {
+        "status": "proposal"
+      },
+      "ops.recovery.button.finishMove": {
+        "status": "proposal"
+      },
+      "ops.recovery.button.keepPartialCopy": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “NE109”",
+        "status": "finder-verified"
+      },
+      "ops.recovery.button.resumeCopy": {
+        "source": "macOS 27.0.1 (26A434): Finder.app LocalizableMerged.strings “N158.1”",
+        "status": "finder-verified"
+      },
+      "ops.recovery.button.show": {
+        "status": "proposal"
+      },
+      "ops.recovery.button.undoMove": {
+        "status": "proposal"
+      },
+      "ops.recovery.message %lld": {
+        "status": "proposal"
+      },
+      "ops.recovery.status.copy %lld %lld": {
+        "status": "proposal"
+      },
+      "ops.recovery.status.move %lld %lld %@": {
+        "status": "proposal"
+      },
+      "ops.recovery.status.stoppedAfter %lld": {
+        "status": "proposal"
+      },
+      "ops.recovery.title": {
+        "status": "proposal"
+      },
+      "ops.recovery.waitingForVolume %@": {
+        "status": "proposal"
+      },
+      "ops.rename.fileExistsForFolder": {
+        "status": "proposal"
+      },
+      "ops.rename.folderExistsForFile": {
+        "status": "proposal"
+      },
+      "ops.restore.button": {
+        "source": "macOS 27.0.1 (26A434): AppKit.framework Revisions.loctable “Restore”",
+        "status": "finder-verified"
+      },
+      "ops.restore.confirmAll %lld": {
+        "status": "proposal"
+      },
+      "ops.restore.unknownOrigin %@": {
+        "status": "proposal"
+      },
+      "ops.restore.volumeDisconnected %@ %@": {
+        "status": "proposal"
+      },
+      "ops.summary.contentsNotCopied %@": {
+        "status": "proposal"
+      },
+      "ops.summary.damaged %@": {
+        "status": "proposal"
+      },
+      "ops.summary.dropBox %lld %@": {
+        "status": "proposal"
+      },
+      "ops.summary.mayBeIncomplete %@": {
+        "status": "proposal"
+      },
+      "ops.summary.movedToTrash %lld": {
+        "status": "proposal"
+      },
+      "ops.summary.notSynced %lld %@": {
+        "status": "proposal"
+      },
+      "ops.summary.renamed %@ %@": {
+        "status": "proposal"
+      },
+      "ops.summary.sourceKept %@": {
+        "status": "proposal"
+      },
+      "ops.temp.toolTip": {
+        "status": "proposal"
+      },
+      "template.bitmapImage.newName": {
+        "status": "proposal"
+      },
+      "template.bitmapImage.title": {
+        "status": "proposal"
+      },
+      "template.compressedFolder.newName": {
+        "status": "proposal"
+      },
+      "template.compressedFolder.title": {
+        "status": "proposal"
+      },
+      "template.excelWorksheet.newName": {
+        "status": "proposal"
+      },
+      "template.excelWorksheet.sheetName": {
+        "status": "proposal"
+      },
+      "template.excelWorksheet.title": {
+        "status": "proposal"
+      },
+      "template.keynotePresentation.newName": {
+        "status": "proposal"
+      },
+      "template.keynotePresentation.title": {
+        "status": "proposal"
+      },
+      "template.markdownDocument.newName": {
+        "status": "proposal"
+      },
+      "template.markdownDocument.title": {
+        "status": "proposal"
+      },
+      "template.numbersSpreadsheet.newName": {
+        "status": "proposal"
+      },
+      "template.numbersSpreadsheet.title": {
+        "status": "proposal"
+      },
+      "template.pagesDocument.newName": {
+        "status": "proposal"
+      },
+      "template.pagesDocument.title": {
+        "status": "proposal"
+      },
+      "template.powerPointPresentation.newName": {
+        "status": "proposal"
+      },
+      "template.powerPointPresentation.title": {
+        "status": "proposal"
+      },
+      "template.richTextDocument.newName": {
+        "status": "proposal"
+      },
+      "template.richTextDocument.title": {
+        "status": "proposal"
+      },
+      "template.textDocument.newName": {
+        "source": "Windows 11 24H2 New ▸ Text Document: “New Text Document.txt” / „Neues Textdokument.txt“ (docs/research/menus.md, docs/research/ops.md; OPS-097)",
+        "status": "windows-verified"
+      },
+      "template.textDocument.title": {
+        "status": "proposal"
+      },
+      "template.wordDocument.newName": {
+        "status": "proposal"
+      },
+      "template.wordDocument.title": {
+        "status": "proposal"
+      }
+    }
+  }
+}

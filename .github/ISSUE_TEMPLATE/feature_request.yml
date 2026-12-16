@@ -1,0 +1,52 @@
+name: Feature request
+description: Suggest a new feature or a change in behaviour.
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion. MacExplorer follows File Explorer in Windows 11 closely; please check
+        [Features](https://github.com/drlocke/MacExplorer/blob/main/docs/FEATURES.md) first, which lists
+        every File Explorer feature and how MacExplorer handles it on the Mac. Open-ended ideas fit
+        better in [Discussions](https://github.com/drlocke/MacExplorer/discussions).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How should MacExplorer behave?
+    validations:
+      required: true
+  - type: dropdown
+    id: origin
+    attributes:
+      label: Where does this come from?
+      options:
+        - File Explorer on Windows does this
+        - Finder does this
+        - A new idea
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: feature-id
+    attributes:
+      label: Feature ID (optional)
+      description: If the feature is listed in docs/FEATURES.md, its ID, for example NAV-070.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds or other solutions you have tried.
+  - type: textarea
+    id: additional
+    attributes:
+      label: Anything else?
+      description: Screenshots of the Windows or Finder behaviour, mock-ups, links.

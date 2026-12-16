@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><title>MacExplorer Help</title><link rel="stylesheet" href="../style.css"></head>
+<body>
+<h1>MacExplorer Help</h1>
+<p class="lead">MacExplorer works like File Explorer on Windows, with the look and the conventions of your Mac. Shortcuts on these pages are shown for your keyboard; menu names follow the language MacExplorer runs in.</p>
+
+<nav aria-label="Contents">
+<h2 id="contents">Contents</h2>
+<ul>
+<li><a href="#getting-started">Getting started</a></li>
+<li><a href="files.html">Copying, moving, dragging and renaming</a></li>
+<li><a href="quick-look.html">Quick Look and the preview pane</a></li>
+<li><a href="properties.html">Properties</a></li>
+<li><a href="#search-syntax">Search syntax</a></li>
+<li><a href="windows.html">Coming from Windows</a></li>
+<li><a href="keyboard.html">Keyboard shortcuts and keyboard layouts</a></li>
+<li><a href="settings.html">Settings</a></li>
+<li><a href="finder.html">Using MacExplorer instead of Finder</a></li>
+<li><a href="automation.html">Using MacExplorer with Alfred, Raycast, Keyboard Maestro and other tools</a></li>
+<li><a href="accessibility.html">Accessibility</a></li>
+<li><a href="#privacy">Privacy: what MacExplorer sends</a></li>
+<li><a href="#open-source">Open source</a></li>
+<li><a href="#whats-new">What’s new</a></li>
+</ul>
+</nav>
+
+<h2 id="getting-started">Getting started</h2>
+<p>Open a folder from the navigation pane on the left, type a path into the address bar (<kbd data-mx-command="address.edit">⌘L</kbd>) or choose a folder in the Go menu. Every window has tabs: <kbd data-mx-command="tab.new">⌘T</kbd> opens a new tab, <kbd data-mx-command="tab.close">⌘W</kbd> closes it, and <kbd data-mx-command="file.newWindow">⌘N</kbd> opens a new window.</p>
+<p>Press <kbd data-mx-command="window.focusNextArea">F6</kbd> to move the keyboard focus between the address bar, the navigation pane, the file list and the panes. The address bar accepts Mac paths (<code>~/Documents</code>), Windows forms such as <code>%USERPROFILE%\Desktop</code> or <code>shell:Downloads</code>, and web addresses.</p>
+
+<h2 id="search-syntax">Search syntax</h2>
+<p>Type into the search field (<kbd data-mx-command="search.find">⌘F</kbd>) to search the current folder and its subfolders. Words find names and contents; properties narrow the search:</p>
+<table>
+<caption>Search keywords</caption>
+<tr><th scope="col">You type</th><th scope="col">MacExplorer finds</th></tr>
+<tr><td><code>kind:document</code></td><td>documents only</td></tr>
+<tr><td><code>size:&gt;10MB</code></td><td>larger than 10 MB</td></tr>
+<tr><td><code>datemodified:this week</code></td><td>changed this week</td></tr>
+<tr><td><code>tag:Finance</code></td><td>items with the tag “Finance”</td></tr>
+<tr><td><code>"annual report"</code></td><td>the exact phrase</td></tr>
+<tr><td><code>report OR invoice</code></td><td>either word</td></tr>
+</table>
+
+<h2 id="privacy">Privacy: what MacExplorer sends</h2>
+<p>MacExplorer has no telemetry, no analytics, no crash upload and no account, and it never contacts a server of its own. It uses the network only for what you do in it: browsing network drives and computers, connecting to servers you choose, opening web addresses and web searches you type into the address bar, and the cloud storage and other services macOS provides.</p>
+
+<h2 id="open-source">Open source</h2>
+<p>MacExplorer is free and open source under the GNU General Public License, version 3. The source code, the issue tracker and the releases are on <a href="https://github.com/drlocke/MacExplorer">GitHub</a>.</p>
+
+<h2 id="whats-new">What’s new</h2>
+<p>MacExplorer 1.0.0 is the first version.</p>
+</body>
+</html>

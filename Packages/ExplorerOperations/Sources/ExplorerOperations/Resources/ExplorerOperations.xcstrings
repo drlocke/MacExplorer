@@ -1,0 +1,6738 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "admin.reason.changeAttributes %@": {
+      "comment": "Reason shown in the system administrator prompt (D-55, DEV-161).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer möchte die Attribute von „%@“ ändern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer wants to change the attributes of “%@”."
+          }
+        }
+      }
+    },
+    "admin.reason.changeOwner %@": {
+      "comment": "Reason shown in the system administrator prompt (D-55, DEV-161).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer möchte den Eigentümer von „%@“ ändern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer wants to change the owner of “%@”."
+          }
+        }
+      }
+    },
+    "admin.reason.changePermissions %@": {
+      "comment": "Reason shown in the system administrator prompt (D-55, DEV-161).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer möchte die Berechtigungen von „%@“ ändern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer wants to change the permissions of “%@”."
+          }
+        }
+      }
+    },
+    "archive.delete.confirm %@": {
+      "comment": "Delete from Archive confirmation (DEV-082).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Möchtest du „%@“ wirklich endgültig aus dem Archiv löschen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Are you sure you want to permanently delete “%@” from the archive?"
+          }
+        }
+      }
+    },
+    "archive.delete.confirmMany %lld": {
+      "comment": "Delete from Archive confirmation for several entries (DEV-082).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Möchtest du dieses Objekt wirklich endgültig aus dem Archiv löschen?"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Möchtest du diese %lld Objekte wirklich endgültig aus dem Archiv löschen?"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Are you sure you want to permanently delete this item from the archive?"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Are you sure you want to permanently delete these %lld items from the archive?"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "archive.encryption.aes256": {
+      "comment": "ZIP encryption method (DEV-085, DEV-088).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AES-256"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AES-256"
+          }
+        }
+      }
+    },
+    "archive.encryption.zipCrypto": {
+      "comment": "ZIP encryption method for old unzip tools (DEV-085, DEV-088).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZipCrypto"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZipCrypto"
+          }
+        }
+      }
+    },
+    "archive.error.corrupt %@": {
+      "comment": "Archive job error message (DEV-093); names the archive and the entry.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der komprimierte Ordner „%@“ ist ungültig oder beschädigt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The compressed folder “%@” is invalid or damaged."
+          }
+        }
+      }
+    },
+    "archive.error.destinationNotCreated": {
+      "comment": "Extract All error (DEV-083).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Zieldatei konnte nicht erstellt werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The destination file couldn’t be created."
+          }
+        }
+      }
+    },
+    "archive.error.diskFull %@": {
+      "comment": "Archive job error message (DEV-093); names the archive and the entry.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf „%@“ ist nicht genügend Speicherplatz."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There isn’t enough space on “%@”."
+          }
+        }
+      }
+    },
+    "archive.error.encryptionUnsupported %@": {
+      "comment": "Encrypted 7z/RAR archives (DEV-085).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Archiv „%@“ ist mit einem Verfahren verschlüsselt, das MacExplorer nicht öffnen kann."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The archive “%@” is encrypted with a method MacExplorer can’t open."
+          }
+        }
+      }
+    },
+    "archive.error.entry %@": {
+      "comment": "Second sentence of an archive error naming the entry (DEV-093).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objekt: „%@“"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item: “%@”"
+          }
+        }
+      }
+    },
+    "archive.error.inArchive %@": {
+      "comment": "Second sentence of an archive error naming the archive (DEV-093).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archiv: „%@“"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archive: “%@”"
+          }
+        }
+      }
+    },
+    "archive.error.invalid %@": {
+      "comment": "The archive cannot be read at all (DEV-083).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der komprimierte Ordner „%@“ ist ungültig."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The compressed folder “%@” is invalid."
+          }
+        }
+      }
+    },
+    "archive.error.tooLarge %@": {
+      "comment": "An entry grew beyond its declared size (zip-bomb protection, DEV-090).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ ist größer als im Archiv angegeben und wurde nicht extrahiert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” is larger than the archive declares and was not extracted."
+          }
+        }
+      }
+    },
+    "archive.error.unsupportedMethod %@": {
+      "comment": "Archive job error message (DEV-093); names the archive and the entry.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ verwendet eine nicht unterstützte Komprimierungsmethode."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” uses a compression method that isn’t supported."
+          }
+        }
+      }
+    },
+    "archive.format.sevenZip": {
+      "comment": "Archive format in the Create Archive sheet (DEV-088).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7zip"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7zip"
+          }
+        }
+      }
+    },
+    "archive.format.tarGNU": {
+      "comment": "Archive format in the Create Archive sheet (DEV-088).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tar (GNU)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tar (GNU)"
+          }
+        }
+      }
+    },
+    "archive.format.tarPax": {
+      "comment": "Archive format in the Create Archive sheet (DEV-088).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tar (POSIX-pax-Austauschformat)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tar (POSIX pax interchange)"
+          }
+        }
+      }
+    },
+    "archive.format.tarPaxRestricted": {
+      "comment": "Archive format in the Create Archive sheet (DEV-088).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tar (eingeschränktes POSIX-pax-Austauschformat)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tar (Restricted POSIX pax interchange)"
+          }
+        }
+      }
+    },
+    "archive.format.tarUstar": {
+      "comment": "Archive format in the Create Archive sheet (DEV-088).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tar (POSIX ustar)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tar (POSIX ustar)"
+          }
+        }
+      }
+    },
+    "archive.format.zip": {
+      "comment": "Archive format in the Create Archive sheet (DEV-088).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP"
+          }
+        }
+      }
+    },
+    "archive.method.bzip2": {
+      "comment": "Compression method in the Create Archive sheet (DEV-088).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BZIP2"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "BZIP2"
+          }
+        }
+      }
+    },
+    "archive.method.deflate": {
+      "comment": "Compression method in the Create Archive sheet (DEV-088).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deflate"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deflate"
+          }
+        }
+      }
+    },
+    "archive.method.gzip": {
+      "comment": "Compression method in the Create Archive sheet (DEV-088).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gzip"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gzip"
+          }
+        }
+      }
+    },
+    "archive.method.lzma1": {
+      "comment": "Compression method in the Create Archive sheet (DEV-088).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LZMA1"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LZMA1"
+          }
+        }
+      }
+    },
+    "archive.method.lzma2": {
+      "comment": "Compression method in the Create Archive sheet (DEV-088).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LZMA2"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "LZMA2"
+          }
+        }
+      }
+    },
+    "archive.method.none": {
+      "comment": "Compression method in the Create Archive sheet (DEV-088).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        }
+      }
+    },
+    "archive.method.ppmd": {
+      "comment": "Compression method in the Create Archive sheet (DEV-088).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PPMd"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PPMd"
+          }
+        }
+      }
+    },
+    "archive.method.store": {
+      "comment": "Compression method in the Create Archive sheet (DEV-088).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichern"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Store"
+          }
+        }
+      }
+    },
+    "archive.method.xz": {
+      "comment": "Compression method in the Create Archive sheet (DEV-088).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "xz"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "xz"
+          }
+        }
+      }
+    },
+    "archive.method.zstandard": {
+      "comment": "Compression method in the Create Archive sheet (DEV-088).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zstandard"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zstandard"
+          }
+        }
+      }
+    },
+    "archive.method.zstandard.unavailable": {
+      "comment": "Tooltip of the disabled Zstandard method (DEV-088, D-53).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zstandard benötigt das Programm „zstd“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zstandard needs the “zstd” tool."
+          }
+        }
+      }
+    },
+    "archive.password.incorrect": {
+      "comment": "Repeated password prompt (DEV-085).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Passwort ist falsch."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The password is incorrect."
+          }
+        }
+      }
+    },
+    "archive.password.prompt %@": {
+      "comment": "Password prompt of an encrypted entry (DEV-085).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei „%@“ ist passwortgeschützt. Gib unten das Passwort ein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file “%@” is password protected. Enter the password below."
+          }
+        }
+      }
+    },
+    "archive.update.status %@": {
+      "comment": "Progress status while a ZIP is rewritten (DEV-082).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ wird aktualisiert …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updating “%@”…"
+          }
+        }
+      }
+    },
+    "attributes.change.allowIndexing": {
+      "comment": "Attribute change listed in Confirm Attribute Changes (PANE-115, PANE-136).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indizierung durch Spotlight erlauben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "allow Spotlight to index"
+          }
+        }
+      }
+    },
+    "attributes.change.excludeFromBackup": {
+      "comment": "Attribute change listed in Confirm Attribute Changes (PANE-136).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "von Time Machine-Backups ausschließen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "exclude from Time Machine backups"
+          }
+        }
+      }
+    },
+    "attributes.change.hide": {
+      "comment": "Attribute change listed in Confirm Attribute Changes (PANE-136).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ausblenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hide"
+          }
+        }
+      }
+    },
+    "attributes.change.includeInBackup": {
+      "comment": "Attribute change listed in Confirm Attribute Changes (PANE-136).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in Time Machine-Backups einschließen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "include in Time Machine backups"
+          }
+        }
+      }
+    },
+    "attributes.change.lock": {
+      "comment": "Attribute change listed in Confirm Attribute Changes (PANE-136).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "schützen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lock"
+          }
+        }
+      }
+    },
+    "attributes.change.preventIndexing": {
+      "comment": "Attribute change listed in Confirm Attribute Changes (PANE-115, PANE-136).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indizierung durch Spotlight nicht erlauben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "don’t allow Spotlight to index"
+          }
+        }
+      }
+    },
+    "attributes.change.unhide": {
+      "comment": "Attribute change listed in Confirm Attribute Changes (PANE-136).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "einblenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unhide"
+          }
+        }
+      }
+    },
+    "attributes.change.unlock": {
+      "comment": "Attribute change listed in Confirm Attribute Changes (PANE-136).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schutz aufheben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unlock"
+          }
+        }
+      }
+    },
+    "attributes.compress.note": {
+      "comment": "Note of Compress contents (PANE-116).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien werden dekomprimiert, wenn eine App sie neu schreibt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files are decompressed when an app rewrites them."
+          }
+        }
+      }
+    },
+    "attributes.confirm.enclosedItems": {
+      "comment": "Confirm Attribute Changes dialog (PANE-136).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Änderungen für diesen Ordner, Unterordner und Dateien übernehmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply changes to this folder, subfolders and files"
+          }
+        }
+      }
+    },
+    "attributes.confirm.message %@": {
+      "comment": "Confirm Attribute Changes dialog (PANE-136).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast folgende Attributänderung(en) ausgewählt: %@. Möchtest du die Änderung nur für diesen Ordner übernehmen oder auch für alle Unterordner und Dateien?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have chosen to make the following attribute change(s): %@. Do you want to apply this change to this folder only, or do you want to apply it to all subfolders and files as well?"
+          }
+        }
+      }
+    },
+    "attributes.confirm.thisFolderOnly": {
+      "comment": "Confirm Attribute Changes dialog (PANE-136).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Änderungen nur für diesen Ordner übernehmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply changes to this folder only"
+          }
+        }
+      }
+    },
+    "attributes.confirm.title": {
+      "comment": "Confirm Attribute Changes dialog (PANE-136).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Änderungen der Attribute bestätigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm Attribute Changes"
+          }
+        }
+      }
+    },
+    "attributes.error %@": {
+      "comment": "Per-item error of an attribute job (PANE-136).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Übernehmen der Attribute für die Datei ist ein Fehler aufgetreten: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An error occurred applying attributes to the file: %@"
+          }
+        }
+      }
+    },
+    "attributes.hidden.dotName": {
+      "comment": "Tooltip of the disabled Hidden box (DEV-164).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Namen, die mit einem Punkt beginnen, sind immer ausgeblendet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Names that begin with a period are always hidden."
+          }
+        }
+      }
+    },
+    "attributes.locked.applyToAll": {
+      "comment": "Button of the folder lock prompt (DEV-163).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf alle anwenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply to All"
+          }
+        }
+      }
+    },
+    "attributes.locked.question": {
+      "comment": "Locking a folder (DEV-163).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auch auf enthaltene Objekte anwenden?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply to enclosed items too?"
+          }
+        }
+      }
+    },
+    "attributes.locked.thisFolderOnly": {
+      "comment": "Button of the folder lock prompt (DEV-163).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur diesen Ordner"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This Folder Only"
+          }
+        }
+      }
+    },
+    "attributes.progress": {
+      "comment": "Progress status of an attribute job (PANE-136).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attribute werden übernommen …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applying attributes…"
+          }
+        }
+      }
+    },
+    "metadata.error.readOnly %@": {
+      "comment": "Failed property save (PANE-075).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Eigenschaft konnte nicht gesichert werden, da die Datei „%@“ schreibgeschützt ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The property couldn’t be saved because the file “%@” is read-only."
+          }
+        }
+      }
+    },
+    "metadata.error.saveFailed %@": {
+      "comment": "Failed property save; the reason follows (PANE-075).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Eigenschaften von „%@“ konnten nicht gesichert werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The properties of “%@” couldn’t be saved."
+          }
+        }
+      }
+    },
+    "metadata.error.unsupported %@": {
+      "comment": "Failed property save for a format without a writer (PANE-075).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Eigenschaften von „%@“ können nicht geändert werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The properties of “%@” can’t be changed."
+          }
+        }
+      }
+    },
+    "metadata.placeholder.authors": {
+      "comment": "Placeholder of an empty editable field in the details pane (PANE-075).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autor hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add an author"
+          }
+        }
+      }
+    },
+    "metadata.placeholder.categories": {
+      "comment": "Placeholder of an empty editable field in the details pane (PANE-075).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kategorie hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a category"
+          }
+        }
+      }
+    },
+    "metadata.placeholder.comments": {
+      "comment": "Placeholder of an empty editable field in the details pane (PANE-075).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kommentare hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add comments"
+          }
+        }
+      }
+    },
+    "metadata.placeholder.subject": {
+      "comment": "Placeholder of an empty editable field in the details pane (PANE-075).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Betreff hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a subject"
+          }
+        }
+      }
+    },
+    "metadata.placeholder.tags": {
+      "comment": "Placeholder of an empty editable field in the details pane (PANE-075).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tag hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a tag"
+          }
+        }
+      }
+    },
+    "metadata.placeholder.title": {
+      "comment": "Placeholder of an empty editable field in the details pane (PANE-075).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Titel hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a title"
+          }
+        }
+      }
+    },
+    "ops.attributes.clearExcludeFromBackup": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in Backups einbeziehen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "include in backups"
+          }
+        }
+      }
+    },
+    "ops.attributes.clearHidden": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "einblenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unhide"
+          }
+        }
+      }
+    },
+    "ops.attributes.clearHideExtension": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erweiterung einblenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show extension"
+          }
+        }
+      }
+    },
+    "ops.attributes.clearReadOnly": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nicht schreibgeschützt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not read-only"
+          }
+        }
+      }
+    },
+    "ops.attributes.confirm.folderOnly": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Änderungen nur für diesen Ordner übernehmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply changes to this folder only"
+          }
+        }
+      }
+    },
+    "ops.attributes.confirm.message %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast folgende Attributänderungen ausgewählt: %@. Möchtest du die Änderung nur auf diesen Ordner anwenden oder auch auf alle Unterordner und Dateien?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You have chosen to make the following attribute change(s): %@. Do you want to apply this change to this folder only, or do you want to apply it to all subfolders and files as well?"
+          }
+        }
+      }
+    },
+    "ops.attributes.confirm.recursive": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Änderungen für diesen Ordner, Unterordner und Dateien übernehmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply changes to this folder, subfolders and files"
+          }
+        }
+      }
+    },
+    "ops.attributes.confirm.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Änderungen der Attribute bestätigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm Attribute Changes"
+          }
+        }
+      }
+    },
+    "ops.attributes.error %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beim Übernehmen der Attribute für die Datei ist ein Fehler aufgetreten: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An error occurred applying attributes to the file: %@"
+          }
+        }
+      }
+    },
+    "ops.attributes.progress": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attribute werden übernommen …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Applying attributes…"
+          }
+        }
+      }
+    },
+    "ops.attributes.setExcludeFromBackup": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "von Backups ausschließen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "exclude from backups"
+          }
+        }
+      }
+    },
+    "ops.attributes.setHidden": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ausblenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hide"
+          }
+        }
+      }
+    },
+    "ops.attributes.setHideExtension": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erweiterung ausblenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hide extension"
+          }
+        }
+      }
+    },
+    "ops.attributes.setReadOnly": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "schreibgeschützt (geschützt)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "read-only (locked)"
+          }
+        }
+      }
+    },
+    "ops.button.cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbrechen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "ops.button.continueAsAdministrator": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit Administratorrechten fortfahren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue as Administrator"
+          }
+        }
+      }
+    },
+    "ops.button.copyReadableParts": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesbare Teile kopieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy Readable Parts"
+          }
+        }
+      }
+    },
+    "ops.button.enable": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aktivieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable"
+          }
+        }
+      }
+    },
+    "ops.button.ignore": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignorieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignore"
+          }
+        }
+      }
+    },
+    "ops.button.ignoreAll": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle ignorieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ignore All"
+          }
+        }
+      }
+    },
+    "ops.button.keepResumableCopy": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortsetzungsfähige Kopie behalten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep Resumable Copy"
+          }
+        }
+      }
+    },
+    "ops.button.manageStorage": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicher verwalten …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manage Storage…"
+          }
+        }
+      }
+    },
+    "ops.button.ok": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "ops.button.openAppManagementSettings": {
+      "comment": "Button of the App Management error sheet (OPS-066): opens System Settings ▸ Privacy & Security ▸ App Management. „Datenschutz & Sicherheit“ is the macOS German name of the pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen für Datenschutz & Sicherheit öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Privacy & Security Settings"
+          }
+        }
+      }
+    },
+    "ops.button.openDiskUtility": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Festplattendienstprogramm öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Disk Utility"
+          }
+        }
+      }
+    },
+    "ops.button.openPrivacySettings": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datenschutzeinstellungen öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Privacy Settings"
+          }
+        }
+      }
+    },
+    "ops.button.openProvider %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open %@"
+          }
+        }
+      }
+    },
+    "ops.button.openStorageSettings": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speichereinstellungen öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Storage Settings"
+          }
+        }
+      }
+    },
+    "ops.button.rename": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umbenennen …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename…"
+          }
+        }
+      }
+    },
+    "ops.button.showInProvider %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In %@ zeigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show in %@"
+          }
+        }
+      }
+    },
+    "ops.button.skip": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überspringen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        }
+      }
+    },
+    "ops.button.stop": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stoppen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "ops.button.tryAgain": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut versuchen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try Again"
+          }
+        }
+      }
+    },
+    "ops.choice.cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbrechen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "ops.choice.continue": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortfahren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue"
+          }
+        }
+      }
+    },
+    "ops.choice.copyAnyway": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trotzdem kopieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy Anyway"
+          }
+        }
+      }
+    },
+    "ops.choice.copyOnlySelected": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Auswahl kopieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy Only Selected"
+          }
+        }
+      }
+    },
+    "ops.choice.copyWithoutProperties": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Eigenschaften kopieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy Without Properties"
+          }
+        }
+      }
+    },
+    "ops.choice.delete": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löschen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "ops.choice.includeThem": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einbeziehen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Include Them"
+          }
+        }
+      }
+    },
+    "ops.choice.keep": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beibehalten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep"
+          }
+        }
+      }
+    },
+    "ops.choice.keepCopy": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopie behalten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep Copy"
+          }
+        }
+      }
+    },
+    "ops.choice.keepResumableCopy": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fortsetzungsfähige Kopie behalten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep Resumable Copy"
+          }
+        }
+      }
+    },
+    "ops.choice.move": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewegen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move"
+          }
+        }
+      }
+    },
+    "ops.choice.moveAnyway": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trotzdem bewegen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Anyway"
+          }
+        }
+      }
+    },
+    "ops.choice.moveToTrash": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In den Papierkorb legen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move to Trash"
+          }
+        }
+      }
+    },
+    "ops.choice.no": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nein"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No"
+          }
+        }
+      }
+    },
+    "ops.choice.openDiskUtility": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Festplattendienstprogramm öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Disk Utility"
+          }
+        }
+      }
+    },
+    "ops.choice.renameAutomatically": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatisch umbenennen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename Automatically"
+          }
+        }
+      }
+    },
+    "ops.choice.restore": {
+      "comment": "Button that restores Trash items deleted on other computers (DEVICES-G11, D-47).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederherstellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore"
+          }
+        }
+      }
+    },
+    "ops.choice.skip": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Überspringen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        }
+      }
+    },
+    "ops.choice.skipAllUnreadable": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle nicht lesbaren Objekte überspringen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip All Unreadable Items"
+          }
+        }
+      }
+    },
+    "ops.choice.skipThese": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese überspringen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip These"
+          }
+        }
+      }
+    },
+    "ops.choice.stop": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stoppen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop"
+          }
+        }
+      }
+    },
+    "ops.choice.tryAgain": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut versuchen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try Again"
+          }
+        }
+      }
+    },
+    "ops.choice.waitAndCopy": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warten und kopieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wait and Copy"
+          }
+        }
+      }
+    },
+    "ops.choice.yes": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ja"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yes"
+          }
+        }
+      }
+    },
+    "ops.clean.button": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereinigen und auswerfen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clean and Eject"
+          }
+        }
+      }
+    },
+    "ops.clean.confirm %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder-Tags und andere nur für den Mac bestimmte Informationen zu Dateien auf „%@“ werden entfernt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finder tags and other Mac-only information on files on “%@” will be removed."
+          }
+        }
+      }
+    },
+    "ops.clean.done %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ wurde bereinigt und kann sicher entfernt werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” was cleaned and can be removed safely."
+          }
+        }
+      }
+    },
+    "ops.clean.preventIndexing": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses Laufwerk nicht indizieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don’t index this drive"
+          }
+        }
+      }
+    },
+    "ops.cloud.delete.title.many %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekt aus iCloud Drive löschen?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekte aus iCloud Drive löschen?"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Delete %lld item from iCloud Drive?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Delete %lld items from iCloud Drive?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ops.cloud.delete.title.one %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ aus iCloud Drive löschen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete “%@” from iCloud Drive?"
+          }
+        }
+      }
+    },
+    "ops.cloud.deletePermanently.text.many": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Objekte werden sofort aus iCloud Drive und von allen deinen Geräten gelöscht. Du kannst diese Aktion nicht widerrufen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They will be deleted immediately from iCloud Drive and all your devices. You can’t undo this action."
+          }
+        }
+      }
+    },
+    "ops.cloud.deletePermanently.text.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Objekt wird sofort aus iCloud Drive und von allen deinen Geräten gelöscht. Du kannst diese Aktion nicht widerrufen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It will be deleted immediately from iCloud Drive and all your devices. You can’t undo this action."
+          }
+        }
+      }
+    },
+    "ops.cloud.desktopDocuments": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein anderer Mac, der seinen Schreibtisch und seine Dokumente in iCloud Drive speichert, benötigt diesen Ordner möglicherweise."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another Mac that stores its Desktop and Documents in iCloud Drive may need this folder."
+          }
+        }
+      }
+    },
+    "ops.cloud.moveOut.keptDownloaded.many": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Objekte werden nicht mehr als Download behalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They will no longer be kept downloaded."
+          }
+        }
+      }
+    },
+    "ops.cloud.moveOut.keptDownloaded.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es wird nicht mehr als Download behalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It will no longer be kept downloaded."
+          }
+        }
+      }
+    },
+    "ops.cloud.moveOut.text.many": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Objekte werden aus iCloud Drive und von deinen anderen Geräten entfernt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They will be removed from iCloud Drive and from your other devices."
+          }
+        }
+      }
+    },
+    "ops.cloud.moveOut.text.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Objekt wird aus iCloud Drive und von deinen anderen Geräten entfernt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It will be removed from iCloud Drive and from your other devices."
+          }
+        }
+      }
+    },
+    "ops.cloud.moveOut.title.many %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekt aus iCloud Drive bewegen?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekte aus iCloud Drive bewegen?"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Move %lld item out of iCloud Drive?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Move %lld items out of iCloud Drive?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ops.cloud.moveOut.title.one %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ aus iCloud Drive bewegen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move “%@” out of iCloud Drive?"
+          }
+        }
+      }
+    },
+    "ops.cloud.shared.containsShared": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Er enthält geteilte Objekte. Diese sind ebenfalls betroffen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It contains shared items. They are affected too."
+          }
+        }
+      }
+    },
+    "ops.cloud.shared.delete.owner": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Personen, mit denen du es geteilt hast, verlieren den Zugriff, und es wird von ihren Geräten gelöscht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "People you shared it with will lose access, and it will be deleted from their devices."
+          }
+        }
+      }
+    },
+    "ops.cloud.shared.delete.participant": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es wird von deinen Geräten entfernt. Über den Einladungslink kannst du wieder teilnehmen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It will be removed from your devices. You can join again with the invitation link."
+          }
+        }
+      }
+    },
+    "ops.cloud.shared.deleteFolder.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geteilten Ordner löschen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Shared Folder?"
+          }
+        }
+      }
+    },
+    "ops.cloud.shared.deleteItem.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geteiltes Objekt löschen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Shared Item?"
+          }
+        }
+      }
+    },
+    "ops.cloud.shared.move.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geteiltes Objekt bewegen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Shared Item?"
+          }
+        }
+      }
+    },
+    "ops.cloud.shared.moveInto %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur die Teilnehmer von „%@“ haben dann Zugriff."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the participants of “%@” will have access."
+          }
+        }
+      }
+    },
+    "ops.cloud.shared.moveOut": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Teilen wird beendet, und andere Personen verlieren den Zugriff."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sharing stops, and other people lose access."
+          }
+        }
+      }
+    },
+    "ops.cloud.trash.text.many": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Objekte werden in den Papierkorb dieses Mac bewegt und aus iCloud Drive und von deinen anderen Geräten gelöscht. Du kannst sie 30 Tage lang aus dem Papierkorb wiederherstellen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "They will be moved to the Trash on this Mac and deleted from iCloud Drive and your other devices. You can recover them from the Trash for 30 days."
+          }
+        }
+      }
+    },
+    "ops.cloud.trash.text.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Objekt wird in den Papierkorb dieses Mac bewegt und aus iCloud Drive und von deinen anderen Geräten gelöscht. Du kannst es 30 Tage lang aus dem Papierkorb wiederherstellen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It will be moved to the Trash on this Mac and deleted from iCloud Drive and your other devices. You can recover it from the Trash for 30 days."
+          }
+        }
+      }
+    },
+    "ops.constraint.fileTooLarge": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei ist zu groß für das Zieldateisystem."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file is too large for the destination file system."
+          }
+        }
+      }
+    },
+    "ops.constraint.hardLinks": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Ziel kann keine festen Links speichern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The destination can’t store hard links."
+          }
+        }
+      }
+    },
+    "ops.constraint.invalidName": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Name ist am Ziel nicht erlaubt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The name isn’t allowed on the destination."
+          }
+        }
+      }
+    },
+    "ops.constraint.line %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ – %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ – %2$@"
+          }
+        }
+      }
+    },
+    "ops.constraint.symbolicLinks": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Ziel kann keine symbolischen Links speichern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The destination can’t store symbolic links."
+          }
+        }
+      }
+    },
+    "ops.delete.confirmTrash.many %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Möchtest du dieses %lld Objekt wirklich in den Papierkorb legen?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Möchtest du diese %lld Objekte wirklich in den Papierkorb legen?"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Are you sure you want to move this %lld item to the Trash?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Are you sure you want to move these %lld items to the Trash?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ops.delete.confirmTrash.one %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Möchtest du „%@“ wirklich in den Papierkorb legen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Are you sure you want to move “%@” to the Trash?"
+          }
+        }
+      }
+    },
+    "ops.delete.emptyTrash.button": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Papierkorb entleeren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty Trash"
+          }
+        }
+      }
+    },
+    "ops.delete.emptyTrash.disconnected": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objekte auf nicht verbundenen Laufwerken sind nicht betroffen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Items on drives that aren’t connected aren’t affected."
+          }
+        }
+      }
+    },
+    "ops.delete.emptyTrash.many %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Möchtest du dieses %lld Objekt wirklich endgültig löschen?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Möchtest du diese %lld Objekte wirklich endgültig löschen?"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Are you sure you want to permanently delete this %lld item?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Are you sure you want to permanently delete these %lld items?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ops.delete.emptyTrash.one": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Möchtest du dieses Objekt wirklich endgültig löschen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Are you sure you want to permanently delete this item?"
+          }
+        }
+      }
+    },
+    "ops.delete.openIn %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%1$@“ ist in %2$@ geöffnet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” is open in %2$@."
+          }
+        }
+      }
+    },
+    "ops.delete.permanent.many %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Möchtest du dieses %lld Objekt wirklich endgültig löschen?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Möchtest du diese %lld Objekte wirklich endgültig löschen?"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Are you sure you want to permanently delete this %lld item?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Are you sure you want to permanently delete these %lld items?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ops.delete.permanent.one %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Möchtest du „%@“ wirklich endgültig löschen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Are you sure you want to permanently delete “%@”?"
+          }
+        }
+      }
+    },
+    "ops.delete.removableTip %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objekte, die du von „%@“ löschst, bleiben auf dem Laufwerk, bis du den Papierkorb entleerst."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Items deleted from “%@” stay on the drive until you empty the Trash."
+          }
+        }
+      }
+    },
+    "ops.diskUtility.name": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Festplattendienstprogramm"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disk Utility"
+          }
+        }
+      }
+    },
+    "ops.error.accessDenied.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du benötigst die Berechtigung, um diesen Vorgang auszuführen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You need permission to perform this action."
+          }
+        }
+      }
+    },
+    "ops.error.administratorPermission.copy": {
+      "comment": "Access-denied sheet when an administrator could succeed: copying (DEV-161).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du musst Administratorberechtigungen erteilen, um in diesen Ordner zu kopieren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You’ll need to provide administrator permission to copy to this folder."
+          }
+        }
+      }
+    },
+    "ops.error.administratorPermission.create": {
+      "comment": "Access-denied sheet when an administrator could succeed: creating items (DEV-161).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du musst Administratorberechtigungen erteilen, um in diesem Ordner Objekte zu erstellen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You’ll need to provide administrator permission to create items in this folder."
+          }
+        }
+      }
+    },
+    "ops.error.administratorPermission.deleteFile": {
+      "comment": "Access-denied sheet when an administrator could succeed: deleting a file (DEV-161).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du musst Administratorberechtigungen erteilen, um diese Datei zu löschen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You’ll need to provide administrator permission to delete this file."
+          }
+        }
+      }
+    },
+    "ops.error.administratorPermission.deleteFolder": {
+      "comment": "Access-denied sheet when an administrator could succeed: deleting a folder (DEV-161).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du musst Administratorberechtigungen erteilen, um diesen Ordner zu löschen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You’ll need to provide administrator permission to delete this folder."
+          }
+        }
+      }
+    },
+    "ops.error.administratorPermission.move": {
+      "comment": "Access-denied sheet when an administrator could succeed: moving (DEV-161).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du musst Administratorberechtigungen erteilen, um in diesen Ordner zu verschieben."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You’ll need to provide administrator permission to move to this folder."
+          }
+        }
+      }
+    },
+    "ops.error.administratorPermission.renameFile": {
+      "comment": "Access-denied sheet when an administrator could succeed: renaming a file (DEV-161).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du musst Administratorberechtigungen erteilen, um diese Datei umzubenennen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You’ll need to provide administrator permission to rename this file."
+          }
+        }
+      }
+    },
+    "ops.error.administratorPermission.renameFolder": {
+      "comment": "Access-denied sheet when an administrator could succeed: renaming a folder (DEV-161).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du musst Administratorberechtigungen erteilen, um diesen Ordner umzubenennen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You’ll need to provide administrator permission to rename this folder."
+          }
+        }
+      }
+    },
+    "ops.error.appManagement": {
+      "comment": "Error sheet when macOS App Management refuses a change of another developer's app bundle (OPS-066). Wording of §6.4 OPS-066; English matches macOS's own notice (TCC.framework NOTIFY_SERVICE_kTCCServiceSystemPolicyAppBundles, “‹app› was prevented from modifying apps on your Mac.”), whose German reads „… wurde daran gehindert, Änderungen an Apps auf deinem Mac vorzunehmen.“",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer wurde daran gehindert, Apps auf deinem Mac zu ändern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer was prevented from modifying apps on your Mac."
+          }
+        }
+      }
+    },
+    "ops.error.attempts %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Es wurde %lld Versuch unternommen."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Es wurden %lld Versuche unternommen."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld attempt was made."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld attempts were made."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ops.error.corrupt": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei oder das Verzeichnis ist beschädigt und nicht lesbar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file or directory is corrupted and unreadable."
+          }
+        }
+      }
+    },
+    "ops.error.destinationAccessDenied.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugriff auf den Zielordner verweigert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destination Folder Access Denied"
+          }
+        }
+      }
+    },
+    "ops.error.destinationInsideSource": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Zielordner ist ein Unterordner des Quellordners."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The destination folder is a subfolder of the source folder."
+          }
+        }
+      }
+    },
+    "ops.error.deviceError": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Anforderung konnte wegen eines E/A-Gerätefehlers nicht ausgeführt werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The request could not be performed because of an I/O device error."
+          }
+        }
+      }
+    },
+    "ops.error.diskFull %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf „%@“ ist nicht genügend Speicherplatz vorhanden. Lösche oder bewege Dateien, damit genügend Platz frei ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is not enough space on “%@”. Delete or move files so you have enough space."
+          }
+        }
+      }
+    },
+    "ops.error.diskFull.needed %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf „%1$@“ ist nicht genügend Speicherplatz vorhanden. Zum Kopieren dieser Objekte werden %2$@ benötigt. Lösche oder bewege Dateien, damit genügend Platz frei ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is not enough space on “%1$@”. %2$@ is needed to copy these items. Delete or move files so you have enough space."
+          }
+        }
+      }
+    },
+    "ops.error.fileAccessDenied.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugriff auf die Datei verweigert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File Access Denied"
+          }
+        }
+      }
+    },
+    "ops.error.fileInUse.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Aktion kann nicht abgeschlossen werden, da die Datei in einer anderen App geöffnet ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The action can’t be completed because the file is open in another app."
+          }
+        }
+      }
+    },
+    "ops.error.fileInUse.messageProcess %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Aktion kann nicht abgeschlossen werden, da die Datei in „%@“ geöffnet ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The action can’t be completed because the file is open in %@."
+          }
+        }
+      }
+    },
+    "ops.error.fileInUse.recovery": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließe die Datei und versuche es erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close the file and try again."
+          }
+        }
+      }
+    },
+    "ops.error.fileInUse.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datei wird verwendet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File In Use"
+          }
+        }
+      }
+    },
+    "ops.error.fileTooLarge.message %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei „%@“ ist zu groß für das Zieldateisystem."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file “%@” is too large for the destination file system."
+          }
+        }
+      }
+    },
+    "ops.error.fileTooLarge.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datei zu groß"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File Too Large"
+          }
+        }
+      }
+    },
+    "ops.error.finderCode %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(Finder-Fehlercode %lld)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(Finder error code %lld)"
+          }
+        }
+      }
+    },
+    "ops.error.firstAid %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Medium ist möglicherweise beschädigt. Du kannst es mit „Erste Hilfe“ im %@ überprüfen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The disk may be damaged. You can check it with First Aid in %@."
+          }
+        }
+      }
+    },
+    "ops.error.folderAccessDenied.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zugriff auf den Ordner verweigert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder Access Denied"
+          }
+        }
+      }
+    },
+    "ops.error.folderInUse.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Aktion kann nicht abgeschlossen werden, da der Ordner oder eine Datei darin in einer anderen App geöffnet ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The action can’t be completed because the folder or a file in it is open in another app."
+          }
+        }
+      }
+    },
+    "ops.error.folderInUse.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner wird verwendet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder In Use"
+          }
+        }
+      }
+    },
+    "ops.error.interrupted.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unterbrochene Aktion"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interrupted Action"
+          }
+        }
+      }
+    },
+    "ops.error.networkLost": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der angegebene Netzwerkname ist nicht mehr verfügbar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The specified network name is no longer available."
+          }
+        }
+      }
+    },
+    "ops.error.notFound.message %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Objekt wurde nicht gefunden. Es befindet sich nicht mehr in „%@“. Überprüfe den Speicherort und versuche es erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not find this item. This is no longer located in “%@”. Verify the item’s location and try again."
+          }
+        }
+      }
+    },
+    "ops.error.notFound.messageNoFolder": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Objekt wurde nicht gefunden. Überprüfe den Speicherort und versuche es erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not find this item. Verify the item’s location and try again."
+          }
+        }
+      }
+    },
+    "ops.error.notFound.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objekt nicht gefunden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item Not Found"
+          }
+        }
+      }
+    },
+    "ops.error.offset %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Lesen ist bei Byte %lld fehlgeschlagen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The read failed at byte %lld."
+          }
+        }
+      }
+    },
+    "ops.error.pathTooLong.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Dateiname wäre für den Zielordner zu lang. Du kannst den Dateinamen kürzen und es erneut versuchen oder einen Ort mit einem kürzeren Pfad wählen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file name would be too long for the destination folder. You can shorten the file name and try again, or try a location that has a shorter path."
+          }
+        }
+      }
+    },
+    "ops.error.pathTooLong.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zielpfad zu lang"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Destination Path Too Long"
+          }
+        }
+      }
+    },
+    "ops.error.privacyDenied %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer hat keine Berechtigung, auf „%@“ zuzugreifen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer doesn’t have permission to access “%@”."
+          }
+        }
+      }
+    },
+    "ops.error.protectedBySystem %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ kann nicht geändert werden, da es von macOS geschützt wird."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” can’t be modified because it’s protected by macOS."
+          }
+        }
+      }
+    },
+    "ops.error.readFailed %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%1$@“ kann nicht von „%2$@“ gelesen werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” can’t be read from “%2$@”."
+          }
+        }
+      }
+    },
+    "ops.error.readOnlyVolume %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Volume „%@“ ist schreibgeschützt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The volume “%@” is read-only."
+          }
+        }
+      }
+    },
+    "ops.error.readOnlyVolume.ntfs": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS kann NTFS-Volumes lesen, aber nicht darauf schreiben."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS can read NTFS volumes but can’t write to them."
+          }
+        }
+      }
+    },
+    "ops.error.sameSourceAndDestination": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Namen der Quell- und Zieldatei sind identisch."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The source and destination file names are the same."
+          }
+        }
+      }
+    },
+    "ops.error.specialFile %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ ist eine Spezialdatei und kann nicht kopiert werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” is a special file and can’t be copied."
+          }
+        }
+      }
+    },
+    "ops.error.systemFileTableFull": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf deinem Mac sind zu viele Dateien geöffnet. Beende Apps, die du nicht verwendest, und versuche es dann erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your Mac has too many files open. Quit apps you aren’t using, then try again."
+          }
+        }
+      }
+    },
+    "ops.error.tooManyOpenFiles": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer hat zu viele Dateien geöffnet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer has too many files open."
+          }
+        }
+      }
+    },
+    "ops.error.tooManyOpenFiles.recovery": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließe einige Tabs oder Fenster und versuche es dann erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close some tabs or windows, then try again."
+          }
+        }
+      }
+    },
+    "ops.error.undoInDropBox": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Widerrufen nicht möglich, da sich die Objekte in einem Briefkasten befinden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can’t undo because the items are in a drop box."
+          }
+        }
+      }
+    },
+    "ops.error.unexpected.copying": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein unerwarteter Fehler verhindert das Kopieren der Datei. Wenn dieser Fehler weiterhin auftritt, kannst du mit dem Fehlercode nach Hilfe suchen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An unexpected error is keeping you from copying the file. If you continue to receive this error, you can use the error code to search for help with this problem."
+          }
+        }
+      }
+    },
+    "ops.error.unexpected.deleting": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein unerwarteter Fehler verhindert das Löschen der Datei. Wenn dieser Fehler weiterhin auftritt, kannst du mit dem Fehlercode nach Hilfe suchen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An unexpected error is keeping you from deleting the file. If you continue to receive this error, you can use the error code to search for help with this problem."
+          }
+        }
+      }
+    },
+    "ops.error.unexpected.moving": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein unerwarteter Fehler verhindert das Bewegen der Datei. Wenn dieser Fehler weiterhin auftritt, kannst du mit dem Fehlercode nach Hilfe suchen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An unexpected error is keeping you from moving the file. If you continue to receive this error, you can use the error code to search for help with this problem."
+          }
+        }
+      }
+    },
+    "ops.error.unexpected.renaming": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein unerwarteter Fehler verhindert das Umbenennen der Datei. Wenn dieser Fehler weiterhin auftritt, kannst du mit dem Fehlercode nach Hilfe suchen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "An unexpected error is keeping you from renaming the file. If you continue to receive this error, you can use the error code to search for help with this problem."
+          }
+        }
+      }
+    },
+    "ops.error.writeFailed": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf das Zielmedium kann nicht geschrieben werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Can’t write to the destination disk."
+          }
+        }
+      }
+    },
+    "ops.name.damaged %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (beschädigt).%2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (damaged).%2$@"
+          }
+        }
+      }
+    },
+    "ops.name.damagedNoExtension %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (beschädigt)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ (damaged)"
+          }
+        }
+      }
+    },
+    "ops.partialCopy": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unvollständige Kopie"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partial copy"
+          }
+        }
+      }
+    },
+    "ops.partialCopy.finder": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unvollständige Kopie (Finder)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Partial copy (Finder)"
+          }
+        }
+      }
+    },
+    "ops.progress.discovering": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objekte werden ermittelt …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Discovering items…"
+          }
+        }
+      }
+    },
+    "ops.progress.downloadingItems %lld %@": {
+      "comment": "Status line while cloud placeholders are downloaded before they are copied (OPS-058, DEV-066); %1$lld = items, %2$@ = provider (“iCloud Drive”). Same text as ExplorerSystem's cloud.downloadPhase.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%1$lld Objekt wird aus %2$@ geladen …"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%1$lld Objekte werden aus %2$@ geladen …"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Downloading %1$lld item from %2$@…"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "Downloading %1$lld items from %2$@…"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ops.progress.finishing": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird abgeschlossen …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finishing…"
+          }
+        }
+      }
+    },
+    "ops.progress.waiting": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warten …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting…"
+          }
+        }
+      }
+    },
+    "ops.provider.authenticationNeeded": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Authentifizierung ist zum Abschließen des Vorgangs erforderlich."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Authentication needed to complete this operation."
+          }
+        }
+      }
+    },
+    "ops.provider.cannotDownload %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%1$@“ kann nicht geladen werden, da %2$@ nicht erreichbar ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” can’t be downloaded because %2$@ can’t be reached."
+          }
+        }
+      }
+    },
+    "ops.provider.cannotSynchronize %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%1$@“ kann von %2$@ nicht synchronisiert werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” can’t be synced by %2$@."
+          }
+        }
+      }
+    },
+    "ops.provider.defaultName": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud Drive"
+          }
+        }
+      }
+    },
+    "ops.provider.deletionRejected %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ hat das Löschen von „%2$@“ nicht zugelassen. Das Objekt wurde wiederhergestellt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ didn’t allow “%2$@” to be deleted. It was restored."
+          }
+        }
+      }
+    },
+    "ops.provider.domainDisabled %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ ist nicht aktiviert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” is not enabled."
+          }
+        }
+      }
+    },
+    "ops.provider.internalError": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interner Erweiterungsfehler."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension internal error."
+          }
+        }
+      }
+    },
+    "ops.provider.notRunning %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ wird nicht ausgeführt. Öffne %1$@ und versuche es dann erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ isn’t running. Open %1$@, then try again."
+          }
+        }
+      }
+    },
+    "ops.provider.notYetUploaded %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ ist noch nicht verfügbar, da es auf einem anderen Gerät noch nicht vollständig hochgeladen wurde."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” isn’t available yet because it hasn’t finished uploading from another device."
+          }
+        }
+      }
+    },
+    "ops.provider.readOnlyShare %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst zu „%@“ keine Objekte hinzufügen, da der Ordner schreibgeschützt mit dir geteilt wird."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can’t add items to “%@” because it’s shared with you as read-only."
+          }
+        }
+      }
+    },
+    "ops.provider.signedOut %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ ist abgemeldet. Melde dich bei %1$@ an und versuche es dann erneut."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ is signed out. Sign in to %1$@, then try again."
+          }
+        }
+      }
+    },
+    "ops.provider.storageFull %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%1$@“ konnte nicht hochgeladen werden, da dein %2$@-Speicher voll ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” couldn’t be uploaded because your %2$@ storage is full."
+          }
+        }
+      }
+    },
+    "ops.provider.temporarilyUnavailable %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ist vorübergehend nicht verfügbar."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is temporarily unavailable."
+          }
+        }
+      }
+    },
+    "ops.provider.waitingToUpload %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopiert – wartet auf Upload zu %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copied – waiting to upload to %@"
+          }
+        }
+      }
+    },
+    "ops.question.aliasOnDesktop": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer kann hier keinen Alias erstellen. Möchtest du den Alias stattdessen auf dem Schreibtisch ablegen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer can’t create an alias here. Do you want the alias to be placed on the Desktop instead?"
+          }
+        }
+      }
+    },
+    "ops.question.andMore %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "und %lld weiteres"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "und %lld weitere"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "and %lld more"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "and %lld more"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ops.question.busy %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekt wird noch geladen oder geschrieben."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekte werden noch geladen oder geschrieben."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item is still being downloaded or written."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items are still being downloaded or written."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ops.question.cannotUndo": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst diese Aktion nicht widerrufen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can’t undo this action."
+          }
+        }
+      }
+    },
+    "ops.question.constraints.many %lld %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld Objekt kann nicht nach „%2$@“ kopiert werden."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld Objekte können nicht nach „%2$@“ kopiert werden."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld item can’t be copied to “%2$@”."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld items can’t be copied to “%2$@”."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ops.question.constraints.tooLarge %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei „%@“ ist zu groß für das Zieldateisystem."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file “%@” is too large for the destination file system."
+          }
+        }
+      }
+    },
+    "ops.question.copyWithoutProperties.message %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei „%@“ hat Eigenschaften, die nicht an den neuen Ort kopiert werden können."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file “%@” has properties that can’t be copied to the new location."
+          }
+        }
+      }
+    },
+    "ops.question.copyWithoutProperties.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Möchtest du diese Datei wirklich ohne ihre Eigenschaften kopieren?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Are you sure you want to copy this file without its properties?"
+          }
+        }
+      }
+    },
+    "ops.question.databaseSiblings %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%1$@“ enthält neuere Änderungen in „%2$@“, die nicht einbezogen sind."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” has recent changes in “%2$@” that are not included."
+          }
+        }
+      }
+    },
+    "ops.question.deviceDisconnected %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ wurde getrennt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” was disconnected."
+          }
+        }
+      }
+    },
+    "ops.question.deviceDisconnected.detail": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließe es wieder an, um fortzufahren, oder stoppe den Vorgang und behalte die bisher kopierten Objekte."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reconnect it to continue, or stop and keep the items copied so far."
+          }
+        }
+      }
+    },
+    "ops.question.failingDisk %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehrere Objekte auf „%@“ können nicht gelesen werden. Das Medium ist möglicherweise defekt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Several items on “%@” can’t be read. The disk might be failing."
+          }
+        }
+      }
+    },
+    "ops.question.invalidNames.many %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekt hat einen Namen, der am Ziel nicht erlaubt ist."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekte haben Namen, die am Ziel nicht erlaubt sind."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item has a name that isn’t allowed on the destination."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items have names that aren’t allowed on the destination."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ops.question.invalidNames.one %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ enthält Zeichen, die Windows nicht erlaubt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” contains characters that Windows doesn’t allow."
+          }
+        }
+      }
+    },
+    "ops.question.itemsInUseDuringMove": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einige Objekte, die du bewegst, werden von einem anderen Programm verwendet. Das Bewegen kann Probleme mit diesem Programm verursachen. Möchtest du sie trotzdem bewegen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some of the items you are moving are in use by another app. Moving them can cause problems with that app. Do you want to move them anyway?"
+          }
+        }
+      }
+    },
+    "ops.question.locked.delete %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ ist geschützt. Möchtest du es trotzdem löschen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” is locked. Do you want to delete it anyway?"
+          }
+        }
+      }
+    },
+    "ops.question.locked.move %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ ist geschützt. Möchtest du es trotzdem bewegen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” is locked. Do you want to move it anyway?"
+          }
+        }
+      }
+    },
+    "ops.question.locked.rename %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ ist geschützt. Möchtest du es trotzdem umbenennen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” is locked. Do you want to rename it anyway?"
+          }
+        }
+      }
+    },
+    "ops.question.locked.trash %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ ist geschützt. Möchtest du es trotzdem in den Papierkorb legen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” is locked. Do you want to move it to the Trash anyway?"
+          }
+        }
+      }
+    },
+    "ops.question.lockedInTrash": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einige Objekte sind geschützt. Trotzdem löschen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Some items are locked. Delete them anyway?"
+          }
+        }
+      }
+    },
+    "ops.question.packageInUse %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%1$@“ ist in %2$@ geöffnet. Eine Kopie, die während des Öffnens erstellt wird, funktioniert möglicherweise nicht. Beende %2$@ zuerst, um eine zuverlässige Kopie zu erhalten."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” is open in %2$@. A copy made while it’s open might not work. Quit %2$@ first for a reliable copy."
+          }
+        }
+      }
+    },
+    "ops.question.providerRejects.message": {
+      "comment": "Message of the OneDrive pre-flight question (OPS-G027); the items and reasons follow below.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst sie automatisch umbenennen, trotzdem kopieren (sie bleiben dann nur auf diesem Mac) oder überspringen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can rename them automatically, copy them anyway (they then stay on this Mac only) or skip them."
+          }
+        }
+      }
+    },
+    "ops.question.providerRejects.title %@": {
+      "comment": "Title of the pre-flight question before copying into a OneDrive domain (OPS-G027); the argument is the provider name.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kann einige dieser Objekte nicht synchronisieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ can’t sync some of these items"
+          }
+        }
+      }
+    },
+    "ops.question.restoreOtherUsers.many %lld": {
+      "comment": "Confirmation before restoring several Trash items of other users, Macs or Windows (DEVICES-G11).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekt wurde auf einem anderen Computer oder von einem anderen Benutzer gelöscht. Möchtest du es wiederherstellen?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekte wurden auf anderen Computern oder von anderen Benutzern gelöscht. Möchtest du sie wiederherstellen?"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item was deleted on another computer or by another user. Do you want to restore it?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items were deleted on other computers or by other users. Do you want to restore them?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ops.question.restoreOtherUsers.one %@": {
+      "comment": "Confirmation before restoring a Trash item of another user, Mac or Windows (DEVICES-G11).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ wurde auf einem anderen Computer oder von einem anderen Benutzer gelöscht. Möchtest du es wiederherstellen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” was deleted on another computer or by another user. Do you want to restore it?"
+          }
+        }
+      }
+    },
+    "ops.question.sourceChanged.message %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ wurde während des Kopierens geändert. Die Kopie ist möglicherweise unvollständig."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” changed while it was being copied. The copy might be incomplete."
+          }
+        }
+      }
+    },
+    "ops.question.sourceChanged.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datei während des Kopierens geändert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File Changed While Copying"
+          }
+        }
+      }
+    },
+    "ops.question.sourceChanged.writer %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%1$@“ wird anscheinend noch von %2$@ geladen oder geschrieben."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "It looks like “%1$@” is still being downloaded or written by %2$@."
+          }
+        }
+      }
+    },
+    "ops.question.trashUnavailable.many %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Dieses %lld Objekt kann nicht in den Papierkorb gelegt werden. Möchtest du es sofort löschen?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Diese %lld Objekte können nicht in den Papierkorb gelegt werden. Möchtest du sie sofort löschen?"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "This %lld item can’t be moved to the Trash. Do you want to delete it immediately?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "These %lld items can’t be moved to the Trash. Do you want to delete them immediately?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ops.question.trashUnavailable.one %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ kann nicht in den Papierkorb gelegt werden. Möchtest du es sofort löschen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” can’t be moved to the Trash. Do you want to delete it immediately?"
+          }
+        }
+      }
+    },
+    "ops.question.undoModified %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ wurde nach dem Kopieren geändert. Möchtest du es trotzdem in den Papierkorb legen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” was changed after it was copied. Do you want to move it to the Trash anyway?"
+          }
+        }
+      }
+    },
+    "ops.recovery.button.decideLater": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Später entscheiden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decide Later"
+          }
+        }
+      }
+    },
+    "ops.recovery.button.deletePartialCopy": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unvollständige Kopie löschen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete Partial Copy"
+          }
+        }
+      }
+    },
+    "ops.recovery.button.discard": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergessen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Forget"
+          }
+        }
+      }
+    },
+    "ops.recovery.button.finishMove": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewegen abschließen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Finish Move"
+          }
+        }
+      }
+    },
+    "ops.recovery.button.keepPartialCopy": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unvollständige Kopie behalten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep Partial Copy"
+          }
+        }
+      }
+    },
+    "ops.recovery.button.resumeCopy": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kopieren fortsetzen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Resume Copy"
+          }
+        }
+      }
+    },
+    "ops.recovery.button.show": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show"
+          }
+        }
+      }
+    },
+    "ops.recovery.button.undoMove": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bewegen widerrufen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo Move"
+          }
+        }
+      }
+    },
+    "ops.recovery.message %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "MacExplorer wurde beendet, während %lld Dateivorgang lief."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "MacExplorer wurde beendet, während %lld Dateivorgänge liefen."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "MacExplorer quit while %lld file operation was running."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "MacExplorer quit while %lld file operations were running."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ops.recovery.status.copy %lld %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld von %2$lld kopiert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld of %2$lld copied."
+          }
+        }
+      }
+    },
+    "ops.recovery.status.move %lld %lld %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld bewegt, %2$lld noch in „%3$@“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$lld moved, %2$lld still in “%3$@”."
+          }
+        }
+      }
+    },
+    "ops.recovery.status.stoppedAfter %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "nach %lld Objekt abgebrochen."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "nach %lld Objekten abgebrochen."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "stopped after %lld item."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "stopped after %lld items."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ops.recovery.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unterbrochene Vorgänge"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Interrupted Operations"
+          }
+        }
+      }
+    },
+    "ops.recovery.waitingForVolume %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Warten auf „%@“"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for “%@”"
+          }
+        }
+      }
+    },
+    "ops.rename.fileExistsForFolder": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist bereits eine Datei mit dem Namen vorhanden, den du für den Ordner angegeben hast. Gib einen anderen Namen ein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is already a file with the same name as the folder name you specified. Specify a different name."
+          }
+        }
+      }
+    },
+    "ops.rename.folderExistsForFile": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es ist bereits ein Ordner mit dem Namen vorhanden, den du für die Datei angegeben hast."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There is already a folder with the same name as the file name you specified."
+          }
+        }
+      }
+    },
+    "ops.restore.button": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wiederherstellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore"
+          }
+        }
+      }
+    },
+    "ops.restore.confirmAll %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekt wiederherstellen?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Alle %lld Objekte wiederherstellen?"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Restore %lld item?"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Restore all %lld items?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ops.restore.unknownOrigin %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der ursprüngliche Ort von „%@“ ist unbekannt. Wähle aus, wohin es wiederhergestellt werden soll."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The original location of “%@” is unknown. Choose where to restore it."
+          }
+        }
+      }
+    },
+    "ops.restore.volumeDisconnected %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der ursprüngliche Ort von „%1$@“ befindet sich auf „%2$@“, das nicht verbunden ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The original location of “%1$@” is on “%2$@”, which isn’t connected."
+          }
+        }
+      }
+    },
+    "ops.summary.contentsNotCopied %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ – Inhalt nicht kopiert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ – contents not copied"
+          }
+        }
+      }
+    },
+    "ops.summary.damaged %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ wurde kopiert; nicht lesbare Teile wurden mit Nullen gefüllt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” was copied with unreadable parts filled with zeros."
+          }
+        }
+      }
+    },
+    "ops.summary.dropBox %lld %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld Objekt in „%2$@“ abgelegt."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%1$lld Objekte in „%2$@“ abgelegt."
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Put %1$lld item into “%2$@”."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Put %1$lld items into “%2$@”."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ops.summary.mayBeIncomplete %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ ist möglicherweise unvollständig."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” may be incomplete."
+          }
+        }
+      }
+    },
+    "ops.summary.movedToTrash %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekt in den Papierkorb gelegt"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekte in den Papierkorb gelegt"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item moved to the Trash"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items moved to the Trash"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ops.summary.notSynced %lld %@": {
+      "comment": "Summary line after copying items that are excluded from sync into a cloud domain (OPS-G027); the second argument is the provider name.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%1$lld Objekt wird von %2$@ nicht synchronisiert"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%1$lld Objekte werden von %2$@ nicht synchronisiert"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%#@count@"
+          },
+          "substitutions": {
+            "count": {
+              "argNum": 1,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%1$lld item won’t be synced by %2$@"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%1$lld items won’t be synced by %2$@"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "ops.summary.renamed %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%1$@“ wurde für das Ziel in „%2$@“ umbenannt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” was renamed to “%2$@” for the destination."
+          }
+        }
+      }
+    },
+    "ops.summary.sourceKept %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ wurde in seinem Ordner behalten, da es sich während des Kopierens geändert hat."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” was kept in its folder because it changed while it was copied."
+          }
+        }
+      }
+    },
+    "ops.temp.toolTip": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temporäre Datei eines MacExplorer-Vorgangs"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temporary file of a MacExplorer operation"
+          }
+        }
+      }
+    },
+    "permissions.access.fullControl": {
+      "comment": "“Access” column of a permission entry in Advanced Security (DEV-159); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vollzugriff"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full control"
+          }
+        }
+      }
+    },
+    "permissions.access.modify": {
+      "comment": "“Access” column of a permission entry in Advanced Security (DEV-159); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ändern"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modify"
+          }
+        }
+      }
+    },
+    "permissions.access.read": {
+      "comment": "“Access” column of a permission entry in Advanced Security (DEV-159); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read"
+          }
+        }
+      }
+    },
+    "permissions.access.readAndExecute": {
+      "comment": "“Access” column of a permission entry in Advanced Security (DEV-159); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesen, Ausführen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read & execute"
+          }
+        }
+      }
+    },
+    "permissions.access.special": {
+      "comment": "“Access” column of a permission entry in Advanced Security (DEV-159); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spezial"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Special"
+          }
+        }
+      }
+    },
+    "permissions.access.write": {
+      "comment": "“Access” column of a permission entry in Advanced Security (DEV-159); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schreiben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write"
+          }
+        }
+      }
+    },
+    "permissions.appliesTo.filesOnly": {
+      "comment": "“Applies to” choice of a permission entry in Advanced Security (PANE-123); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Dateien"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files only"
+          }
+        }
+      }
+    },
+    "permissions.appliesTo.subfoldersAndFilesOnly": {
+      "comment": "“Applies to” choice of a permission entry in Advanced Security (PANE-123); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Unterordner und Dateien"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subfolders and files only"
+          }
+        }
+      }
+    },
+    "permissions.appliesTo.subfoldersOnly": {
+      "comment": "“Applies to” choice of a permission entry in Advanced Security (PANE-123); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Unterordner"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Subfolders only"
+          }
+        }
+      }
+    },
+    "permissions.appliesTo.thisFolderAndFiles": {
+      "comment": "“Applies to” choice of a permission entry in Advanced Security (PANE-123); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesen Ordner und Dateien"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This folder and files"
+          }
+        }
+      }
+    },
+    "permissions.appliesTo.thisFolderAndSubfolders": {
+      "comment": "“Applies to” choice of a permission entry in Advanced Security (PANE-123); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesen Ordner und Unterordner"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This folder and subfolders"
+          }
+        }
+      }
+    },
+    "permissions.appliesTo.thisFolderOnly": {
+      "comment": "“Applies to” choice of a permission entry in Advanced Security (PANE-123); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur diesen Ordner"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This folder only"
+          }
+        }
+      }
+    },
+    "permissions.appliesTo.thisFolderSubfoldersAndFiles": {
+      "comment": "“Applies to” choice of a permission entry in Advanced Security (PANE-123); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesen Ordner, Unterordner und Dateien"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This folder, subfolders and files"
+          }
+        }
+      }
+    },
+    "permissions.applyToEnclosed.confirm %@": {
+      "comment": "Security tab (DEV-157, DEV-158, PANE-120, PANE-121).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Möchtest du die Berechtigungen von „%@“ wirklich auf alle enthaltenen Objekte anwenden?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Are you sure you want to apply the permissions of “%@” to all enclosed items?"
+          }
+        }
+      }
+    },
+    "permissions.applyToEnclosed.title": {
+      "comment": "Security tab (DEV-157, DEV-158, PANE-120, PANE-121).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf alle Unterobjekte anwenden …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apply to Enclosed Items…"
+          }
+        }
+      }
+    },
+    "permissions.error.saveFailed %@": {
+      "comment": "Security tab (DEV-157, DEV-158, PANE-120, PANE-121).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Berechtigungsänderungen für „%@“ konnten nicht gespeichert werden. Zugriff verweigert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to save permission changes on “%@”. Access is denied."
+          }
+        }
+      }
+    },
+    "permissions.grantAccess.warning %@": {
+      "comment": "Warning of Get Access Permanently (DEV-162).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dadurch werden die Berechtigungen von „%@“ geändert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This changes the permissions of “%@”."
+          }
+        }
+      }
+    },
+    "permissions.privilege.noAccess": {
+      "comment": "Security tab (DEV-157, DEV-158, PANE-120, PANE-121).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Rechte"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No Access"
+          }
+        }
+      }
+    },
+    "permissions.privilege.readOnly": {
+      "comment": "Security tab (DEV-157, DEV-158, PANE-120, PANE-121).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur lesen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read only"
+          }
+        }
+      }
+    },
+    "permissions.privilege.readWrite": {
+      "comment": "Security tab (DEV-157, DEV-158, PANE-120, PANE-121).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lesen & Schreiben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read & Write"
+          }
+        }
+      }
+    },
+    "permissions.privilege.writeOnly": {
+      "comment": "Security tab (DEV-157, DEV-158, PANE-120, PANE-121).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur schreiben (Briefkasten)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write only (Drop Box)"
+          }
+        }
+      }
+    },
+    "permissions.right.changePermissions": {
+      "comment": "Advanced permission of the entry editor (PANE-123); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berechtigungen ändern"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Change permissions"
+          }
+        }
+      }
+    },
+    "permissions.right.createFilesWriteData": {
+      "comment": "Advanced permission of the entry editor (PANE-123); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien erstellen / Daten schreiben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create files / write data"
+          }
+        }
+      }
+    },
+    "permissions.right.createFoldersAppendData": {
+      "comment": "Advanced permission of the entry editor (PANE-123); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner erstellen / Daten anhängen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create folders / append data"
+          }
+        }
+      }
+    },
+    "permissions.right.delete": {
+      "comment": "Advanced permission of the entry editor (PANE-123); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Löschen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "permissions.right.deleteSubfoldersAndFiles": {
+      "comment": "Advanced permission of the entry editor (PANE-123); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unterordner und Dateien löschen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete subfolders and files"
+          }
+        }
+      }
+    },
+    "permissions.right.fullControl": {
+      "comment": "Advanced permission of the entry editor (PANE-123); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vollzugriff"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Full control"
+          }
+        }
+      }
+    },
+    "permissions.right.listRead": {
+      "comment": "Advanced permission of the entry editor (PANE-123); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner auflisten / Daten lesen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "List folder / read data"
+          }
+        }
+      }
+    },
+    "permissions.right.readAttributes": {
+      "comment": "Advanced permission of the entry editor (PANE-123); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attribute lesen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read attributes"
+          }
+        }
+      }
+    },
+    "permissions.right.readExtendedAttributes": {
+      "comment": "Advanced permission of the entry editor (PANE-123); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erweiterte Attribute lesen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read extended attributes"
+          }
+        }
+      }
+    },
+    "permissions.right.readPermissions": {
+      "comment": "Advanced permission of the entry editor (PANE-123); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berechtigungen lesen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read permissions"
+          }
+        }
+      }
+    },
+    "permissions.right.takeOwnership": {
+      "comment": "Advanced permission of the entry editor (PANE-123); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Besitz übernehmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take ownership"
+          }
+        }
+      }
+    },
+    "permissions.right.traverseExecute": {
+      "comment": "Advanced permission of the entry editor (PANE-123); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner durchsuchen / Datei ausführen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Traverse folder / execute file"
+          }
+        }
+      }
+    },
+    "permissions.right.writeAttributes": {
+      "comment": "Advanced permission of the entry editor (PANE-123); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attribute schreiben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write attributes"
+          }
+        }
+      }
+    },
+    "permissions.right.writeExtendedAttributes": {
+      "comment": "Advanced permission of the entry editor (PANE-123); Windows wording.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erweiterte Attribute schreiben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Write extended attributes"
+          }
+        }
+      }
+    },
+    "permissions.takeOwnership.recursive": {
+      "comment": "Take Ownership check box (DEV-160).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Besitzer von Unterordnern und Objekten ersetzen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace owner on subfolders and items"
+          }
+        }
+      }
+    },
+    "permissions.takeOwnership.title": {
+      "comment": "Take Ownership (DEV-160).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Besitz übernehmen …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Take Ownership…"
+          }
+        }
+      }
+    },
+    "template.bitmapImage.newName": {
+      "comment": "Default name of a new item from a template (OPS-097). Windows-verbatim German name; verification status (OPS-G041): unverified. Checked on 2026-10-16 in German Microsoft Q&A (learn.microsoft.com/de-de/answers), heise, deskmodder and ComputerBase threads about the New ▸ menu: none quotes the created file name, so it needs the Windows resource extraction of docs/LOCALIZATION.md. The menu entry appears as „Bitmapbild“/„Bitmap-Bild“ in those threads (computerbase.de/forum/threads/kontextmenue-neu-bitmap-bild.2067181).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Bitmapbild"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Bitmap Image"
+          }
+        }
+      }
+    },
+    "template.bitmapImage.title": {
+      "comment": "New ▸ template (OPS-096, OPS-097, D-44).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitmapbild"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitmap Image"
+          }
+        }
+      }
+    },
+    "template.compressedFolder.newName": {
+      "comment": "Default name of a new item from a template (OPS-097). Windows-verbatim German name; verification status (OPS-G041): unverified. Checked on 2026-10-16 in German Microsoft Q&A (learn.microsoft.com/de-de/answers), heise, deskmodder and ComputerBase threads about the New ▸ menu: none quotes the created file name, so it needs the Windows resource extraction of docs/LOCALIZATION.md. The menu entry „ZIP-komprimierter Ordner“ is confirmed (heise.de/tipps-tricks/Ordner-komprimieren-so-geht-s-5065404.html).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuer ZIP-komprimierter Ordner"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Compressed (zipped) Folder"
+          }
+        }
+      }
+    },
+    "template.compressedFolder.title": {
+      "comment": "New ▸ template (OPS-096, OPS-097, D-44).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ZIP-komprimierter Ordner"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compressed (zipped) Folder"
+          }
+        }
+      }
+    },
+    "template.excelWorksheet.newName": {
+      "comment": "Default name of a new item from a template (OPS-097). Windows-verbatim German name; verification status (OPS-G041): unverified. Checked on 2026-10-16 in German Microsoft Q&A (learn.microsoft.com/de-de/answers), heise, deskmodder and ComputerBase threads about the New ▸ menu: none quotes the created file name, so it needs the Windows resource extraction of docs/LOCALIZATION.md.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Microsoft Excel-Arbeitsblatt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Microsoft Excel Worksheet"
+          }
+        }
+      }
+    },
+    "template.excelWorksheet.sheetName": {
+      "comment": "Name of the only sheet of a new Excel workbook (Excel's own default sheet name).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tabelle1"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sheet1"
+          }
+        }
+      }
+    },
+    "template.excelWorksheet.title": {
+      "comment": "New ▸ template (OPS-096, OPS-097).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft Excel-Arbeitsblatt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft Excel Worksheet"
+          }
+        }
+      }
+    },
+    "template.keynotePresentation.newName": {
+      "comment": "Default name of a new item from a template (OPS-097). Not a Windows template (Mac addition, Apple's app name kept); verification status (OPS-G041): not a Windows template.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Keynote-Präsentation"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Keynote Presentation"
+          }
+        }
+      }
+    },
+    "template.keynotePresentation.title": {
+      "comment": "New ▸ template, offered while Keynote is installed (OPS-096, OPS-097).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keynote-Präsentation"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keynote Presentation"
+          }
+        }
+      }
+    },
+    "template.markdownDocument.newName": {
+      "comment": "Default name of a new item from a template (OPS-097). Windows-verbatim German name; verification status (OPS-G041): not a Windows template (Mac addition).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Markdown-Dokument"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Markdown Document"
+          }
+        }
+      }
+    },
+    "template.markdownDocument.title": {
+      "comment": "New ▸ template (OPS-096, OPS-097, D-44).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markdown-Dokument"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Markdown Document"
+          }
+        }
+      }
+    },
+    "template.numbersSpreadsheet.newName": {
+      "comment": "Default name of a new item from a template (OPS-097). Not a Windows template (Mac addition, Apple's app name kept); verification status (OPS-G041): not a Windows template.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Numbers-Tabelle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Numbers Spreadsheet"
+          }
+        }
+      }
+    },
+    "template.numbersSpreadsheet.title": {
+      "comment": "New ▸ template, offered while Numbers is installed (OPS-096, OPS-097).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numbers-Tabelle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numbers Spreadsheet"
+          }
+        }
+      }
+    },
+    "template.pagesDocument.newName": {
+      "comment": "Default name of a new item from a template (OPS-097). Not a Windows template (Mac addition, Apple's app name kept); verification status (OPS-G041): not a Windows template.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Pages-Dokument"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Pages Document"
+          }
+        }
+      }
+    },
+    "template.pagesDocument.title": {
+      "comment": "New ▸ template, offered while Pages is installed (OPS-096, OPS-097).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pages-Dokument"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pages Document"
+          }
+        }
+      }
+    },
+    "template.powerPointPresentation.newName": {
+      "comment": "Default name of a new item from a template (OPS-097). Windows-verbatim German name; verification status (OPS-G041): unverified. Checked on 2026-10-16 in German Microsoft Q&A (learn.microsoft.com/de-de/answers), heise, deskmodder and ComputerBase threads about the New ▸ menu: none quotes the created file name, so it needs the Windows resource extraction of docs/LOCALIZATION.md.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Microsoft PowerPoint-Präsentation"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Microsoft PowerPoint Presentation"
+          }
+        }
+      }
+    },
+    "template.powerPointPresentation.title": {
+      "comment": "New ▸ template (OPS-096, OPS-097).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft PowerPoint-Präsentation"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft PowerPoint Presentation"
+          }
+        }
+      }
+    },
+    "template.richTextDocument.newName": {
+      "comment": "Default name of a new item from a template (OPS-097). Windows-verbatim German name; verification status (OPS-G041): unverified. Checked on 2026-10-16 in German Microsoft Q&A (learn.microsoft.com/de-de/answers), heise, deskmodder and ComputerBase threads about the New ▸ menu: none quotes the created file name, so it needs the Windows resource extraction of docs/LOCALIZATION.md. Windows 11 24H2 removed WordPad (Microsoft, Deprecated features for Windows client), and with it the .rtf ShellNew entry that WordPad registered, so current Windows has no Rich Text Document template; MacExplorer keeps it per D-44.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues RTF-Dokument"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Rich Text Document"
+          }
+        }
+      }
+    },
+    "template.richTextDocument.title": {
+      "comment": "New ▸ template (OPS-096, OPS-097, D-44).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RTF-Dokument"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rich Text Document"
+          }
+        }
+      }
+    },
+    "template.textDocument.newName": {
+      "comment": "Default name of a new item from a template (OPS-097). Windows-verbatim German name; verification status (OPS-G041): verified.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Textdokument"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Text Document"
+          }
+        }
+      }
+    },
+    "template.textDocument.title": {
+      "comment": "New ▸ template (OPS-096, OPS-097, D-44).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Textdokument"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text Document"
+          }
+        }
+      }
+    },
+    "template.wordDocument.newName": {
+      "comment": "Default name of a new item from a template (OPS-097). Windows-verbatim German name; verification status (OPS-G041): unverified. Checked on 2026-10-16 in German Microsoft Q&A (learn.microsoft.com/de-de/answers), heise, deskmodder and ComputerBase threads about the New ▸ menu: none quotes the created file name, so it needs the Windows resource extraction of docs/LOCALIZATION.md. The menu entry „Microsoft Word-Dokument“ is confirmed (learn.microsoft.com/de-de/answers/questions/5691774).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neues Microsoft Word-Dokument"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Microsoft Word Document"
+          }
+        }
+      }
+    },
+    "template.wordDocument.title": {
+      "comment": "New ▸ template (OPS-096, OPS-097).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft Word-Dokument"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Microsoft Word Document"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

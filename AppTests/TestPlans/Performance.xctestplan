@@ -1,0 +1,112 @@
+{
+  "configurations": [
+    {
+      "id": "5D3C1A2E-7B44-4E0A-9C61-2F0D8E3A1B02",
+      "name": "Reference machine",
+      "options": {
+        "environmentVariableEntries": [
+          {
+            "key": "MACEXPLORER_PERF_PLAN",
+            "value": "1"
+          },
+          {
+            "key": "MACEXPLORER_LARGE_UI_FIXTURES",
+            "value": "1"
+          },
+          {
+            "key": "MACEXPLORER_PERF_TOLERANCE",
+            "value": "1.0"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5D3C1A2E-7B44-4E0A-9C61-2F0D8E3A1B03",
+      "name": "Other machines",
+      "options": {
+        "environmentVariableEntries": [
+          {
+            "key": "MACEXPLORER_PERF_PLAN",
+            "value": "1"
+          },
+          {
+            "key": "MACEXPLORER_LARGE_UI_FIXTURES",
+            "value": "1"
+          },
+          {
+            "key": "MACEXPLORER_PERF_TOLERANCE",
+            "value": "1.5"
+          }
+        ]
+      }
+    }
+  ],
+  "defaultOptions": {
+    "codeCoverage": false,
+    "environmentVariableEntries": [
+      {
+        "key": "MACEXPLORER_PERF_PLAN",
+        "value": "1"
+      },
+      {
+        "key": "MACEXPLORER_LARGE_UI_FIXTURES",
+        "value": "1"
+      }
+    ]
+  },
+  "testTargets": [
+    {
+      "parallelizable": false,
+      "selectedTags": {
+        "tags": [
+          ".performance"
+        ]
+      },
+      "target": {
+        "containerPath": "container:MacExplorer.xcodeproj",
+        "identifier": "C1A58BB2691A058C5AC7C072",
+        "name": "MacExplorerTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "selectedTags": {
+        "tags": [
+          ".performance"
+        ]
+      },
+      "target": {
+        "containerPath": "container:Packages\/ExplorerFileSystem",
+        "identifier": "ExplorerFileSystemTests",
+        "name": "ExplorerFileSystemTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "selectedTags": {
+        "tags": [
+          ".sortingPerformance"
+        ]
+      },
+      "target": {
+        "containerPath": "container:Packages\/ExplorerCore",
+        "identifier": "ExplorerCoreTests",
+        "name": "ExplorerCoreTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "selectedTags": {
+        "tags": [
+          ".performance"
+        ]
+      },
+      "target": {
+        "containerPath": "container:Packages\/ExplorerBrowserUI",
+        "identifier": "ExplorerBrowserUITests",
+        "name": "ExplorerBrowserUITests"
+      }
+    }
+  ],
+  "version": 1
+}

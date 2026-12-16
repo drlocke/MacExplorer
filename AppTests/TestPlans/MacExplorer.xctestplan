@@ -1,0 +1,135 @@
+{
+  "configurations": [
+    {
+      "id": "5D3C1A2E-7B44-4E0A-9C61-2F0D8E3A1B01",
+      "name": "Default",
+      "options": {}
+    }
+  ],
+  "defaultOptions": {
+    "codeCoverage": true
+  },
+  "testTargets": [
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:MacExplorer.xcodeproj",
+        "identifier": "C1A58BB2691A058C5AC7C072",
+        "name": "MacExplorerTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerCore",
+        "identifier": "ExplorerCoreTests",
+        "name": "ExplorerCoreTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerFileSystem",
+        "identifier": "ExplorerFileSystemTests",
+        "name": "ExplorerFileSystemTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerOperations",
+        "identifier": "ExplorerOperationsTests",
+        "name": "ExplorerOperationsTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerSystem",
+        "identifier": "ExplorerSystemTests",
+        "name": "ExplorerSystemTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerStores",
+        "identifier": "ExplorerStoresTests",
+        "name": "ExplorerStoresTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerSearch",
+        "identifier": "ExplorerSearchTests",
+        "name": "ExplorerSearchTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerPreview",
+        "identifier": "ExplorerPreviewTests",
+        "name": "ExplorerPreviewTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerModel",
+        "identifier": "ExplorerModelTests",
+        "name": "ExplorerModelTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerDesign",
+        "identifier": "ExplorerDesignTests",
+        "name": "ExplorerDesignTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerBrowserUI",
+        "identifier": "ExplorerBrowserUITests",
+        "name": "ExplorerBrowserUITests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerChromeUI",
+        "identifier": "ExplorerChromeUITests",
+        "name": "ExplorerChromeUITests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerDialogsUI",
+        "identifier": "ExplorerDialogsUITests",
+        "name": "ExplorerDialogsUITests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerCommands",
+        "identifier": "ExplorerCommandsTests",
+        "name": "ExplorerCommandsTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerTestSupport",
+        "identifier": "ExplorerTestSupportTests",
+        "name": "ExplorerTestSupportTests"
+      }
+    }
+  ],
+  "version": 1
+}

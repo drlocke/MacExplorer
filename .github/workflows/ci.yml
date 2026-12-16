@@ -1,0 +1,107 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # The code uses APIs of the macOS 26.4 SDK, so it needs Xcode 26.4 or later. The "Select Xcode"
+  # step picks the newest stable Xcode of the runner image (or XCODE_APP, if the repository variable
+  # is set, for example /Applications/Xcode_26.5.app) and fails if it is older than this.
+  MIN_XCODE_VERSION: "26.4"
+  XCODE_APP: ${{ vars.XCODE_APP }}
+  HOMEBREW_NO_AUTO_UPDATE: "1"
+  HOMEBREW_NO_INSTALL_CLEANUP: "1"
+  HOMEBREW_NO_ANALYTICS: "1"
+
+# All jobs run on the macos-26 image. It must provide an Xcode with the macOS 26.4 SDK or later;
+# check https://github.com/actions/runner-images when the image or the required SDK changes.
+jobs:
+  lint:
+    name: Lint and localization
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Select Xcode
+        run: bash .github/scripts/select-xcode.sh
+
+      - name: make lint
+        run: make lint
+
+      - name: make l10n-check
+        run: make l10n-check
+
+  build:
+    name: Release build
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Select Xcode
+        run: bash .github/scripts/select-xcode.sh
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: make build
+        run: make build
+
+      - name: Upload build log
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: xcodebuild-log
+          path: build/xcodebuild.log
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # All package tests plus the hosted app tests (they launch the app, so they need the GUI session of
+  # the runner and may hit privacy prompts that a hosted runner cannot answer). To turn this job off
+  # without editing the workflow, set the repository variable CI_RUN_TESTS to "false"
+  # (Settings > Secrets and variables > Actions > Variables).
+  test:
+    name: Tests
+    if: ${{ vars.CI_RUN_TESTS != 'false' }}
+    runs-on: macos-26
+    timeout-minutes: 120
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Select Xcode
+        run: bash .github/scripts/select-xcode.sh
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: make test
+        run: make test
+
+      - name: Upload test log
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-log
+          path: build/test*.log
+          if-no-files-found: ignore
+          retention-days: 7

@@ -1,0 +1,2431 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "column.moved %@ %lld %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, column %2$lld of %3$lld"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, Spalte %2$lld von %3$lld"
+          }
+        }
+      }
+    },
+    "continuityCamera.fileName.image": {
+      "comment": "Base name of a photo or sketch received from an iPhone or iPad through Import from iPhone or iPad (Continuity Camera, CMD-273); the extension follows (Image.jpeg).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bild"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image"
+          }
+        }
+      }
+    },
+    "continuityCamera.fileName.scan": {
+      "comment": "Base name of a scanned document received from an iPhone or iPad through Import from iPhone or iPad ▸ Scan Documents (Continuity Camera, CMD-273); .pdf follows.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scan"
+          }
+        }
+      }
+    },
+    "details.accessibility.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Items"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objekte"
+          }
+        }
+      }
+    },
+    "details.accessibility.sizeUnavailable": {
+      "comment": "VoiceOver label of the Size cell of a dataless cloud folder, which shows a dash (VIEW-029, VIEWS-G274).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not available"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht verfügbar"
+          }
+        }
+      }
+    },
+    "details.inline.loading": {
+      "comment": "The placeholder row of an expanded folder in Details while its contents load (VIEWS-G233).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird geladen …"
+          }
+        }
+      }
+    },
+    "device.header.import %@": {
+      "comment": "Accessibility label of the Import button in the header of a camera or phone (DEV-028).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import from “%@”"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Von „%@“ importieren"
+          }
+        }
+      }
+    },
+    "device.header.needsTrust": {
+      "comment": "Status line of a phone that does not trust this Mac yet (DEV-028).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unlock the device and tap Trust to see its pictures."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entsperre das Gerät und tippe auf „Vertrauen“, um seine Bilder zu sehen."
+          }
+        }
+      }
+    },
+    "device.header.readOnly": {
+      "comment": "Status line of a camera or phone (DEV-028).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read-only · Import copies pictures to this Mac"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schreibgeschützt · Beim Importieren werden Bilder auf diesen Mac kopiert"
+          }
+        }
+      }
+    },
+    "dropTray.accessibility.help": {
+      "comment": "VoiceOver help of a drop tray target (DEV-140).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop files here to share them."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lege Dateien hier ab, um sie zu teilen."
+          }
+        }
+      }
+    },
+    "dropTray.accessibility.label": {
+      "comment": "VoiceOver label of the drop tray (DEV-140).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teilen"
+          }
+        }
+      }
+    },
+    "dropTray.airDrop": {
+      "comment": "A target of the drop tray (DEV-140).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirDrop"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AirDrop"
+          }
+        }
+      }
+    },
+    "dropTray.mail": {
+      "comment": "A target of the drop tray (DEV-140): the Mail app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mail"
+          }
+        }
+      }
+    },
+    "dropTray.messages": {
+      "comment": "A target of the drop tray (DEV-140): the Messages app.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Messages"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nachrichten"
+          }
+        }
+      }
+    },
+    "filter.computing": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computing filters…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter werden berechnet …"
+          }
+        }
+      }
+    },
+    "filter.date.prompt": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select a date or date range:"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle ein Datum oder einen Datumsbereich aus:"
+          }
+        }
+      }
+    },
+    "filter.popover.accessibilityLabel %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Filter “%@”"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ filtern"
+          }
+        }
+      }
+    },
+    "gallery.accessibility.label": {
+      "comment": "VoiceOver label of the Gallery grid (A11Y-G005).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gallery"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katalog"
+          }
+        }
+      }
+    },
+    "gallery.bar.collection": {
+      "comment": "Accessibility label of the Collection pull-down above the Gallery (PANE-058).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collection"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sammlung"
+          }
+        }
+      }
+    },
+    "gallery.bar.label": {
+      "comment": "Accessibility label of the bar above the Gallery (D-49).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gallery options"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Katalogoptionen"
+          }
+        }
+      }
+    },
+    "gallery.bar.size": {
+      "comment": "Accessibility label of the Gallery size slider (PANE-061, D-49).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thumbnail size"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Miniaturgröße"
+          }
+        }
+      }
+    },
+    "gallery.bar.size.value %lld": {
+      "comment": "Spoken value of the Gallery size slider (row height in points).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld point"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld points"
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Punkt"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Punkt"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "gallery.dimensions %@ %@": {
+      "comment": "Pixel dimensions of a picture: width × height (digits without grouping).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ × %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ × %2$@"
+          }
+        }
+      }
+    },
+    "gallery.header.accessibility %lld": {
+      "comment": "VoiceOver value of a Gallery month header.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items"
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekt"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekte"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "gallery.item.cut": {
+      "comment": "State in the VoiceOver label of a cut Gallery item.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "cut"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ausgeschnitten"
+          }
+        }
+      }
+    },
+    "gallery.item.description %@": {
+      "comment": "The description of a picture in its VoiceOver label (A11Y-G122): the embedded caption, IPTC description or Finder comment in quotes.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“"
+          }
+        }
+      }
+    },
+    "gallery.item.hidden": {
+      "comment": "State in the VoiceOver label of a hidden Gallery item.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hidden"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ausgeblendet"
+          }
+        }
+      }
+    },
+    "gallery.item.photo": {
+      "comment": "First word of the VoiceOver label of a picture in the Gallery (A11Y-G005).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Foto"
+          }
+        }
+      }
+    },
+    "gallery.item.taken %@ %@": {
+      "comment": "Date part of a Gallery item's VoiceOver label: date, time (A11Y-G005).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "taken %1$@ at %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "aufgenommen am %1$@ um %2$@"
+          }
+        }
+      }
+    },
+    "gallery.item.video": {
+      "comment": "First word of the VoiceOver label of a video in the Gallery.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        }
+      }
+    },
+    "gallery.scrubber.help": {
+      "comment": "Help of the Gallery timeline scrubber (PANE-060).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moves through the months of the Gallery."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blättert durch die Monate des Katalogs."
+          }
+        }
+      }
+    },
+    "gallery.scrubber.label": {
+      "comment": "VoiceOver label of the Gallery timeline scrubber (PANE-060).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Timeline"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeitleiste"
+          }
+        }
+      }
+    },
+    "grid.accessibility.label": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Items"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objekte"
+          }
+        }
+      },
+      "comment": "VoiceOver label of the item list in the icon, List, Tiles and Content layouts (A11Y-G005)."
+    },
+    "grid.accessibility.value %@ %lld %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %#@items@, %3$lld selected"
+          },
+          "substitutions": {
+            "items": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$lld item"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$lld items"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %#@items@, %3$lld ausgewählt"
+          },
+          "substitutions": {
+            "items": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$lld Objekt"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$lld Objekte"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "comment": "VoiceOver value of the item list: folder name, item count, selected count (A11Y-G005)."
+    },
+    "grid.eject.accessibility %@": {
+      "comment": "Label and tooltip of the eject button of a volume tile (DEV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eject “%@”"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ auswerfen"
+          }
+        }
+      }
+    },
+    "grid.itemInfo.free %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ free"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ frei"
+          }
+        }
+      },
+      "comment": "Show item info line of a volume: its free space (VIEWS-G242)."
+    },
+    "grid.itemInfo.items %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items"
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekt"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekte"
+                }
+              }
+            }
+          }
+        }
+      },
+      "comment": "Show item info line of a folder in the icon layouts (VIEWS-G242)."
+    },
+    "group.accessibility.collapsed %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item, collapsed"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items, collapsed"
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekt, reduziert"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekte, reduziert"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "group.accessibility.expanded %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item, expanded"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items, expanded"
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekt, erweitert"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekte, erweitert"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "header.accessibility.sortedAscending %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, sorted ascending"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, aufsteigend sortiert"
+          }
+        }
+      }
+    },
+    "header.accessibility.sortedDescending %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, sorted descending"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, absteigend sortiert"
+          }
+        }
+      }
+    },
+    "home.accessibility.frequent": {
+      "comment": "VoiceOver help part of a frequent Quick access tile.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "frequent folder"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "häufig verwendeter Ordner"
+          }
+        }
+      }
+    },
+    "home.accessibility.pinned": {
+      "comment": "VoiceOver help part of a pinned Quick access tile.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "pinned"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "angeheftet"
+          }
+        }
+      }
+    },
+    "home.accessibility.showMenu": {
+      "comment": "Custom action of a Home card (A11Y-G010).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Context Menu"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontextmenü anzeigen"
+          }
+        }
+      }
+    },
+    "home.list.columns": {
+      "comment": "Accessibility label of a Home list's column header.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Columns"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spalten"
+          }
+        }
+      }
+    },
+    "home.list.defaultOrder": {
+      "comment": "Menu item of a Home list header that restores the newest-first order (PANE-054).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Default Order"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standardreihenfolge"
+          }
+        }
+      }
+    },
+    "home.notAvailable": {
+      "comment": "State of a missing pinned folder or favorite on Home (PANE-045).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not available"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht verfügbar"
+          }
+        }
+      }
+    },
+    "home.quickAccess.empty": {
+      "comment": "Hint of an empty Quick access section (PANE-040).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pin folders to Quick access to see them here."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hefte Ordner an den Schnellzugriff an, um sie hier zu sehen."
+          }
+        }
+      }
+    },
+    "home.section.accessibility.collapsed %lld": {
+      "comment": "VoiceOver value of a collapsed Home section heading (A11Y-G010).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item, collapsed"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items, collapsed"
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekt, reduziert"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekte, reduziert"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "home.section.accessibility.expanded %lld": {
+      "comment": "VoiceOver value of an expanded Home section heading (A11Y-G010).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld item, expanded"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld items, expanded"
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekt, erweitert"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekte, erweitert"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "home.section.announce.collapsed %@": {
+      "comment": "Announcement after a Home section collapsed.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ collapsed"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ reduziert"
+          }
+        }
+      }
+    },
+    "home.section.announce.expanded %@": {
+      "comment": "Announcement after a Home section expanded.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ expanded"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ erweitert"
+          }
+        }
+      }
+    },
+    "home.section.empty": {
+      "comment": "Hint of an empty Home section.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing to show here yet."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hier gibt es noch nichts anzuzeigen."
+          }
+        }
+      }
+    },
+    "home.section.noMatches": {
+      "comment": "Hint of a Home section whose entries the Filter hides (PANE-054).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No items match the filter."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Objekte entsprechen dem Filter."
+          }
+        }
+      }
+    },
+    "home.tag.accessibility %@ %lld": {
+      "comment": "VoiceOver label of a tag chip on Home: tag name, item count (MAC-G025).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %#@items@"
+          },
+          "substitutions": {
+            "items": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$lld item"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$lld items"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %#@items@"
+          },
+          "substitutions": {
+            "items": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$lld Objekt"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "%2$lld Objekte"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "home.tag.help %@": {
+      "comment": "Help of a tag chip on Home (MAC-G025).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shows the items with the tag “%@”. Drop files here to add the tag to them."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeigt die Objekte mit dem Tag „%@“. Lege Dateien hier ab, um ihnen den Tag zuzuweisen."
+          }
+        }
+      }
+    },
+    "infoBar.close": {
+      "comment": "Close button of a dismissible notice (DEV-042).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schließen"
+          }
+        }
+      }
+    },
+    "infoTip.line %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "library.header.includes %lld": {
+      "comment": "Link in the header of a library that opens its properties (DEV-110).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Includes: %lld location"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Includes: %lld locations"
+                }
+              }
+            }
+          }
+        },
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Umfasst: %lld Ort"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Umfasst: %lld Orte"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "network.bar.connectToServer": {
+      "comment": "Text of the Connect to Server bar on the Network page (§5.5).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don’t see a computer? Connect to it by its address or map a network drive."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer nicht gefunden? Verbinde dich über seine Adresse oder verbinde ein Netzlaufwerk."
+          }
+        }
+      }
+    },
+    "network.header.remoteDesktop %@": {
+      "comment": "Accessibility label of the Remote Desktop button of a computer header (DEVICES-G1).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect to “%@” with Remote Desktop"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit „%@“ per Remotedesktop verbinden"
+          }
+        }
+      }
+    },
+    "network.header.shareScreen %@": {
+      "comment": "Accessibility label of the Share Screen button of a computer header (DEVICES-G1).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share screen of “%@”"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildschirm von „%@“ teilen"
+          }
+        }
+      }
+    },
+    "progress.spoken.downloading %@": {
+      "comment": "VoiceOver state after an item's name while another app downloads it (MAC-G051); %@ is the whole percentage.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "downloading, %@ percent"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wird geladen, %@ Prozent"
+          }
+        }
+      }
+    },
+    "progress.spoken.downloading.indeterminate": {
+      "comment": "VoiceOver state after an item's name while another app downloads it without a known percentage (MAC-G051).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "downloading"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wird geladen"
+          }
+        }
+      }
+    },
+    "progress.spoken.inFlight %@": {
+      "comment": "VoiceOver state of a row MacExplorer's own transfer is still writing (OPS-G005); %@ is the whole percentage.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "being copied, %@ percent"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wird kopiert, %@ Prozent"
+          }
+        }
+      }
+    },
+    "progress.spoken.writing %@": {
+      "comment": "VoiceOver state after an item's name while another app writes it (MAC-G051); %@ is the whole percentage.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "being written by another app, %@ percent"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wird von einer anderen App geschrieben, %@ Prozent"
+          }
+        }
+      }
+    },
+    "progress.spoken.writing.indeterminate": {
+      "comment": "VoiceOver state while another app writes an item without a known percentage (MAC-G051).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "being written by another app"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wird von einer anderen App geschrieben"
+          }
+        }
+      }
+    },
+    "progress.status.downloading": {
+      "comment": "Status column while another app downloads the item without a known percentage (MAC-G051).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloading…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird geladen …"
+          }
+        }
+      }
+    },
+    "progress.status.withDescription %@ %@": {
+      "comment": "Status column: the percentage (%1$@) and the other app's description of the progress (%2$@), MAC-G051.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ — %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ – %2$@"
+          }
+        }
+      }
+    },
+    "progress.status.writing": {
+      "comment": "Status column while another app writes the item without a known percentage (MAC-G051).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Being written by another app…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird von einer anderen App geschrieben …"
+          }
+        }
+      }
+    },
+    "rename.cancelled": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename cancelled"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umbenennen abgebrochen"
+          }
+        }
+      }
+    },
+    "rename.field.accessibilityLabel": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "rename.inFlight %@": {
+      "comment": "Status bar and VoiceOver message when F2 is pressed on a row MacExplorer is still copying (OPS-G005).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” is still being copied. You can rename it when the copy has finished."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ wird noch kopiert. Du kannst es umbenennen, wenn das Kopieren abgeschlossen ist."
+          }
+        }
+      }
+    },
+    "rename.renamedTo %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Renamed to %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umbenannt in „%@“"
+          }
+        }
+      }
+    },
+    "search.notice.dontShowAgain": {
+      "comment": "Button of the non-indexed search notice (SRCH-022).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don’t Show Again"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht mehr anzeigen"
+          }
+        }
+      }
+    },
+    "search.notice.nonIndexed %@": {
+      "comment": "Non-indexed search notice with the paths (SRCH-022).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searches might be slow in locations Spotlight doesn’t index: %@."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suchvorgänge an Orten, die Spotlight nicht indiziert, können langsam sein: %@."
+          }
+        }
+      }
+    },
+    "search.notice.spotlightSettings": {
+      "comment": "Button of the non-indexed search notice (SRCH-022).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotlight Settings…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spotlight-Einstellungen …"
+          }
+        }
+      }
+    },
+    "search.notice.turnOnIndexing": {
+      "comment": "Button of the non-indexed search notice (SRCH-022): runs search.changeIndexedLocations for the searched folder's volume (asks for administrator rights).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn On Indexing for This Volume…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indizierung für dieses Volume einschalten …"
+          }
+        }
+      }
+    },
+    "search.skipped.hideList": {
+      "comment": "Disclosure of the skipped-folders footnote (SRCH-032).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hide Folders"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner ausblenden"
+          }
+        }
+      }
+    },
+    "search.skipped.line %@ %@": {
+      "comment": "One skipped folder in the footnote: path, reason (SRCH-032).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ — %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ – %2$@"
+          }
+        }
+      }
+    },
+    "search.skipped.showList": {
+      "comment": "Disclosure of the skipped-folders footnote (SRCH-032).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Folders"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner anzeigen"
+          }
+        }
+      }
+    },
+    "state.access.anotherUser.title": {
+      "comment": "Title of the content area of a folder that belongs to another user and cannot be opened (DEV-162, another user's home folder); its buttons are Open as Administrator (Read-Only) and Get Access Permanently….",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You don’t currently have permission to access this folder."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast zurzeit keine Berechtigung für den Zugriff auf diesen Ordner."
+          }
+        }
+      }
+    },
+    "state.access.denied.title": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You don’t have permission to see the contents of this folder."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast keine Berechtigung, den Inhalt dieses Ordners anzuzeigen."
+          }
+        }
+      }
+    },
+    "state.access.goBack": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go Back"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zurück"
+          }
+        }
+      }
+    },
+    "state.access.noAccess.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ask the owner of this folder or an administrator for access."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bitte den Eigentümer dieses Ordners oder einen Administrator um Zugriff."
+          }
+        }
+      }
+    },
+    "state.access.noPermission.title %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You don’t have permission to see the contents of “%@”."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du hast keine Berechtigung, den Inhalt von „%@“ zu sehen."
+          }
+        }
+      }
+    },
+    "state.access.properties": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Properties…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eigenschaften …"
+          }
+        }
+      }
+    },
+    "state.access.traverseOnly.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can still open items inside it if you know their names. Type the path in the address bar."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst Objekte darin trotzdem öffnen, wenn du ihre Namen kennst. Gib den Pfad in die Adressleiste ein."
+          }
+        }
+      }
+    },
+    "state.access.writeOnly.message": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drop or paste items here to put them into this folder."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lege Objekte hier ab oder setze sie ein, um sie in diesen Ordner zu legen."
+          }
+        }
+      }
+    },
+    "state.access.writeOnly.title %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can put items into “%@”, but you can’t see them."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du kannst Objekte in „%@“ ablegen, aber du kannst sie nicht sehen."
+          }
+        }
+      }
+    },
+    "state.allTags.empty": {
+      "comment": "Empty All Tags view.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no tags."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es gibt keine Tags."
+          }
+        }
+      }
+    },
+    "state.clearFilters": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear All Filters"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Filter löschen"
+          }
+        }
+      }
+    },
+    "state.empty": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This folder is empty."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Ordner ist leer."
+          }
+        }
+      }
+    },
+    "state.empty.accessibilityValue": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty folder"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leerer Ordner"
+          }
+        }
+      }
+    },
+    "state.gallery.empty": {
+      "comment": "Empty Gallery (PANE-057).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No photos or videos in your collection"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Fotos oder Videos in deiner Sammlung"
+          }
+        }
+      }
+    },
+    "state.gallery.empty.message": {
+      "comment": "Message of the empty Gallery.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add folders with pictures to the collection to see them here."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge der Sammlung Ordner mit Bildern hinzu, um sie hier zu sehen."
+          }
+        }
+      }
+    },
+    "state.libraries.empty": {
+      "comment": "Empty Libraries root (DEV-110).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no libraries."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es gibt keine Bibliotheken."
+          }
+        }
+      }
+    },
+    "state.library.empty": {
+      "comment": "Empty library (DEV-110).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This library is empty."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Bibliothek ist leer."
+          }
+        }
+      }
+    },
+    "state.library.empty.message": {
+      "comment": "Message of an empty library.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Include a folder in this library to see its items here."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nimm einen Ordner in diese Bibliothek auf, um seine Objekte hier zu sehen."
+          }
+        }
+      }
+    },
+    "state.loading.accessibilityValue": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird geladen"
+          }
+        }
+      }
+    },
+    "state.loading.announcement %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading %@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ wird geladen"
+          }
+        }
+      }
+    },
+    "state.network.empty": {
+      "comment": "Empty Network page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No computers or devices found"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine Computer oder Geräte gefunden"
+          }
+        }
+      }
+    },
+    "state.network.empty.message": {
+      "comment": "Message of the empty Network page.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computers and devices that share files on your network appear here."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Computer und Geräte, die im Netzwerk Dateien freigeben, werden hier angezeigt."
+          }
+        }
+      }
+    },
+    "state.networkHost.empty": {
+      "comment": "Empty computer page (DEVICES-G1).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This computer doesn’t share any folders."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Computer gibt keine Ordner frei."
+          }
+        }
+      }
+    },
+    "state.noMatches": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No items match your search."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es wurden keine Suchergebnisse gefunden."
+          }
+        }
+      }
+    },
+    "state.notConnected.volume %@ %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ – %2$@"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ – %2$@"
+          }
+        }
+      }
+    },
+    "state.pageEmpty.accessibilityValue": {
+      "comment": "VoiceOver value of an empty special page (A11Y-G018).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leer"
+          }
+        }
+      }
+    },
+    "state.search.fileContents": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search File Contents"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateiinhalte durchsuchen"
+          }
+        }
+      }
+    },
+    "state.search.systemFiles": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Include System Files"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Systemdateien einbeziehen"
+          }
+        }
+      }
+    },
+    "state.search.thisMac": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search Again in This Mac"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut auf diesem Mac suchen"
+          }
+        }
+      }
+    },
+    "state.search.web": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search the Web"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Im Web suchen"
+          }
+        }
+      }
+    },
+    "state.searching": {
+      "comment": "State of a search or tag view before its first results (SRCH-021, SEARCH-G008).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching…"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche läuft …"
+          }
+        }
+      }
+    },
+    "state.searching.accessibilityValue": {
+      "comment": "VoiceOver value while a search gathers its first results.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Searching"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche läuft"
+          }
+        }
+      }
+    },
+    "state.tag.empty %@": {
+      "comment": "Empty tag view (SEARCH-G015).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no items with the tag “%@”."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es gibt keine Objekte mit dem Tag „%@“."
+          }
+        }
+      }
+    },
+    "state.tag.showAllTags": {
+      "comment": "Button of an empty tag view (SEARCH-G015).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show All Tags"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Tags anzeigen"
+          }
+        }
+      }
+    },
+    "state.trash.empty": {
+      "comment": "Empty Trash.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Trash is empty."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Papierkorb ist leer."
+          }
+        }
+      }
+    },
+    "state.trash.fullDiskAccess.detail": {
+      "comment": "Detail of the Trash card without Full Disk Access (DEV-106).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without Full Disk Access MacExplorer can’t list the items in the Trash. You can still empty it with Finder."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Festplattenvollzugriff kann MacExplorer die Objekte im Papierkorb nicht auflisten. Du kannst ihn weiterhin mit dem Finder entleeren."
+          }
+        }
+      }
+    },
+    "trash.footer.show": {
+      "comment": "Button of a disconnected drive's Trash footer (DEVICES-G8).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anzeigen"
+          }
+        }
+      }
+    },
+    "trash.footer.show.a11y %@": {
+      "comment": "Accessibility label of the Show button of a disconnected drive's Trash footer.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show the Trash items of “%@”"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Papierkorbobjekte von „%@“ anzeigen"
+          }
+        }
+      }
+    },
+    "trash.footer.unreadable %@": {
+      "comment": "Footer of a Trash that cannot be read (DEVICES-G8).",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Trash on “%@” can’t be read."
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Papierkorb auf „%@“ kann nicht gelesen werden."
+          }
+        }
+      }
+    },
+    "typeAhead.noMatch %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No item starts with “%@”"
+          }
+        },
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kein Objekt beginnt mit „%@“"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

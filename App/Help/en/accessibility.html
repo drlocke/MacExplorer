@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><title>Accessibility – MacExplorer Help</title><link rel="stylesheet" href="../style.css"></head>
+<body>
+<p><a href="index.html">MacExplorer Help</a></p>
+<h1 id="accessibility">Accessibility</h1>
+<p class="lead">MacExplorer works with VoiceOver, Voice Control, Switch Control, Full Keyboard Access and the display settings of macOS. Settings ▸ Accessibility holds the options that MacExplorer decides itself; everything else stays in System Settings ▸ Accessibility.</p>
+<ul>
+<li><a href="#voiceover">Using MacExplorer with VoiceOver</a></li>
+<li><a href="#keyboard-only">Using MacExplorer without a mouse</a></li>
+<li><a href="#voice-control">Voice Control and Switch Control</a></li>
+<li><a href="#trackpad">Using a trackpad or one-button mouse</a></li>
+<li><a href="#seeing">Seeing the screen</a></li>
+<li><a href="#hearing">Hearing</a></li>
+<li><a href="#accessibility-statement">Accessibility statement and known limitations</a></li>
+</ul>
+
+<h2 id="voiceover">Using MacExplorer with VoiceOver</h2>
+<p>A window has these regions, in the order <kbd data-mx-command="window.focusNextArea">F6</kbd> visits them: the tab strip, the address bar and search field, the command bar, the navigation pane, the file list, the details or preview pane and the status bar. VoiceOver reads each item as its name, then its kind and the most useful properties (for example size and date in the Details view), then states such as “cut”, “hidden”, “locked” or the tag colours. Settings ▸ Accessibility ▸ VoiceOver chooses how much it says (Brief, Standard, Full) and whether it speaks file name extensions.</p>
+<p>The rotor (VO-U) lists headings (Home sections, groups, Gallery months), the selected items and the cut items. VO-⌘-Space on an item lists its actions: Open, Quick Look, Open in New Tab for folders, Rename, Copy, Cut, Copy as Path, Move to Trash, Properties and Show Context Menu.</p>
+<p>MacExplorer announces what it did: “3 items cut”, “Moved 3 items to Archive”, “Renamed to report-final.docx”, the number of search results, and progress of long operations. Settings ▸ Accessibility ▸ VoiceOver turns announcements of operations, progress, folder changes, search results and the selection on or off.</p>
+<h3 id="voiceover-tutorial">A short tour</h3>
+<ol>
+<li>Press <kbd data-mx-command="address.edit">⌘L</kbd>, type <code>~/Downloads</code> and press Return. VoiceOver says “Downloads” and the number of items, and the focus is on the first item.</li>
+<li>Select a file and press <kbd data-mx-command="edit.copy">⌘C</kbd>; go back with <kbd data-mx-command="go.back">⌘[</kbd>, open another folder and press <kbd data-mx-command="edit.paste">⌘V</kbd>. If the folder already has a file with that name, the Replace or Skip Files dialog opens with Skip focused.</li>
+<li>Press <kbd data-mx-command="file.rename">F2</kbd> to rename; an invalid character is announced and the field stays open.</li>
+<li>Press <kbd data-mx-command="file.moveToTrash">⌘⌫</kbd> to move the item to the Trash and <kbd data-mx-command="edit.undo">⌘Z</kbd> to get it back; the item is focused again.</li>
+<li>Press <kbd data-mx-command="search.find">⌘F</kbd>, type a word and press ↓ to move into the results.</li>
+<li>Press <kbd data-mx-command="tab.new">⌘T</kbd> for a new tab, <kbd data-mx-command="tab.next">⌃⇥</kbd> to switch tabs and <kbd data-mx-command="tab.close">⌘W</kbd> to close one.</li>
+</ol>
+
+<h2 id="keyboard-only">Using MacExplorer without a mouse</h2>
+<p>Everything in MacExplorer works with the keyboard. <kbd data-mx-command="window.focusNextArea">F6</kbd> and <kbd data-mx-command="window.focusPreviousArea">⇧F6</kbd> move between the areas of a window; with System Settings ▸ Keyboard ▸ Keyboard navigation turned on, <kbd>Tab</kbd> and <kbd>⇧Tab</kbd> also reach every button. <kbd data-mx-command="window.showContextMenu">⇧⌘M</kbd> opens the context menu of the focused item, tab, folder or column header. The table lists the keyboard path for everything you would otherwise do with the mouse; the last column shows the commands and keys of your MacExplorer.</p>
+<table id="keyboard-alternatives">
+<caption>Keyboard alternatives for mouse actions</caption>
+<tr><th scope="col">#</th><th scope="col">With the mouse</th><th scope="col">With the keyboard</th><th scope="col">Commands in your MacExplorer</th></tr>
+<tr><th scope="row">K1</th><td>Selecting with a rubber band</td><td>⇧-arrow keys, ⇧Home/⇧End and ⇧Page Up/⇧Page Down select a range; ⌥-arrow keys move the focus and ⌥Space adds or removes the focused item; ⌘A selects all, ⌥⌘A selects none, ⌥⇧⌘A inverts the selection.</td><td data-mx-keys="K1"></td></tr>
+<tr><th scope="row">K2</th><td>⌘-click to add or remove an item</td><td>⌥-arrow keys move the focus without changing the selection, ⌥Space toggles the focused item.</td><td data-mx-keys="K2"></td></tr>
+<tr><th scope="row">K3</th><td>Dragging to move</td><td>⌘X, then ⌘V at the destination; Edit ▸ Move To; ⌘C, then ⌥⌘V (Move Item Here).</td><td data-mx-keys="K3"></td></tr>
+<tr><th scope="row">K4</th><td>⌥-dragging to copy</td><td>⌘C, then ⌘V; Edit ▸ Copy To.</td><td data-mx-keys="K4"></td></tr>
+<tr><th scope="row">K5</th><td>⌥⌘-dragging to make an alias</td><td>⌘C, then Paste Alias (⌃⌘V); Create Alias (⌃⌘A).</td><td data-mx-keys="K5"></td></tr>
+<tr><th scope="row">K6</th><td>The Windows right-drag menu</td><td>After ⌘C: Paste, Move Item Here or Paste Alias; or turn on “Always ask what to do when dropping”.</td><td data-mx-keys="K6"></td></tr>
+<tr><th scope="row">K7</th><td>Dropping onto an address bar segment, a tab or a folder in the navigation pane</td><td>Move To and Copy To list the folders of the other tabs, the pinned folders and the recent destinations first.</td><td data-mx-keys="K7"></td></tr>
+<tr><th scope="row">K8</th><td>Dropping onto an app</td><td>File ▸ Open With.</td><td data-mx-keys="K8"></td></tr>
+<tr><th scope="row">K9</th><td>Dropping onto the Trash or a drive</td><td>⌘⌫ or ⌦ moves to the Trash; Move To lists the drives.</td><td data-mx-keys="K9"></td></tr>
+<tr><th scope="row">K10</th><td>Dragging a tab to reorder it</td><td>Window ▸ Move Tab Left and Move Tab Right (⌃⇧⇞ Page Up, ⌃⇧⇟ Page Down).</td><td data-mx-keys="K10"></td></tr>
+<tr><th scope="row">K11</th><td>Tearing a tab out, merging windows</td><td>Window ▸ Move Tab to New Window; Window ▸ Merge All Windows.</td><td data-mx-keys="K11"></td></tr>
+<tr><th scope="row">K12</th><td>Dragging a pinned folder to reorder it</td><td>Move Up and Move Down in its context menu or VoiceOver actions.</td><td data-mx-keys="K12"></td></tr>
+<tr><th scope="row">K13</th><td>Dragging a column header</td><td>Move Column Left and Move Column Right in the header menu; Move Up and Move Down in Choose Details.</td><td data-mx-keys="K13"></td></tr>
+<tr><th scope="row">K14</th><td>Dragging a column divider</td><td>The width field in Choose Details; Size Column to Fit; Size All Columns to Fit (⌃+).</td><td data-mx-keys="K14"></td></tr>
+<tr><th scope="row">K15</th><td>Double-clicking a column divider</td><td>Size Column to Fit in the header menu (focus the header, then ⇧⌘M).</td><td data-mx-keys="K15"></td></tr>
+<tr><th scope="row">K16</th><td>Clicking a column header to sort</td><td>View ▸ Sort By, Ascending and Descending; ⌃⌥⌘1 Name, ⌃⌥⌘2 Date modified, ⌃⌥⌘3 Type, ⌃⌥⌘4 Size, ⌃⌥⌘5 Date created, ⌃⌥⌘6 Tags, ⌃⌥⌘7 Date added.</td><td data-mx-keys="K16"></td></tr>
+<tr><th scope="row">K17</th><td>The ▾ filter button of a column header</td><td>Filter in the header menu, or Filter ▾ in the command bar.</td><td data-mx-keys="K17"></td></tr>
+<tr><th scope="row">K18</th><td>Clicking a group’s chevron</td><td>← and → on the focused group header; Collapse All Groups (⌃⌘←) and Expand All Groups (⌃⌘→).</td><td data-mx-keys="K18"></td></tr>
+<tr><th scope="row">K19</th><td>Clicking a chevron in the address bar</td><td>Move the focus to the address bar (F6 or Tab), ← and → between segments, ↓ opens the subfolder menu.</td><td data-mx-keys="K19"></td></tr>
+<tr><th scope="row">K20</th><td>Dragging a pane divider</td><td>VoiceOver and Switch Control can adjust the divider; View ▸ Make Navigation Pane Wider and Make Navigation Pane Narrower (and the same for the details and preview panes) can be given a shortcut in Settings ▸ Keyboard.</td><td data-mx-keys="K20"></td></tr>
+<tr><th scope="row">K21</th><td>Middle-clicking a folder for a new tab</td><td>⌘↩ opens it in a new tab, ⌥⌘↩ in a new window.</td><td data-mx-keys="K21"></td></tr>
+<tr><th scope="row">K22</th><td>Middle-clicking a tab to close it</td><td>⌘W closes the active tab; the tab’s context menu (⇧⌘M) or its VoiceOver action Close Tab.</td><td data-mx-keys="K22"></td></tr>
+<tr><th scope="row">K23</th><td>The close button that appears over a tab</td><td>It also appears when the tab has the keyboard focus; ⌘W.</td><td data-mx-keys="K23"></td></tr>
+<tr><th scope="row">K24</th><td>Buttons that appear over Home cards</td><td>They appear when the card has the keyboard focus; context menu; VoiceOver actions.</td><td data-mx-keys="K24"></td></tr>
+<tr><th scope="row">K25</th><td>Pop-up descriptions when hovering</td><td>Shown when the keyboard focus rests on an item for a second; the details pane (⌥⌘I) shows the same information.</td><td data-mx-keys="K25"></td></tr>
+<tr><th scope="row">K26</th><td>Slowly clicking a name to rename it</td><td>F2; File ▸ Rename.</td><td data-mx-keys="K26"></td></tr>
+<tr><th scope="row">K27</th><td>Spring-loaded folders while dragging</td><td>Not needed with ⌘X and ⌘V; while dragging, Space opens the folder under the pointer at once.</td><td data-mx-keys="K27"></td></tr>
+<tr><th scope="row">K28</th><td>Swiping back and forward on the trackpad</td><td>⌘[ and ⌘], or ⌘← and ⌘→ in the list; ⌘↑ goes up.</td><td data-mx-keys="K28"></td></tr>
+<tr><th scope="row">K29</th><td>⌥-clicking a disclosure triangle</td><td>⌥→ on the focused row expands everything below it; ⌃⌘→ expands all groups.</td><td data-mx-keys="K29"></td></tr>
+<tr><th scope="row">K30</th><td>Dragging the Gallery scrubber</td><td>Focus the scrubber: ↑ and ↓ move by month, Page Up and Page Down by year, Home and End to the newest and oldest.</td><td data-mx-keys="K30"></td></tr>
+<tr><th scope="row">K31</th><td>The size slider and ⌘-scrolling</td><td>⌘+ and ⌘− (Zoom In and Zoom Out).</td><td data-mx-keys="K31"></td></tr>
+<tr><th scope="row">K32</th><td>Dragging a window’s edges or title bar</td><td>Window ▸ Move &amp; Resize in the menu bar; Full Keyboard Access; the Accessibility Keyboard.</td><td data-mx-keys="K32"></td></tr>
+<tr><th scope="row">K33</th><td>Dragging items into another app</td><td>⌘C here, then paste in the other app.</td><td data-mx-keys="K33"></td></tr>
+<tr><th scope="row">K34</th><td>Dragging files from another app into MacExplorer</td><td>Copy in the other app, then ⌘V here.</td><td data-mx-keys="K34"></td></tr>
+</table>
+<p>The complete list of shortcuts is in <a href="keyboard.html#keyboard-shortcuts">Keyboard shortcuts</a>. On a keyboard with Sticky Keys, lock a modifier (press it twice) before you drag; see <a href="files.html#sticky-keys">Dragging with modifier keys</a>.</p>
+<p>Type-ahead (typing the first letters of a name) waits as long as Settings ▸ Accessibility ▸ “Type-ahead delay” says, and at least three seconds while Slow Keys is on. Held keys do not repeat type-ahead.</p>
+
+<h2 id="voice-control">Voice Control and Switch Control</h2>
+<p>Every button can be clicked by the name its tooltip shows: say “Click Back”, “Click Up”, “Click New Tab”, “Click Close Tab” or “Click See more”. Items are clicked by their name, with or without the extension: “Click Quarterly Report”. “Show numbers” and “Show grid” work everywhere.</p>
+<ul>
+<li>Cut and paste by voice: “Click Quarterly Report”, “Press Command X”, “Click Archive” (in the navigation pane), “Press Command V”.</li>
+<li>Rename by voice: “Right-click Quarterly Report”, “Click Rename”, dictate the name, “Press Return”.</li>
+<li>Instead of dragging, use the cut and paste commands or turn on “Always ask what to do when dropping”.</li>
+</ul>
+<p>With Switch Control, scan to an item and open its actions to cut, copy, rename or open it; nothing in MacExplorer needs hovering, dragging or a timed double action. With the Accessibility Keyboard and Dwell, resting over an item never starts an action other than a click; turn off “Rename by clicking a selected name” if a second dwell click should not rename.</p>
+
+<h2 id="trackpad">Using a trackpad or one-button mouse</h2>
+<ul>
+<li>⌃-click (Control-click) or a two-finger click opens the context menu wherever a right-click does.</li>
+<li>⌘-click a folder in the navigation pane, an address bar segment, a Home tile or a tag to open it in a new tab (the Windows middle-click); ⌘-double-click an item in the list to open it in a new tab.</li>
+<li>To close a tab, use its × button, <kbd data-mx-command="tab.close">⌘W</kbd> or its context menu.</li>
+<li>Instead of the Windows right-drag menu, hold ⌃⌥ when you drop, or turn on Settings ▸ Keyboard ▸ Mouse and drag ▸ “Always ask what to do when dropping”.</li>
+</ul>
+
+<h2 id="seeing">Seeing the screen</h2>
+<ul>
+<li>View ▸ Text Size makes the text of the file list, the panes and the address bar bigger (<kbd data-mx-command="view.textBigger">⌃⌘+</kbd>) or smaller (<kbd data-mx-command="view.textSmaller">⌃⌘−</kbd>); Settings ▸ Accessibility ▸ Text sets 85 % to 225 % or follows the system text size.</li>
+<li>Zoom In (<kbd data-mx-command="view.zoomIn">⌘+</kbd>) and Zoom Out (<kbd data-mx-command="view.zoomOut">⌘−</kbd>) change the icon size.</li>
+<li>The navigation pane follows System Settings ▸ Appearance ▸ Sidebar icon size, and the scroll bars follow “Show scroll bars”.</li>
+<li>Increase Contrast and Reduce Transparency are followed everywhere; Settings ▸ Accessibility ▸ Text can increase the text contrast also without them.</li>
+<li>With Differentiate Without Colour, every state that MacExplorer shows by colour (tags, sync states, cut items) also gets a symbol or a text, and errors always have an icon and a message. The badges are listed below.</li>
+<li>Reduce Motion turns off animations; Settings ▸ Accessibility ▸ Motion can turn them off for MacExplorer only.</li>
+</ul>
+
+<h3 id="differentiate-without-colour">Badges with Differentiate Without Colour</h3>
+<p>Turn on System Settings ▸ Accessibility ▸ Display ▸ Differentiate without colour (or Increase Contrast) to see these badges. VoiceOver always reads the state, with or without the badge.</p>
+<table id="colour-badges">
+<caption>What each badge means</caption>
+<tr><th scope="col">Badge</th><th scope="col">Shown on</th><th scope="col">Meaning</th><th scope="col">Without the setting</th></tr>
+<tr><td>Scissors</td><td>an item’s icon</td><td>The item is cut and moves when you paste. The status bar also says how many items are cut.</td><td>a faded icon and name</td></tr>
+<tr><td>Eye with a slash</td><td>an item’s icon</td><td>The item is hidden; it is listed because View ▸ Show ▸ Hidden Items is on.</td><td>a faded icon and name</td></tr>
+<tr><td>Archive box</td><td>an item’s icon</td><td>The item is compressed (the Attributes column says so, too).</td><td>a blue name</td></tr>
+<tr><td>Lock</td><td>an item’s icon</td><td>The item is encrypted (the Attributes column says so, too).</td><td>a green name</td></tr>
+<tr><td>Shapes instead of dots</td><td>the tags of an item</td><td>One shape per tag colour: red circle, orange square, yellow triangle, green diamond, blue hexagon, purple star, grey ring. The Tags column and the tooltip name the tags.</td><td>coloured dots</td></tr>
+</table>
+<p>Some signals never depend on colour, with or without the setting: the cloud status symbols have different shapes (cloud, outlined tick, filled tick, two arrows, warning triangle) and the Status column names them; a drive that is almost full shows a warning triangle and “Low disk space”; errors in File Operations show a warning triangle and a message; File Conflicts writes “newer” and “larger”; and matched letters in search results are underlined and bold.</p>
+
+<h2 id="hearing">Hearing</h2>
+<ul>
+<li>Videos in the preview pane and Quick Look show their subtitles and captions; the system caption style applies.</li>
+<li>No information is given by sound alone: when MacExplorer beeps because something is not possible, it also shows a message in the status bar or next to the item, and with System Settings ▸ Accessibility ▸ Audio ▸ “Flash the screen when an alert sound occurs” the screen flashes.</li>
+</ul>
+
+<h2 id="accessibility-statement">Accessibility statement and known limitations</h2>
+<p>MacExplorer aims to be fully usable with the keyboard, VoiceOver, Voice Control and Switch Control, and to follow the display settings of macOS. Known limitations:</p>
+<ul>
+<li>Menus, system dialogs and the Quick Look panel do not grow with MacExplorer’s text size; use the system text size or Zoom for them.</li>
+<li>How accessible the content of a preview is depends on the Quick Look extension of the file type, which comes from macOS or another app.</li>
+<li>The colours used with Increase Contrast have not yet been measured on every display setting.</li>
+<li>Some system settings that MacExplorer follows (pointer size, the system text size of the sidebar, Slow Keys) are read from private preferences of macOS and may stop being followed in a future version of macOS.</li>
+</ul>
+<p>Please report any barrier with Help ▸ Collect Diagnostics… and a description of what happened.</p>
+</body>
+</html>

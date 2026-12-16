@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><title>Using MacExplorer instead of Finder – MacExplorer Help</title><link rel="stylesheet" href="../style.css"></head>
+<body>
+<p><a href="index.html">MacExplorer Help</a></p>
+<h1 id="instead-of-finder">Using MacExplorer instead of Finder</h1>
+<p class="lead">Finder is part of macOS and keeps running next to MacExplorer. MacExplorer never quits Finder and never changes Finder’s settings. When you make MacExplorer the default file manager (Settings ▸ Advanced), folders and “Show in Finder” requests from other apps open in MacExplorer; a few parts of macOS stay with Finder.</p>
+
+<h2 id="what-moves">What moves to MacExplorer</h2>
+<table>
+<caption>What opens in MacExplorer when it is the default file manager</caption>
+<tr><th scope="col">Where it starts</th><th scope="col">What happens</th></tr>
+<tr><td>Folder windows: double-clicking a folder in another app, <code>open ~/Documents</code> in Terminal, folders in Spotlight</td><td>The folder opens in a MacExplorer tab.</td></tr>
+<tr><td>“Show in Finder” in other apps (for example Safari’s downloads), Spotlight’s “Show in enclosing folder” (⌘↩)</td><td>MacExplorer opens the folder and selects the items; items of one folder share a tab.</td></tr>
+<tr><td>Services ▸ Open in MacExplorer, Reveal in MacExplorer, New MacExplorer Tab Here, Search in MacExplorer</td><td>Available in every app’s Services menu, also when MacExplorer is not the default.</td></tr>
+<tr><td>The <code>mxopen</code> command, <code>macexplorer://</code> links, Shortcuts actions</td><td>See <a href="automation.html">Using MacExplorer with other tools</a>.</td></tr>
+<tr><td>Items dropped onto the MacExplorer icon in the Dock</td><td>Folders open in new tabs, files are shown in their folder.</td></tr>
+</table>
+
+<h2 id="what-stays-in-finder">What opens in MacExplorer and what stays in Finder</h2>
+<p>These parts of macOS always belong to Finder; no other app can take them over:</p>
+<table>
+<caption>What stays with Finder</caption>
+<tr><th scope="col">Stays in Finder</th><th scope="col">The MacExplorer way</th></tr>
+<tr><td>The icons on the desktop</td><td>Open the Desktop folder (Go ▸ Desktop) in MacExplorer.</td></tr>
+<tr><td>The Finder icon in the Dock</td><td>Keep MacExplorer in the Dock and click it; the global shortcut ⌥⌘E opens a new MacExplorer window from any app.</td></tr>
+<tr><td>The Trash icon in the Dock</td><td>Go ▸ Trash shows the Trash in MacExplorer; dropping onto the Dock Trash still works.</td></tr>
+<tr><td>The AirDrop window</td><td>Share ▸ AirDrop sends the selected items from MacExplorer.</td></tr>
+<tr><td>Time Machine’s “time travel” view</td><td>File ▸ Browse Time Machine Backups opens it; Properties ▸ Previous Versions lists older versions.</td></tr>
+<tr><td>iPhone and iPad management (backups, sync)</td><td>Select the device in Finder’s sidebar.</td></tr>
+<tr><td>Open and Save panels of other apps</td><td>They are part of each app; drag a file or folder from MacExplorer into a panel to go there.</td></tr>
+<tr><td>Scripts that say <code>tell application "Finder"</code> and apps that send their requests to Finder directly</td><td>Change the script to talk to MacExplorer; see <a href="automation.html">automation</a>.</td></tr>
+<tr><td>Action menus of cloud storage providers that only Finder shows</td><td>Use File ▸ Show in Finder.</td></tr>
+</table>
+<p>File ▸ Show in Finder opens the selected item in Finder whenever you need something that only Finder offers.</p>
+
+<h2 id="stop-using">Going back to Finder</h2>
+<p>Click [Restore Finder] next to “Use MacExplorer as the default file manager” in Settings ▸ Advanced ▸ Default file manager. Uninstall MacExplorer… in Settings ▸ Advanced ▸ Maintenance also restores Finder as the default for folders before it removes the app.</p>
+</body>
+</html>

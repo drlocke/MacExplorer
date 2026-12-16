@@ -1,0 +1,78 @@
+#!/bin/zsh
+# mxopen — opens folders and files in MacExplorer from the command line (DEV-129).
+#
+#   mxopen [path]                 opens a folder (default: the current folder); a file opens
+#                                 with its default app
+#   mxopen -R|--select <path>     opens the item's folder with the item selected
+#   mxopen --new-window <path>    opens the folder in a new window
+#   mxopen --tab <path>           opens the folder in a new tab of the frontmost window
+#   mxopen --help                 prints this usage
+#
+# The path is made absolute (without resolving symbolic links), percent-encoded as UTF-8
+# (everything but A–Z a–z 0–9 - . _ ~, uppercase hex, space as %20) and passed to MacExplorer
+# as a macexplorer:// URL (DEV-195). It addresses the app by its bundle identifier, never by its own
+# location, so it works from anywhere: installed by `make install-cli`, or bundled as
+# MacExplorer.app/Contents/Resources/mxopen and linked into Homebrew's bin folder by the cask (D-107).
+set -euo pipefail
+readonly BUNDLE_ID=de.macexplorer.MacExplorer
+# Tests replace `open` with a stub that records its arguments.
+readonly OPEN=${MXOPEN_OPEN:-/usr/bin/open}
+
+usage() {
+  cat <<'USAGE'
+usage: mxopen [path]
+       mxopen -R | --select <path>
+       mxopen --new-window <path>
+       mxopen --tab <path>
+       mxopen --help
+
+Opens a folder in MacExplorer (default: the current folder); a file opens with its default app.
+  -R, --select    open the item's folder with the item selected
+  --new-window    open the folder in a new window
+  --tab           open the folder in a new tab of the frontmost window
+  --help          show this help
+USAGE
+}
+
+# Percent-encodes the UTF-8 bytes of a text (RFC 3986 unreserved characters stay).
+encode() {
+  local byte out=""
+  for byte in $(printf '%s' "$1" | LC_ALL=C od -An -v -tx1); do
+    case $byte in
+      2d|2e|5f|7e|3[0-9]|4[1-9a-f]|5[0-9a]|6[1-9a-f]|7[0-9a]) out+=$(printf "\\x$byte") ;;
+      *) out+="%${(U)byte}" ;;
+    esac
+  done
+  print -r -- "$out"
+}
+
+MODE=open
+EXTRA=""
+TARGET=""
+while (( $# > 0 )); do
+  case $1 in
+    --help|-h) usage; exit 0 ;;
+    -R|--select) MODE=reveal ;;
+    --new-window) EXTRA="&newWindow=1" ;;
+    --tab) EXTRA="&tab=1" ;;
+    --) shift; TARGET=${1:-}; break ;;
+    -*) print -u2 "mxopen: unknown option $1"; usage >&2; exit 64 ;;
+    *) [[ -n "$TARGET" ]] && { print -u2 "mxopen: only one path is accepted"; exit 64; }; TARGET=$1 ;;
+  esac
+  shift
+done
+
+if [[ "$MODE" == reveal && -z "$TARGET" ]]; then
+  print -u2 "mxopen: --select needs a path"
+  exit 64
+fi
+[[ -n "$TARGET" ]] || TARGET=.
+# Absolute, with . and .. removed; symbolic links are kept (the Windows explorer.exe parity).
+ABSOLUTE=${TARGET:a}
+
+if [[ "$MODE" == reveal ]]; then
+  URL="macexplorer://reveal?path=$(encode "$ABSOLUTE")"
+else
+  URL="macexplorer://open?path=$(encode "$ABSOLUTE")$EXTRA"
+fi
+exec "$OPEN" -b "$BUNDLE_ID" "$URL"

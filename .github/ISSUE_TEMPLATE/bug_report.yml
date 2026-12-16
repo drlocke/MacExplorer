@@ -1,0 +1,98 @@
+name: Bug report
+description: Something in MacExplorer does not work as expected.
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug. Please search the
+        [existing issues](https://github.com/drlocke/MacExplorer/issues) first, and check
+        [Troubleshooting](https://github.com/drlocke/MacExplorer/blob/main/docs/TROUBLESHOOTING.md).
+        Security vulnerabilities must be reported
+        [privately](https://github.com/drlocke/MacExplorer/security/advisories/new) instead.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the Documents folder in the Details view
+        2. Select two files and press ⌘X
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What did you expect to happen? If it differs from File Explorer on Windows or from Finder, describe what they do.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: MacExplorer version
+      description: MacExplorer ▸ About MacExplorer, or the commit you built from.
+      placeholder: 1.0.0
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: macOS 26.2
+    validations:
+      required: true
+  - type: dropdown
+    id: mac
+    attributes:
+      label: Mac
+      options:
+        - Apple silicon
+        - Intel
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: How did you install MacExplorer?
+      options:
+        - Disk image from GitHub Releases
+        - Built from source (make install / make build)
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: preset
+    attributes:
+      label: Keyboard preset
+      options:
+        - Windows (default)
+        - Finder-compatible
+        - Not relevant
+  - type: dropdown
+    id: language
+    attributes:
+      label: App language
+      options:
+        - English
+        - German
+        - Not relevant
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs, screenshots or diagnostics
+      description: |
+        Screenshots help a lot. Help ▸ Collect Diagnostics… creates a ZIP file with logs; review it for
+        private information before attaching it.
+  - type: textarea
+    id: additional
+    attributes:
+      label: Anything else?

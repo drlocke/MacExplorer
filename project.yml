@@ -1,0 +1,331 @@
+name: MacExplorer
+options:
+  bundleIdPrefix: de.macexplorer
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+  generateEmptyDirectories: true
+  # The app icon is an Icon Composer document (App/Resources/AppIcon.icon). XcodeGen does not know
+  # the extension; declaring it a file makes Xcode compile it with actool instead of copying a folder.
+  fileTypes:
+    icon:
+      file: true
+      buildPhase: resources
+
+# Debug and Release, plus Performance (VIEWS-G286): the Release build for the Performance test
+# plan, for the active architecture, without the hardened runtime (the test bundle is injected
+# into the app) and with testability (`@testable import MacExplorer`). Swift packages build every
+# configuration except Debug with their release settings. The plan's package test targets also
+# need testability, and the packages build only the active architecture from the command line:
+# `xcodebuild -scheme MacExplorerPerformance ENABLE_TESTABILITY=YES ONLY_ACTIVE_ARCH=YES test`.
+configs:
+  Debug: debug
+  Release: release
+  Performance: release
+
+packages:
+  ExplorerCore:
+    path: Packages/ExplorerCore
+  ExplorerFileSystem:
+    path: Packages/ExplorerFileSystem
+  ExplorerOperations:
+    path: Packages/ExplorerOperations
+  ExplorerSystem:
+    path: Packages/ExplorerSystem
+  ExplorerStores:
+    path: Packages/ExplorerStores
+  ExplorerSearch:
+    path: Packages/ExplorerSearch
+  ExplorerPreview:
+    path: Packages/ExplorerPreview
+  ExplorerModel:
+    path: Packages/ExplorerModel
+  ExplorerDesign:
+    path: Packages/ExplorerDesign
+  ExplorerBrowserUI:
+    path: Packages/ExplorerBrowserUI
+  ExplorerChromeUI:
+    path: Packages/ExplorerChromeUI
+  ExplorerDialogsUI:
+    path: Packages/ExplorerDialogsUI
+  ExplorerCommands:
+    path: Packages/ExplorerCommands
+  ExplorerTestSupport:
+    path: Packages/ExplorerTestSupport
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MACOSX_DEPLOYMENT_TARGET: "26.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEAD_CODE_STRIPPING: YES
+    SWIFT_STRICT_CONCURRENCY: complete
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+  configs:
+    Debug:
+      ARCHS: arm64
+      ONLY_ACTIVE_ARCH: YES
+    Release:
+      ARCHS: "arm64 x86_64"
+      ONLY_ACTIVE_ARCH: NO
+    Performance:
+      ARCHS: arm64
+      ONLY_ACTIVE_ARCH: YES
+
+targets:
+  MacExplorer:
+    type: application
+    platform: macOS
+    sources:
+      - path: App/Sources
+      - path: App/Resources
+      # The bundled help pages (MAC-G084): one folder per language, copied as `Help`.
+      - path: App/Help
+        type: folder
+        buildPhase: resources
+      # mxopen (DEV-129, D-107) ships inside the app as Contents/Resources/mxopen: executable
+      # (mode 0755 as in the repository) and sealed by the app's signature, so the Homebrew cask
+      # links it into Homebrew's bin folder without changing the bundle. `make install-cli` still
+      # installs App/CommandLine/mxopen itself.
+      - path: App/CommandLine/mxopen
+        buildPhase: resources
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleName: MacExplorer
+        CFBundleDisplayName: MacExplorer
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleDevelopmentRegion: en
+        CFBundleLocalizations: [en, de]
+        CFBundleIconName: AppIcon
+        CFBundleIconFile: AppIcon
+        LSApplicationCategoryType: public.app-category.productivity
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSPrincipalClass: ExplorerApplication
+        NSSupportsAutomaticTermination: false
+        NSSupportsSuddenTermination: false
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: Folder
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes:
+              - public.folder
+              - public.directory
+              - com.apple.mount-point
+              - public.volume
+          # SRCH-090: Finder smart folders and MacExplorer's saved searches open in MacExplorer
+          # when it is chosen as their viewer (Finder stays the default).
+          - CFBundleTypeName: Saved Search
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: Alternate
+            LSItemContentTypes:
+              - com.apple.finder.smart-folder
+          # OPS-030: the Dock icon accepts dropped files (they are revealed); rank None, so
+          # MacExplorer never becomes a handler for them and is not offered in Open With.
+          - CFBundleTypeName: Item
+            CFBundleTypeRole: Viewer
+            LSHandlerRank: None
+            LSItemContentTypes:
+              - public.item
+        CFBundleURLTypes:
+          - CFBundleURLName: MacExplorer automation
+            CFBundleURLSchemes: [macexplorer]
+        NSServices:
+          - NSMenuItem:
+              default: Open in MacExplorer
+            NSMessage: openInMacExplorer
+            NSPortName: MacExplorer
+            NSRequiredContext: {}
+            NSSendFileTypes: [public.item]
+            NSSendTypes: [public.utf8-plain-text, public.file-url]
+          - NSMenuItem:
+              default: New MacExplorer Tab Here
+            NSMessage: newTabHere
+            NSPortName: MacExplorer
+            NSRequiredContext: {}
+            NSSendFileTypes: [public.folder]
+          - NSMenuItem:
+              default: Reveal in MacExplorer
+            NSMessage: revealInMacExplorer
+            NSPortName: MacExplorer
+            NSRequiredContext: {}
+            NSSendFileTypes: [public.item]
+            NSSendTypes: [public.utf8-plain-text, public.file-url]
+          - NSMenuItem:
+              default: Search in MacExplorer
+            NSMessage: searchInMacExplorer
+            NSPortName: MacExplorer
+            NSRequiredContext: {}
+            NSSendTypes: [public.utf8-plain-text]
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: de.macexplorer.MacExplorer.settings
+            UTTypeDescription: MacExplorer Settings
+            UTTypeConformsTo: [public.json]
+            UTTypeTagSpecification:
+              public.filename-extension: [mexsettings]
+        NSApplicationCrashOnExceptions: true
+        # MAC-G060: scriptable with a Finder-compatible subset (Finder's four-character codes).
+        NSAppleScriptEnabled: true
+        OSAScriptingDefinition: MacExplorer.sdef
+        NSDesktopFolderUsageDescription: MacExplorer shows and manages the files on your Desktop.
+        NSDocumentsFolderUsageDescription: MacExplorer shows and manages the files in your Documents folder.
+        NSDownloadsFolderUsageDescription: MacExplorer shows and manages the files in your Downloads folder.
+        NSRemovableVolumesUsageDescription: MacExplorer shows and manages the files on removable drives.
+        NSNetworkVolumesUsageDescription: MacExplorer shows and manages the files on network drives.
+        NSFileProviderDomainUsageDescription: MacExplorer shows and manages the files of your cloud storage providers.
+        NSLocalNetworkUsageDescription: MacExplorer discovers file servers and computers on your local network.
+        NSBonjourServices:
+          - _smb._tcp
+          - _afpovertcp._tcp
+          - _nfs._tcp
+          - _webdav._tcp
+          - _webdavs._tcp
+          - _sftp-ssh._tcp
+          - _ssh._tcp
+          - _ftp._tcp
+          - _adisk._tcp
+          - _device-info._tcp
+          - _airplay._tcp
+          - _raop._tcp
+          - _ipp._tcp
+          - _ipps._tcp
+          - _printer._tcp
+          - _uscan._tcp
+          - _scanner._tcp
+          - _rfb._tcp
+          - _http._tcp
+        NSAppleEventsUsageDescription: MacExplorer asks Finder to restore items from the Trash, asks Music to add songs to a playlist and asks apps to print documents when you choose to.
+    # The entitlements of every build: Apple Events automation only, so ad hoc and "MacExplorer
+    # Local Signing" builds launch without a provisioning profile. Do not add restricted
+    # entitlements here: macOS refuses to launch a build that has them without a matching profile.
+    entitlements:
+      path: App/MacExplorer.entitlements
+      properties:
+        com.apple.security.automation.apple-events: true
+    dependencies:
+      - package: ExplorerCore
+      - package: ExplorerFileSystem
+      - package: ExplorerOperations
+      - package: ExplorerSystem
+      - package: ExplorerStores
+      - package: ExplorerSearch
+      - package: ExplorerPreview
+      - package: ExplorerModel
+      - package: ExplorerDesign
+      - package: ExplorerBrowserUI
+      - package: ExplorerChromeUI
+      - package: ExplorerDialogsUI
+      - package: ExplorerCommands
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.macexplorer.MacExplorer
+        PRODUCT_NAME: MacExplorer
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # Unsandboxed: a Finder replacement needs access to the whole file system.
+        ENABLE_APP_SANDBOX: NO
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_KEY_CFBundleDisplayName: MacExplorer
+      configs:
+        Debug:
+          ENABLE_HARDENED_RUNTIME: NO
+        Release:
+          ENABLE_HARDENED_RUNTIME: YES
+        Performance:
+          ENABLE_HARDENED_RUNTIME: NO
+          ENABLE_TESTABILITY: YES
+
+  MacExplorerTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: AppTests
+        excludes:
+          - "TestPlans/**"
+      # The test doubles of ExplorerModel and ExplorerDialogsUI are separate library targets that
+      # only test targets link, so no app build contains them. The hosted tests compile their
+      # sources into this bundle: linking those products here would link a second copy of every
+      # package they depend on next to the app's own.
+      - path: Packages/ExplorerModel/Sources/ExplorerModelTestSupport
+      - path: Packages/ExplorerDialogsUI/Sources/ExplorerDialogsUITestSupport
+    dependencies:
+      - target: MacExplorer
+      - package: ExplorerTestSupport
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: de.macexplorer.MacExplorerTests
+        SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/MacExplorer.app/Contents/MacOS/MacExplorer
+        BUNDLE_LOADER: $(TEST_HOST)
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        DEVELOPMENT_TEAM: ""
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  MacExplorer:
+    build:
+      targets:
+        MacExplorer: all
+        MacExplorerTests: [test]
+    run:
+      config: Debug
+      commandLineArguments:
+        "-ApplePersistenceIgnoreState YES": true
+    test:
+      config: Debug
+      gatherCoverageData: true
+      # The default plan runs every test target (`make test`); Performance runs the tagged budget
+      # tests with MACEXPLORER_PERF_TOLERANCE (VIEWS-G286); Localization runs the localization
+      # suites in English, German, German double length, pseudo accented and fallback French
+      # (MAC-G088): `xcodebuild … -testPlan Localization test`.
+      testPlans:
+        - path: AppTests/TestPlans/MacExplorer.xctestplan
+          defaultPlan: true
+        - path: AppTests/TestPlans/Performance.xctestplan
+        - path: AppTests/TestPlans/Localization.xctestplan
+      targets:
+        - MacExplorerTests
+        - package: ExplorerCore/ExplorerCoreTests
+        - package: ExplorerFileSystem/ExplorerFileSystemTests
+        - package: ExplorerOperations/ExplorerOperationsTests
+        - package: ExplorerSystem/ExplorerSystemTests
+        - package: ExplorerStores/ExplorerStoresTests
+        - package: ExplorerSearch/ExplorerSearchTests
+        - package: ExplorerPreview/ExplorerPreviewTests
+        - package: ExplorerModel/ExplorerModelTests
+        - package: ExplorerDesign/ExplorerDesignTests
+        - package: ExplorerBrowserUI/ExplorerBrowserUITests
+        - package: ExplorerChromeUI/ExplorerChromeUITests
+        - package: ExplorerDialogsUI/ExplorerDialogsUITests
+        - package: ExplorerCommands/ExplorerCommandsTests
+        - package: ExplorerTestSupport/ExplorerTestSupportTests
+    archive:
+      config: Release
+
+  # VIEWS-G286: the Performance test plan in the Release build (configuration Performance) on the
+  # idle reference machine, alone (`make perf`; there is no CI service, D-81):
+  # `xcodebuild -scheme MacExplorerPerformance -destination 'platform=macOS,arch=arm64' ENABLE_TESTABILITY=YES ONLY_ACTIVE_ARCH=YES test`.
+  MacExplorerPerformance:
+    build:
+      targets:
+        MacExplorer: all
+        MacExplorerTests: [test]
+    test:
+      config: Performance
+      gatherCoverageData: false
+      testPlans:
+        - path: AppTests/TestPlans/Performance.xctestplan
+          defaultPlan: true
+      targets:
+        - MacExplorerTests
+        - package: ExplorerCore/ExplorerCoreTests
+        - package: ExplorerFileSystem/ExplorerFileSystemTests
+        - package: ExplorerBrowserUI/ExplorerBrowserUITests

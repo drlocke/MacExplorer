@@ -1,0 +1,743 @@
+[
+ {
+  "id": "index",
+  "title": "MacExplorer Help",
+  "page": "index",
+  "keywords": [
+   "help",
+   "guide",
+   "contents"
+  ]
+ },
+ {
+  "id": "getting-started",
+  "title": "Getting started",
+  "page": "index",
+  "anchor": "getting-started",
+  "keywords": [
+   "tabs",
+   "address bar",
+   "navigation pane",
+   "open folder"
+  ]
+ },
+ {
+  "id": "search-syntax",
+  "title": "Search syntax",
+  "page": "index",
+  "anchor": "search-syntax",
+  "keywords": [
+   "search",
+   "find",
+   "kind",
+   "size",
+   "date",
+   "tag"
+  ]
+ },
+ {
+  "id": "whats-new",
+  "title": "What’s new in MacExplorer",
+  "page": "index",
+  "anchor": "whats-new",
+  "keywords": [
+   "release notes",
+   "version"
+  ]
+ },
+ {
+  "id": "copy-move",
+  "title": "Copying and moving files",
+  "page": "files",
+  "anchor": "copy-move",
+  "keywords": [
+   "copy",
+   "cut",
+   "paste",
+   "move",
+   "undo",
+   "duplicate"
+  ]
+ },
+ {
+  "id": "finder-clipboard",
+  "title": "Cut and paste with Finder",
+  "page": "files",
+  "anchor": "finder-clipboard",
+  "keywords": [
+   "finder",
+   "pasteboard",
+   "clipboard",
+   "move item here"
+  ]
+ },
+ {
+  "id": "drag-and-drop",
+  "title": "Dragging with modifier keys",
+  "page": "files",
+  "anchor": "drag-and-drop",
+  "keywords": [
+   "drag",
+   "drop",
+   "option",
+   "copy",
+   "alias",
+   "sticky keys",
+   "drop menu"
+  ]
+ },
+ {
+  "id": "dock-drop",
+  "title": "Dropping onto the Dock icon",
+  "page": "files",
+  "anchor": "dock-drop",
+  "keywords": [
+   "dock",
+   "taskbar",
+   "drop"
+  ]
+ },
+ {
+  "id": "rename",
+  "title": "Renaming items",
+  "page": "files",
+  "anchor": "rename",
+  "keywords": [
+   "rename",
+   "f2",
+   "name",
+   "autocorrect",
+   "spelling"
+  ]
+ },
+ {
+  "id": "quick-look",
+  "title": "Quick Look and the preview pane",
+  "page": "quick-look",
+  "anchor": "quick-look",
+  "keywords": [
+   "preview",
+   "space bar",
+   "details pane"
+  ]
+ },
+ {
+  "id": "quick-look-full-screen",
+  "title": "Quick Look in full screen and the index sheet",
+  "page": "quick-look",
+  "anchor": "quick-look-full-screen",
+  "keywords": [
+   "full screen",
+   "index sheet",
+   "command return",
+   "slide show"
+  ]
+ },
+ {
+  "id": "quick-look-finder-only",
+  "title": "Markup, Rotate and Trim",
+  "page": "quick-look",
+  "anchor": "quick-look-finder-only",
+  "keywords": [
+   "markup",
+   "rotate",
+   "trim",
+   "quick actions"
+  ]
+ },
+ {
+  "id": "downloaded-web-files",
+  "title": "Previews of downloaded web files",
+  "page": "quick-look",
+  "anchor": "downloaded-web-files",
+  "keywords": [
+   "preview anyway",
+   "quarantine",
+   "html",
+   "blocked"
+  ]
+ },
+ {
+  "id": "coming-from-windows",
+  "title": "Coming from Windows",
+  "page": "windows",
+  "anchor": "coming-from-windows",
+  "keywords": [
+   "windows",
+   "explorer",
+   "shortcuts",
+   "ctrl"
+  ]
+ },
+ {
+  "id": "views",
+  "title": "Views and layout keys",
+  "page": "windows",
+  "anchor": "views",
+  "keywords": [
+   "layout",
+   "details",
+   "icons",
+   "control shift",
+   "screenshot"
+  ]
+ },
+ {
+  "id": "keyboard-layouts",
+  "title": "Keys on German and other keyboards",
+  "page": "windows",
+  "anchor": "keyboard-layouts",
+  "keywords": [
+   "german",
+   "keyboard layout",
+   "back",
+   "forward",
+   "umlaut"
+  ]
+ },
+ {
+  "id": "search-options",
+  "title": "Windows 7 search options",
+  "page": "windows",
+  "anchor": "search-options",
+  "keywords": [
+   "partial matches",
+   "natural language",
+   "subfolders",
+   "index",
+   "folder options"
+  ]
+ },
+ {
+  "id": "help-search",
+  "title": "Running any command with Help ▸ Search",
+  "page": "windows",
+  "anchor": "help-search",
+  "keywords": [
+   "keytips",
+   "alt",
+   "help search",
+   "command"
+  ]
+ },
+ {
+  "id": "ribbon",
+  "title": "Where did the ribbon commands go?",
+  "page": "windows",
+  "anchor": "ribbon",
+  "keywords": [
+   "ribbon",
+   "home",
+   "share",
+   "view",
+   "menu bar"
+  ]
+ },
+ {
+  "id": "keyboard-shortcuts",
+  "title": "Keyboard shortcuts",
+  "page": "keyboard",
+  "anchor": "keyboard-shortcuts",
+  "keywords": [
+   "shortcuts",
+   "keys",
+   "reference",
+   "chords"
+  ]
+ },
+ {
+  "id": "key-position",
+  "title": "Number-row shortcuts on AZERTY keyboards",
+  "page": "keyboard",
+  "anchor": "key-position",
+  "keywords": [
+   "azerty",
+   "french",
+   "digits",
+   "key position"
+  ]
+ },
+ {
+  "id": "app-shortcuts",
+  "title": "App Shortcuts from System Settings",
+  "page": "keyboard",
+  "anchor": "app-shortcuts",
+  "keywords": [
+   "app shortcuts",
+   "system settings",
+   "menu titles",
+   "language"
+  ]
+ },
+ {
+  "id": "shortcut-diagnostics",
+  "title": "When a shortcut does not work",
+  "page": "keyboard",
+  "anchor": "shortcut-diagnostics",
+  "keywords": [
+   "diagnostics",
+   "not working",
+   "unreachable"
+  ]
+ },
+ {
+  "id": "instead-of-finder",
+  "title": "Using MacExplorer instead of Finder",
+  "page": "finder",
+  "anchor": "instead-of-finder",
+  "keywords": [
+   "finder",
+   "default file manager",
+   "show in finder"
+  ]
+ },
+ {
+  "id": "what-stays-in-finder",
+  "title": "What opens in MacExplorer and what stays in Finder",
+  "page": "finder",
+  "anchor": "what-stays-in-finder",
+  "keywords": [
+   "desktop",
+   "airdrop",
+   "time machine",
+   "trash",
+   "dock",
+   "open panel",
+   "save panel"
+  ]
+ },
+ {
+  "id": "automation",
+  "title": "Using MacExplorer with Alfred, Raycast, Keyboard Maestro and other tools",
+  "page": "automation",
+  "anchor": "automation",
+  "keywords": [
+   "alfred",
+   "raycast",
+   "keyboard maestro",
+   "terminal",
+   "mxopen",
+   "url scheme"
+  ]
+ },
+ {
+  "id": "applescript",
+  "title": "AppleScript",
+  "page": "automation",
+  "anchor": "applescript",
+  "keywords": [
+   "applescript",
+   "osascript",
+   "script",
+   "finder window",
+   "selection",
+   "insertion location"
+  ]
+ },
+ {
+  "id": "shortcuts-app",
+  "title": "Shortcuts actions",
+  "page": "automation",
+  "anchor": "shortcuts-app",
+  "keywords": [
+   "shortcuts",
+   "siri",
+   "spotlight",
+   "intents",
+   "selected items",
+   "current folder"
+  ]
+ },
+ {
+  "id": "accessibility",
+  "title": "Accessibility",
+  "page": "accessibility",
+  "anchor": "accessibility",
+  "keywords": [
+   "accessibility",
+   "a11y"
+  ]
+ },
+ {
+  "id": "voiceover",
+  "title": "Using MacExplorer with VoiceOver",
+  "page": "accessibility",
+  "anchor": "voiceover",
+  "keywords": [
+   "voiceover",
+   "screen reader",
+   "rotor",
+   "announcements"
+  ]
+ },
+ {
+  "id": "keyboard-only",
+  "title": "Using MacExplorer without a mouse",
+  "page": "accessibility",
+  "anchor": "keyboard-only",
+  "keywords": [
+   "keyboard",
+   "no mouse",
+   "full keyboard access",
+   "f6",
+   "tab"
+  ]
+ },
+ {
+  "id": "voice-control",
+  "title": "Voice Control and Switch Control",
+  "page": "accessibility",
+  "anchor": "voice-control",
+  "keywords": [
+   "voice control",
+   "switch control",
+   "dictation",
+   "dwell"
+  ]
+ },
+ {
+  "id": "trackpad",
+  "title": "Using a trackpad or one-button mouse",
+  "page": "accessibility",
+  "anchor": "trackpad",
+  "keywords": [
+   "trackpad",
+   "control click",
+   "right click",
+   "middle click"
+  ]
+ },
+ {
+  "id": "seeing",
+  "title": "Seeing the screen",
+  "page": "accessibility",
+  "anchor": "seeing",
+  "keywords": [
+   "text size",
+   "contrast",
+   "zoom",
+   "reduce motion",
+   "colour"
+  ]
+ },
+ {
+  "id": "differentiate-without-colour",
+  "title": "Badges with Differentiate Without Colour",
+  "page": "accessibility",
+  "anchor": "differentiate-without-colour",
+  "keywords": [
+   "differentiate without color",
+   "badge",
+   "scissors",
+   "hidden",
+   "compressed",
+   "encrypted",
+   "tag shapes"
+  ]
+ },
+ {
+  "id": "hearing",
+  "title": "Hearing",
+  "page": "accessibility",
+  "anchor": "hearing",
+  "keywords": [
+   "captions",
+   "subtitles",
+   "beep",
+   "flash"
+  ]
+ },
+ {
+  "id": "accessibility-statement",
+  "title": "Accessibility statement and known limitations",
+  "page": "accessibility",
+  "anchor": "accessibility-statement",
+  "keywords": [
+   "limitations",
+   "statement"
+  ]
+ },
+ {
+  "id": "settings",
+  "title": "Settings",
+  "page": "settings",
+  "keywords": [
+   "settings",
+   "preferences",
+   "options",
+   "folder options"
+  ]
+ },
+ {
+  "id": "settings-general",
+  "title": "Settings: General",
+  "page": "settings",
+  "anchor": "settings-general",
+  "keywords": [
+   "start location",
+   "browse folders",
+   "single-click",
+   "tabs",
+   "login",
+   "global shortcut",
+   "language"
+  ]
+ },
+ {
+  "id": "settings-view",
+  "title": "Settings: View",
+  "page": "settings",
+  "anchor": "settings-view",
+  "keywords": [
+   "hidden files",
+   "extensions",
+   "folder views",
+   "check boxes",
+   "status bar",
+   "thumbnails",
+   "date format"
+  ]
+ },
+ {
+  "id": "settings-search",
+  "title": "Settings: Search",
+  "page": "settings",
+  "anchor": "settings-search",
+  "keywords": [
+   "spotlight",
+   "index",
+   "search scope",
+   "contents",
+   "non-indexed"
+  ]
+ },
+ {
+  "id": "settings-privacy",
+  "title": "Settings: Privacy",
+  "page": "settings",
+  "anchor": "settings-privacy",
+  "keywords": [
+   "history",
+   "recent files",
+   "frequent folders",
+   "clear history"
+  ]
+ },
+ {
+  "id": "settings-navigation",
+  "title": "Settings: Navigation",
+  "page": "settings",
+  "anchor": "settings-navigation",
+  "keywords": [
+   "navigation pane",
+   "sidebar",
+   "address bar",
+   "home",
+   "gallery",
+   "finder sidebar"
+  ]
+ },
+ {
+  "id": "settings-files",
+  "title": "Settings: Files",
+  "page": "settings",
+  "anchor": "settings-files",
+  "keywords": [
+   "trash",
+   "delete confirmation",
+   "copy names",
+   "archives",
+   "context menu",
+   "undo levels"
+  ]
+ },
+ {
+  "id": "settings-keyboard",
+  "title": "Settings: Keyboard",
+  "page": "settings",
+  "anchor": "settings-keyboard",
+  "keywords": [
+   "keyboard shortcuts",
+   "preset",
+   "return renames",
+   "customize shortcuts"
+  ]
+ },
+ {
+  "id": "settings-accessibility",
+  "title": "Settings: Accessibility",
+  "page": "settings",
+  "anchor": "settings-accessibility",
+  "keywords": [
+   "text size",
+   "contrast",
+   "voiceover announcements",
+   "type-ahead",
+   "reduce motion"
+  ]
+ },
+ {
+  "id": "settings-integrations",
+  "title": "Settings: Integrations",
+  "page": "settings",
+  "anchor": "settings-integrations",
+  "keywords": [
+   "terminal",
+   "editor",
+   "git",
+   "autoplay",
+   "ai actions",
+   "quick actions"
+  ]
+ },
+ {
+  "id": "settings-advanced",
+  "title": "Settings: Advanced",
+  "page": "settings",
+  "anchor": "settings-advanced",
+  "keywords": [
+   "default file manager",
+   "drive letters",
+   "reset settings",
+   "export settings",
+   "uninstall",
+   "thumbnail cache"
+  ]
+ },
+ {
+  "id": "properties",
+  "title": "Properties",
+  "page": "properties",
+  "anchor": "properties",
+  "keywords": [
+   "properties",
+   "get info",
+   "attributes",
+   "read-only",
+   "opens with",
+   "unblock"
+  ]
+ },
+ {
+  "id": "properties-drives",
+  "title": "Properties: Tools and Hardware",
+  "page": "properties",
+  "anchor": "properties-drives",
+  "keywords": [
+   "first aid",
+   "error checking",
+   "disk",
+   "s.m.a.r.t.",
+   "hardware"
+  ]
+ },
+ {
+  "id": "properties-sharing",
+  "title": "Properties: Sharing",
+  "page": "properties",
+  "anchor": "properties-sharing",
+  "keywords": [
+   "share",
+   "network path",
+   "file sharing",
+   "smb"
+  ]
+ },
+ {
+  "id": "properties-security",
+  "title": "Properties: Security",
+  "page": "properties",
+  "anchor": "properties-security",
+  "keywords": [
+   "permissions",
+   "owner",
+   "acl",
+   "effective access"
+  ]
+ },
+ {
+  "id": "properties-details",
+  "title": "Properties: Details",
+  "page": "properties",
+  "anchor": "properties-details",
+  "keywords": [
+   "metadata",
+   "rating",
+   "remove properties",
+   "personal information"
+  ]
+ },
+ {
+  "id": "properties-previous-versions",
+  "title": "Properties: Previous Versions",
+  "page": "properties",
+  "anchor": "properties-previous-versions",
+  "keywords": [
+   "time machine",
+   "restore",
+   "versions"
+  ]
+ },
+ {
+  "id": "properties-customize",
+  "title": "Properties: Customize",
+  "page": "properties",
+  "anchor": "properties-customize",
+  "keywords": [
+   "folder type",
+   "optimize",
+   "folder picture",
+   "change icon"
+  ]
+ },
+ {
+  "id": "properties-alias",
+  "title": "Properties: Alias and Symbolic Link",
+  "page": "properties",
+  "anchor": "properties-alias",
+  "keywords": [
+   "alias",
+   "symbolic link",
+   "original",
+   "target",
+   "shortcut"
+  ]
+ },
+ {
+  "id": "properties-signature",
+  "title": "Properties: Signature",
+  "page": "properties",
+  "anchor": "properties-signature",
+  "keywords": [
+   "code signature",
+   "notarization",
+   "gatekeeper",
+   "certificate"
+  ]
+ },
+ {
+  "id": "privacy",
+  "title": "Privacy: what MacExplorer sends",
+  "page": "index",
+  "anchor": "privacy",
+  "keywords": [
+   "privacy",
+   "network",
+   "telemetry",
+   "data"
+  ]
+ },
+ {
+  "id": "open-source",
+  "title": "Open source",
+  "page": "index",
+  "anchor": "open-source",
+  "keywords": [
+   "open source",
+   "license",
+   "GPL",
+   "source code",
+   "GitHub"
+  ]
+ }
+]

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><title>Using MacExplorer with other tools – MacExplorer Help</title><link rel="stylesheet" href="../style.css"></head>
+<body>
+<p><a href="index.html">MacExplorer Help</a></p>
+<h1 id="automation">Using MacExplorer with Alfred, Raycast, Keyboard Maestro and other tools</h1>
+<p class="lead">Launchers and automation tools reach MacExplorer through Shortcuts actions, AppleScript, <code>macexplorer://</code> links, the <code>mxopen</code> command and the pasteboard. Tools that are hard-wired to Finder (for example Keyboard Maestro’s <code>%FinderInsertionLocation%</code>) keep talking to Finder.</p>
+
+<h2 id="shortcuts-app">Shortcuts actions</h2>
+<p>The Shortcuts app lists these MacExplorer actions; Spotlight and Siri find them too:</p>
+<table>
+<caption>MacExplorer actions in Shortcuts</caption>
+<tr><th scope="col">Action</th><th scope="col">What it does</th></tr>
+<tr><td>Open Folder in MacExplorer</td><td>Opens a folder in a MacExplorer tab.</td></tr>
+<tr><td>Reveal in MacExplorer</td><td>Opens the folder of a file and selects the file.</td></tr>
+<tr><td>New MacExplorer Window</td><td>Opens a new window at the start location, or at a folder you choose.</td></tr>
+<tr><td>Search Files in MacExplorer</td><td>Searches a folder (or the folder of the front window) for a query.</td></tr>
+<tr><td>Show Items with Tag</td><td>Shows every item with a tag.</td></tr>
+<tr><td>Get Selected Items</td><td>Returns the items selected in the front MacExplorer window as files.</td></tr>
+<tr><td>Get Current Folder</td><td>Returns the folder shown in the front MacExplorer window.</td></tr>
+</table>
+<p>A shortcut built from these actions runs from the command line with <code>shortcuts run "Name"</code>, which is how most launchers call it.</p>
+
+<h2 id="url-scheme">Links and the command line</h2>
+<table>
+<caption>Opening MacExplorer from scripts</caption>
+<tr><th scope="col">Command</th><th scope="col">Result</th></tr>
+<tr><td><code>mxopen ~/Documents</code></td><td>Opens the folder (install the command with <code>make install-cli</code>).</td></tr>
+<tr><td><code>mxopen -R ~/Downloads/report.pdf</code></td><td>Opens the folder and selects the file.</td></tr>
+<tr><td><code>mxopen --tab .</code></td><td>Opens the current Terminal folder in a new tab.</td></tr>
+<tr><td><code>open "macexplorer://open?path=%2FUsers"</code></td><td>Opens a folder; add <code>&amp;newWindow=1</code> or <code>&amp;tab=1</code>.</td></tr>
+<tr><td><code>open "macexplorer://reveal?path=…"</code></td><td>Reveals an item.</td></tr>
+<tr><td><code>open "macexplorer://search?q=invoice&amp;scope=%2FUsers"</code></td><td>Searches a folder.</td></tr>
+</table>
+<p>Paths in links are percent-encoded. A path that does not exist shows “The folder can’t be found.”</p>
+
+<h2 id="integrations">Ready-made recipes</h2>
+<h3 id="alfred">Alfred</h3>
+<p>Create a workflow with a File Filter (or a keyword) connected to a Run Script action (<code>/bin/zsh</code>, “with input as argv”):</p>
+<pre><code>mxopen "$1"</code></pre>
+<h3 id="raycast">Raycast</h3>
+<p>Save this Script Command as <code>open-in-macexplorer.sh</code> in your Raycast script folder:</p>
+<pre><code>#!/bin/zsh
+# @raycast.schemaVersion 1
+# @raycast.title Open in MacExplorer
+# @raycast.mode silent
+# @raycast.argument1 { "type": "text", "placeholder": "Folder" }
+mxopen "${1/#\~/$HOME}"</code></pre>
+<p>To get the selection, build a shortcut named “MacExplorer Selection” from Get Selected Items and call it with <code>shortcuts run "MacExplorer Selection" | cat</code>.</p>
+<h3 id="keyboard-maestro">Keyboard Maestro</h3>
+<p>Use an “Execute Shell Script” action with <code>mxopen "$KMVAR_Folder"</code>, or a “Execute a Shortcut” action with Get Current Folder to work with the folder of the front window.</p>
+<h3 id="terminal">Terminal</h3>
+<p>MacExplorer opens Terminal at a folder with File ▸ Open in Terminal. The other way round, <code>mxopen .</code> shows the Terminal’s folder in MacExplorer.</p>
+
+<h2 id="applescript">AppleScript</h2>
+<p>MacExplorer understands the most used part of Finder’s AppleScript dictionary with the same terms and codes, so a Finder script usually works after changing only the application name to <code>"MacExplorer"</code> (or <code>application id "de.macexplorer.MacExplorer"</code>). Every item comes back as a file reference, so <code>POSIX path of</code> works. The first script that controls MacExplorer asks for permission in System Settings ▸ Privacy &amp; Security ▸ Automation.</p>
+<table>
+<caption>AppleScript terms MacExplorer understands</caption>
+<tr><th scope="col">Term</th><th scope="col">Meaning</th></tr>
+<tr><td><code>selection</code></td><td>The selected items of the front window; <code>set selection to {…}</code> selects items there.</td></tr>
+<tr><td><code>insertion location</code></td><td>The folder of the front window (the Desktop when no window is open).</td></tr>
+<tr><td><code>home</code>, <code>desktop</code>, <code>startup disk</code></td><td>The home folder, the Desktop folder and the startup disk.</td></tr>
+<tr><td><code>Finder window</code> (also <code>explorer window</code>), <code>window</code></td><td>The browser windows, front to back, with <code>name</code>, <code>index</code>, <code>bounds</code> and <code>id</code>.</td></tr>
+<tr><td><code>target of front window</code></td><td>The folder the window shows; setting it opens another folder.</td></tr>
+<tr><td><code>current view of front window</code></td><td>The layout: <code>icon view</code> (Medium icons), <code>list view</code> (Details), <code>extra large icons view</code>, <code>large icons view</code>, <code>small icons view</code>, <code>compact list view</code> (List), <code>tiles view</code> and <code>content view</code>.</td></tr>
+<tr><td><code>open</code>, <code>reveal</code>, <code>select</code></td><td>Open folders, show items in their folder, select items in the front window.</td></tr>
+<tr><td><code>make new Finder window to folder</code></td><td>Opens a new window at a folder.</td></tr>
+</table>
+<pre><code>tell application "MacExplorer"
+    set theFolder to POSIX path of (target of front window as alias)
+    set theItems to selection as alias list
+end tell</code></pre>
+<p>Finder’s item classes (<code>document file</code>, <code>folder</code> …) and the Finder-only commands (for example <code>empty trash</code> or <code>duplicate</code>) are not part of MacExplorer’s dictionary.</p>
+
+<h2 id="pasteboard">Copying files to other apps</h2>
+<p><kbd data-mx-command="edit.copy">⌘C</kbd> puts the selected items on the pasteboard as files and as a list of paths, so apps and launchers that paste files or file paths work with MacExplorer like with Finder. Edit ▸ Copy as Path (<kbd data-mx-command="edit.copyAsPath">⇧⌘C</kbd>) copies quoted paths as text.</p>
+</body>
+</html>

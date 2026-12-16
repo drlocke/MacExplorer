@@ -1,0 +1,160 @@
+# Changelog
+
+All notable changes to MacExplorer are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and MacExplorer
+uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.0.0] - Unreleased
+
+The first version: a native macOS file manager with the behavior of the Windows 11 File
+Explorer and the look and feel of a Mac app. It runs on macOS 26 or later, on Apple silicon and
+Intel, in English and German.
+
+### Added
+
+#### Copy, cut and paste
+
+- Cut, copy and paste files with ⌘X, ⌘C and ⌘V (⌘ Command), with Windows semantics: a cut item
+  is dimmed until it is pasted, and ⎋ Escape cancels a pending cut.
+- Works together with Finder's pasteboard: files copied in Finder paste as copies, and
+  *Move Item Here* (⌥⌘V, ⌥ Option) moves.
+- Windows copy names in the same folder ("Name - Copy (2).txt", German „Name - Kopie (2).txt“),
+  or Finder-style names ("Name copy 2.txt") with *Settings ▸ Files ▸ Name copies and aliases*.
+- *Replace or Skip Files* and *Let me decide for each file* dialogs, folder merge confirmation,
+  and error dialogs with Try Again, Skip and Cancel.
+- A *File Operations* window with one row per job, pause, resume, cancel and a speed graph, plus
+  progress on the Dock icon and in the status bar.
+- Undo and redo for file operations across all windows.
+- Copies are written under a temporary name and published only when complete; interrupted
+  copies can be resumed at the next launch.
+- Move To, Copy To, Copy as Path and related path commands, drag and drop with the macOS
+  modifier keys and a drop menu when you drag with the secondary mouse button.
+
+#### Address bar, navigation and tabs
+
+- An always-visible breadcrumb address bar with folder menus on every chevron, an edit mode
+  with completion and history, and support for Mac paths, Windows forms such as
+  `%USERPROFILE%\Desktop` and `shell:Downloads`, and web addresses; optionally Windows drive
+  letters (`C:\`) with letters you assign to your drives.
+- Back, Forward (with history menus), Up and Refresh; *Go to Folder…* (⇧⌘G, ⇧ Shift).
+- Tabs in the title bar with the full Windows 11 behavior: new, close, reopen closed tabs,
+  duplicate, reorder, drag a tab out into a new window or into another window, *Merge All
+  Windows*.
+- Windows and tabs are restored at the next launch.
+
+#### Views and panes
+
+- All eight Windows layouts: Extra large, Large, Medium and Small icons, List, Details, Tiles and
+  Content, with continuous icon zoom.
+- Details view with *Choose Details…*, sorting, grouping, column filters, expandable folders,
+  compact view, item check boxes and per-folder view settings.
+- A navigation pane tree with Home, Gallery, cloud storage, Quick access pins, This Mac,
+  Network, Libraries (optional), Tags and Trash.
+- Home (Quick access, Favorites, Recent), This Mac (folders, devices and drives with capacity
+  bars), Network and a Gallery of photos and videos grouped by month.
+- A details pane with editable tags and comments, and a **preview pane** for many formats:
+  images, PDF, audio and video, text and source code with syntax highlighting, Markdown, JSON,
+  XML, property lists, CSV tables, SVG, web pages, mail messages, fonts, 3D models, archives,
+  folder summaries, and everything Quick Look and installed Quick Look extensions can show.
+- Quick Look with the Space bar.
+- A status bar with item and selection counts, selection size, free space and background
+  activity.
+- Properties windows with the General, Security, Details, Previous Versions and Customize tabs,
+  plus tabs for aliases, links and volumes.
+
+#### Search
+
+- Search from the search field with the Windows Advanced Query Syntax (`kind:`, `size:`,
+  `datemodified:`, `tag:`, `OR`, quoted phrases).
+- Spotlight for indexed volumes, a crawler for non-indexed, network and external volumes, an
+  optional own name index, and search inside archives.
+- Live results, suggestions, search history and saved searches.
+- Natural-language queries with Apple Intelligence where it is available.
+
+#### Files, drives and the network
+
+- New folders, files and aliases, symbolic and hard links, and templates for *New*.
+- Renaming with F2, inline validation, and renaming many items at once with rules and a live
+  preview.
+- Trash with *Original location* and *Date deleted* columns, *Restore* for items trashed in
+  MacExplorer (and in Finder, where its records can be read), and *Delete Permanently…* with
+  confirmation.
+- Compress to ZIP, 7z or TAR, extract archives, and browse archives like folders. Extracting,
+  updating or opening an item of an encrypted ZIP asks for its password (Quick Look uses a password
+  remembered for the session and never asks), and a drop onto an archive that is not a ZIP explains
+  in the status bar that items can only be added to ZIP archives.
+- *Browse Time Machine Backups…* explains what Time Machine will show before it opens (with *Don't
+  show again*).
+- Mount disk images and eject volumes (*Eject* ⌘E, *Eject All* ⌥⇧⌘E); *Connect to Server…* and
+  *Map Network Drive…* with saved servers that reconnect at launch; Bonjour discovery of file
+  servers.
+- iCloud Drive and File Provider cloud storage with status badges, *Always Keep on This Device*,
+  *Free Up Space* and *Download Now*.
+- Finder tags, a Git status column, image actions (rotate, set as desktop picture, remove
+  background) and document summaries with Apple Intelligence where it is available.
+
+#### Commands and keyboard
+
+- Every command is in the menu bar, so *Help ▸ Search* finds all of them.
+- A Windows 11 command bar with contextual buttons, customizable with *View ▸ Customize Command
+  Bar…*, and context menus with *Send To* and *Open With*.
+- Two complete keyboard presets, **Windows** (default) and **Finder-compatible**, with every
+  shortcut customizable in *Settings ▸ Keyboard*. Shortcuts adapt to the keyboard layout, and
+  *Help ▸ Shortcut Diagnostics…* shows which ones the system or the layout makes unreachable.
+- F6 and ⇧F6 move the focus between the panes.
+
+#### Mac integration
+
+- Optional default file manager: folders and "Show in Finder" requests from other apps open in
+  MacExplorer (*Settings ▸ Advanced*), and Finder can be restored at any time.
+- Services menu items, a `macexplorer://` URL scheme, the `mxopen` command-line tool
+  (`make install-cli`), AppleScript support, App Intents and App Shortcuts.
+- A global shortcut for a new window, the Mac counterpart of Win+E (⌥⌘E by default, ⌥ Option,
+  changeable or off in *Settings ▸ General*), a Dock menu and launch at login.
+- A first-run assistant (*Help ▸ Set Up MacExplorer…*) for Full Disk Access, the default file
+  manager, launch at login and the global shortcut.
+
+#### Accessibility, languages and privacy
+
+- VoiceOver labels and announcements, full keyboard operation, support for Reduce motion,
+  Reduce transparency and Increase contrast, and *View ▸ Text Size*.
+- English and German user interface, following the macOS language settings with English as the
+  fallback.
+- No telemetry and no analytics. MacExplorer makes no network connection on its own; every network
+  access starts with you. Diagnostics stay on the Mac until you share them (*Help ▸ Collect
+  Diagnostics…*).
+
+#### Distribution and development
+
+- Open source under the GNU General Public License v3.0. Release disk images are published as
+  [GitHub Releases](https://github.com/drlocke/MacExplorer/releases) (docs/RELEASING.md); signing
+  and notarization are optional and done by the maintainer locally.
+- `make install` and `make uninstall`, a local DMG for testing (`make dmg`) and *Help ▸ Uninstall
+  MacExplorer…*.
+- A bundled help (*Help ▸ MacExplorer Help*, English) and *Help ▸ Coming from Windows*.
+- Automated tests in every package plus hosted end-to-end tests, and quality gates for
+  localization, forbidden patterns, layering and feature traceability. Test doubles live in
+  test-support targets that release builds never contain, and the snapshot mode and test launch
+  arguments exist only in development builds.
+
+### Known limitations
+
+- The desktop and the open and save panels of other apps stay with Finder; macOS does not let a
+  third-party app replace them.
+- Windows-only technologies (for example WSL, EFS file encryption, Offline Files and Sync
+  Center, and defragmentation) are not applicable; [docs/FEATURES.md](docs/FEATURES.md) lists
+  each one with its Mac alternative.
+- MacExplorer does not check for or install updates: download a new version from the GitHub
+  Releases page and replace the app.
+- The in-app help is in English only.
+- Some performance targets are still missed at the extremes (Release, reference Mac): 20
+  restored windows of 20 tabs appear after 1,626 ms (target 1 s); a tab switch with 200 tabs
+  takes 37 ms (16 ms); a 100,000-item folder completes after 1,001.4 ms and re-sorts in
+  265.4 ms (250 ms), with main-thread pauses of 53.6–141.6 ms (50 ms); expanding 49 folders of
+  1,000 items pauses for 952 ms (100 ms); streaming 100,000 search results pauses for up to
+  114.0 ms (50 ms); 1,000 external changes in a 100,000-item folder take 7.4 s (1 s); and
+  VoiceOver's first look at 100,000 icons takes about 870 ms (200 ms). Details and the planned
+  fixes are in [Troubleshooting ▸ Known limitations](docs/TROUBLESHOOTING.md#known-limitations)
+  (decision D-79).
+- The app has no CI service; `make lint` and `make test` are its quality gates (decision D-81).

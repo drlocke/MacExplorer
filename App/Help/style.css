@@ -1,0 +1,10 @@
+:root { color-scheme: light dark; }
+body { font: -apple-system-body; font-family: -apple-system, system-ui, sans-serif; line-height: 1.5; margin: 24px 32px; max-width: 760px; color: CanvasText; background: Canvas; }
+h1 { font-size: 1.7em; margin-bottom: 0.2em; }
+h2 { font-size: 1.25em; margin-top: 1.8em; border-bottom: 1px solid color-mix(in srgb, CanvasText 15%, transparent); padding-bottom: 0.2em; }
+p.lead { color: color-mix(in srgb, CanvasText 70%, transparent); }
+code, kbd { font-family: ui-monospace, "SF Mono", monospace; font-size: 0.95em; }
+kbd { border: 1px solid color-mix(in srgb, CanvasText 25%, transparent); border-radius: 4px; padding: 0 4px; }
+table { border-collapse: collapse; }
+td, th { text-align: left; padding: 3px 12px 3px 0; vertical-align: top; }
+a { color: LinkText; }

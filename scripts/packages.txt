@@ -1,0 +1,13 @@
+ExplorerCore||no
+ExplorerFileSystem|ExplorerCore|no
+ExplorerOperations|ExplorerCore|no
+ExplorerSystem|ExplorerCore|no
+ExplorerStores|ExplorerCore|no
+ExplorerSearch|ExplorerCore|no
+ExplorerPreview|ExplorerCore|no
+ExplorerModel|ExplorerCore,ExplorerFileSystem,ExplorerOperations,ExplorerSystem,ExplorerStores,ExplorerSearch,ExplorerPreview|yes
+ExplorerDesign|ExplorerCore,ExplorerPreview|yes
+ExplorerBrowserUI|ExplorerCore,ExplorerModel,ExplorerDesign,ExplorerPreview|yes
+ExplorerChromeUI|ExplorerCore,ExplorerModel,ExplorerDesign,ExplorerPreview|yes
+ExplorerDialogsUI|ExplorerCore,ExplorerModel,ExplorerDesign,ExplorerPreview,ExplorerFileSystem,ExplorerOperations,ExplorerSystem,ExplorerStores,ExplorerSearch|yes
+ExplorerCommands|ExplorerCore,ExplorerModel,ExplorerFileSystem,ExplorerOperations,ExplorerSystem,ExplorerStores,ExplorerSearch,ExplorerPreview|yes

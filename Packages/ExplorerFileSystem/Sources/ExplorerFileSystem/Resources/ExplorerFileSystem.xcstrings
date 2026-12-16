@@ -1,0 +1,980 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "fs.access.contentsNotVisible" : {
+      "comment" : "Folder access (NAV-G024, NAV-G026). Breadcrumb chevron of a traverse-only folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Inhalt nicht sichtbar"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contents not visible"
+          }
+        }
+      }
+    },
+    "fs.access.limited" : {
+      "comment" : "Folder access (NAV-G024, NAV-G026). Status bar of a list-only folder.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingeschränkter Zugriff"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Limited access"
+          }
+        }
+      }
+    },
+    "fs.archive.encryptionUnsupported" : {
+      "comment" : "Archives (DEV-078…DEV-089). Encrypted 7z or RAR.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Archiv ist mit einem Verfahren verschlüsselt, das MacExplorer nicht öffnen kann."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This archive is encrypted with a method MacExplorer can’t open."
+          }
+        }
+      }
+    },
+    "fs.archive.extractAll.cancel" : {
+      "comment" : "Archives (DEV-078…DEV-089). Button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "fs.archive.extractAll.extractAll" : {
+      "comment" : "Archives (DEV-078…DEV-089). Button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle extrahieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Extract All"
+          }
+        }
+      }
+    },
+    "fs.archive.extractAll.prompt" : {
+      "comment" : "Archives (DEV-078…DEV-089). Opening an app inside an archive (DEV-080).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese App benötigt eventuell weitere Dateien aus dem Archiv. Zuerst alle Dateien extrahieren?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This app might need other files in the archive. Extract all files first?"
+          }
+        }
+      }
+    },
+    "fs.archive.extractAll.runAnyway" : {
+      "comment" : "Archives (DEV-078…DEV-089). Button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trotzdem ausführen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Run Anyway"
+          }
+        }
+      }
+    },
+    "fs.archive.filenameEncoding" : {
+      "comment" : "Archives (DEV-078…DEV-089). Status bar pop-up title (DEV-089).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateinamencodierung"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Filename encoding"
+          }
+        }
+      }
+    },
+    "fs.archive.onlyZipAcceptsItems" : {
+      "comment" : "Archives (DEV-078…DEV-089). Drop into a non-ZIP archive.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objekte können nur zu ZIP-Archiven hinzugefügt werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Items can only be added to ZIP archives."
+          }
+        }
+      }
+    },
+    "fs.archive.passwordNeeded.message %@" : {
+      "comment" : "Archives (DEV-078…DEV-089). Password sheet; %@ = file name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Datei „%@“ ist kennwortgeschützt. Gib unten das Kennwort ein."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The file “%@” is password protected. Enter the password below."
+          }
+        }
+      }
+    },
+    "fs.archive.passwordNeeded.remember" : {
+      "comment" : "Archives (DEV-078…DEV-089). Password sheet check box.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für diese Sitzung merken"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remember for this session"
+          }
+        }
+      }
+    },
+    "fs.archive.passwordNeeded.title" : {
+      "comment" : "Archives (DEV-078…DEV-089). Password sheet title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kennwort erforderlich"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Password needed"
+          }
+        }
+      }
+    },
+    "fs.archive.readOnly" : {
+      "comment" : "Archives (DEV-078…DEV-089). Badge of archives other than ZIP.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreibgeschützt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read-only"
+          }
+        }
+      }
+    },
+    "fs.archive.wrongPassword" : {
+      "comment" : "Archives (DEV-078…DEV-089). Password sheet after a wrong password.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Kennwort ist falsch."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The password is incorrect."
+          }
+        }
+      }
+    },
+    "fs.archive.zstdMissing" : {
+      "comment" : "Archives (DEV-078…DEV-089). .tar.zst without the zstd tool.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zstandard-Archive benötigen das Programm „zstd“, das auf diesem Mac nicht installiert ist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zstandard archives need the “zstd” tool, which isn’t installed on this Mac."
+          }
+        }
+      }
+    },
+    "fs.download.incomplete" : {
+      "comment" : "Partial downloads without published progress (MAC-G052). Status column.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download unvollständig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incomplete download"
+          }
+        }
+      }
+    },
+    "fs.download.incompleteProgress %@ %@" : {
+      "comment" : "Partial downloads without published progress (MAC-G052). Status column with bytes so far and total, e.g. “12 MB of 80 MB”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Download unvollständig (%1$@ von %2$@)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Incomplete download (%1$@ of %2$@)"
+          }
+        }
+      }
+    },
+    "fs.download.partialBadge" : {
+      "comment" : "Partial downloads without published progress (MAC-G052). Badge label.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unvollständiger Download"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partial download"
+          }
+        }
+      }
+    },
+    "fs.link.connectPrompt %@ %@" : {
+      "comment" : "Opening an alias whose server volume is not mounted (DEV-176). %1$@ = server, %2$@ = item.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mit „%1$@“ verbinden, um „%2$@“ zu öffnen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connect to “%1$@” to open “%2$@”?"
+          }
+        }
+      }
+    },
+    "fs.link.showOriginal" : {
+      "comment" : "Title of file.openFileLocation for aliases and links (NAV-005).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original zeigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show Original"
+          }
+        }
+      }
+    },
+    "fs.permission.fullControl" : {
+      "comment" : "Properties ▸ Security, Windows-style permission row (DEV-157).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vollzugriff"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full control"
+          }
+        }
+      }
+    },
+    "fs.permission.listFolderContents" : {
+      "comment" : "Properties ▸ Security, Windows-style permission row (DEV-157). Folders only.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordnerinhalt anzeigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "List folder contents"
+          }
+        }
+      }
+    },
+    "fs.permission.modify" : {
+      "comment" : "Properties ▸ Security, Windows-style permission row (DEV-157).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ändern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modify"
+          }
+        }
+      }
+    },
+    "fs.permission.read" : {
+      "comment" : "Properties ▸ Security, Windows-style permission row (DEV-157).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lesen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read"
+          }
+        }
+      }
+    },
+    "fs.permission.readAndExecute" : {
+      "comment" : "Properties ▸ Security, Windows-style permission row (DEV-157).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lesen, Ausführen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read & execute"
+          }
+        }
+      }
+    },
+    "fs.permission.specialPermissions" : {
+      "comment" : "Properties ▸ Security, Windows-style permission row (DEV-157).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spezielle Berechtigungen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Special permissions"
+          }
+        }
+      }
+    },
+    "fs.permission.write" : {
+      "comment" : "Properties ▸ Security, Windows-style permission row (DEV-157).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schreiben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write"
+          }
+        }
+      }
+    },
+    "fs.principal.everyone" : {
+      "comment" : "Properties ▸ Security, the POSIX “other” principal (DEV-157).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "jeder"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "everyone"
+          }
+        }
+      }
+    },
+    "fs.privilege.noAccess" : {
+      "comment" : "Properties ▸ Security, simplified privilege (DEV-157).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Rechte"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No Access"
+          }
+        }
+      }
+    },
+    "fs.privilege.readOnly" : {
+      "comment" : "Properties ▸ Security, simplified privilege (DEV-157).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur lesen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read only"
+          }
+        }
+      }
+    },
+    "fs.privilege.readWrite" : {
+      "comment" : "Properties ▸ Security, simplified privilege (DEV-157).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lesen & Schreiben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Read & Write"
+          }
+        }
+      }
+    },
+    "fs.privilege.writeOnly" : {
+      "comment" : "Properties ▸ Security, simplified privilege (DEV-157).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur schreiben (Briefkasten)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Write only (Drop Box)"
+          }
+        }
+      }
+    },
+    "fs.quarantine.blocked" : {
+      "comment" : "Properties ▸ General of a downloaded file (DEV-169).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Datei stammt von einem anderen Computer und wurde möglicherweise zum Schutz dieses Macs blockiert."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This file came from another computer and might be blocked to help protect this Mac."
+          }
+        }
+      }
+    },
+    "fs.quarantine.downloadedFrom %@" : {
+      "comment" : "Properties ▸ General of a downloaded file (DEV-169). %@ = address.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geladen von: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded from: %@"
+          }
+        }
+      }
+    },
+    "fs.quarantine.downloadedFromBy %@ %@" : {
+      "comment" : "Properties ▸ General of a downloaded file (DEV-169). %1$@ = address, %2$@ = app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geladen von: %1$@ mit %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded from: %1$@ by %2$@"
+          }
+        }
+      }
+    },
+    "fs.quarantine.downloadedFromByOn %@ %@ %@" : {
+      "comment" : "Properties ▸ General of a downloaded file (DEV-169). %1$@ = address, %2$@ = app, %3$@ = date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geladen von: %1$@ mit %2$@ am %3$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded from: %1$@ by %2$@ on %3$@"
+          }
+        }
+      }
+    },
+    "fs.quarantine.downloadedFromOn %@ %@" : {
+      "comment" : "Properties ▸ General of a downloaded file (DEV-169). %1$@ = address, %2$@ = date.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geladen von: %1$@ am %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Downloaded from: %1$@ on %2$@"
+          }
+        }
+      }
+    },
+    "fs.quarantine.unblockAppWarning" : {
+      "comment" : "Properties ▸ General of a downloaded file (DEV-169). Unblocking an app.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durch das Entfernen der Quarantäne wird die Sicherheitsprüfung von macOS beim ersten Öffnen übersprungen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Removing the quarantine skips the macOS first-launch safety check."
+          }
+        }
+      }
+    },
+    "fs.size.contains %lld %lld" : {
+      "comment" : "Properties ▸ General of a folder (PANE-135). Counts of files and folders.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Contains: %#@files@, %#@folders@"
+          },
+          "substitutions" : {
+            "files" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$lld File"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$lld Files"
+                    }
+                  }
+                }
+              }
+            },
+            "folders" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%2$lld Folder"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%2$lld Folders"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enthält: %#@files@, %#@folders@"
+          },
+          "substitutions" : {
+            "files" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$lld Datei"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$lld Dateien"
+                    }
+                  }
+                }
+              }
+            },
+            "folders" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%2$lld Ordner"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%2$lld Ordner"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "fs.size.someItemsUnreadable" : {
+      "comment" : "Properties ▸ General of a folder (PANE-135).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einige Objekte konnten nicht gelesen werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Some items couldn’t be read."
+          }
+        }
+      }
+    },
+    "fs.trash.deletedOnAnotherMac %lld" : {
+      "comment" : "Trash view (DEV-094, DEV-098, DEVICES-G8, DEVICES-G11). %lld is a user ID, not a count.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf einem anderen Mac gelöscht (Benutzer %lld)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deleted on another Mac (user %lld)"
+          }
+        }
+      }
+    },
+    "fs.trash.deletedOnWindows" : {
+      "comment" : "Trash view (DEV-094, DEV-098, DEVICES-G8, DEVICES-G11).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unter Windows gelöscht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deleted on Windows"
+          }
+        }
+      }
+    },
+    "fs.trash.disconnectedNote %lld %@" : {
+      "comment" : "Trash view (DEV-094, DEV-098, DEVICES-G8, DEVICES-G11). Footer; %lld = item count, %@ = volume name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@count@"
+          },
+          "substitutions" : {
+            "count" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$lld item on “%2$@” isn’t shown because the drive isn’t connected."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$lld items on “%2$@” aren’t shown because the drive isn’t connected."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@count@"
+          },
+          "substitutions" : {
+            "count" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$lld Objekt auf „%2$@“ wird nicht angezeigt, da das Laufwerk nicht verbunden ist."
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$lld Objekte auf „%2$@“ werden nicht angezeigt, da das Laufwerk nicht verbunden ist."
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "fs.trash.disconnectedUnaffected" : {
+      "comment" : "Trash view (DEV-094, DEV-098, DEVICES-G8, DEVICES-G11). Empty Trash confirmation.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Objekte auf nicht verbundenen Laufwerken sind nicht betroffen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Items on drives that aren’t connected aren’t affected."
+          }
+        }
+      }
+    },
+    "fs.trash.otherComputersGroup" : {
+      "comment" : "Trash view (DEV-094, DEV-098, DEVICES-G8, DEVICES-G11). Group title.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf anderen Computern gelöschte Objekte"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Items deleted on other computers"
+          }
+        }
+      }
+    },
+    "fs.trash.unknownOrigin" : {
+      "comment" : "Trash view (DEV-094, DEV-098, DEVICES-G8, DEVICES-G11). Original Location without a record.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbekannt"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unknown"
+          }
+        }
+      }
+    },
+    "fs.trash.unreadableRoot %@" : {
+      "comment" : "Trash view (DEV-094, DEV-098, DEVICES-G8, DEVICES-G11). Inline row; %@ = volume name.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Papierkorbobjekte auf „%@“ können nicht gelesen werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The Trash items on “%@” can’t be read."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE dictionary SYSTEM "file://localhost/System/Library/DTDs/sdef.dtd">
+<!--
+  MacExplorer's scripting dictionary (MAC-G060): a subset of Finder's dictionary with Finder's
+  four-character codes, so a Finder script keeps working when only the application name changes.
+  The terminology is English only, like Finder's. Items are plain file references (furl), so
+  "POSIX path of" works on every value.
+-->
+<dictionary title="MacExplorer Terminology">
+
+	<suite name="Standard Suite" code="????" description="Common commands.">
+		<command name="open" code="aevtodoc" description="Open folders (they open in a tab) or files (they are shown in their folder).">
+			<direct-parameter description="The items to open.">
+				<type type="file"/>
+				<type type="file" list="yes"/>
+			</direct-parameter>
+		</command>
+
+		<command name="quit" code="aevtquit" description="Quit MacExplorer.">
+			<cocoa class="NSQuitCommand"/>
+		</command>
+
+		<command name="count" code="corecnte" description="Return the number of elements of a particular class within an object.">
+			<cocoa class="NSCountCommand"/>
+			<direct-parameter type="specifier" description="The objects to be counted."/>
+			<parameter name="each" code="kocl" type="type" optional="yes" description="The class of objects to be counted.">
+				<cocoa key="ObjectClass"/>
+			</parameter>
+			<result type="integer" description="The count."/>
+		</command>
+
+		<command name="exists" code="coredoex" description="Verify that an object exists.">
+			<cocoa class="NSExistsCommand"/>
+			<direct-parameter type="any" description="The object(s) to check."/>
+			<result type="boolean" description="Did the object(s) exist?"/>
+		</command>
+
+		<command name="make" code="corecrel" description="Make a new Finder window.">
+			<cocoa class="ScriptMakeCommand"/>
+			<parameter name="new" code="kocl" type="type" description="The class of the new element (Finder window).">
+				<cocoa key="ObjectClass"/>
+			</parameter>
+			<parameter name="at" code="insh" type="location specifier" optional="yes" description="Ignored: new windows open in front.">
+				<cocoa key="Location"/>
+			</parameter>
+			<parameter name="to" code="to  " optional="yes" description="The folder the new window shows (default: the start location).">
+				<cocoa key="Target"/>
+				<type type="file"/>
+				<type type="specifier"/>
+			</parameter>
+			<parameter name="with properties" code="prdt" type="record" optional="yes" description="Ignored.">
+				<cocoa key="KeyDictionary"/>
+			</parameter>
+			<result type="specifier" description="The new window."/>
+		</command>
+
+		<command name="select" code="miscslct" description="Select the items in the front window (their folder opens with them selected when the front window shows another folder).">
+			<cocoa class="ScriptSelectCommand"/>
+			<direct-parameter description="The items to select.">
+				<type type="file"/>
+				<type type="file" list="yes"/>
+				<type type="specifier"/>
+			</direct-parameter>
+		</command>
+	</suite>
+
+	<suite name="Finder Basics" code="fndr" description="Commonly used Finder commands and objects.">
+		<command name="reveal" code="miscmvis" description="Bring the specified items into view: their folder opens with them selected.">
+			<cocoa class="ScriptRevealCommand"/>
+			<direct-parameter description="The items to reveal.">
+				<type type="file"/>
+				<type type="file" list="yes"/>
+				<type type="specifier"/>
+			</direct-parameter>
+		</command>
+
+		<class name="application" code="capp" description="MacExplorer.">
+			<cocoa class="ExplorerApplication"/>
+			<property name="name" code="pnam" type="text" access="r" description="The name of the application."/>
+			<property name="frontmost" code="pisf" type="boolean" access="r" description="Is this the active application?">
+				<cocoa key="isActive"/>
+			</property>
+			<property name="version" code="vers" type="text" access="r" description="The version of the application."/>
+			<property name="selection" code="sele" access="rw" description="The selected items in the front window; setting it selects items there.">
+				<type type="file" list="yes"/>
+				<cocoa key="scriptSelection"/>
+			</property>
+			<property name="insertion location" code="pins" type="file" access="r" description="The folder of the front window (the Desktop when no window is open).">
+				<cocoa key="insertionLocation"/>
+			</property>
+			<property name="home" code="home" type="file" access="r" description="The home folder.">
+				<cocoa key="scriptHome"/>
+			</property>
+			<property name="desktop" code="desk" type="file" access="r" description="The Desktop folder.">
+				<cocoa key="scriptDesktop"/>
+			</property>
+			<property name="startup disk" code="sdsk" type="file" access="r" description="The startup disk.">
+				<cocoa key="startupDisk"/>
+			</property>
+			<element type="window" access="r">
+				<cocoa key="explorerWindows"/>
+			</element>
+			<element type="Finder window" access="r">
+				<cocoa key="explorerWindows"/>
+			</element>
+		</class>
+
+		<class name="alias list" code="alst" description="A list of files. Use ‘as alias list’ when a list is needed.">
+			<cocoa class="NSArray"/>
+		</class>
+	</suite>
+
+	<suite name="Window classes" code="fndr" description="MacExplorer's browser windows.">
+		<class name="window" code="cwin" plural="windows" description="A browser window.">
+			<cocoa class="ScriptableWindowBase"/>
+			<property name="id" code="ID  " type="text" access="r" description="The unique identifier of the window.">
+				<cocoa key="uniqueID"/>
+			</property>
+			<property name="name" code="pnam" type="text" access="r" description="The title of the window."/>
+			<property name="index" code="pidx" type="integer" access="r" description="The number of the window in the front-to-back order."/>
+			<property name="bounds" code="pbnd" type="rectangle" access="rw" description="The boundary rectangle of the window.">
+				<cocoa key="boundsAsQDRect"/>
+			</property>
+		</class>
+
+		<class name="Finder window" code="brow" plural="Finder windows" inherits="window" description="A file viewer window.">
+			<cocoa class="ScriptableWindow"/>
+			<synonym name="explorer window"/>
+			<property name="target" code="fvtg" type="file" access="rw" description="The folder the window shows; setting it navigates.">
+				<cocoa key="target"/>
+			</property>
+			<property name="current view" code="pvew" type="ecvw" access="rw" description="The layout of the window's tab.">
+				<cocoa key="currentView"/>
+			</property>
+		</class>
+
+		<enumeration name="ecvw" code="ecvw">
+			<enumerator name="icon view" code="icnv" description="Medium icons."/>
+			<enumerator name="list view" code="lsvw" description="Details."/>
+			<enumerator name="column view" code="clvw" description="Not available: shows Details."/>
+			<enumerator name="flow view" code="flvw" description="Not available: shows Large icons."/>
+			<enumerator name="extra large icons view" code="xlic" description="Extra large icons."/>
+			<enumerator name="large icons view" code="lgic" description="Large icons."/>
+			<enumerator name="small icons view" code="smic" description="Small icons."/>
+			<enumerator name="compact list view" code="mxls" description="List."/>
+			<enumerator name="tiles view" code="tile" description="Tiles."/>
+			<enumerator name="content view" code="cntv" description="Content."/>
+		</enumeration>
+	</suite>
+</dictionary>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><title>Properties – MacExplorer Help</title><link rel="stylesheet" href="../style.css"></head>
+<body>
+<p><a href="index.html">MacExplorer Help</a></p>
+<h1>Properties</h1>
+<p class="lead">Select an item and press <kbd data-mx-command="file.properties">⌘I</kbd> or choose File ▸ Properties to see its Properties, like the Properties window of Windows. The tabs depend on the item: a file, a folder, an app, an alias or a drive. Changes take effect with [OK] or [Apply]; [Cancel] discards them. The “?” button of a tab opens its section on this page.</p>
+
+<nav aria-label="Tabs">
+<h2 id="properties-tabs">Tabs</h2>
+<ul>
+<li><a href="#properties">General</a></li>
+<li><a href="#properties-drives">Tools and Hardware (drives)</a></li>
+<li><a href="#properties-sharing">Sharing</a></li>
+<li><a href="#properties-security">Security</a></li>
+<li><a href="#properties-details">Details</a></li>
+<li><a href="#properties-previous-versions">Previous Versions</a></li>
+<li><a href="#properties-customize">Customize</a></li>
+<li><a href="#properties-alias">Alias and Symbolic Link</a></li>
+<li><a href="#properties-signature">Signature</a></li>
+</ul>
+</nav>
+
+<h2 id="properties">General</h2>
+<p>The General tab shows the name (you can rename the item here), the type and the app it opens with ([Change…] picks another app, [Change All…] uses it for every file of this type), the location, the size and the size on disk, what a folder contains, the dates, the tags and the attributes. Read-only locks the item so it can’t be changed, renamed or deleted; Hidden hides it. [Advanced…] sets whether the item is included in Time Machine backups and indexed by Spotlight.</p>
+<p>A file downloaded from the internet shows where it came from; [Unblock] removes the download protection. With several items selected, General shows the totals, and a change applies to every item. For a drive, General shows the used and free space, the file system and whether the drive is encrypted, and [Clean Up…] frees space.</p>
+
+<h2 id="properties-drives">Tools and Hardware</h2>
+<p>Drives have two more tabs. <strong>Tools</strong>: Error checking [Check…] checks the volume for file system errors with First Aid (the startup volume can only be checked; to repair it, start up from macOS Recovery), and Optimize drive explains that macOS optimizes drives automatically. <strong>Hardware</strong> lists the disks with their model, connection, partition scheme and S.M.A.R.T. status; [System Information…] opens System Information.</p>
+
+<h2 id="properties-sharing">Sharing</h2>
+<p>Network File and Folder Sharing shows whether a folder is shared and its network path ([Copy Network Path]). [Share…] chooses the people on your network you share the folder with; [Advanced Sharing…] turns sharing of the folder on or off and sets its share name. Adding or removing a share asks for an administrator name and password. File Sharing must be turned on in System Settings ▸ General ▸ Sharing; [Open Sharing Settings…] gets you there.</p>
+
+<h2 id="properties-security">Security</h2>
+<p>Security lists the owner, the group, everyone else and the access control entries of the item with their privileges (Read &amp; Write, Read only …). [Edit…] changes them and can apply them to the enclosed items. [Advanced] shows Advanced Security Settings: the owner ([Change…] needs an administrator), every permission entry with Allow or Deny, inheritance, and View Effective Access, which tells what a user can do with the item and what limits it. On drives that ignore ownership, “Ignore ownership on this volume” is shown here.</p>
+
+<h2 id="properties-details">Details</h2>
+<p>Details lists every property of the item with its value: titles, authors and ratings of documents, dimensions and camera data of photos, duration and bit rate of media. Values that can be changed are edited in place; with several items selected, “Multiple values” marks properties that differ. “Remove Properties and Personal Information” creates a copy without them or removes the chosen properties, including the download protection, from the file itself.</p>
+
+<h2 id="properties-previous-versions">Previous Versions</h2>
+<p>Previous versions come from Time Machine backups and from the versions apps keep of a document. Select a version to [Open] it, [Restore] it over the current item (MacExplorer asks first) or [Restore To…] another folder; [Open in Time Machine] shows the item in Time Machine.</p>
+
+<h2 id="properties-customize">Customize</h2>
+<p>Customize answers “What kind of folder do you want?”: Optimize this folder for General items, Documents, Pictures, Music or Videos, which sets its columns and view, and optionally for all its subfolders. A folder picture chosen with [Choose File…] is shown on the folder’s icon; [Change Icon…] gives the folder another icon, an image, an emoji or a symbol, and [Restore Default] brings back the standard one.</p>
+
+<h2 id="properties-alias">Alias and Symbolic Link</h2>
+<p>For an alias the tab shows the kind and the original. If the original was moved or deleted, it says “Not found” with the path it had; [Select New Original…] points the alias at another item. An alias to an item on a server that isn’t connected says so; it works again once the server is connected. For a symbolic link the target path can be edited. An internet shortcut shows its URL on the Link tab, a Windows shortcut (<code>.lnk</code>) its target, arguments and start folder.</p>
+
+<h2 id="properties-signature">Signature</h2>
+<p>Apps, installers and other signed code show who signed them, the team identifier and the identifier of the code, whether Apple notarized it, Gatekeeper’s assessment, the flags such as Hardened Runtime, the timestamp and the certificate chain; [Show Certificate…] shows the certificates. A file that is not signed says “Not signed”.</p>
+</body>
+</html>

@@ -1,0 +1,108 @@
+{
+  "configurations": [
+    {
+      "id": "5D3C1A2E-7B44-4E0A-9C61-2F0D8E3A1C01",
+      "name": "English",
+      "options": {
+        "commandLineArgumentEntries": [
+          {
+            "argument": "-AppleLanguages (en)"
+          },
+          {
+            "argument": "-AppleLocale en_US"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5D3C1A2E-7B44-4E0A-9C61-2F0D8E3A1C02",
+      "name": "German",
+      "options": {
+        "commandLineArgumentEntries": [
+          {
+            "argument": "-AppleLanguages (de)"
+          },
+          {
+            "argument": "-AppleLocale de_DE"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5D3C1A2E-7B44-4E0A-9C61-2F0D8E3A1C03",
+      "name": "German double length",
+      "options": {
+        "commandLineArgumentEntries": [
+          {
+            "argument": "-AppleLanguages (de)"
+          },
+          {
+            "argument": "-AppleLocale de_DE"
+          },
+          {
+            "argument": "-NSDoubleLocalizedStrings YES"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5D3C1A2E-7B44-4E0A-9C61-2F0D8E3A1C04",
+      "name": "Pseudo accented",
+      "options": {
+        "commandLineArgumentEntries": [
+          {
+            "argument": "-AppleLanguages (en)"
+          },
+          {
+            "argument": "-NSAccentuateLocalizedStrings YES"
+          }
+        ]
+      }
+    },
+    {
+      "id": "5D3C1A2E-7B44-4E0A-9C61-2F0D8E3A1C05",
+      "name": "Fallback French",
+      "options": {
+        "commandLineArgumentEntries": [
+          {
+            "argument": "-AppleLanguages (fr)"
+          },
+          {
+            "argument": "-AppleLocale fr_FR"
+          }
+        ]
+      }
+    }
+  ],
+  "defaultOptions": {
+    "codeCoverage": false
+  },
+  "testTargets": [
+    {
+      "parallelizable": false,
+      "selectedTests": [
+        "AppE2E/LocalizationE2ETests",
+        "AppE2E/LocalizedFolderNamesE2ETests",
+        "AppE2E/LabelInNameE2ETests",
+        "AppE2E/AccessibilityAuditE2ETests"
+      ],
+      "target": {
+        "containerPath": "container:MacExplorer.xcodeproj",
+        "identifier": "C1A58BB2691A058C5AC7C072",
+        "name": "MacExplorerTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "selectedTests": [
+        "LocalizationAuditTests"
+      ],
+      "target": {
+        "containerPath": "container:Packages/ExplorerCore",
+        "identifier": "ExplorerCoreTests",
+        "name": "ExplorerCoreTests"
+      }
+    }
+  ],
+  "version": 1
+}
