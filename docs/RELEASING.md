@@ -19,11 +19,11 @@ that go with it. The engineering steps (version bump, release notes, quality gat
 ```text
 make bump VERSION=x.y.z ─► notes in CHANGELOG.md and the in-app help ─► make lint, make test,
 make docs, l10n release gate ─► make dmg ─► manual checklist ─► push tag vx.y.z ─► release workflow:
-build, Developer ID signature, notarization, GitHub Release with the DMG
+build, signature (and notarization, with a Developer ID), GitHub Release with the DMG
 ```
 
-MacExplorer is open source under the GPL-3.0. A release is a tagged commit with a signed and
-notarized disk image attached, produced by the release workflow
+MacExplorer is open source under the GPL-3.0. A release is a tagged commit with a signed disk
+image attached, produced by the release workflow
 ([`.github/workflows/release.yml`](../.github/workflows/release.yml)). The app has no update feed
 or self-updater: users update by installing the new disk image (or by building from source with
 `make install`). The repository holds no credentials or signing keys; the workflow takes them from
@@ -70,30 +70,59 @@ Open Anyway). Published releases come from the release workflow, signed and nota
    ```
 
 5. The [release workflow](../.github/workflows/release.yml) starts on its own. It checks that the tag
-   matches `MARKETING_VERSION` in `project.yml`, builds with `DISTRIBUTION=1`, signs the app with the
-   Developer ID (hardened runtime, secure timestamp), notarizes and staples the app and the disk
-   image, checks both with `spctl` like Gatekeeper on a user's Mac, and publishes the GitHub Release
-   with `MacExplorer-x.y.z.dmg`, its `.sha256` file and the CHANGELOG.md section of the version.
-   Notarization usually takes a few minutes; the whole run about half an hour.
+   matches `MARKETING_VERSION` in `project.yml`, builds with `DISTRIBUTION=1`, signs the app and the
+   disk image with the certificate from the secrets (hardened runtime) and publishes the GitHub
+   Release with `MacExplorer-x.y.z.dmg`, its `.sha256` file and the CHANGELOG.md section of the
+   version. With a Developer ID and the notary secrets it also notarizes and staples the app and the
+   disk image and checks both with `spctl` like Gatekeeper on a user's Mac; notarization usually
+   takes a few minutes, the whole run about half an hour. Without them the release notes tell users
+   how to confirm the first launch ([signing modes](#signing-and-notarization)).
 6. Open the release page, download the disk image on a second Mac (or a fresh user account) and
-   check that it opens without any Gatekeeper prompt.
+   check that it opens without any Gatekeeper prompt (notarized) or after *Open Anyway*
+   (self-signed), and that Full Disk Access granted to the previous release is still in place.
 
 If a run fails, fix the cause, delete the tag (`git push --delete origin vx.y.z`,
 `git tag -d vx.y.z`), and tag again. The *Upload logs* step attaches the build log and Apple's
 notary log to the failed run.
 
-**Dry run.** *Actions ▸ Release ▸ Run workflow* runs the same build, signature and notarization
-without a tag and attaches the disk image to the workflow run instead of publishing a release. Use
+**Dry run.** *Actions ▸ Release ▸ Run workflow* runs the same build, signature and notarization (if
+configured) without a tag and attaches the disk image to the workflow run instead of publishing a release. Use
 it once after the [setup](#signing-and-notarization) and whenever the signing secrets change.
 
 ## Signing and notarization
 
 Users can open a release without confirming anything only when it is signed with an Apple
 **Developer ID** and **notarized** by Apple. Both need a paid
-[Apple Developer Program](https://developer.apple.com/programs/) membership. The release workflow
-does everything else; it publishes nothing while a secret is missing.
+[Apple Developer Program](https://developer.apple.com/programs/) membership (99 USD per year); a
+free Apple Account can only create development certificates, which neither Gatekeeper nor the
+notary service accepts. The release workflow therefore has two modes, chosen by the secrets:
 
-### One-time setup
+| Mode | Secrets | What users see |
+|---|---|---|
+| **Self-signed** (current) | `MACOS_CERTIFICATE` holds the project's own certificate "MacExplorer Release Signing" | macOS blocks the first launch of each downloaded version until the user clicks *Open Anyway* in *System Settings ▸ Privacy & Security*. Privacy permissions (Full Disk Access, Desktop, Documents, Downloads) survive updates, because every release has the same code-signing requirement. |
+| **Notarized** | `MACOS_CERTIFICATE` holds the Developer ID certificate, plus the three notary secrets | Opens without any prompt. |
+
+Without `MACOS_CERTIFICATE` the workflow publishes nothing: an ad hoc signature would change with
+every build, and users would have to grant every permission again after each update.
+
+### Signing without a Developer ID
+
+1. Create the certificate once: `scripts/create-release-certificate.sh`. It writes
+   `build/release-certificate/` with the `.p12` (certificate and private key), its password and the
+   base64 text for the secret, and puts nothing into a keychain.
+2. Add the repository secrets `MACOS_CERTIFICATE` and `MACOS_CERTIFICATE_PASSWORD` (the script
+   prints the `pbcopy` commands; *GitHub ▸ the repository ▸ Settings ▸ Secrets and variables ▸
+   Actions ▸ New repository secret*).
+3. Store the `.p12` and its password in a password manager, then delete
+   `build/release-certificate/`. Never commit it.
+4. Run the [dry run](#publishing-a-github-release): its summary ends with
+   "signed with "MacExplorer Release Signing" (not notarized)".
+
+Keep this certificate for every release. A new one gives the app a new code-signing requirement,
+and every user has to grant the privacy permissions again. The switch to a Developer ID does that
+once; mention it in the release notes of that version.
+
+### Signing with a Developer ID and notarization
 
 1. **Developer ID certificate.** In Xcode, *Settings ▸ Accounts ▸* your team *▸ Manage
    Certificates ▸ + ▸ Developer ID Application* (only the Account Holder can create it). Then, in
@@ -108,7 +137,7 @@ does everything else; it publishes nothing while a secret is missing.
 
    | Secret | Value |
    |---|---|
-   | `MACOS_CERTIFICATE` | the `.p12` file, base64-encoded: `base64 -i DeveloperID.p12 \| pbcopy` |
+   | `MACOS_CERTIFICATE` | the `.p12` file, base64-encoded: `base64 -i DeveloperID.p12 \| pbcopy` (replaces the self-signed certificate) |
    | `MACOS_CERTIFICATE_PASSWORD` | the password of the `.p12` export |
    | `NOTARY_API_KEY` | the full text of `AuthKey_<KEYID>.p8`: `pbcopy < AuthKey_<KEYID>.p8` |
    | `NOTARY_API_KEY_ID` | the key ID |
@@ -137,9 +166,12 @@ xcrun notarytool store-credentials "macexplorer-notary" --key AuthKey_<KEYID>.p8
 NOTARY_PROFILE=macexplorer-notary make signed-dmg
 ```
 
-`scripts/sign-release.sh` picks the only "Developer ID Application" identity of the keychain (or
-`SIGNING_IDENTITY`), signs nested code before the app, notarizes and staples the app, builds the
-disk image, signs, notarizes and staples it, and verifies both with `stapler` and `spctl`.
+`scripts/sign-release.sh` picks the only "Developer ID Application" identity of the keychain, else
+"MacExplorer Release Signing" (or `SIGNING_IDENTITY`), signs nested code before the app, builds the
+disk image and signs it. With notary credentials it also notarizes and staples the app and the disk
+image and verifies both with `stapler` and `spctl`; without them it checks that the designated
+requirement names the certificate rather than the code hash. Without `NOTARY_PROFILE`,
+`make signed-dmg` signs self-signed, which needs the certificate imported into a keychain.
 
 ## Checklist
 

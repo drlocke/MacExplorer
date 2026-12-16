@@ -128,8 +128,9 @@ Intel, in English and German.
 #### Distribution and development
 
 - Open source under the GNU General Public License v3.0. Release disk images are published as
-  [GitHub Releases](https://github.com/drlocke/MacExplorer/releases), signed with a Developer ID
-  and notarized by Apple (docs/RELEASING.md).
+  [GitHub Releases](https://github.com/drlocke/MacExplorer/releases), signed with the project's
+  own certificate, so privacy permissions survive updates; notarized by Apple once the project has an
+  Apple Developer ID (docs/RELEASING.md).
 - `make install` and `make uninstall`, a local DMG for testing (`make dmg`) and *Help ▸ Uninstall
   MacExplorer…*.
 - A bundled help (*Help ▸ MacExplorer Help*, English) and *Help ▸ Coming from Windows*.
@@ -158,5 +159,5 @@ Intel, in English and German.
   fixes are in [Troubleshooting ▸ Known limitations](docs/TROUBLESHOOTING.md#known-limitations)
   (decision D-79).
 - Continuous integration on GitHub Actions runs `make lint`, `make l10n-check`, `make build` and
-  `make test` for every push and pull request (decision D-81). Releases are built, signed with a
-  Developer ID and notarized by the release workflow (decision D-82).
+  `make test` for every push and pull request (decision D-81). Releases are built, signed and
+  published by the release workflow, and notarized once a Developer ID is set up (decision D-82).

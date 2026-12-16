@@ -90,6 +90,16 @@ platform integration. Newest entries at the top of each section.
   attributes, which copies can drop, and the app's resource seal already covers them.
 - In CI, `scripts/make-dmg.sh` runs with `DMG_LAYOUT=0`: the Finder layout step needs Apple Events
   permission, which a hosted runner cannot grant.
+- Without a paid Apple Developer Program membership nothing passes Gatekeeper: a free Apple Account
+  only gets "Apple Development" certificates, and notarization needs a Developer ID. What a
+  self-signed release certificate does buy is a stable designated requirement
+  (`identifier "de.macexplorer.MacExplorer" and certificate leaf = H"…"`), so TCC grants (Full Disk
+  Access, Desktop/Documents/Downloads) survive updates; an ad hoc requirement is the cdhash, which
+  changes with every build. `sign-release.sh` checks for `certificate leaf` in self-signed mode.
+- `security find-identity -v` lists only trusted identities; a self-signed certificate shows up as
+  `CSSMERR_TP_NOT_TRUSTED` and only without `-v`. codesign signs with it anyway (by name or hash, with
+  `--keychain` for a temporary keychain). Use `--timestamp=none` for it: the secure timestamp is
+  only needed for notarization.
 
 ## Localization
 

@@ -119,9 +119,14 @@ time.
 3. Start MacExplorer from your Applications folder (only an installed copy can become the default
    file manager).
 
-Release builds are signed with an Apple Developer ID and notarized by Apple, so they open without
-a Gatekeeper warning. Each release lists the SHA-256 checksum of its disk image
-(`shasum -a 256 MacExplorer-<version>.dmg`).
+> [!IMPORTANT]
+> Releases are signed with the project's own certificate but **not yet notarized by Apple**: that
+> needs an Apple Developer Program membership. macOS therefore blocks the first launch of each new
+> version once. Open MacExplorer, choose **Done**, then click **Open Anyway** in **System Settings ▸
+> Privacy & Security**. Permissions you granted, such as Full Disk Access, stay in place across
+> updates.
+
+Each release lists the SHA-256 checksum of its disk image (`shasum -a 256 MacExplorer-<version>.dmg`).
 
 To update, replace the app in Applications with the new version; your settings stay. MacExplorer does
 not update itself.

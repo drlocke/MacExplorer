@@ -499,11 +499,12 @@ are in [RELEASING.md](RELEASING.md); this is the engineering side.
    Control and Switch Control procedures, the display settings, and the hardware, network and
    cloud checks. Tick the CHECK.md items they verify and run step 5 again.
 8. **Publish**: commit, tag the release commit `vx.y.z` and push the tag. The release workflow
-   builds, signs, notarizes and publishes the GitHub Release at
+   builds, signs (and notarizes, with a Developer ID) and publishes the GitHub Release at
    https://github.com/drlocke/MacExplorer/releases ([RELEASING.md](RELEASING.md)).
 
-The disk image of `make dmg` is for testing: it is neither signed with a Developer ID nor
-notarized. Published releases come only from the release workflow, signed with a Developer ID and
-notarized, so users open them without a Gatekeeper prompt. The signing credentials are GitHub
-Actions secrets, never part of the repository. There is no self-updater and no update check
+The disk image of `make dmg` is for testing: it is signed only with the local identity or ad hoc.
+Published releases come only from the release workflow: signed with the project's own release
+certificate, and with a Developer ID and notarization once the project has an Apple Developer
+Program membership ([RELEASING.md](RELEASING.md#signing-and-notarization)). The signing credentials
+are GitHub Actions secrets, never part of the repository. There is no self-updater and no update check
 (decision D-16).
