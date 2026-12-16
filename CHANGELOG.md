@@ -7,7 +7,15 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [1.0.2] - Unreleased
 
-- [RELEASE NOTES]
+### Fixed
+
+- Context menus and the command bar menus show their icons again on macOS 27, which hides menu
+  icons unless an app asks for them.
+- *Make Default* in *Settings ▸ Advanced ▸ Default file manager*: since macOS 26.6.2 only Finder
+  may open folders. MacExplorer now still takes over “Show in Finder” requests from other apps
+  and explains that folders keep opening in Finder, instead of changing nothing.
+- The descriptor limit MacExplorer sets at launch is kept on macOS 27, where Foundation raised
+  it again later.
 
 ## [1.0.1] - 2026-12-16
 
