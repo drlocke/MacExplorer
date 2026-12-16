@@ -146,6 +146,8 @@ jobs:
               echo
               echo "> [!IMPORTANT]"
               echo "> This release is signed with the project's own certificate but not notarized by Apple, so macOS asks you to confirm the first launch: open MacExplorer, choose **Done**, then go to **System Settings ▸ Privacy & Security** and click **Open Anyway**. Permissions you granted to an earlier release, such as Full Disk Access, stay in place ([details](https://github.com/${GITHUB_REPOSITORY}/blob/main/docs/TROUBLESHOOTING.md#installing-and-starting))."
+              echo
+              echo "**♥ Help remove this step.** Notarization needs an Apple Developer Program membership (99 USD per year). Every donation goes exclusively toward this membership: [Sponsor on GitHub](https://github.com/sponsors/drlocke) · [Donate with PayPal](https://paypal.me/drlocke)"
             fi
             echo
             echo "SHA-256 of \`MacExplorer-$VERSION.dmg\`: \`$(cut -d' ' -f1 "build/MacExplorer-$VERSION.dmg.sha256")\`"
