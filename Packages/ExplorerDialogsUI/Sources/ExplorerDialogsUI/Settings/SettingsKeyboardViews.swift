@@ -69,38 +69,11 @@ struct ShortcutEditorView: View {
                     .disabled(keyboard.settings.environment.showShortcutDiagnostics == nil)
                     .accessibilityIdentifier("settings.keyboard.diagnostics")
             }
-            Table(rows, selection: selectionBinding) {
-                TableColumn(loc("settings.keyboard.column.command")) { row in
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(row.title)
-                        if !row.badges.isEmpty {
-                            Text(row.badges.joined(separator: " · "))
-                                .font(.caption)
-                                .foregroundStyle(row.hasProblem ? Color.orange : Color.secondary)
-                        }
-                    }
-                    .accessibilityElement(children: .combine)
+            ShortcutTable(keyboard: keyboard, rows: rows)
+                .frame(height: 280)
+                .overlay {
+                    if rows.isEmpty { Text(loc("settings.keyboard.noMatches")).foregroundStyle(.secondary) }
                 }
-                .width(min: 200, ideal: 300)
-                TableColumn(loc("settings.keyboard.column.shortcut")) { row in
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(row.shortcuts.joined(separator: ", ")).monospacedDigit()
-                        if !row.canonical.isEmpty {
-                            Text(row.canonical.joined(separator: ", ")).font(.caption).foregroundStyle(.secondary)
-                        }
-                    }
-                }
-                .width(min: 100, ideal: 140)
-                TableColumn(loc("settings.keyboard.column.windows")) { row in
-                    Text(row.windows).foregroundStyle(.secondary)
-                }
-                .width(min: 80, ideal: 110)
-            }
-            .frame(height: 280)
-            .accessibilityIdentifier("settings.keyboard.table")
-            .overlay {
-                if rows.isEmpty { Text(loc("settings.keyboard.noMatches")).foregroundStyle(.secondary) }
-            }
             editorButtons
             if let message = keyboard.recorderMessage {
                 SettingsNote(text: message, symbolName: "exclamationmark.triangle.fill", isError: true)
@@ -115,10 +88,6 @@ struct ShortcutEditorView: View {
             }
         }
         .onChange(of: keyboard.recordingCommand) { _, command in isRecording = command != nil }
-    }
-
-    private var selectionBinding: Binding<String?> {
-        Binding(get: { keyboard.selectedCommand?.rawValue }, set: { keyboard.selectedCommand = $0.map { CommandID(rawValue: $0) } })
     }
 
     @ViewBuilder
@@ -194,5 +163,157 @@ struct ShortcutEditorView: View {
                 }
             }
         }
+    }
+}
+
+/// The command table of the shortcut editor: an AppKit table, because the grouped Form turns off
+/// scrolling in a SwiftUI `Table` it contains (also in a nested hosting view), which cut the list
+/// off after the rows that fit. A nested `NSScrollView` scrolls before the Form does.
+struct ShortcutTable: NSViewRepresentable {
+    @Bindable var keyboard: KeyboardSettingsModel
+    let rows: [ShortcutEditorRow]
+
+    func makeCoordinator() -> ShortcutTableCoordinator { ShortcutTableCoordinator() }
+
+    func makeNSView(context: Context) -> NSScrollView {
+        let coordinator = context.coordinator
+        let table = NSTableView()
+        table.style = .inset
+        table.usesAutomaticRowHeights = true
+        table.allowsMultipleSelection = false
+        table.allowsEmptySelection = true
+        table.columnAutoresizingStyle = .uniformColumnAutoresizingStyle
+        table.setAccessibilityIdentifier("settings.keyboard.table")
+        for column in ShortcutTableCoordinator.Column.allCases {
+            let tableColumn = NSTableColumn(identifier: NSUserInterfaceItemIdentifier(column.rawValue))
+            tableColumn.title = column.title
+            tableColumn.minWidth = column.minWidth
+            tableColumn.width = column.idealWidth
+            table.addTableColumn(tableColumn)
+        }
+        table.dataSource = coordinator
+        table.delegate = coordinator
+        coordinator.table = table
+        let scrollView = NSScrollView()
+        scrollView.documentView = table
+        scrollView.hasVerticalScroller = true
+        scrollView.autohidesScrollers = true
+        scrollView.borderType = .noBorder
+        return scrollView
+    }
+
+    func updateNSView(_ scrollView: NSScrollView, context: Context) {
+        let coordinator = context.coordinator
+        coordinator.onSelect = { command in keyboard.selectedCommand = command }
+        coordinator.update(rows: rows, selected: keyboard.selectedCommand)
+    }
+}
+
+/// Data source and delegate of ``ShortcutTable``.
+@MainActor
+final class ShortcutTableCoordinator: NSObject, NSTableViewDataSource, NSTableViewDelegate {
+    enum Column: String, CaseIterable {
+        case command, shortcut, windows
+
+        var title: String {
+            switch self {
+            case .command: loc("settings.keyboard.column.command")
+            case .shortcut: loc("settings.keyboard.column.shortcut")
+            case .windows: loc("settings.keyboard.column.windows")
+            }
+        }
+        var minWidth: CGFloat { switch self { case .command: 200; case .shortcut: 100; case .windows: 80 } }
+        var idealWidth: CGFloat { switch self { case .command: 300; case .shortcut: 140; case .windows: 110 } }
+    }
+
+    weak var table: NSTableView?
+    var onSelect: ((CommandID?) -> Void)?
+    private(set) var rows: [ShortcutEditorRow] = []
+    private var isUpdating = false
+
+    func update(rows newRows: [ShortcutEditorRow], selected: CommandID?) {
+        guard let table else { return }
+        isUpdating = true
+        defer { isUpdating = false }
+        if newRows != rows {
+            rows = newRows
+            table.reloadData()
+        }
+        let index = selected.flatMap { command in rows.firstIndex { $0.command == command } }
+        if let index {
+            if table.selectedRow != index {
+                table.selectRowIndexes(IndexSet(integer: index), byExtendingSelection: false)
+                table.scrollRowToVisible(index)
+            }
+        } else if table.selectedRow >= 0 {
+            table.deselectAll(nil)
+        }
+    }
+
+    func numberOfRows(in tableView: NSTableView) -> Int { rows.count }
+
+    func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView? {
+        guard rows.indices.contains(row), let identifier = tableColumn?.identifier, let column = Column(rawValue: identifier.rawValue) else { return nil }
+        let entry = rows[row]
+        let cell = (tableView.makeView(withIdentifier: identifier, owner: nil) as? ShortcutTableCell) ?? ShortcutTableCell(identifier: identifier)
+        switch column {
+        case .command:
+            cell.configure(primary: entry.title, secondary: entry.badges.joined(separator: " · "),
+                           secondaryColor: entry.hasProblem ? .systemOrange : .secondaryLabelColor)
+        case .shortcut:
+            cell.configure(primary: entry.shortcuts.joined(separator: ", "), secondary: entry.canonical.joined(separator: ", "),
+                           secondaryColor: .secondaryLabelColor, monospacedDigits: true)
+        case .windows:
+            cell.configure(primary: entry.windows, secondary: "", secondaryColor: .secondaryLabelColor, primaryColor: .secondaryLabelColor)
+        }
+        return cell
+    }
+
+    func tableViewSelectionDidChange(_ notification: Notification) {
+        guard !isUpdating, let table else { return }
+        let row = table.selectedRow
+        onSelect?(rows.indices.contains(row) ? rows[row].command : nil)
+    }
+}
+
+/// A cell with a primary line and an optional caption line.
+final class ShortcutTableCell: NSTableCellView {
+    private let primary = NSTextField(labelWithString: "")
+    private let secondary = NSTextField(labelWithString: "")
+
+    init(identifier: NSUserInterfaceItemIdentifier) {
+        super.init(frame: .zero)
+        self.identifier = identifier
+        primary.lineBreakMode = .byTruncatingTail
+        secondary.lineBreakMode = .byTruncatingTail
+        secondary.font = .preferredFont(forTextStyle: .caption1)
+        let stack = NSStackView(views: [primary, secondary])
+        stack.orientation = .vertical
+        stack.alignment = .leading
+        stack.spacing = 1
+        stack.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(stack)
+        NSLayoutConstraint.activate([
+            stack.leadingAnchor.constraint(equalTo: leadingAnchor, constant: 2),
+            stack.trailingAnchor.constraint(lessThanOrEqualTo: trailingAnchor, constant: -2),
+            stack.topAnchor.constraint(equalTo: topAnchor, constant: 3),
+            stack.bottomAnchor.constraint(equalTo: bottomAnchor, constant: -3),
+        ])
+        textField = primary
+    }
+
+    @available(*, unavailable)
+    required init?(coder: NSCoder) { nil }
+
+    func configure(primary text: String, secondary caption: String, secondaryColor: NSColor, primaryColor: NSColor = .labelColor,
+                   monospacedDigits: Bool = false) {
+        primary.stringValue = text
+        primary.textColor = primaryColor
+        let size = NSFont.systemFontSize
+        primary.font = monospacedDigits ? .monospacedDigitSystemFont(ofSize: size, weight: .regular) : .systemFont(ofSize: size)
+        secondary.stringValue = caption
+        secondary.textColor = secondaryColor
+        secondary.isHidden = caption.isEmpty
+        setAccessibilityLabel(caption.isEmpty ? text : "\(text), \(caption)")
     }
 }

@@ -71,6 +71,32 @@ struct SettingsWindowTests {
         }
     }
 
+    /// The grouped Form turned off scrolling in a SwiftUI table inside it (no scroller, no
+    /// elasticity), so the shortcut list ended after the rows that fit. The table is an AppKit
+    /// table in its own scrolling scroll view now.
+    @Test func theShortcutTableScrollsInsideTheForm() async throws {
+        let fixture = try await SettingsFixture.make()
+        let (controller, _) = inLanguageSync("en") { fixture.makeWindow() }
+        controller.show(tab: .keyboard)
+        let window = controller.window
+        window.setFrame(NSRect(x: 0, y: 0, width: SettingsWindowController.contentWidth, height: 900), display: true)
+        func views(_ view: NSView) -> [NSView] { [view] + view.subviews.flatMap(views) }
+        func shortcutTable(in view: NSView) -> NSTableView? {
+            views(view).compactMap { $0 as? NSTableView }.first { $0.accessibilityIdentifier() == "settings.keyboard.table" }
+        }
+        let contentView = try #require(window.contentView)
+        try await eventuallyOnMain("the shortcut table has its rows") {
+            contentView.layoutSubtreeIfNeeded()
+            return (shortcutTable(in: contentView)?.numberOfRows ?? 0) > 50
+        }
+        let table = try #require(shortcutTable(in: contentView))
+        let scrollView = try #require(table.enclosingScrollView)
+        #expect(scrollView.hasVerticalScroller)
+        #expect(scrollView.verticalScrollElasticity != .none)
+        #expect(table.frame.height > scrollView.documentVisibleRect.height * 3)
+        controller.close()
+    }
+
     // MARK: The layout mirrors Appendix B (B.1.3, B.5.2)
 
     @Test func everyCatalogKeyOfATabHasARowOnThatTab() {
