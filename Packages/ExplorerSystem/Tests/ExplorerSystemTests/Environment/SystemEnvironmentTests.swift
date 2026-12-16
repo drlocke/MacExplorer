@@ -28,7 +28,15 @@ struct SystemLinksTests {
         return Set(bundles.compactMap { Bundle(url: $0)?.bundleIdentifier })
     }
 
-    @Test(.enabled(if: FileManager.default.fileExists(atPath: SystemLinksTests.extensionsFolder.path)))
+    /// Whether this Mac is a virtual machine (`kern.hv_vmm_present`): GitHub's hosted runners lack
+    /// some hardware panes (for example Touch ID), so the check below only runs on real Macs.
+    static var isVirtualMachine: Bool {
+        var value: Int32 = 0
+        var size = MemoryLayout<Int32>.size
+        return sysctlbyname("kern.hv_vmm_present", &value, &size, nil, 0) == 0 && value == 1
+    }
+
+    @Test(.enabled(if: FileManager.default.fileExists(atPath: SystemLinksTests.extensionsFolder.path) && !SystemLinksTests.isVirtualMachine))
     func settingsExtensionIdentifiersExistOnThisSystem() {
         let installed = Self.installedExtensionIdentifiers
         for pane in SystemSettingsPane.allCases where pane.usesSettingsExtension {
