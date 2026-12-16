@@ -266,7 +266,7 @@ echo "▸ Identifiers"
 # (its lines name the "former identifier" or are the cleanup command).
 FORMER='local[.]macexplorer'
 FINDINGS=$($GREP -rnIE "$FORMER" --exclude-dir=build --exclude-dir=.build --exclude-dir=.git --exclude-dir=DerivedData \
-  --exclude-dir=MacExplorer.xcodeproj --exclude-dir=node_modules . 2>/dev/null \
+  --exclude-dir=MacExplorer.xcodeproj --exclude-dir=node_modules --exclude-dir=.claude . 2>/dev/null \
   | $GREP -vE '^[.]/(PLAN|CHANGELOG)[.]md:' \
   | $GREP -vE '^[.]/docs/DEVELOPMENT[.]md:[0-9]+:.*(former identifier|`defaults delete local[.]macexplorer)')
 if [[ -n "$FINDINGS" ]]; then
