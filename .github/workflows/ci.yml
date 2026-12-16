@@ -94,14 +94,38 @@ jobs:
       - name: Install XcodeGen
         run: brew install xcodegen
 
+      # The step limit stays below the job limit, so a hang ends as a failure and the diagnostics
+      # below still run (a cancelled job skips failure() steps).
       - name: make test
+        timeout-minutes: 100
         run: make test
 
+      - name: Diagnose
+        if: failure() || cancelled()
+        run: |
+          mkdir -p build/diagnostics
+          # A privacy prompt or alert that nobody can answer shows up on the screenshot.
+          screencapture -x build/diagnostics/screen.png || echo "screencapture failed"
+          ps -axo pid,etime,%cpu,command | /usr/bin/grep -a -E 'xctest|MacExplorer|xcodebuild|UserNotificationCenter|tccd' |
+            /usr/bin/grep -a -v grep > build/diagnostics/processes.txt || true
+          cat build/diagnostics/processes.txt
+          for PID in $(pgrep -f 'MacExplorer.app/Contents/MacOS/MacExplorer|xctest' || true); do
+            sample "$PID" 3 -file "build/diagnostics/sample-$PID.txt" >/dev/null 2>&1 || true
+          done
+          if [[ -f build/test.log ]]; then
+            echo "::group::Last 150 lines of build/test.log"
+            tail -n 150 build/test.log
+            echo "::endgroup::"
+            /usr/bin/grep -a -E "Test (Suite|Case) .*(started|passed|failed)|^[✔✘◇↳] |Test run with" build/test.log | tail -n 40 || true
+          fi
+
       - name: Upload test log
-        if: failure()
+        if: failure() || cancelled()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: test-log
-          path: build/test*.log
+          path: |
+            build/test*.log
+            build/diagnostics
           if-no-files-found: ignore
           retention-days: 7
