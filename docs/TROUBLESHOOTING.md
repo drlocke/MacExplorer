@@ -26,7 +26,7 @@ Solutions for the problems people run into most often with MacExplorer, plus how
 2. Open **System Settings ▸ Privacy & Security** and scroll to **Security**.
 3. Click **Open Anyway** next to the message about MacExplorer and confirm with your password.
 
-Every release is signed with the same certificate, so Full Disk Access and the other permissions you granted stay in place after an update. A copy you build and install yourself with `make install` is not affected.
+Every release is signed with the same certificate, so Full Disk Access and the other permissions you granted stay in place after an update. Donations toward the Apple Developer Program membership remove this step for everyone ([Support MacExplorer](../README.md#support-macexplorer)). A copy you build and install yourself with `make install` is not affected.
 
 **MacExplorer runs from the disk image or from Downloads.** MacExplorer then offers **Move to Applications**. Accept it: a copy that runs from a disk image or from a temporary location can't open at login and can't become the default file manager (*MacExplorer is running from a disk image or a temporary location. Move it to the Applications folder to make it the default file manager.*). You can also drag MacExplorer from the disk image into the Applications folder yourself.
 

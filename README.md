@@ -19,7 +19,11 @@ with the look and feel of macOS.
 [Website](https://drlocke.github.io/MacExplorer/) ·
 [User Guide](docs/USER_GUIDE.md) ·
 [Keyboard Shortcuts](docs/KEYBOARD_SHORTCUTS.md) ·
-[Contributing](CONTRIBUTING.md)
+[Contributing](CONTRIBUTING.md) ·
+[**♥ Support MacExplorer**](#support-macexplorer)
+
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor_on_GitHub-%E2%99%A5-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/drlocke)
+[![Donate with PayPal](https://img.shields.io/badge/Donate_with_PayPal-%E2%99%A5-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://paypal.me/drlocke)
 
 </div>
 
@@ -27,6 +31,21 @@ with the look and feel of macOS.
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/window-details-dark.png">
   <img src="docs/images/window-details-light.png" alt="A MacExplorer window showing the Documents folder in the Details view, with tabs in the title bar, the address bar, the command bar, the navigation pane and the status bar">
 </picture>
+
+## Support MacExplorer
+
+MacExplorer is free and will stay free. What it lacks is a membership in the
+[Apple Developer Program](https://developer.apple.com/programs/), which costs **99 USD per year**
+and is the only way to ship a Mac app that is signed with an Apple Developer ID and notarized by
+Apple. With it, MacExplorer opens with a double-click instead of the *Open Anyway* detour in System
+Settings ([Installation](#installation)).
+
+**Every donation goes exclusively toward this membership and is used for nothing else.**
+
+<p>
+  <a href="https://github.com/sponsors/drlocke"><img src="https://img.shields.io/badge/Sponsor_on_GitHub-%E2%99%A5-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub"></a>
+  <a href="https://paypal.me/drlocke"><img src="https://img.shields.io/badge/Donate_with_PayPal-%E2%99%A5-00457C?style=for-the-badge&logo=paypal&logoColor=white" alt="Donate with PayPal"></a>
+</p>
 
 ## Why MacExplorer
 
@@ -124,7 +143,7 @@ time.
 > needs an Apple Developer Program membership. macOS therefore blocks the first launch of each new
 > version once. Open MacExplorer, choose **Done**, then click **Open Anyway** in **System Settings ▸
 > Privacy & Security**. Permissions you granted, such as Full Disk Access, stay in place across
-> updates.
+> updates. [Help fund the membership](#support-macexplorer) to remove this step.
 
 Each release lists the SHA-256 checksum of its disk image (`shasum -a 256 MacExplorer-<version>.dmg`).
 
