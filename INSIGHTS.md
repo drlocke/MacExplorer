@@ -996,6 +996,9 @@ platform integration. Newest entries at the top of each section.
   should show (context menus, command bar menus, and images that carry content: tag colours,
   locations, apps, symbol choosers). The menu bar keeps the system's choice (plain `image =`).
   `ContextMenuBuilderTests.symbolsStayVisibleOnMacOS27` guards the context menus.
+  The release runner builds with the macOS 26 SDK, which lacks the property (`#available` does
+  not help at compile time), so the helper sets it through key-value coding after a
+  `responds(to:)` check.
 - Since macOS 26.6.2, LaunchServices refuses every folder handler except Finder: CoreServicesUIAgent
   logs "changing default handler: bindable public.folder failed validation",
   `setDefaultApplication(at:toOpen: .folder)` fails with Cocoa error 256 ("can't be read") and
