@@ -35,7 +35,8 @@ struct StructuredPreviewTests {
         let german = try LocalizationOverride.withLanguage("de") { try PropertyListOutline.outline(of: data, locale: Locale(identifier: "de_DE")) }
         #expect(german.child("Ratio")?.value == "0,5")
         #expect(german.child("Enabled")?.value == "Ja")
-        #expect(german.child("Ratio")?.kind.label == "Zahl")
+        // The label is looked up when it is read, so read it in German too (the runner may be English).
+        #expect(LocalizationOverride.withLanguage("de") { german.child("Ratio")?.kind.label } == "Zahl")
     }
 
     @Test func xmlPropertyListGivesTheIdenticalOutline() throws {

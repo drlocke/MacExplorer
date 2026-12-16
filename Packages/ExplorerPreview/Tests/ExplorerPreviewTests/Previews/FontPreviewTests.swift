@@ -30,8 +30,12 @@ struct FontPreviewTests {
         #expect(face.version?.isEmpty == false)
         #expect(!content.isCollection)
         #expect(!content.isInstalled)
-        let controller = LocalizationOverride.withLanguage("de") { content.makeViewController(context: .standalone(item: item)) } as! FontPreviewViewController
-        _ = ViewTesting.window(for: controller)
+        // The view loads in the window, so load it in German too (the system may be English).
+        let controller = LocalizationOverride.withLanguage("de") {
+            let controller = content.makeViewController(context: .standalone(item: item))
+            _ = ViewTesting.window(for: controller)
+            return controller
+        } as! FontPreviewViewController
         let specimen = controller.specimenView.string
         #expect(specimen.contains("ABCDEFGHIJKLMNOPQRSTUVWXYZ"))
         #expect(specimen.contains("1234567890"))

@@ -215,8 +215,12 @@ struct MailPreviewViewTests {
         let url = try folder.createFile("message.eml", data: MailPreviewTests.emlData())
         let item = await PreviewItem.file(url)
         let content = try #require(try await MailPreviewProvider(temporaryDirectory: folder.url("tmp")).prepare(item, context: PreviewContext()) as? MailPreviewContent)
-        let controller = LocalizationOverride.withLanguage("de") { content.makeViewController(context: .standalone(item: item)) } as! MailPreviewViewController
-        _ = ViewTesting.window(for: controller)
+        // The view loads in the window, so load it in German too (the system may be English).
+        let controller = LocalizationOverride.withLanguage("de") {
+            let controller = content.makeViewController(context: .standalone(item: item))
+            _ = ViewTesting.window(for: controller)
+            return controller
+        } as! MailPreviewViewController
         #expect(controller.headerFields["from"]?.stringValue == "Jörg <joerg@example.com>")
         #expect(controller.headerFields["subject"]?.stringValue == "Grüße and news")
         #expect(controller.headerFields["cc"] != nil)

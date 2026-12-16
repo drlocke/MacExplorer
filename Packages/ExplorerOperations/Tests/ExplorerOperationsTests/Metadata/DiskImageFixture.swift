@@ -4,7 +4,9 @@ import Testing
 /// A small disk image attached at a private mount point (`-nobrowse`, not in Finder): a
 /// non-startup volume with another file system for the tests of volume-dependent attributes
 /// (PANE-115 Spotlight marker, PANE-116/DEV-166 compression support, DEV-026 volume icons).
-/// `attach` returns `nil` when `hdiutil` cannot create or attach images here, so the tests skip.
+/// `attach` returns `nil` when `hdiutil` cannot create or attach images here, or when the attached
+/// volume is not writable for this user (GitHub's hosted runners mount it read-only for the test
+/// process), so the tests skip.
 final class DiskImageFixture {
     let image: URL
     let mountPoint: URL
@@ -26,7 +28,11 @@ final class DiskImageFixture {
         guard let attached = try? runTool("/usr/bin/hdiutil", ["attach", "-quiet", "-nobrowse", "-noautoopen", "-owners", "on",
                                                              "-mountpoint", mountPoint.path, image.path]),
               attached.status == 0 else { return nil }
-        return DiskImageFixture(image: image, mountPoint: mountPoint)
+        let fixture = DiskImageFixture(image: image, mountPoint: mountPoint)
+        let probe = mountPoint.appending(component: ".write-probe")
+        guard FileManager.default.createFile(atPath: probe.path, contents: Data()) else { return nil }
+        try? FileManager.default.removeItem(at: probe)
+        return fixture
     }
 
     /// Detaches the image (also done on deinit).

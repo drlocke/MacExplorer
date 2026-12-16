@@ -97,6 +97,7 @@ import Testing
         let report = probe.run(resolver: fixture.app.keyBindings.resolver, layout: fixture.app.keyBindings.layout)
         #expect(report.eventCount >= ShortcutReachabilityProbe.probedChords.count, "all key codes × 16 modifier combinations")
         #expect(report.entries.count > 100, "every menu binding of the catalog")
-        #expect(report.duration <= .milliseconds(100), "the probe took \(report.duration)")
+        // × MACEXPLORER_PERF_TOLERANCE (VIEWS-G286): 1 on the reference machine, more on CI runners.
+        #expect(report.duration <= .milliseconds(100) * PerformanceSignposts.tolerance(), "the probe took \(report.duration)")
     }
 }

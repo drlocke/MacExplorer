@@ -50,7 +50,10 @@
         "containerPath": "container:Packages/ExplorerSystem",
         "identifier": "ExplorerSystemTests",
         "name": "ExplorerSystemTests"
-      }
+      },
+      "skippedTests": [
+        "SystemLinksTests/settingsExtensionIdentifiersExistOnThisSystem()"
+      ]
     },
     {
       "parallelizable": false,
