@@ -986,3 +986,28 @@ platform integration. Newest entries at the top of each section.
   `DragGeometryThreadingTests` reads the property through the Objective-C getter on background
   threads along a real row-to-window chain. Other getters AppKit may read off the main thread
   during geometry work need the same treatment if they are ever overridden.
+
+## Findings (1.0.2)
+
+- macOS 27 hides menu item images by default (`NSMenuItem.preferredImageVisibility` `.automatic`):
+  symbols, bitmaps and app icons alike, also in an app built for macOS 26 that runs on 27. Our
+  context menus and command bar menus showed no icons at all. `NSMenuItem.setVisibleImage(_:)`
+  (ExplorerDesign) sets the image together with `.visible`; use it for every menu image that
+  should show (context menus, command bar menus, and images that carry content: tag colours,
+  locations, apps, symbol choosers). The menu bar keeps the system's choice (plain `image =`).
+  `ContextMenuBuilderTests.symbolsStayVisibleOnMacOS27` guards the context menus.
+- Since macOS 26.6.2, LaunchServices refuses every folder handler except Finder: CoreServicesUIAgent
+  logs "changing default handler: bindable public.folder failed validation",
+  `setDefaultApplication(at:toOpen: .folder)` fails with Cocoa error 256 ("can't be read") and
+  the `LSSetDefaultRoleHandlerForContentType` fallback returns -50. It is not quarantine and not a
+  stale registration; ForkLift reports the same and found no workaround. `makeDefault()` therefore
+  still sets `NSFileViewer` (reveal requests keep working) and throws `protectedBySystem`; the
+  settings row and the menu command say that reveal requests come to MacExplorer while folders
+  stay with Finder (`DefaultFileViewerStatus.handlesRevealRequestsOnly`).
+- macOS 27: `+[NSFileHandle initialize]` (Foundation) calls `setrlimit(RLIMIT_NOFILE)` and adds
+  2304 to the soft limit (300 became 2604, 12544 became 14848). AppKit reaches it after launch
+  through `NSPersistentUIPreservedStateDirectory`, so the value OPS-G018 set at launch was
+  overwritten, and `DescriptorLimitE2ETests` failed locally. Found by interposing `setrlimit`
+  with `DYLD_INSERT_LIBRARIES` on the Debug build (not through `timeout`, which drops the
+  variable). `configureDescriptorLimit` now touches `FileHandle.standardError` before it reads
+  or sets the limit; the launch test accepts a limit at or above the specified one.

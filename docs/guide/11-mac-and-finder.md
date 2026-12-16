@@ -45,6 +45,7 @@ The row in Settings ▸ Advanced always shows the current state:
 | Finder opens folders. | Finder is the default (the macOS standard). |
 | *App* opens folders. | Another app has taken over folders. |
 | Another copy of MacExplorer opens folders. | A different copy (for example an older one in another folder) is the default. MacExplorer offers *Use This Copy* when it starts. |
+| MacExplorer opens “Show in Finder” requests from other apps. macOS keeps Finder for opening folders. | macOS 26.6.2 and later let only Finder open folders; reveal requests come to MacExplorer. See below. |
 | MacExplorer is only partly the default file manager. Another app changed a setting. | See [Troubleshooting](../TROUBLESHOOTING.md#folders-still-open-in-finder). |
 
 #### How it works
@@ -53,6 +54,8 @@ macOS has two separate settings for this, and MacExplorer always switches both t
 
 - **The app that opens folders.** Like the default app for a document type, macOS keeps a default app for folders. It is used when you open a folder from the Dock, Spotlight, Terminal (`open ~/Documents`) or another app.
 - **The app that reveals files.** Apps that show a file "in Finder" through the standard macOS function ask the system's *file viewer*. With MacExplorer as file viewer, the file's folder opens in a MacExplorer tab with the file selected.
+
+**macOS 26.6.2 and later** accept only Finder as the app that opens folders. **Make Default** then switches only the second setting: “Show in Finder” requests open in MacExplorer, while folders from the Dock, Spotlight and Terminal keep opening in Finder. MacExplorer says so after you confirm. This is a macOS restriction that affects every file manager.
 
 Nothing changes until you click **Make Default**, and MacExplorer never edits system files to do it. Apps that send their requests to Finder by name, instead of asking macOS for the file viewer, keep opening Finder.
 
