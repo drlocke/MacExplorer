@@ -1,10 +1,23 @@
 name: CI
 
+# Every push to main and every pull request runs only the quick checks (lint and localization, about
+# a minute). The release build and the CI test plan take 20 to 40 minutes on a hosted runner, so
+# they run only when started by hand (Actions > CI > Run workflow). The Release workflow builds and
+# signs every tagged version, and `make test` on a local Mac is the release gate (docs/RELEASING.md).
 on:
   push:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      build:
+        description: Release build (make build)
+        type: boolean
+        default: true
+      tests:
+        description: CI test plan (make test-ci)
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -47,6 +60,7 @@ jobs:
 
   build:
     name: Release build
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.build }}
     runs-on: macos-26
     timeout-minutes: 90
     steps:
@@ -78,11 +92,10 @@ jobs:
   # and with time budgets relaxed by MACEXPLORER_PERF_TOLERANCE. The UI packages and the hosted app
   # tests need a foreground window session and an idle machine; on a 3-core hosted runner the full
   # `make test` took more than 100 minutes and its window and budget checks failed, so they run
-  # locally (`make test`, a release gate). To turn this job off without editing the workflow, set the
-  # repository variable CI_RUN_TESTS to "false" (Settings > Secrets and variables > Actions > Variables).
+  # locally (`make test`, a release gate). Runs only when started by hand.
   test:
     name: Tests
-    if: ${{ vars.CI_RUN_TESTS != 'false' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.tests }}
     runs-on: macos-26
     timeout-minutes: 120
     steps:
