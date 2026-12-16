@@ -1,7 +1,7 @@
 # MacExplorer — common tasks. See README.md and docs/DEVELOPMENT.md.
 PACKAGES := $(shell cut -d'|' -f1 scripts/packages.txt)
 
-.PHONY: all project build debug test $(addprefix test-,$(PACKAGES)) test-app perf install install-cli uninstall dmg run \
+.PHONY: all project build debug test $(addprefix test-,$(PACKAGES)) test-app perf install install-cli uninstall dmg signed-dmg run \
         clean icon lint l10n-check snapshots docs logs signing-identity help
 
 all: build test
@@ -20,6 +20,7 @@ help:
 	@echo "make uninstall    Reset the integration, remove the installed app and mxopen (PURGE=1 also removes settings and data)"
 	@echo "make uninstall-cli  Remove only the mxopen command from CLI_PREFIX, and only when it is MacExplorer's"
 	@echo "make dmg          Build build/MacExplorer-<version>.dmg (ad hoc signed, not notarized)"
+	@echo "make signed-dmg   DISTRIBUTION build, Developer ID signed, notarized and stapled DMG (scripts/sign-release.sh)"
 	@echo "make bump VERSION=x.y.z [BUILD=n]  Next version in project.yml and CHANGELOG.md (DRY_RUN=1)"
 	@echo "make lint         Static checks (localization, forbidden patterns, traceability, layering)"
 	@echo "make l10n-check   Localization completeness check"
@@ -80,6 +81,11 @@ uninstall-cli:
 
 dmg: build
 	SKIP_BUILD=1 scripts/make-dmg.sh
+
+# What the release workflow publishes; needs a Developer ID and notary credentials (docs/RELEASING.md).
+signed-dmg:
+	DISTRIBUTION=1 scripts/build.sh
+	scripts/sign-release.sh
 
 .PHONY: bump
 bump:
