@@ -158,8 +158,10 @@ summary.
 ### Quality gates
 
 The gates are the make targets (decision D-81 in [PLAN.md](../PLAN.md)). The CI workflow
-(`.github/workflows/ci.yml`) runs `make lint`, `make l10n-check`, `make build` and `make test-ci`
-for every push to `main` and every pull request. `make test-ci` runs the CI test plan
+(`.github/workflows/ci.yml`) runs `make lint` and `make l10n-check` for every push to `main` and
+every pull request, which takes about a minute. `make build` and `make test-ci` take 20 to 40 minutes
+on a hosted runner, so they run only when you start the workflow by hand (**Actions ▸ CI ▸ Run
+workflow**, both are ticked by default). `make test-ci` runs the CI test plan
 (`AppTests/TestPlans/CI.xctestplan`): the tests of the service packages, Model, Commands and
 TestSupport, without coverage, without the 100,000-item fixtures and with relaxed time budgets. The
 UI packages and the hosted app tests need a foreground window session and an idle machine, which a
