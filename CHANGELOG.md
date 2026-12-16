@@ -5,6 +5,17 @@ All notable changes to MacExplorer are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and MacExplorer
 uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.1] - Unreleased
+
+### Fixed
+
+- *Settings ▸ Keyboard ▸ Customize shortcuts*: the command list scrolls again, so every command
+  can be reached, not only the first rows.
+- *Make Default* in *Settings ▸ Advanced ▸ Default file manager*: when macOS refuses the change,
+  MacExplorer says so and what to try, instead of "MacExplorer.app can't be read".
+- Recorded TV files (.wtv, .dvr-ms) count as videos in searches such as `kind:video` also where
+  macOS doesn't know these file types.
+
 ## [1.0.0] - 2026-12-16
 
 The first version: a native macOS file manager with the behavior of the Windows 11 File
