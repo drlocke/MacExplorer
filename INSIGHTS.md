@@ -112,7 +112,8 @@ platform integration. Newest entries at the top of each section.
   loads later (in `ViewTesting.window(for:)`) or a `label` read afterwards is in the system language
   (the runner is English); a FAT image attached with `-owners on` is not writable for the runner's
   test process (`DiskImageFixture` now probes and skips); the runner's macOS declares no movie type
-  for `.wtv`; and a virtual machine lacks some System Settings extensions (skipped in the CI plan).
+  for `.wtv`; and a virtual machine lacks some System Settings extensions. The plan's
+  `skippedTests` entry did not skip that Swift Testing test; the test now checks `kern.hv_vmm_present`.
 
 ## Localization
 
