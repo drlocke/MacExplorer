@@ -1,20 +1,22 @@
 name: Release
 
-# Pushing a tag vX.Y.Z builds MacExplorer, signs it with the maintainer's Developer ID, notarizes
-# and staples the app and the disk image, and publishes a GitHub Release with the disk image, its
-# SHA-256 checksum and the CHANGELOG.md section of that version. Users open it without any
-# Gatekeeper prompt.
+# Pushing a tag vX.Y.Z builds MacExplorer, signs the app and the disk image and publishes a GitHub
+# Release with the disk image, its SHA-256 checksum and the CHANGELOG.md section of that version.
+# With the notary secrets it also notarizes and staples both, and users open them without any
+# Gatekeeper prompt; without them the release is signed with the project's own certificate and
+# users confirm the first launch once (scripts/sign-release.sh describes both modes).
 #
-# Run it by hand (Actions > Release > Run workflow) for a dry run: it builds, signs and notarizes
-# the same way and attaches the disk image to the workflow run instead of publishing a release.
+# Run it by hand (Actions > Release > Run workflow) for a dry run: it builds and signs the same way
+# and attaches the disk image to the workflow run instead of publishing a release.
 #
-# Repository secrets it needs (Settings > Secrets and variables > Actions), see docs/RELEASING.md:
-#   MACOS_CERTIFICATE           the Developer ID Application certificate with its private key,
-#                               exported as .p12 and base64-encoded (base64 -i cert.p12 | pbcopy)
-#   MACOS_CERTIFICATE_PASSWORD  the password of that .p12 export
-#   NOTARY_API_KEY              the App Store Connect API key: the full text of AuthKey_<ID>.p8
-#   NOTARY_API_KEY_ID           its key ID
-#   NOTARY_API_ISSUER_ID        the issuer ID shown above the keys in App Store Connect
+# Repository secrets (Settings > Secrets and variables > Actions), see docs/RELEASING.md:
+#   MACOS_CERTIFICATE           required: the signing certificate with its private key as .p12,
+#                               base64-encoded. Either the Developer ID Application certificate or
+#                               the self-signed one from scripts/create-release-certificate.sh
+#   MACOS_CERTIFICATE_PASSWORD  required: the password of that .p12
+#   NOTARY_API_KEY              optional, all three or none: the App Store Connect API key, the
+#   NOTARY_API_KEY_ID           full text of AuthKey_<ID>.p8, its key ID and the issuer ID shown
+#   NOTARY_API_ISSUER_ID        above the keys in App Store Connect. Needs a Developer ID.
 
 on:
   push:
@@ -37,7 +39,7 @@ env:
 
 jobs:
   release:
-    name: Build, sign, notarize and publish
+    name: Build, sign and publish
     runs-on: macos-26
     timeout-minutes: 150
     steps:
@@ -66,13 +68,23 @@ jobs:
           NOTARY_API_ISSUER_ID: ${{ secrets.NOTARY_API_ISSUER_ID }}
         run: |
           MISSING=()
-          for NAME in MACOS_CERTIFICATE MACOS_CERTIFICATE_PASSWORD NOTARY_API_KEY NOTARY_API_KEY_ID NOTARY_API_ISSUER_ID; do
+          for NAME in MACOS_CERTIFICATE MACOS_CERTIFICATE_PASSWORD; do
             [[ -n "${!NAME}" ]] || MISSING+=("$NAME")
           done
           if (( ${#MISSING[@]} )); then
-            echo "::error::Missing repository secrets: ${MISSING[*]}. Releases are only published signed and notarized (docs/RELEASING.md)."
+            echo "::error::Missing repository secrets: ${MISSING[*]}. Releases are never published unsigned (docs/RELEASING.md)."
             exit 1
           fi
+          NOTARY=()
+          for NAME in NOTARY_API_KEY NOTARY_API_KEY_ID NOTARY_API_ISSUER_ID; do
+            [[ -n "${!NAME}" ]] && NOTARY+=("$NAME")
+          done
+          case ${#NOTARY[@]} in
+            3) echo "NOTARIZE=1" >> "$GITHUB_ENV"; echo "Signing with a Developer ID and notarizing" ;;
+            0) echo "NOTARIZE=0" >> "$GITHUB_ENV"
+               echo "::notice::No notary secrets: this release is signed with the project's own certificate and not notarized." ;;
+            *) echo "::error::Set all three notary secrets or none; found only ${NOTARY[*]}"; exit 1 ;;
+          esac
 
       - name: Select Xcode
         run: bash .github/scripts/select-xcode.sh
@@ -97,16 +109,18 @@ jobs:
           rm -f "$RUNNER_TEMP/certificate.p12"
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" >/dev/null
           security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
-          security find-identity -v -p codesigning "$KEYCHAIN" | sed -E 's/[0-9A-F]{40}/<hash>/'
-          umask 077
-          printf '%s\n' "$NOTARY_API_KEY" > "$RUNNER_TEMP/notary-key.p8"
+          security find-identity -p codesigning "$KEYCHAIN" | sed -E 's/[0-9A-F]{40}/<hash>/'
           echo "SIGNING_KEYCHAIN=$KEYCHAIN" >> "$GITHUB_ENV"
-          echo "NOTARY_KEY_PATH=$RUNNER_TEMP/notary-key.p8" >> "$GITHUB_ENV"
+          if [[ "$NOTARIZE" == 1 ]]; then
+            umask 077
+            printf '%s\n' "$NOTARY_API_KEY" > "$RUNNER_TEMP/notary-key.p8"
+            echo "NOTARY_KEY_PATH=$RUNNER_TEMP/notary-key.p8" >> "$GITHUB_ENV"
+          fi
 
       - name: Build (DISTRIBUTION=1)
         run: DISTRIBUTION=1 scripts/build.sh
 
-      - name: Sign, notarize and staple
+      - name: Sign (and notarize)
         env:
           NOTARY_KEY_ID: ${{ secrets.NOTARY_API_KEY_ID }}
           NOTARY_ISSUER_ID: ${{ secrets.NOTARY_API_ISSUER_ID }}
@@ -125,7 +139,14 @@ jobs:
             echo
             echo "---"
             echo
-            echo "Signed with a Developer ID and notarized by Apple. Requires macOS 26 or later (Apple silicon and Intel)."
+            if [[ "$NOTARIZE" == 1 ]]; then
+              echo "Signed with a Developer ID and notarized by Apple. Requires macOS 26 or later (Apple silicon and Intel)."
+            else
+              echo "Requires macOS 26 or later (Apple silicon and Intel)."
+              echo
+              echo "> [!IMPORTANT]"
+              echo "> This release is signed with the project's own certificate but not notarized by Apple, so macOS asks you to confirm the first launch: open MacExplorer, choose **Done**, then go to **System Settings ▸ Privacy & Security** and click **Open Anyway**. Permissions you granted to an earlier release, such as Full Disk Access, stay in place ([details](https://github.com/${GITHUB_REPOSITORY}/blob/main/docs/TROUBLESHOOTING.md#installing-and-starting))."
+            fi
             echo
             echo "SHA-256 of \`MacExplorer-$VERSION.dmg\`: \`$(cut -d' ' -f1 "build/MacExplorer-$VERSION.dmg.sha256")\`"
           } >> "$NOTES"
