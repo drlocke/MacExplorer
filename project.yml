@@ -285,12 +285,14 @@ schemes:
       # The default plan runs every test target (`make test`); Performance runs the tagged budget
       # tests with MACEXPLORER_PERF_TOLERANCE (VIEWS-G286); Localization runs the localization
       # suites in English, German, German double length, pseudo accented and fallback French
-      # (MAC-G088): `xcodebuild … -testPlan Localization test`.
+      # (MAC-G088): `xcodebuild … -testPlan Localization test`. CI runs the package tests that need
+      # no windows, without coverage (`make test-ci`, .github/workflows/ci.yml).
       testPlans:
         - path: AppTests/TestPlans/MacExplorer.xctestplan
           defaultPlan: true
         - path: AppTests/TestPlans/Performance.xctestplan
         - path: AppTests/TestPlans/Localization.xctestplan
+        - path: AppTests/TestPlans/CI.xctestplan
       targets:
         - MacExplorerTests
         - package: ExplorerCore/ExplorerCoreTests

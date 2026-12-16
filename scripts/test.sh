@@ -5,6 +5,7 @@
 #   scripts/test.sh ExplorerCore          one package only (its own scheme, own DerivedData)
 #   ONLY="ExplorerCoreTests/SorterTests" scripts/test.sh    -only-testing filter for the app scheme
 #                                         (a comma-separated list for several: ONLY="A/B,C/D")
+#   TEST_PLAN=CI scripts/test.sh          another test plan of the app scheme (AppTests/TestPlans)
 set -euo pipefail
 ROOT=${0:A:h:h}
 cd "$ROOT"
@@ -36,7 +37,12 @@ command -v xcodegen >/dev/null || { echo "✗ XcodeGen is missing: brew install 
 xcodegen generate --quiet
 ARGS=()
 for FILTER in ${(s:,:)${ONLY:-}}; do ARGS+=("-only-testing:$FILTER"); done
-echo "▸ Testing all packages and the app"
+if [[ -n ${TEST_PLAN:-} ]]; then
+  ARGS+=(-testPlan "$TEST_PLAN")
+  echo "▸ Testing the $TEST_PLAN test plan"
+else
+  echo "▸ Testing all packages and the app"
+fi
 scripts/dev/refresh-resource-bundles.sh build/DerivedData.noindex
 set +e
 xcodebuild -project MacExplorer.xcodeproj -scheme MacExplorer -destination 'platform=macOS,arch=arm64' \

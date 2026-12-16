@@ -1,0 +1,105 @@
+{
+  "configurations": [
+    {
+      "id": "5D3C1A2E-7B44-4E0A-9C61-2F0D8E3A1D01",
+      "name": "CI",
+      "options": {}
+    }
+  ],
+  "defaultOptions": {
+    "codeCoverage": false,
+    "environmentVariableEntries": [
+      {
+        "key": "MACEXPLORER_PERF_TOLERANCE",
+        "value": "4"
+      },
+      {
+        "key": "MACEXPLORER_SKIP_LARGE_FIXTURES",
+        "value": "1"
+      }
+    ]
+  },
+  "testTargets": [
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerCore",
+        "identifier": "ExplorerCoreTests",
+        "name": "ExplorerCoreTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerFileSystem",
+        "identifier": "ExplorerFileSystemTests",
+        "name": "ExplorerFileSystemTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerOperations",
+        "identifier": "ExplorerOperationsTests",
+        "name": "ExplorerOperationsTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerSystem",
+        "identifier": "ExplorerSystemTests",
+        "name": "ExplorerSystemTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerStores",
+        "identifier": "ExplorerStoresTests",
+        "name": "ExplorerStoresTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerSearch",
+        "identifier": "ExplorerSearchTests",
+        "name": "ExplorerSearchTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerPreview",
+        "identifier": "ExplorerPreviewTests",
+        "name": "ExplorerPreviewTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerModel",
+        "identifier": "ExplorerModelTests",
+        "name": "ExplorerModelTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerCommands",
+        "identifier": "ExplorerCommandsTests",
+        "name": "ExplorerCommandsTests"
+      }
+    },
+    {
+      "parallelizable": false,
+      "target": {
+        "containerPath": "container:Packages/ExplorerTestSupport",
+        "identifier": "ExplorerTestSupportTests",
+        "name": "ExplorerTestSupportTests"
+      }
+    }
+  ],
+  "version": 1
+}

@@ -73,10 +73,13 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
-  # All package tests plus the hosted app tests (they launch the app, so they need the GUI session of
-  # the runner and may hit privacy prompts that a hosted runner cannot answer). To turn this job off
-  # without editing the workflow, set the repository variable CI_RUN_TESTS to "false"
-  # (Settings > Secrets and variables > Actions > Variables).
+  # The CI test plan (AppTests/TestPlans/CI.xctestplan, `make test-ci`): the tests of the service
+  # packages, Model, Commands and TestSupport, without coverage, without the 100,000-item fixtures
+  # and with time budgets relaxed by MACEXPLORER_PERF_TOLERANCE. The UI packages and the hosted app
+  # tests need a foreground window session and an idle machine; on a 3-core hosted runner the full
+  # `make test` took more than 100 minutes and its window and budget checks failed, so they run
+  # locally (`make test`, a release gate). To turn this job off without editing the workflow, set the
+  # repository variable CI_RUN_TESTS to "false" (Settings > Secrets and variables > Actions > Variables).
   test:
     name: Tests
     if: ${{ vars.CI_RUN_TESTS != 'false' }}
@@ -96,9 +99,9 @@ jobs:
 
       # The step limit stays below the job limit, so a hang ends as a failure and the diagnostics
       # below still run (a cancelled job skips failure() steps).
-      - name: make test
+      - name: make test-ci
         timeout-minutes: 100
-        run: make test
+        run: make test-ci
 
       - name: Diagnose
         if: failure() || cancelled()

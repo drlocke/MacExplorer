@@ -1,7 +1,7 @@
 # MacExplorer — common tasks. See README.md and docs/DEVELOPMENT.md.
 PACKAGES := $(shell cut -d'|' -f1 scripts/packages.txt)
 
-.PHONY: all project build debug test $(addprefix test-,$(PACKAGES)) test-app perf install install-cli uninstall dmg signed-dmg run \
+.PHONY: all project build debug test $(addprefix test-,$(PACKAGES)) test-app test-ci perf install install-cli uninstall dmg signed-dmg run \
         clean icon lint l10n-check snapshots docs logs signing-identity help
 
 all: build test
@@ -13,6 +13,7 @@ help:
 	@echo "make test         All package tests and hosted app tests (after the CHECK.md suite check)"
 	@echo "make test-<Pkg>   Tests of one package, e.g. make test-ExplorerCore"
 	@echo "make test-app     Only the hosted app tests (MacExplorerTests)"
+	@echo "make test-ci      The CI test plan: package tests without windows, no coverage"
 	@echo "make perf         Performance test plan (Release-based, reference machine; run alone on an idle Mac)"
 	@echo "make run          Build (debug) and launch"
 	@echo "make install      Build and install to /Applications (PREFIX=… to override)"
@@ -51,6 +52,10 @@ $(addprefix test-,$(PACKAGES)):
 
 test-app:
 	ONLY=MacExplorerTests scripts/test.sh
+
+# The test job of .github/workflows/ci.yml (AppTests/TestPlans/CI.xctestplan).
+test-ci:
+	TEST_PLAN=CI scripts/test.sh
 
 # VIEWS-G286: the Performance test plan; it selects its Swift Testing tests by the .performance tag.
 perf:
