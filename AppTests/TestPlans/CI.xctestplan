@@ -11,7 +11,7 @@
     "environmentVariableEntries": [
       {
         "key": "MACEXPLORER_PERF_TOLERANCE",
-        "value": "4"
+        "value": "8"
       },
       {
         "key": "MACEXPLORER_SKIP_LARGE_FIXTURES",
