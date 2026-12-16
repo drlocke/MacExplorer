@@ -103,7 +103,7 @@ final class ContextMenuController: NSObject, NSMenuDelegate {
         item.identifier = NSUserInterfaceItemIdentifier(entry.command.rawValue)
         if let toolTip = entry.toolTip { item.toolTip = toolTip }
         if configuration.showsImages, let name = entry.symbolName, entry.presentation != .palette {
-            item.image = SymbolCatalog.image(name)
+            item.setVisibleImage(SymbolCatalog.image(name))
         }
         if entry.isDefault { item.attributedTitle = Self.boldTitle(entry.title) }
         switch entry.presentation {
@@ -151,7 +151,7 @@ final class ContextMenuController: NSObject, NSMenuDelegate {
             alternateItem.target = nil
         }
         alternateItem.identifier = NSUserInterfaceItemIdentifier(alternate.command.rawValue)
-        if configuration.showsImages, let name = alternate.symbolName { alternateItem.image = SymbolCatalog.image(name) }
+        if configuration.showsImages, let name = alternate.symbolName { alternateItem.setVisibleImage(SymbolCatalog.image(name)) }
         if entry.isDefault { alternateItem.attributedTitle = Self.boldTitle(alternate.title) }
         if alternate.suppressesKeyEquivalents {
             item.keyEquivalent = ""
@@ -187,7 +187,7 @@ final class ContextMenuController: NSObject, NSMenuDelegate {
             item.state = child.check.controlState
             item.toolTip = child.title
             item.identifier = NSUserInterfaceItemIdentifier(child.command.rawValue)
-            item.image = TagSwatch.image(for: child.tagColor ?? .gray, differentiatesWithoutColor: configuration.differentiatesWithoutColor)
+            item.setVisibleImage(TagSwatch.image(for: child.tagColor ?? .gray, differentiatesWithoutColor: configuration.differentiatesWithoutColor))
             palette.addItem(item)
         }
         return palette
@@ -217,7 +217,7 @@ final class ContextMenuController: NSObject, NSMenuDelegate {
             item.target = self
             item.representedObject = MenuItemAction(command: button.command, payload: nil)
             // VoiceOver reads the button by its image description: the title without "…".
-            item.image = SymbolCatalog.image(button.symbolName, accessibilityDescription: AccessibleControlLabel.removingEllipsis(button.title))
+            item.setVisibleImage(SymbolCatalog.image(button.symbolName, accessibilityDescription: AccessibleControlLabel.removingEllipsis(button.title)))
             item.toolTip = button.toolTip
             item.isEnabled = button.isEnabled
             item.identifier = NSUserInterfaceItemIdentifier(button.command.rawValue)
@@ -339,7 +339,7 @@ final class ContextMenuController: NSObject, NSMenuDelegate {
             let item = NSMenuItem(title: dynamic.title, action: #selector(performItem(_:)), keyEquivalent: "")
             item.target = self
             item.representedObject = MenuItemAction(command: command, payload: dynamic.payload)
-            item.image = dynamic.image
+            item.setVisibleImage(dynamic.image)
             item.state = dynamic.check.controlState
             item.isEnabled = dynamic.isEnabled
             item.toolTip = dynamic.toolTip

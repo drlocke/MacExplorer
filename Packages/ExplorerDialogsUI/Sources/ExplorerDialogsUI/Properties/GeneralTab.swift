@@ -583,7 +583,7 @@ final class GeneralTab: NSObject, PropertiesTabContent, NSTextFieldDelegate {
     private static func menuItem(for app: ApplicationInfo) -> NSMenuItem {
         let item = NSMenuItem(title: app.name, action: nil, keyEquivalent: "")
         item.toolTip = app.url.path(percentEncoded: false)
-        item.image = PropertiesIcons.applicationIcon(app.url)
+        item.setVisibleImage(PropertiesIcons.applicationIcon(app.url))
         item.representedObject = app.url
         return item
     }

@@ -588,13 +588,13 @@ final class BreadcrumbBarView: FocusRingView {
             if entry.bold {
                 item.attributedTitle = NSAttributedString(string: entry.title, attributes: [.font: NSFont.boldSystemFont(ofSize: NSFont.systemFontSize)])
             }
-            item.image = dependencies.icons.immediateIcon(for: entry.location, pointSize: ChromeTheme.locationIconSize)
+            item.setVisibleImage(dependencies.icons.immediateIcon(for: entry.location, pointSize: ChromeTheme.locationIconSize))
             if let url = LocationSymbols.iconURL(for: entry.location), LocationSymbols.usesFolderIcon(entry.location) {
                 let icons = dependencies.icons
                 let appearance = effectiveAppearance
                 Task { [weak item] in
                     let image = await icons.folderIcon(for: url, pointSize: ChromeTheme.locationIconSize, appearance: appearance, badges: [])
-                    if let image { item?.image = image }
+                    if let image { item?.setVisibleImage(image) }
                 }
             }
             menu.addItem(item)

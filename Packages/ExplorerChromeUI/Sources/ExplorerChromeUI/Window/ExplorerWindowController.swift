@@ -935,7 +935,7 @@ public final class ExplorerWindowController: NSWindowController, NSWindowDelegat
             item.target = TabListMenuTarget.shared
             item.representedObject = TabListMenuTarget.Choice(tabID: tab.id, window: windowModel)
             item.state = tab.id == windowModel.activeTabID ? .on : .off
-            item.image = dependencies.icons.immediateIcon(for: tab.location, pointSize: ChromeTheme.locationIconSize)
+            item.setVisibleImage(dependencies.icons.immediateIcon(for: tab.location, pointSize: ChromeTheme.locationIconSize))
             menu.addItem(item)
         }
         let anchor = tabStrip.scrollForwardButton.isHidden ? tabStrip.newTabButton : tabStrip.scrollForwardButton

@@ -116,7 +116,7 @@ final class DockMenuBuilder: NSObject {
             item.representedObject = DynamicEntryCommand(entry: entry, command: entry.command ?? .goPinnedFolders)
             item.isEnabled = entry.isEnabled
             item.toolTip = entry.toolTip
-            if let url = entry.iconURL { item.image = DynamicMenuProvider.placeholderIcon(isFolder: true, url: url) }
+            if let url = entry.iconURL { item.setVisibleImage(DynamicMenuProvider.placeholderIcon(isFolder: true, url: url)) }
             menu.addItem(item)
         }
         return menu

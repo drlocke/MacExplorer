@@ -236,7 +236,7 @@ final class CommandMenuBuilder: NSObject {
             item.submenu = submenu
             item.isEnabled = state.isEnabled
             item.identifier = NSUserInterfaceItemIdentifier(layout.command.rawValue)
-            item.image = image(for: layout.command)
+            item.setVisibleImage(image(for: layout.command))
             menu.addItem(item)
         case .plain:
             let item = commandItem(layout.command, title: state.title(for: layout.command, layoutTitle: layout.title), state: state)
@@ -264,7 +264,7 @@ final class CommandMenuBuilder: NSObject {
         item.isEnabled = state.isEnabled
         item.state = state.check.controlState
         item.identifier = NSUserInterfaceItemIdentifier(command.rawValue)
-        item.image = image(for: command)
+        item.setVisibleImage(image(for: command))
         KeyEquivalentFormatter.apply(shortcut(command), to: item)
         return item
     }
@@ -285,9 +285,9 @@ final class CommandMenuBuilder: NSObject {
             item.toolTip = entry.toolTip
             item.identifier = NSUserInterfaceItemIdentifier(command.rawValue)
             if let color = entry.tagColor?.systemColor {
-                item.image = NSImage.chromeDot(color: color, diameter: 10, canvas: 14)
+                item.setVisibleImage(NSImage.chromeDot(color: color, diameter: 10, canvas: 14))
             } else if let symbol = entry.symbolName {
-                item.image = SymbolCatalog.image(symbol)
+                item.setVisibleImage(SymbolCatalog.image(symbol))
             }
             if entry.isDefault { item.attributedTitle = NSAttributedString(string: entry.title, attributes: [.font: NSFont.boldSystemFont(ofSize: 0)]) } // lint:allow size 0 is the system font size
             return item

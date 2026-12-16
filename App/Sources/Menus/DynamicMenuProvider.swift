@@ -114,18 +114,18 @@ final class DynamicMenuProvider {
     /// the main actor, the generic icon until then).
     private func applyImage(of entry: CommandMenuEntry, to item: NSMenuItem) {
         if let index = entry.tagColorIndex, let color = TagColor(rawValue: index) {
-            item.image = TagSwatchImage.image(for: color, differentiatesWithoutColor: differentiatesWithoutColor())
+            item.setVisibleImage(TagSwatchImage.image(for: color, differentiatesWithoutColor: differentiatesWithoutColor()))
             return
         }
         if let url = entry.iconURL {
             let isFolder = url.hasDirectoryPath || url.pathExtension.isEmpty
-            item.image = Self.placeholderIcon(isFolder: isFolder, url: url)
+            item.setVisibleImage(Self.placeholderIcon(isFolder: isFolder, url: url))
             let icons = icons
             let appearance = NSApp.effectiveAppearance
             Task { [weak item] in
                 guard let image = await icons.itemIcon(for: url, isFolder: isFolder && url.pathExtension != "app", pointSize: 16, appearance: appearance) else { return }
                 image.size = NSSize(width: 16, height: 16)
-                item?.image = image
+                item?.setVisibleImage(image)
             }
             return
         }

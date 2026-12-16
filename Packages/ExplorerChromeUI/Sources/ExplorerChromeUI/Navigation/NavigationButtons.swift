@@ -299,14 +299,14 @@ final class NavigationButtonsController {
             item.target = HistoryMenuTarget.shared
             item.representedObject = HistoryMenuTarget.Choice(entryID: entry.id, location: entry.location, tabID: tab.id, windowID: window.id)
             item.toolTip = entry.toolTip
-            item.image = dependencies.icons.immediateIcon(for: entry.location, pointSize: ChromeTheme.locationIconSize)
+            item.setVisibleImage(dependencies.icons.immediateIcon(for: entry.location, pointSize: ChromeTheme.locationIconSize))
             if entry.isCurrent { item.state = .on }
             if LocationSymbols.usesFolderIcon(entry.location), let url = LocationSymbols.iconURL(for: entry.location) {
                 let icons = dependencies.icons
                 let appearance = back.effectiveAppearance
                 iconTasks.append(Task { [weak item] in
                     let image = await icons.folderIcon(for: url, pointSize: ChromeTheme.locationIconSize, appearance: appearance, badges: [])
-                    if let image { item?.image = image }
+                    if let image { item?.setVisibleImage(image) }
                 })
             }
             menu.addItem(item)

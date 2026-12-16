@@ -75,6 +75,20 @@ struct ContextMenuBuilderTests {
         #expect(copy.keyEquivalentModifierMask == .command)
     }
 
+    /// macOS 27 hides menu item images unless the item asks for them; every item of a context
+    /// menu that has a symbol keeps it visible (also in submenus).
+    @Test func symbolsStayVisibleOnMacOS27() {
+        for kind: ContextMenuLayout.TargetKind in [.file, .folder, .folderBackground, .multipleItems] {
+            let menu = builder().makeMenu(for: ContextMenuTarget(kind: kind), commands: FakeCommandSource())
+            var items: [NSMenuItem] = []
+            func collect(_ menu: NSMenu) { for item in menu.items { items.append(item); item.submenu.map(collect) } }
+            collect(menu)
+            let withImages = items.filter { $0.image != nil }
+            #expect(!withImages.isEmpty)
+            for item in withImages { #expect(item.showsImage, "\(kind) \(item.title)") }
+        }
+    }
+
     @Test func fiveTargetsUseCountAwareTitlesInBothLanguages() throws {
         let target = ContextMenuTarget(kind: .multipleItems, itemCount: 5)
         let english = LocalizationOverride.withLanguage("en") { builder().content(for: target, commands: FakeCommandSource()) }

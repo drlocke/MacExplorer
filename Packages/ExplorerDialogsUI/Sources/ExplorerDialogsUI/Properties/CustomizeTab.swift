@@ -310,7 +310,7 @@ final class IconPickerSheet: NSObject, NSTextFieldDelegate {
         preview.heightAnchor.constraint(equalToConstant: 128).isActive = true
         for name in Self.symbolNames {
             symbolPopUp.addItem(withTitle: name)
-            symbolPopUp.lastItem?.image = SymbolCatalog.image(name, accessibilityDescription: nil)
+            symbolPopUp.lastItem?.setVisibleImage(SymbolCatalog.image(name, accessibilityDescription: nil))
         }
         symbolPopUp.setAccessibleName(loc("properties.icon.symbol"))
         symbolPopUp.setAccessibilityIdentifier("properties.icon.symbol")

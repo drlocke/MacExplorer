@@ -750,7 +750,7 @@ final class LibraryIconSheet: NSObject {
         let heading = FormGridView.heading(loc("properties.library.iconTitle"))
         for name in Self.symbolNames {
             symbolPopUp.addItem(withTitle: name)
-            symbolPopUp.lastItem?.image = SymbolCatalog.image(name, accessibilityDescription: nil)
+            symbolPopUp.lastItem?.setVisibleImage(SymbolCatalog.image(name, accessibilityDescription: nil))
         }
         symbolPopUp.setAccessibleName(loc("properties.icon.symbol"))
         symbolPopUp.setAccessibilityIdentifier("library.icon.symbol")

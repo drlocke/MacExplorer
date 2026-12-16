@@ -909,7 +909,7 @@ final class GalleryBarView: NSView {
             item.target = self
             item.tag = index
             item.state = folder == selected ? .on : .off
-            item.image = SymbolCatalog.image("folder", pointSize: 13)
+            item.setVisibleImage(SymbolCatalog.image("folder", pointSize: 13))
             menu.addItem(item)
         }
         menu.addItem(.separator())

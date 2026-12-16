@@ -478,7 +478,7 @@ final class MainMenuBuilder: NSObject, NSMenuDelegate {
             let entry = favorites.indices.contains(index) ? favorites[index] : nil
             item.isHidden = entry == nil
             guard let entry else { continue }
-            item.image = TagSwatchImage.image(for: entry.color, differentiatesWithoutColor: dynamic.differentiatesWithoutColor())
+            item.setVisibleImage(TagSwatchImage.image(for: entry.color, differentiatesWithoutColor: dynamic.differentiatesWithoutColor()))
             item.toolTip = entry.name
             if item.title.isEmpty || item.title == CommandCatalog.title(of: (item.representedObject as? MenuItemCommand)?.command ?? .fileTags) {
                 item.title = entry.name

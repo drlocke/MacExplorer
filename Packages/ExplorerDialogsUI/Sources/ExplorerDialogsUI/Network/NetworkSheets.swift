@@ -267,7 +267,7 @@ public final class ConnectToServerSheet: NSObject, NSComboBoxDelegate, NSTextFie
         for host in hosts {
             let item = NSMenuItem(title: host.name, action: nil, keyEquivalent: "")
             item.representedObject = host.url
-            item.image = SymbolCatalog.image("server.rack", accessibilityDescription: nil)
+            item.setVisibleImage(SymbolCatalog.image("server.rack", accessibilityDescription: nil))
             browseButton.menu?.addItem(item)
         }
         browseButton.autoenablesItems = false

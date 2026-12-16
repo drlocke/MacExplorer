@@ -943,7 +943,7 @@ public final class SearchFieldController: NSObject, NSSearchFieldDelegate {
         let item = NSMenuItem(title: CommandCatalog.title(of: .fileOpenFileLocation), action: #selector(SuggestionMenuTarget.choose(_:)), keyEquivalent: "")
         item.target = suggestionMenuTarget
         item.representedObject = file.url
-        item.image = SymbolCatalog.image(SymbolCatalog.symbolName(for: .fileOpenFileLocation), pointSize: 13)
+        item.setVisibleImage(SymbolCatalog.image(SymbolCatalog.symbolName(for: .fileOpenFileLocation), pointSize: 13))
         menu.addItem(item)
         lastRowMenu = menu
         return menu
