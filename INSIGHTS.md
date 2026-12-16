@@ -100,6 +100,13 @@ platform integration. Newest entries at the top of each section.
   `CSSMERR_TP_NOT_TRUSTED` and only without `-v`. codesign signs with it anyway (by name or hash, with
   `--keychain` for a temporary keychain). Use `--timestamp=none` for it: the secure timestamp is
   only needed for notarization.
+- The full `make test` does not fit a GitHub-hosted macOS runner (3 cores): it ran more than 100
+  minutes without hanging (the test bundles run one after another, with coverage) and was still in
+  ExplorerChromeUITests; window-size and main-thread budget checks failed there as well (a 200-tab
+  switch took 39 ms against 16 ms with a load of only 1.8). CI therefore runs the CI test plan
+  (`make test-ci`), and `make test` stays a local gate. A step-level `timeout-minutes` below the job
+  limit plus `if: failure() || cancelled()` diagnostics (screenshot, `ps`, `sample`, the log tail)
+  told a slow run from a hang.
 
 ## Localization
 

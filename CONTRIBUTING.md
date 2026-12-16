@@ -84,6 +84,7 @@ instead (`make project` regenerates the project; the build and test scripts do i
 | `make test` | All package tests and the hosted app tests in one `xcodebuild` run |
 | `scripts/test.sh <Package>` | The tests of one package, e.g. `scripts/test.sh ExplorerCore` (same as `make test-ExplorerCore`) |
 | `make test-app` | Only the hosted app tests |
+| `make test-ci` | What CI runs: the package tests that need no windows, without coverage |
 | `make lint` | Static checks: localization, forbidden patterns, traceability, layering |
 | `make l10n-check` | Localization completeness on its own |
 | `make install` | Release build installed to `/Applications` (`PREFIX=…` to change) |
