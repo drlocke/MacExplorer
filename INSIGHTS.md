@@ -114,6 +114,10 @@ platform integration. Newest entries at the top of each section.
   test process (`DiskImageFixture` now probes and skips); the runner's macOS declares no movie type
   for `.wtv`; and a virtual machine lacks some System Settings extensions. The plan's
   `skippedTests` entry did not skip that Swift Testing test; the test now checks `kern.hv_vmm_present`.
+- A tolerance of 4 was not enough for the CI plan's main-actor budgets: one run measured a 35 ms
+  median for the model's part of a 1,000-tab warm switch against 32 ms (4 ms × 2 for Debug × 4),
+  while the run before passed. Timing on the shared 3-core runner varies by more than 2×, so the CI
+  plan uses 8; the strict budgets stay with `make test` and `make perf` on a real Mac.
 
 ## Localization
 
