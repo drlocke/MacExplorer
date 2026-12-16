@@ -45,10 +45,12 @@ extension AppE2E {
             return max(Int(clamping: limit.rlim_cur), min(10_240, hard, Int(perProcess)))
         }
 
+        /// At least the specified limit: on macOS 27 Foundation adds its own headroom when
+        /// `NSFileHandle` is first used (the app triggers that before it sets the limit).
         @Test func aLaunchRaisesTheLimit() async throws {
             let texts = try await Self.launch([])
             let expected = try Self.expectedLimit()
-            #expect(texts.descriptorLimit == expected, "the launch raised the limit to \(texts.descriptorLimit ?? -1), expected \(expected)")
+            #expect((texts.descriptorLimit ?? 0) >= expected, "the launch raised the limit to \(texts.descriptorLimit ?? -1), expected at least \(expected)")
         }
 
         @Test func aForcedLimitIsKept() async throws {

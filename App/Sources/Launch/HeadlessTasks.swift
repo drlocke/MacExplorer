@@ -42,6 +42,10 @@ enum HeadlessTasks {
     /// lower limit for the descriptor stress test (OPS-G022). Returns the limit in effect.
     @discardableResult
     static func configureDescriptorLimit(_ arguments: LaunchArguments) -> Int {
+        // macOS 27: `+[NSFileHandle initialize]` raises the soft limit itself (by 2304, first
+        // reached from AppKit's state restoration after launch), which would overwrite the value
+        // set here. Initializing the class first keeps a forced limit and the raised one in effect.
+        _ = FileHandle.standardError
         let initial = DescriptorLimit.current()
         if let forced = arguments.forcedDescriptorLimit {
             var limit = rlimit()
