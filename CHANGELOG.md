@@ -7,6 +7,11 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [1.0.1] - Unreleased
 
+### Added
+
+- Install and update MacExplorer with Homebrew from the project's tap: `brew tap drlocke/tap`,
+  `brew trust --cask drlocke/tap/macexplorer`, `brew install --cask macexplorer`.
+
 ### Fixed
 
 - *Settings ▸ Keyboard ▸ Customize shortcuts*: the command list scrolls again, so every command

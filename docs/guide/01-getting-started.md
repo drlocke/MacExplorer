@@ -32,6 +32,26 @@ folders, a tour of the window and the shortcut that opens MacExplorer from anywh
 
 ## Install MacExplorer
 
+### With Homebrew
+
+If you use [Homebrew](https://brew.sh), type these three commands in Terminal:
+
+```sh
+brew tap drlocke/tap
+brew trust --cask drlocke/tap/macexplorer
+brew install --cask macexplorer
+```
+
+The first adds the project's own Homebrew repository ("tap"). Homebrew asks you to trust
+software from other repositories than its own; the second command trusts only MacExplorer. The
+third installs MacExplorer to the Applications folder and the `mxopen` command (see
+[Automation](13-automation.md)). macOS still asks you to confirm the first launch, as described
+below.
+
+- Update: `brew upgrade --cask macexplorer`.
+- Uninstall: `brew uninstall --zap --cask macexplorer` makes Finder the default file manager again
+  and removes MacExplorer's settings and data. A plain `brew uninstall` only removes the app.
+
 ### From the disk image
 
 MacExplorer is installed from a disk image named `MacExplorer-1.0.0.dmg` (the number is the

@@ -195,6 +195,13 @@
               <li>Zum Selbstbauen: Xcode 26.4 oder neuer und XcodeGen</li>
             </ul>
 
+            <h3>Homebrew</h3>
+            <pre><code>brew tap drlocke/tap
+brew trust --cask drlocke/tap/macexplorer
+brew install --cask macexplorer</code></pre>
+            <p><code>brew trust</code> vertraut nur dem MacExplorer-Cask aus dem Tap des Projekts.
+              Aktualisieren mit <code>brew upgrade --cask macexplorer</code>.</p>
+
             <h3>Laden</h3>
             <ol>
               <li>Lade <code>MacExplorer-&lt;Version&gt;.dmg</code> aus dem

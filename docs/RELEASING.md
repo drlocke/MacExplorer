@@ -77,6 +77,7 @@ Open Anyway). Published releases come from the release workflow, signed and nota
    disk image and checks both with `spctl` like Gatekeeper on a user's Mac; notarization usually
    takes a few minutes, the whole run about half an hour. Without them the release notes tell users
    how to confirm the first launch ([signing modes](#signing-and-notarization)).
+   Then it updates the [Homebrew cask](#homebrew-tap) in the tap.
 6. Open the release page, download the disk image on a second Mac (or a fresh user account) and
    check that it opens without any Gatekeeper prompt (notarized) or after *Open Anyway*
    (self-signed), and that Full Disk Access granted to the previous release is still in place.
@@ -84,6 +85,34 @@ Open Anyway). Published releases come from the release workflow, signed and nota
 If a run fails, fix the cause, delete the tag (`git push --delete origin vx.y.z`,
 `git tag -d vx.y.z`), and tag again. The *Upload logs* step attaches the build log and Apple's
 notary log to the failed run.
+
+### Homebrew tap
+
+Homebrew users install MacExplorer from the project's tap, the repository
+[drlocke/homebrew-tap](https://github.com/drlocke/homebrew-tap), with
+`brew tap drlocke/tap`, `brew trust --cask drlocke/tap/macexplorer` and
+`brew install --cask macexplorer`. The official homebrew/cask repository accepts only apps that pass
+Gatekeeper, so MacExplorer can move there once releases are notarized.
+
+The cask's template is [packaging/homebrew/macexplorer.rb](../packaging/homebrew/macexplorer.rb).
+`scripts/homebrew-cask.sh <version> <sha256> [output]` fills in a version and the checksum of its disk
+image, and the release workflow's *Update the Homebrew tap* step commits the result to the tap as
+`Casks/macexplorer.rb`. Its uninstall directives only quit the app, because Homebrew also runs them on
+every upgrade; `brew uninstall --zap` runs `MacExplorer --reset-integration` before it removes the app
+and moves the settings and data to the Trash.
+
+One-time setup:
+
+1. Create the public repository `drlocke/homebrew-tap` on GitHub with `Casks/macexplorer.rb` (render
+   it with the script for the latest release) and a README with the install commands.
+2. Create a fine-grained personal access token for that repository only, with the permission
+   *Contents: Read and write*, and add it to MacExplorer's repository secrets as `HOMEBREW_TAP_TOKEN`.
+   A different tap repository goes into the repository variable `HOMEBREW_TAP_REPOSITORY`.
+
+Without the secret, the release still succeeds, and the step writes the rendered cask into the
+workflow run's summary; copy it to the tap by hand. To check a cask before it goes out, copy it into a
+local tap and run `brew style --cask`, `brew audit --cask --strict --online` and
+`brew install --cask --appdir=<test folder>` (with `brew trust --cask` first).
 
 **Dry run.** *Actions ▸ Release ▸ Run workflow* runs the same build, signature and notarization (if
 configured) without a tag and attaches the disk image to the workflow run instead of publishing a release. Use

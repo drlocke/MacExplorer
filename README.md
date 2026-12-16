@@ -130,6 +130,19 @@ time.
 
 ## Installation
 
+### Homebrew
+
+```sh
+brew tap drlocke/tap
+brew trust --cask drlocke/tap/macexplorer
+brew install --cask macexplorer
+```
+
+Homebrew asks you to trust casks from taps outside its own repository; `brew trust` allows only the
+MacExplorer cask. The cask installs MacExplorer to Applications and the `mxopen` command to Homebrew's
+`bin` folder. Update with `brew upgrade --cask macexplorer`. As with the disk image, macOS blocks the
+first launch of each new version once (see below).
+
 ### Download
 
 1. Download `MacExplorer-<version>.dmg` from the
@@ -170,7 +183,10 @@ Debug build, and `make dmg` creates a local, unnotarized disk image for testing.
 
 Choose **Help ▸ Uninstall MacExplorer…** in the app: it restores Finder as the default file manager,
 removes its login item and moves itself to the Trash. From a source checkout, `make uninstall` does the
-same (`make uninstall PURGE=1` also removes settings and data).
+same (`make uninstall PURGE=1` also removes settings and data). If you installed it with Homebrew, run
+`brew uninstall --zap --cask macexplorer`: it also restores Finder and removes settings and data
+(a plain `brew uninstall` leaves Finder settings alone, so a default file manager would point to the
+removed app).
 
 ## Usage
 
