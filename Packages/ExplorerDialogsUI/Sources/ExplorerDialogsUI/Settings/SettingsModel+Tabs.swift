@@ -702,7 +702,10 @@ extension SettingsModel {
             if makeDefault { try await environment.system.makeDefaultFileViewer() } else { try await environment.system.restoreFinderAsDefault() }
             setError(nil, for: row)
         } catch {
-            setError(error.message, for: row)
+            // LaunchServices refuses with a generic Cocoa error ("can't be read"); say what was refused.
+            // A launch location issue (disk image, temporary folder) keeps its own message.
+            let refused = makeDefault && error.kind != .unsupported
+            setError(refused ? loc("settings.defaultFileManager.refused") : error.message, for: row)
         }
         defaultFileManager = await environment.system.defaultFileManagerStatus()
     }

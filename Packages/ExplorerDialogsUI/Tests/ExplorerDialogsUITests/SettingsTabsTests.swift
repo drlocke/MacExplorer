@@ -360,6 +360,20 @@ struct SettingsSystemRowsTests {
         #expect(model.inlineErrors["advanced.defaultFileManager"] != nil)
     }
 
+    /// LaunchServices refuses the folder handler with a generic Cocoa error ("can't be read");
+    /// the inline error says that macOS refused instead.
+    @Test func aRefusedDefaultChangeSaysMacOSRefused() async throws {
+        let fixture = try await SettingsFixture.make()
+        fixture.system.defaultFileManagerError = ExplorerError(.readFailed, itemName: "MacExplorer.app")
+        let model = fixture.model
+        await model.refreshSystemState()
+        fixture.alertAnswers = ["confirm"]
+        await model.changeDefaultFileManager(makeDefault: true)
+        let message = try #require(model.inlineErrors["advanced.defaultFileManager"])
+        #expect(message == loc("settings.defaultFileManager.refused"))
+        #expect(!message.contains("MacExplorer.app"))
+    }
+
     @Test func globalShortcutsAreCheckedBeforeTheyAreStored() async throws {
         let fixture = try await SettingsFixture.make()
         let model = fixture.model

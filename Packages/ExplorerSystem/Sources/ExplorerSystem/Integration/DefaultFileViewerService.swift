@@ -228,7 +228,8 @@ public final class DefaultFileViewerService: Sendable {
             let fallbackStatus = roleHandlerFallback(identity.bundleIdentifier, UTType.folder.identifier)
             guard fallbackStatus == noErr else {
                 let mapped = ExplorerError(error, url: identity.bundleURL)
-                Log.error(mapped, category: .system, context: "Making MacExplorer the folder handler failed")
+                Log.error(mapped, category: .system,
+                          context: "Making MacExplorer the folder handler failed (role handler fallback: \(fallbackStatus))")
                 throw mapped
             }
         }

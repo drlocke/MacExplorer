@@ -26699,6 +26699,23 @@
         }
       }
     },
+    "settings.defaultFileManager.refused" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS didn’t allow MacExplorer to become the default file manager. Delete other copies of MacExplorer, also those in the Trash, empty the Trash and try again."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS hat nicht erlaubt, MacExplorer als Standard-Dateimanager festzulegen. Lösche andere Kopien von MacExplorer, auch die im Papierkorb, leere den Papierkorb und versuche es erneut."
+          }
+        }
+      }
+    },
     "settings.defaultFileManager.restoreDetail" : {
       "extractionState" : "manual",
       "localizations" : {
