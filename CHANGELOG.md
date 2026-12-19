@@ -7,10 +7,6 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [1.0.4] - Unreleased
 
-- [RELEASE NOTES]
-
-## [Unreleased]
-
 ### Added
 
 - MacExplorer updates itself. At the first launch it asks whether it may check GitHub for a new
