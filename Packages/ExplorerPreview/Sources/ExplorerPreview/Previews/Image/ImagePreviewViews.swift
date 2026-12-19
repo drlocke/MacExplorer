@@ -4,7 +4,9 @@ import Foundation
 import UniformTypeIdentifiers
 
 /// Writes a copy of the previewed file when an image is dragged out of the preview (PANE-098:
-/// images are dragged as file promises, so the original is never moved).
+/// images are dragged as file promises, so the original is never moved). The witnesses are
+/// `nonisolated` explicitly: the SDK marks two of them main-actor, but Foundation may call them on
+/// its file coordination queue (see `ArchiveEntryPromiseDelegate`).
 final class PreviewFilePromiseDelegate: NSObject, NSFilePromiseProviderDelegate, @unchecked Sendable {
     let url: URL
     private let queue: OperationQueue = {
@@ -16,11 +18,11 @@ final class PreviewFilePromiseDelegate: NSObject, NSFilePromiseProviderDelegate,
 
     init(url: URL) { self.url = url }
 
-    func filePromiseProvider(_ filePromiseProvider: NSFilePromiseProvider, fileNameForType fileType: String) -> String {
+    nonisolated func filePromiseProvider(_ filePromiseProvider: NSFilePromiseProvider, fileNameForType fileType: String) -> String {
         url.lastPathComponent
     }
 
-    func filePromiseProvider(_ filePromiseProvider: NSFilePromiseProvider, writePromiseTo destination: URL,
+    nonisolated func filePromiseProvider(_ filePromiseProvider: NSFilePromiseProvider, writePromiseTo destination: URL,
                              completionHandler: @escaping ((any Error)?) -> Void) {
         do {
             if FileManager.default.fileExists(atPath: destination.path) { try FileManager.default.removeItem(at: destination) }
@@ -32,7 +34,7 @@ final class PreviewFilePromiseDelegate: NSObject, NSFilePromiseProviderDelegate,
         }
     }
 
-    func operationQueue(for filePromiseProvider: NSFilePromiseProvider) -> OperationQueue { queue }
+    nonisolated func operationQueue(for filePromiseProvider: NSFilePromiseProvider) -> OperationQueue { queue }
 }
 
 /// A checkerboard behind transparent images (PANE-082).

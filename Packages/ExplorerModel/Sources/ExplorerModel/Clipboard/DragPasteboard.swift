@@ -555,6 +555,11 @@ nonisolated final class RetainingFilePromiseProvider: NSFilePromiseProvider {
 
 /// The delegate of an archive entry promise: writes the extracted entry to the receiver's
 /// destination. Built nonisolated: AppKit calls it on its promise queue.
+///
+/// The SDK marks `fileNameForType` and `operationQueue(for:)` as main-actor requirements, and the
+/// witnesses inherit that isolation even in a nonisolated class. Foundation calls both on its file
+/// coordination queue when the receiver asks through file coordination (for example 3D slicers),
+/// so the main-actor check trapped (INSIGHTS.md); the witnesses are `nonisolated` explicitly.
 nonisolated final class ArchiveEntryPromiseDelegate: NSObject, NSFilePromiseProviderDelegate, @unchecked Sendable {
     // @unchecked: immutable after init; the write closure is @Sendable.
     private let fileName: String
@@ -568,13 +573,13 @@ nonisolated final class ArchiveEntryPromiseDelegate: NSObject, NSFilePromiseProv
         super.init()
     }
 
-    func filePromiseProvider(_ filePromiseProvider: NSFilePromiseProvider, fileNameForType fileType: String) -> String {
+    nonisolated func filePromiseProvider(_ filePromiseProvider: NSFilePromiseProvider, fileNameForType fileType: String) -> String {
         fileName
     }
 
-    func operationQueue(for filePromiseProvider: NSFilePromiseProvider) -> OperationQueue { queue }
+    nonisolated func operationQueue(for filePromiseProvider: NSFilePromiseProvider) -> OperationQueue { queue }
 
-    func filePromiseProvider(_ filePromiseProvider: NSFilePromiseProvider, writePromiseTo url: URL, completionHandler: @escaping ((any Error)?) -> Void) {
+    nonisolated func filePromiseProvider(_ filePromiseProvider: NSFilePromiseProvider, writePromiseTo url: URL, completionHandler: @escaping ((any Error)?) -> Void) {
         let write = self.write
         let completion = UncheckedCompletion(handler: completionHandler)
         Task.detached {
