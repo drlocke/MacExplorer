@@ -511,6 +511,19 @@ extension AppSettings {
         public static let advancedInterpretDriveLetters = SettingKey<Bool>("advanced.interpretDriveLetters", default: false)
         /// `advanced.driveLetters`
         public static let advancedDriveLetters = SettingKey<[String: String]>("advanced.driveLetters", default: AppSettings.defaultDriveLetters)
+        /// `advanced.checkForUpdates` (MAC-G070): off until the user allows it in the launch
+        /// question or in Settings; no network request for updates before.
+        public static let advancedCheckForUpdates = SettingKey<Bool>("advanced.checkForUpdates", default: false)
+
+        // MARK: Updates (MAC-G070, internal state)
+        /// `ui.updates.asked`: the launch question about automatic update checks was answered.
+        public static let uiUpdatesAsked = SettingKey<Bool>("ui.updates.asked", default: false)
+        /// `ui.updates.lastCheck`: the last automatic check (seconds since 1970, 0 = never).
+        public static let uiUpdatesLastCheck = SettingKey<Double>("ui.updates.lastCheck", default: 0)
+        /// `ui.updates.remindAfter`: Remind Me Later postpones automatic offers until then (seconds since 1970).
+        public static let uiUpdatesRemindAfter = SettingKey<Double>("ui.updates.remindAfter", default: 0)
+        /// `ui.updates.skippedVersion`: Skip This Version; automatic checks don't offer it again.
+        public static let uiUpdatesSkippedVersion = SettingKey<String?>("ui.updates.skippedVersion", default: nil)
 
         // MARK: UI
         /// `ui.navigationPane.visible`

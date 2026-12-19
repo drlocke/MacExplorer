@@ -13,7 +13,7 @@ struct CommandCatalogTests {
         for id in ids {
             #expect(CommandCatalog.isWellFormed(id), "\(id) does not match the category pattern")
         }
-        #expect(ids.count == 477)
+        #expect(ids.count == 478)
     }
 
     @Test func everyGeneratedConstantHasADescriptorOrIsAnAlias() throws {
@@ -109,8 +109,8 @@ struct CommandCatalogTests {
     @Test func kindsMatchTheAppendixCounts() {
         let kinds = Dictionary(grouping: CommandCatalog.descriptors, by: \.kind).mapValues(\.count)
         // Appendix A: 312 actions, 85 toggles, 42 dynamic lists, 31 submenus; D-56 adds 5 actions,
-        // DEV-162 the two buttons of the access-denied page.
-        #expect(kinds[.action] == 319)
+        // DEV-162 the two buttons of the access-denied page, MAC-G070 Check for Updates….
+        #expect(kinds[.action] == 320)
         #expect(kinds[.toggle] == 85)
         #expect(kinds[.dynamicList] == 42)
         #expect(kinds[.submenu] == 31)
@@ -371,12 +371,11 @@ struct CommandCatalogTests {
     }
 
     @Test func noRibbonOrColumnsLayoutCommandExists() {
-        // CMD-175, D-15, D-16: no ribbon panel, no Miller columns layout, no updater.
+        // CMD-175, D-15: no ribbon panel, no Miller columns layout (D-16 now allows the updater).
         for descriptor in CommandCatalog.descriptors {
             let raw = descriptor.id.rawValue.lowercased()
             #expect(!raw.contains("ribbon"))
             #expect(!raw.contains("layoutcolumns"))
-            #expect(!raw.contains("checkforupdates"))
         }
     }
 

@@ -549,6 +549,8 @@ public nonisolated enum SettingsLayout {
             SettingsRow("advanced.driveLetters", .custom(.driveLetters),
                         dependency: .enabledWhen(key: "advanced.interpretDriveLetters", value: .bool(true))),
         ]),
+        SettingsSection(.advanced, "updates", rows: [SettingsRow("advanced.checkForUpdates", .toggle)],
+                        footnoteKey: locKey("settings.footnote.advanced.updates")),
         SettingsSection(.advanced, "maintenance", rows: [SettingsRow(nil, .custom(.maintenance))]),
     ]
 }

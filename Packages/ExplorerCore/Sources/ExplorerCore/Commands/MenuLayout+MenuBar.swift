@@ -38,6 +38,7 @@ extension MenuLayout {
     private static var appMenu: [Element] {
         [
             .command(.appAbout),
+            .command(.appCheckForUpdates),
             .separator,
             .command(.appSettings),
             .command(.appMakeDefaultFileBrowser),

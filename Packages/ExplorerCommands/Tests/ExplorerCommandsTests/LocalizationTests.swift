@@ -18,7 +18,7 @@ nonisolated struct LocalizationTests {
     /// The key prefixes this package owns.
     static let prefixes = [
         "accessibility.", "address.", "clipboard.", "cloud.", "column.", "command.", "common.", "debug.", "defaultBrowser.", "drive.", "file.", "help.",
-        "image.", "library.", "media.", "nav.", "network.", "open.", "print.", "search.", "share.", "tag.", "tools.", "trash.", "view.", "window.",
+        "image.", "library.", "media.", "nav.", "network.", "open.", "print.", "search.", "share.", "tag.", "tools.", "trash.", "update.", "view.", "window.",
     ]
 
     @Test func resourceBundleIsAvailable() {

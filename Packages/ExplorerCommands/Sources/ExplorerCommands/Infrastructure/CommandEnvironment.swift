@@ -271,6 +271,52 @@ public final class LiveDefaultFileBrowser: DefaultFileBrowserControlling {
     }
 }
 
+// MARK: - Updates (MAC-G070)
+
+/// Checks GitHub for a newer MacExplorer and installs it the way this copy was installed.
+public protocol UpdateControlling: AnyObject {
+    /// Whether this copy can update itself (a signed release build; local builds cannot).
+    var supportsUpdates: Bool { get }
+    /// The running version.
+    var currentVersion: String? { get }
+    /// How this copy updates (Homebrew or the disk image).
+    func installation() async -> UpdateInstallation
+    /// The latest release if it is newer than the running copy.
+    func availableUpdate() async throws(UpdateFailure) -> AvailableUpdate?
+    /// Downloads and checks the update, then starts the installer that waits until MacExplorer
+    /// has quit, replaces it and opens it again. The caller quits the app afterwards.
+    func install(_ update: AvailableUpdate) async throws(UpdateFailure)
+    /// Opens the release page in the browser.
+    func openReleasePage(_ update: AvailableUpdate)
+}
+
+/// The production ``UpdateControlling`` over ExplorerSystem's `UpdateService`.
+public final class LiveUpdater: UpdateControlling {
+    private let service: UpdateService
+    /// Reading the running copy's signature once is enough.
+    public private(set) lazy var supportsUpdates: Bool = service.supportsUpdates
+
+    /// An adapter over a service (the running copy by default).
+    public init(service: UpdateService = UpdateService()) {
+        self.service = service
+    }
+
+    public var currentVersion: String? { service.version?.description }
+
+    public func installation() async -> UpdateInstallation { await service.installation() }
+
+    public func availableUpdate() async throws(UpdateFailure) -> AvailableUpdate? { try await service.availableUpdate() }
+
+    public func install(_ update: AvailableUpdate) async throws(UpdateFailure) {
+        let prepared = try await service.prepare(update)
+        try service.launchInstaller(prepared, waitingFor: ProcessInfo.processInfo.processIdentifier)
+    }
+
+    public func openReleasePage(_ update: AvailableUpdate) {
+        NSWorkspace.shared.open(update.releasePage)
+    }
+}
+
 // MARK: - Folders the user cannot read (DEV-162)
 
 /// "Open as Administrator (Read-Only)" (DEV-162): shows a folder the user has no permission to
@@ -557,6 +603,9 @@ public final class CommandEnvironment {
     public var administratorFolders: (any AdministratorFolderBrowsing)?
     /// The Spotlight state of volumes (Turn On Indexing for This Volume…, SRCH-102).
     public var indexStatus: (any VolumeIndexStatusReading)?
+    /// Checking for and installing updates (MAC-G070); `nil` hides Check for Updates…. The app
+    /// injects ``LiveUpdater`` only for the running app on the user's data.
+    public var updates: (any UpdateControlling)?
     /// Finder's sidebar for the experimental pin mirroring (MAC-G032); `nil` turns it off.
     public var finderSidebar: (any FinderSidebarPinning)?
     /// The previous-versions probe of Restore Previous Versions… (PANE-131); `nil` keeps the

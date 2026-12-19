@@ -19661,6 +19661,23 @@
         }
       }
     },
+    "setting.advanced.checkForUpdates.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch nach Updates suchen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check for updates automatically"
+          }
+        }
+      }
+    },
     "setting.advanced.defaultFileManager.label" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -27107,6 +27124,23 @@
         }
       }
     },
+    "settings.footnote.advanced.updates" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einmal am Tag fragt MacExplorer bei GitHub nach der neuesten Version; sonst wird nichts gesendet. Eine neue Version wird erst installiert, wenn du zustimmst. Mit Homebrew aktualisiert sich MacExplorer über Homebrew."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Once a day MacExplorer asks GitHub for the latest release; nothing else is sent. A new version is only installed after you confirm it. With Homebrew, MacExplorer updates through Homebrew."
+          }
+        }
+      }
+    },
     "settings.footnote.files.newItems" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -29392,6 +29426,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Leistung"
+          }
+        }
+      }
+    },
+    "settings.section.advanced.updates" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Updates"
           }
         }
       }

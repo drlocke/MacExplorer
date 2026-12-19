@@ -227,6 +227,9 @@ final class AppEnvironment {
         // Administrator (Read-Only) lists the folder through it.
         commands.privileged = administratorHelper
         commands.administratorFolders = AdministratorFolderBrowser(privileged: administratorHelper)
+        // MAC-G070: only the running app on the user's data checks for updates (never snapshots
+        // or hosted tests); the command stays hidden in builds without a signing certificate.
+        if configuration.purpose == .production { commands.updates = LiveUpdater() }
         commandEnvironment = commands
         commandHandlers = ExplorerCommandHandlers.install(in: app, environment: commands)
         chrome.commandMenuEntries = ChromeMenuEntries.provider(commandHandlers.menus)

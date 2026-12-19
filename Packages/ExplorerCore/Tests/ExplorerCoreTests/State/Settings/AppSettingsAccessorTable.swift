@@ -245,6 +245,11 @@ extension AppSettingsAccessorTests {
         "advanced.viewSettingsLimit",
         "advanced.interpretDriveLetters",
         "advanced.driveLetters",
+        "advanced.checkForUpdates",
+        "ui.updates.asked",
+        "ui.updates.lastCheck",
+        "ui.updates.remindAfter",
+        "ui.updates.skippedVersion",
         "ui.navigationPane.visible",
         "ui.navigationPane.width",
         "ui.rightPane",
@@ -511,6 +516,11 @@ extension AppSettingsAccessorTests {
         result["advanced.viewSettingsLimit"] = settings.advanced.viewSettingsLimit.settingValue
         result["advanced.interpretDriveLetters"] = settings.advanced.interpretDriveLetters.settingValue
         result["advanced.driveLetters"] = settings.advanced.driveLetters.settingValue
+        result["advanced.checkForUpdates"] = settings.advanced.checkForUpdates.settingValue
+        result["ui.updates.asked"] = settings.ui.updatesAsked.settingValue
+        result["ui.updates.lastCheck"] = settings.ui.updatesLastCheck.settingValue
+        result["ui.updates.remindAfter"] = settings.ui.updatesRemindAfter.settingValue
+        result["ui.updates.skippedVersion"] = settings.ui.updatesSkippedVersion.settingValue
         result["ui.navigationPane.visible"] = settings.ui.navigationPaneVisible.settingValue
         result["ui.navigationPane.width"] = settings.ui.navigationPaneWidth.settingValue
         result["ui.rightPane"] = settings.ui.rightPane.settingValue

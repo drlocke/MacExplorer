@@ -403,6 +403,7 @@ The first six rows are the Windows FO ▸ View ▸ Navigation pane group, in Win
 | `advanced.viewSettingsLimit` | Int (1,000–20,000 folders) | 10,000 (§4.8). ≠ Win (BagMRU 5,000) | registry `BagMRU Size` (5,000; up to 20,000) | Remember view settings for up to … folders | Ansichtseinstellungen für bis zu … Ordner merken | Advanced › Performance | — | VIEW-070 |
 | `advanced.interpretDriveLetters` | Bool | false | native `C:\` paths | Accept Windows drive letters in the address bar (`C:\…`) | Windows-Laufwerkbuchstaben in der Adressleiste akzeptieren (`C:\…`) | Advanced › Compatibility | — | NAV-053 |
 | `advanced.driveLetters` | Dictionary<String (letter), VolumeUUID> | {C: startup volume} `†` | drive letters | Drive letters: (table) | Laufwerkbuchstaben: (Tabelle) | Advanced › Compatibility (enabled with the row above) | — | NAV-053, DEV-050 |
+| `advanced.checkForUpdates` | Bool | false (until the user allows it in the launch question) | none (Windows Update) | Check for updates automatically | Automatisch nach Updates suchen | Advanced › Updates | launch question; `app.checkForUpdates` checks once regardless | MAC-G070 |
 
 ---
 
@@ -414,6 +415,10 @@ UI state is remembered but never shown in the Settings window. Restore Defaults 
 
 | Key | Type | Default | Windows equivalent | Changed by | Scope | Feature IDs |
 |---|---|---|---|---|---|---|
+| `ui.updates.asked` | Bool | false | none | the launch question about automatic update checks (either answer) | global | MAC-G070 |
+| `ui.updates.lastCheck` | Double (0–100,000,000,000 s since 1970) | 0 (never) | none | every automatic check | global: the next automatic check is due 24 hours later | MAC-G070 |
+| `ui.updates.remindAfter` | Double (0–100,000,000,000 s since 1970) | 0 | none | Remind Me Later in the update offer (+24 hours) | global | MAC-G070 |
+| `ui.updates.skippedVersion` | String? | nil | none | Skip This Version in the update offer | global: automatic checks don't offer that version again; Check for Updates… does | MAC-G070 |
 | `ui.navigationPane.visible` | Bool | true | View ▸ Show ▸ Navigation pane (global) | View ▸ Navigation Pane ▸ Navigation Pane (`view.navigationPane`, ⌃⌘S); command bar View ▸ Show; sidebar toolbar button | global: every window updates at once (VIEW-076) | VIEW-080, PANE-001 |
 | `ui.navigationPane.width` | Double (150–480 pt) | 220 | splitter width (remembered per user) | dragging the splitter | width for new windows = last width set by the user; open windows keep their own (B.3.2) | PANE-001 |
 | `ui.rightPane` | Enum(none, details, preview) | none | View ▸ Show ▸ Details pane / Preview pane (global, mutually exclusive) | View ▸ Details Pane (`view.detailsPane`, ⌥⌘I); View ▸ Preview Pane (`view.previewPane`, ⇧⌘P); command bar Details button | global, every window | VIEW-081, VIEW-082, PANE-069, PANE-081 |
@@ -697,7 +702,7 @@ Behaviour for every tab: the button is disabled when every resettable key of the
 | "Show filters as tokens" | SRCH-008 | Not in v1 (P2); `search.colorFilters` covers the recognition feedback. |
 | "Thorough search" (`search.thoroughSearch`: run the crawler after Spotlight in indexed scopes too, to catch hidden, excluded or not yet imported files) | SRCH-099 | Not in 1.0, no key: it would run both backends for every search in indexed scopes, and `search.bypassIndex` already lets users who need files Spotlight misses search by scanning folders. SRCH-099 does not offer the mode until a key is added. |
 | Title "folder name with path as subtitle" | NAV-110 | The window title is hidden (§5.2), so a subtitle would never be visible. |
-| Automatic updates (Sparkle) | MAC-G070 | Dropped: no self-updater, no automatic installation and no update check (D-16, D-31, §3). New versions are published as GitHub Releases. |
+| Automatic updates (Sparkle) | MAC-G070 | Replaced by the own updater (D-16, D-31): `advanced.checkForUpdates` (B.2.10), asked once at the first launch, and the `ui.updates.*` state (B.3.1). |
 | Separate alias naming setting ("Name - Shortcut" / „Name - Verknüpfung“) | OPS-101, OPS-105, CMD-211, DEV-183 | Not a setting: new aliases follow the duplicate naming style `files.copyNaming` with the Mac term "Alias" (D-11). |
 | ⌫ = Move to Trash option | NAV-091 | Not offered: too dangerous for a single key (D-07). `keyboard.deleteKeyAction` offers Back or nothing; outside the Trash ⌘⌫ always moves to the Trash. |
 | ⌃1–⌃7 / ⌃0 favourite-tag shortcuts | MAC-G024 | Not adopted: ⌃-digit keys belong to Mission Control's "Switch to Desktop n" and are never assigned by default (D-19). Tags are applied from menus, the details pane and the tag editor. |

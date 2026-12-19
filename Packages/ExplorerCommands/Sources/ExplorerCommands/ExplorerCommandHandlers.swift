@@ -31,6 +31,13 @@ public final class CommandHandlerSet {
         finderSidebarSetting = FinderSidebarSetting(environment: environment)
     }
 
+    /// Starts the automatic update checks (MAC-G070): the one-time question, then a check each
+    /// day while allowed. The app calls it once for a normal launch, after the first-run
+    /// assistant; tests never do.
+    public func startUpdateChecks(in app: AppModel) {
+        (handlers.first { $0 is UpdateCommands } as? UpdateCommands)?.startAutomaticChecks(in: app)
+    }
+
     /// Every command a handler of the set implements.
     public var commandIDs: Set<CommandID> { Set(handlers.flatMap(\.commandIDs)) }
 
@@ -96,6 +103,7 @@ public enum ExplorerCommandHandlers {
     public static func makeHandlers(environment: CommandEnvironment) -> [any CommandHandler] {
         [
             AppCommands(environment: environment),
+            UpdateCommands(environment: environment),
             FileCommands(environment: environment),
             FolderAccessCommands(environment: environment),
             OpenCommands(environment: environment),

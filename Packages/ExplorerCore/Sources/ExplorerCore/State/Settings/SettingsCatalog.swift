@@ -1491,6 +1491,40 @@ enum SettingsCatalog {
             featureIDs: ["NAV-053", "DEV-050"]
         ),
         SettingDescriptor(
+            key: Keys.advancedCheckForUpdates.name,
+            valueType: .bool,
+            defaultValue: Keys.advancedCheckForUpdates.defaultValue.settingValue,
+            featureIDs: ["MAC-G070"]
+        ),
+        SettingDescriptor(
+            key: Keys.uiUpdatesAsked.name,
+            valueType: .bool,
+            defaultValue: Keys.uiUpdatesAsked.defaultValue.settingValue,
+            resetByRestoreDefaults: false,
+            featureIDs: ["MAC-G070"]
+        ),
+        SettingDescriptor(
+            key: Keys.uiUpdatesLastCheck.name,
+            valueType: .number(0...1e11),
+            defaultValue: Keys.uiUpdatesLastCheck.defaultValue.settingValue,
+            resetByRestoreDefaults: false,
+            featureIDs: ["MAC-G070"]
+        ),
+        SettingDescriptor(
+            key: Keys.uiUpdatesRemindAfter.name,
+            valueType: .number(0...1e11),
+            defaultValue: Keys.uiUpdatesRemindAfter.defaultValue.settingValue,
+            resetByRestoreDefaults: false,
+            featureIDs: ["MAC-G070"]
+        ),
+        SettingDescriptor(
+            key: Keys.uiUpdatesSkippedVersion.name,
+            valueType: .optional(.string(.text)),
+            defaultValue: Keys.uiUpdatesSkippedVersion.defaultValue.settingValue,
+            resetByRestoreDefaults: false,
+            featureIDs: ["MAC-G070"]
+        ),
+        SettingDescriptor(
             key: Keys.uiNavigationPaneVisible.name,
             valueType: .bool,
             defaultValue: Keys.uiNavigationPaneVisible.defaultValue.settingValue,

@@ -39,7 +39,7 @@ struct MenuLayoutTests {
     }
 
     @Test func appMenu() {
-        #expect(MenuText.render(MenuLayout.menu(.app).elements) == "app.about | app.settings app.makeDefaultFileBrowser | trash.empty trash.emptyVolume trash.settings | app.services | app.hide app.hideOthers app.showAll | app.quit")
+        #expect(MenuText.render(MenuLayout.menu(.app).elements) == "app.about app.checkForUpdates | app.settings app.makeDefaultFileBrowser | trash.empty trash.emptyVolume trash.settings | app.services | app.hide app.hideOthers app.showAll | app.quit")
         #expect(MenuLayout.children(of: .appServices) == [.dynamic(.systemServices)])
     }
 

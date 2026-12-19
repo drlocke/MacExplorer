@@ -162,12 +162,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
             self.operationsFinished(environment)
         }
         let launchKind = launchContext.kind
+        let checksForUpdates = runMode == .normal
         Task { [weak environment] in
             // OPS-G010: after the windows are restored, without delaying them; then the
-            // first-run assistant (DEV-199).
+            // first-run assistant (DEV-199), then the update checks (MAC-G070: the one-time
+            // question, then daily while allowed).
             await environment?.recovery?.runAtLaunch()
             guard let app = environment?.app else { return }
             await FirstRunAssistant.runIfNeeded(in: app, launch: launchKind)
+            if checksForUpdates { environment?.commandHandlers.startUpdateChecks(in: app) }
         }
         await environment.notifications?.refreshAuthorization()
         environment.dockMenu?.refresh()

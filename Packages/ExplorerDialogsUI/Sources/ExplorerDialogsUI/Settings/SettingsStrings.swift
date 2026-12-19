@@ -249,6 +249,7 @@ nonisolated enum SettingsStrings {
         "advanced.defaultFileManager": locKey("setting.advanced.defaultFileManager.label"),
         "advanced.viewSettingsLimit": locKey("setting.advanced.viewSettingsLimit.label"),
         "advanced.interpretDriveLetters": locKey("setting.advanced.interpretDriveLetters.label"),
+        "advanced.checkForUpdates": locKey("setting.advanced.checkForUpdates.label"),
         "advanced.driveLetters": locKey("setting.advanced.driveLetters.label"),
     ]
 
@@ -398,6 +399,7 @@ nonisolated enum SettingsStrings {
         "advanced.defaultFileManager": locKey("settings.section.advanced.defaultFileManager"),
         "advanced.maintenance": locKey("settings.section.advanced.maintenance"),
         "advanced.performance": locKey("settings.section.advanced.performance"),
+        "advanced.updates": locKey("settings.section.advanced.updates"),
         "files.archives": locKey("settings.section.files.archives"),
         "files.contextMenus": locKey("settings.section.files.contextMenus"),
         "files.copyAsPath": locKey("settings.section.files.copyAsPath"),

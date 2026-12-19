@@ -1,8 +1,59 @@
+import ExplorerSystem
 import Foundation
 
 /// The localized texts of the command handlers' alerts, confirmations and feedback (English and
 /// German in `ExplorerCommands.xcstrings`, D-12: informal „du“, German ellipsis „ …“).
 nonisolated enum CommandTexts {
+    // MARK: Updates (MAC-G070)
+
+    /// "Check for updates automatically?"
+    static var updateConsentQuestion: String { loc("update.consent.question") }
+    /// What the automatic check sends and where to change it.
+    static var updateConsentDetail: String { loc("update.consent.detail") }
+    /// "Check Automatically"
+    static var updateConsentAllow: String { loc("update.consent.allow") }
+    /// "Don't Check"
+    static var updateConsentDeny: String { loc("update.consent.deny") }
+    /// "MacExplorer %@ is available"
+    static func updateAvailable(_ version: String) -> String { loc("update.available.question \(version)") }
+    /// "You have version %@. MacExplorer downloads the update, quits and opens again."
+    static func updateAvailableDiskImage(current: String) -> String { loc("update.available.diskImage \(current)") }
+    /// "You have version %@. MacExplorer quits, Homebrew installs the update and MacExplorer opens again."
+    static func updateAvailableHomebrew(current: String) -> String { loc("update.available.homebrew \(current)") }
+    /// "What's new:"
+    static var updateWhatsNew: String { loc("update.available.whatsNew") }
+    /// "Install and Relaunch"
+    static var updateInstall: String { loc("update.button.install") }
+    /// "Remind Me Later"
+    static var updateRemindLater: String { loc("update.button.later") }
+    /// "Skip This Version"
+    static var updateSkip: String { loc("update.button.skip") }
+    /// "Open Release Page"
+    static var updateOpenReleasePage: String { loc("update.button.releasePage") }
+    /// "MacExplorer is up to date"
+    static var updateUpToDate: String { loc("update.upToDate.message") }
+    /// "Version %@ is the latest version."
+    static func updateUpToDateDetail(_ version: String) -> String { loc("update.upToDate.detail \(version)") }
+    /// "Downloading MacExplorer %@…"
+    static func updateDownloading(_ version: String) -> String { loc("update.downloading \(version)") }
+    /// "Couldn't check for updates"
+    static var updateCheckFailed: String { loc("update.checkFailed.message") }
+    /// "The update couldn't be installed"
+    static var updateInstallFailed: String { loc("update.installFailed.message") }
+
+    /// Why checking or installing failed, for the alert's informative text.
+    static func updateFailure(_ failure: UpdateFailure) -> String {
+        switch failure.reason {
+        case .network: loc("update.failure.network")
+        case .noRelease: loc("update.failure.noRelease")
+        case .unsupportedBuild: loc("update.failure.unsupportedBuild")
+        case .checksumMismatch: loc("update.failure.checksum")
+        case .signatureMismatch: loc("update.failure.signature")
+        case .notWritable(let folder): loc("update.failure.notWritable \(FileManager.default.displayName(atPath: folder.path))")
+        case .installerFailed: loc("update.failure.installer")
+        }
+    }
+
     // MARK: App
 
     /// "The service “%@” couldn’t be performed."

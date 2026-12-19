@@ -4,6 +4,8 @@
 public extension CommandID {
     /// About MacExplorer
     static let appAbout = CommandID("app.about")
+    /// Check for Updates…
+    static let appCheckForUpdates = CommandID("app.checkForUpdates")
     /// Settings… / Folder Options… (Tools menu) / Options (See more)
     static let appSettings = CommandID("app.settings")
     /// Make MacExplorer the Default File Browser… / Restore Finder as Default…

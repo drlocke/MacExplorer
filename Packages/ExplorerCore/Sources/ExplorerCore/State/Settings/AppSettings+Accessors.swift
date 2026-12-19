@@ -1573,12 +1573,42 @@ extension AppSettings {
             get { settings[Keys.advancedDriveLetters] }
             set { settings[Keys.advancedDriveLetters] = newValue }
         }
+
+        /// `advanced.checkForUpdates`
+        public var checkForUpdates: Bool {
+            get { settings[Keys.advancedCheckForUpdates] }
+            set { settings[Keys.advancedCheckForUpdates] = newValue }
+        }
     }
 
     /// The global UI state as typed properties.
     public struct UIState: Sendable {
         /// The settings this view reads and writes.
         public var settings: AppSettings
+
+        /// `ui.updates.asked`
+        public var updatesAsked: Bool {
+            get { settings[Keys.uiUpdatesAsked] }
+            set { settings[Keys.uiUpdatesAsked] = newValue }
+        }
+
+        /// `ui.updates.lastCheck`
+        public var updatesLastCheck: Double {
+            get { settings[Keys.uiUpdatesLastCheck] }
+            set { settings[Keys.uiUpdatesLastCheck] = newValue }
+        }
+
+        /// `ui.updates.remindAfter`
+        public var updatesRemindAfter: Double {
+            get { settings[Keys.uiUpdatesRemindAfter] }
+            set { settings[Keys.uiUpdatesRemindAfter] = newValue }
+        }
+
+        /// `ui.updates.skippedVersion`
+        public var updatesSkippedVersion: String? {
+            get { settings[Keys.uiUpdatesSkippedVersion] }
+            set { settings[Keys.uiUpdatesSkippedVersion] = newValue }
+        }
 
         /// `ui.navigationPane.visible`
         public var navigationPaneVisible: Bool {
