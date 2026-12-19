@@ -251,7 +251,7 @@ This is the only table of performance budgets. It adopts VIEWS-G222 (time) and V
 - Non-sandboxed, hardened runtime. Required usage descriptions (localized): Desktop, Documents, Downloads, removable volumes, network volumes, local network (Bonjour, with `NSBonjourServices`), Apple Events (only used for optional Finder interoperability).
 - Full Disk Access is optional but recommended (Trash contents, `~/Library` subfolders, other users' folders); the onboarding explains it and deep-links to System Settings. The app never tries to bypass TCC.
 - Administrator operations are only performed after the user explicitly chooses "Continue as administrator" and authenticates in the system dialog.
-- No network access except what the user initiates (mounting servers, Bonjour discovery, opening URLs). No telemetry and no update check.
+- No network access except what the user initiates (mounting servers, Bonjour discovery, opening URLs) and the daily update check the user allowed (MAC-G070, D-16). No telemetry.
 - Recent files and frequent folders can be disabled and cleared (Privacy section), exactly like the Windows privacy options.
 
 ### 4.11 Resolved consistency notes
@@ -414,7 +414,7 @@ Decisions taken while consolidating the research and the catalogs. They override
 | D-13 | Cloud wording | Windows OneDrive wording: "Always Keep on This Device" / "Immer auf diesem Gerät beibehalten", "Free Up Space" / "Speicherplatz freigeben", "Download Now" / "Jetzt laden". |
 | D-14 | Filter ▾ | The Filter menu is part of the base command bar in every location (in folders it filters by kind), not only on Home. |
 | D-15 | Columns (Miller) layout | Not part of 1.0 (not a Windows feature); no command, no reserved shortcut. |
-| D-16 | Updates | No self-updater and no update check (no third-party dependency, no update server). "Check for Updates" does not exist; new versions are published as GitHub Releases. |
+| D-16 | Updates | Revised for 1.0.4: an own minimal updater without third-party code (D-31) and without an update server of its own. It reads the latest GitHub Release, asks before any automatic check (one question at the first launch, `advanced.checkForUpdates`), offers a newer version with Install and Relaunch, Remind Me Later and Skip This Version, and installs it the way the copy was installed: the verified disk image (checksum and the running copy's signing requirement) or `brew upgrade --cask` for a Homebrew installation (MAC-G070). Builds without a signing certificate never check. |
 | D-17 | Command bar customization | *View ▸ Customize Command Bar…* opens MacExplorer's own sheet (the chrome is custom, not an `NSToolbar`). |
 | D-18 | Tab strip double-click | Double-click on empty tab-strip space performs the system title-bar action; new tabs come from `+`, ⌘T, middle-click on empty strip space and the strip's context menu. |
 | D-19 | ⌃+digit shortcuts | Never assigned by default (Mission Control "Switch to Desktop n"). Finder's ⌃1–⌃7 tag shortcuts are not adopted; tags are applied from menus, the details pane and the tag editor. |
@@ -429,7 +429,7 @@ Decisions taken while consolidating the research and the catalogs. They override
 | D-28 | Home *Recent* columns | Name, Date accessed (recent-use date), Location. |
 | D-29 | Git status of folders | A folder shows the highest-priority status of its contents (like VS Code); clean folders show nothing. |
 | D-30 | Stores | ExplorerStores additionally owns the tag registry, key bindings (`KeyBindings.json`), command bar customization and custom actions. |
-| D-31 | Third-party code | Still none. Features that research proposed with third-party libraries (ZIPFoundation, TagLib, Sparkle) use system frameworks or own minimal implementations, or are dropped (updates). |
+| D-31 | Third-party code | Still none. Features that research proposed with third-party libraries (ZIPFoundation, TagLib, Sparkle) use system frameworks or own minimal implementations (the updater of MAC-G070 instead of Sparkle). |
 | D-32 | New tabs take focus | Tabs opened by middle-click, ⌘-click or *Open in New Tab* become the active tab (Windows; `general.tabs.openInBackground` default false). Appendix A §3.5 wording "background tab" is wrong and is corrected. |
 | D-33 | Recents | There is no separate Recents location: `go.recents` (⇧⌘F), `shell:Recent` and typing "Recents" open Home with the *Recent* section focused. |
 | D-34 | Drag-expanded tree nodes | Navigation-pane nodes that expanded during a drag collapse again after the drop (Mac behaviour, Appendix B). |

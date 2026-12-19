@@ -160,8 +160,11 @@ first launch of each new version once (see below).
 
 Each release lists the SHA-256 checksum of its disk image (`shasum -a 256 MacExplorer-<version>.dmg`).
 
-To update, replace the app in Applications with the new version; your settings stay. MacExplorer does
-not update itself.
+MacExplorer updates itself once you allow it: at the first launch it asks whether it may check GitHub
+for a new version once a day (**Settings ▸ Advanced ▸ Updates**), and **MacExplorer ▸ Check for
+Updates…** checks at once. A new version is installed only after you confirm it, from the verified
+disk image or, for a Homebrew installation, with Homebrew. You can also replace the app in
+Applications yourself; your settings stay.
 
 ### Build from source
 

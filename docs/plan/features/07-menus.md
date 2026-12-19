@@ -639,7 +639,7 @@ The menu bar is the complete, searchable command index (principle 2). Its struct
 - `[⌥]` alternates replace their base item while `⌥` is held; responder-level keys are shown only while the menu is open (D-21).
 
 **CMD-500 · MacExplorer (application) menu** — `P0` · `full` · owner: App(MainMenuBuilder)
-- Behaviour: About MacExplorer („Über MacExplorer“) | Settings… `⌘,` („Einstellungen …“) · Make MacExplorer the Default File Browser… / Restore Finder as Default… (`app.makeDefaultFileBrowser`) | Empty Trash… `⇧⌘⌫` („Papierkorb entleeren …“, always confirms) · Trash Settings… („Papierkorbeinstellungen …“) | Services ▸ | Hide MacExplorer `⌘H` · Hide Others `⌥⌘H` · Show All | Quit MacExplorer `⌘Q`. There is no self-updater and no update check (D-16, D-31) and no Empty Trash without confirmation (D-10).
+- Behaviour: About MacExplorer („Über MacExplorer“) · Check for Updates… („Nach Updates suchen …“, MAC-G070) | Settings… `⌘,` („Einstellungen …“) · Make MacExplorer the Default File Browser… / Restore Finder as Default… (`app.makeDefaultFileBrowser`) | Empty Trash… `⇧⌘⌫` („Papierkorb entleeren …“, always confirms) · Trash Settings… („Papierkorbeinstellungen …“) | Services ▸ | Hide MacExplorer `⌘H` · Hide Others `⌥⌘H` · Show All | Quit MacExplorer `⌘Q`. There is no self-updater and no update check (D-16, D-31) and no Empty Trash without confirmation (D-10).
 - Mac implementation: `NSApp.servicesMenu` = the Services submenu; standard selectors for Hide/Quit.
 - Notes: The research's "⌥ Empty Recycle Bin ⌥⇧⌘⌫ (no confirmation)" is dropped (Appendix A open issue 5). Empty Trash is placed here as in Finder.
 

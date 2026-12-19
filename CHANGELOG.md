@@ -5,6 +5,15 @@ All notable changes to MacExplorer are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and MacExplorer
 uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- MacExplorer updates itself. At the first launch it asks whether it may check GitHub for a new
+  version once a day (Settings ▸ Advanced ▸ Updates); MacExplorer ▸ Check for Updates… checks at
+  once. A new version is offered with Install and Relaunch, Remind Me Later and Skip This Version,
+  and installs from the verified disk image or, for a Homebrew installation, with Homebrew.
+
 ## [1.0.3] - 2026-12-19
 
 ### Fixed

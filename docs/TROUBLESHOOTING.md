@@ -5,6 +5,7 @@ Solutions for the problems people run into most often with MacExplorer, plus how
 | Symptom | Section |
 |---|---|
 | macOS won't open MacExplorer, or it opens from the disk image | [Installing and starting](#installing-and-starting) |
+| An update fails, or Check for Updates… is missing | [Updates](#updates) |
 | "MacExplorer doesn't have permission to access …", an empty Trash, macOS asks again after every update | [Permissions and privacy](#permissions-and-privacy) |
 | Servers don't appear, a network drive doesn't reconnect | [Network shares](#network-shares) |
 | A folder takes long to load | [Slow folders](#slow-folders) |
@@ -37,6 +38,22 @@ Every release is signed with the same certificate, so Full Disk Access and the o
 **MacExplorer quit unexpectedly.** At the next start, the first window shows *MacExplorer quit unexpectedly last time.* with **Create Report…** (opens Collect Diagnostics, see [below](#logs-and-diagnostics)) and **Don't Show Again**. MacExplorer also offers to reopen your windows (Settings ▸ General ▸ *Offer to reopen windows after an unexpected quit*).
 
 **MacExplorer crashes right after starting.** Hold down ⌥ Option while you open MacExplorer and choose **Reset…** in *Start with default settings?*. This resets settings, keyboard shortcuts and folder views; a backup is kept. To skip only the window restore once, hold down ⇧ Shift instead.
+
+## Updates
+
+**Check for Updates… is missing from the MacExplorer menu.** Only published releases update themselves. A copy built from source (`make install`, `make dmg`) has no signing certificate to verify an update with, so it never checks; build the new version again instead.
+
+**An update fails.** The alert says why, and nothing is changed:
+
+| Message | What to do |
+|---|---|
+| *GitHub couldn't be reached.* | Check the internet connection, then choose **MacExplorer ▸ Check for Updates…** again. |
+| *The download is damaged* or *isn't signed like this copy of MacExplorer* | Try again later; if it repeats, download the disk image from the release page (**Open Release Page**) and report it. |
+| *MacExplorer can't replace itself in "…"* | Move MacExplorer to the Applications folder (or a folder you may write to), then update again. |
+
+For a Homebrew installation, MacExplorer quits and runs `brew update` and `brew upgrade --cask macexplorer`; if it doesn't open again, run those two commands in Terminal to see Homebrew's message. Both kinds of update write what they did to `~/Library/Logs/MacExplorer/update.log`.
+
+**Stop the automatic checks**: turn off **Settings ▸ Advanced ▸ Updates ▸ Check for updates automatically**. A skipped version is offered again by Check for Updates….
 
 ## Permissions and privacy
 

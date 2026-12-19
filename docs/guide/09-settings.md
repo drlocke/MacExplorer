@@ -64,7 +64,7 @@ The four search check boxes of the Windows 7 dialog (partial matches, natural la
 | Keyboard | The shortcut preset (Windows or Finder-compatible), Return and Delete key behavior, mouse and drag, the shortcut editor |
 | Accessibility | Text size and contrast, VoiceOver descriptions and announcements, type-ahead delay, spring-loading, motion |
 | Integrations | Terminal, editors, diff and malware-scan apps, Git status, AI actions, AutoPlay, Finder settings, Quick Actions |
-| Advanced | Default file manager, view-settings memory, Windows drive letters, maintenance (export, import, reset, diagnostics, uninstall) |
+| Advanced | Default file manager, view-settings memory, Windows drive letters, automatic update checks, maintenance (export, import, reset, diagnostics, uninstall) |
 
 The sections below list the options most people look for, with their default values. Every option also has a short explanation in the window itself.
 
@@ -380,6 +380,8 @@ Below them is the shortcut editor. The presets and the editor are explained in [
 **Performance**: *Remember view settings for up to:* 10,000 folders. Folders set to **Always Open in This View** are always kept.
 
 **Compatibility**: *Accept Windows drive letters in the address bar (C:\)* (off). When it is on, the **Drive letters:** table assigns letters to volumes; `C:` is the startup volume by default.
+
+**Updates**: *Check for updates automatically* (off until you allow it in the question at the first launch). Once a day MacExplorer asks GitHub for the latest release; nothing else is sent, and a new version is only installed after you confirm it. See [Update or uninstall](01-getting-started.md#update-or-uninstall).
 
 **Maintenance**
 

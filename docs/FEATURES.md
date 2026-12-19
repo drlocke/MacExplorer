@@ -52,7 +52,7 @@ The most common File Explorer habits that the Mac handles differently. The full 
 | The Linux (WSL) node | The system root folder "/" in the navigation pane (Settings ▸ Navigation: *Show the system root folder (/)*) | [PANE-010](features/panes-and-properties.md#pane-010) |
 | Pin to Start | File ▸ Pin to Quick Access, or Tools ▸ Add to Dock | [DEV-151](features/drives-network-and-cloud.md#dev-151) |
 | A phone in the navigation pane | File ▸ Import from iPhone or iPad | [NAV-171](features/navigation.md#nav-171) |
-| Automatic updates | Install a new version from its disk image (DMG) or with `make install`; MacExplorer does not update itself | [MAC-G070](features/mac-integration.md#mac-g070) |
+| Automatic updates | MacExplorer ▸ Check for Updates…; once you allow it, a daily check that installs a new version after you confirm it (with Homebrew for a Homebrew installation) | [MAC-G070](features/mac-integration.md#mac-g070) |
 
 ## Known differences
 

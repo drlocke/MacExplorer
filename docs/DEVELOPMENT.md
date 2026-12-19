@@ -513,5 +513,6 @@ The disk image of `make dmg` is for testing: it is signed only with the local id
 Published releases come only from the release workflow: signed with the project's own release
 certificate, and with a Developer ID and notarization once the project has an Apple Developer
 Program membership ([RELEASING.md](RELEASING.md#signing-and-notarization)). The signing credentials
-are GitHub Actions secrets, never part of the repository. There is no self-updater and no update check
-(decision D-16).
+are GitHub Actions secrets, never part of the repository. Published releases update themselves from
+GitHub Releases after the user allowed it (decision D-16, MAC-G070); local builds without a signing
+certificate never check for updates.

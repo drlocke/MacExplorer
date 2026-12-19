@@ -809,7 +809,7 @@ In the test account, unless a row says otherwise.
 | CMD-253 | Install Font for All Users… on a valid `.ttf` | Administrator authorization is requested; the font lands in /Library/Fonts; cancelling writes nothing |
 | MAC-G071 | Crash a debug build (`kill -SEGV <pid>`) and relaunch | The info bar "MacExplorer quit unexpectedly last time." appears once; nothing is sent over the network |
 | MAC-G072 | As a standard user, Help ▸ Collect Diagnostics… ▸ Create, with and without "Include file and folder names" | The ZIP lands on the Desktop; without names, `unzip -p` of the ZIP piped to `grep "$HOME"` finds nothing |
-| MAC-G070 | Look at the MacExplorer menu and at `MacExplorer.app/Contents/Frameworks` | No "Check for Updates…" item, no update setting, no updater framework |
+| MAC-G070 | With the previous release installed (disk image and Homebrew), choose MacExplorer ▸ Check for Updates… and Install and Relaunch | The app quits and opens again as the new version; `~/Library/Logs/MacExplorer/update.log` ends with "updated" (disk image) |
 
 **Record:** section 5.2.
 
@@ -1090,7 +1090,7 @@ and the in-app help, and check each entry.
 | CMD-175, CMD-047, CMD-105, CMD-217, CMD-418, CMD-454 | Ribbon, ribbon minimise, fax, touch long-press and underlined mnemonics as not applicable with their alternatives; Coming from Windows has the ribbon mapping table |
 | CMD-350, CMD-354, CMD-433, CMD-437, CMD-440, CMD-442 | Menu bar focus, screenshots, Win+X, clipboard history, Win+Ctrl+F and Win+Shift+S mapped to their Mac alternatives |
 | TAB-050, TAB-054 | Taskbar thumbnails, Win+1…9, snap layouts and shake mapped to the Dock, Mission Control and tiling |
-| MAC-G070 | No self-updater; updating by a new DMG or `make install` is documented |
+| MAC-G070 | Own updater: asks before checking, daily check of the latest GitHub Release, verified disk image or `brew upgrade --cask` |
 | DEV-198 | The user guide page "Using MacExplorer instead of Finder" with the what-moves / what-stays table |
 | A11Y-G093 | The light-mode secondary-text contrast of 3.95:1 is recorded as a platform deviation |
 | A11Y-G094 | Invert Colours documented as partially applicable with Dark Mode as alternative |

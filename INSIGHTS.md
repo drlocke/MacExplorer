@@ -1021,3 +1021,24 @@ platform integration. Newest entries at the top of each section.
   `@objc` thunk's isolation check trapped: dragging an STL or 3MF file out of a ZIP archive crashed
   1.0.2. Every promise delegate declares its witnesses `nonisolated`;
   `FilePromiseDelegateThreadingTests` calls them through Objective-C on a background queue.
+
+## Findings (updater, 1.0.4)
+
+- The own updater (MAC-G070) verifies a download against the running copy's designated
+  requirement (`SecCodeCopySelf` → `SecCodeCopyDesignatedRequirement` →
+  `SecStaticCodeCheckValidity` of the staged app), not against a fixed certificate in the source.
+  A copy signed ad hoc has no certificate (`kSecCodeInfoCertificates` empty) and would accept any
+  ad-hoc app, so such builds report `supportsUpdates == false` and never check.
+- Files that URLSession downloads carry no quarantine attribute, and `hdiutil attach` plus `ditto`
+  keep it that way, so an app updated from the disk image starts without the Gatekeeper prompt of
+  the first manual install. Homebrew quarantines casks itself.
+- Replacing the running bundle: stage the verified copy next to the target on the same volume
+  (`.MacExplorer-update-<UUID>`), quit, and let a detached `/bin/sh` swap it with two renames after
+  `kill -0 <pid>` fails. The script is a static string with positional arguments, so no path is
+  ever interpolated into shell code; `ProcessRunner.minimalEnvironment` plus Homebrew's `bin`
+  folder in `PATH` is enough for `brew`.
+- GitHub's release body contains the installation notes after `---`; the offer cuts the notes
+  there and strips Markdown, because `NSAlert` shows plain text.
+- The update scheduler waits for a browser window before it asks or offers anything, so a launch
+  at login shows no app-modal alert; `app.set` mirrors settings asynchronously, so the check waits
+  (`settle`) for `ui.updates.lastCheck` before the next scheduler tick reads it.

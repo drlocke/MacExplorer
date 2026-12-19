@@ -28,7 +28,7 @@ folders, a tour of the window and the shortcut that opens MacExplorer from anywh
   universal app).
 - No other software. MacExplorer has no third-party components and needs no account. It has no
   telemetry and connects to the network only when you ask it to (a server, the Network
-  location).
+  location) and, if you allow it, once a day to look for a new version on GitHub.
 
 ## Install MacExplorer
 
@@ -328,8 +328,22 @@ Other ways to open MacExplorer:
 
 ## Update or uninstall
 
-**To update**, replace the app in the Applications folder with the new version (or run
-`make install` again). Your settings, pinned folders, view settings and session are kept.
+**To update**, let MacExplorer do it: at the first launch it asks whether it may check for updates
+automatically (once a day; you can change this in **Settings ▸ Advanced ▸ Updates**), and
+**MacExplorer ▸ Check for Updates…** checks at once. When a new version is available, MacExplorer
+shows what is new and offers:
+
+- **Install and Relaunch**: MacExplorer downloads the new version, checks that it is complete and
+  signed like your copy, quits and opens again as the new version. If you installed it with
+  Homebrew, Homebrew installs the update instead.
+- **Remind Me Later**: asks again tomorrow.
+- **Skip This Version**: no more automatic reminders for this version (Check for Updates… still
+  offers it).
+
+You can also replace the app in the Applications folder with the new version yourself, run
+`brew upgrade --cask macexplorer`, or run `make install` again for a copy built from source (such
+a copy doesn't check for updates). Your settings, pinned folders, view settings and session are
+kept.
 
 **To uninstall**, choose **Help ▸ Uninstall MacExplorer…** (also in **Settings ▸ Advanced ▸
 Maintenance**). This is the most thorough way. It:

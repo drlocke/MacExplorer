@@ -75,7 +75,7 @@
 
 | ID | Feature | Status | In MacExplorer |
 |---|---|---|---|
-| <a id="mac-g070"></a>MAC-G070 | Update mechanism (self-updater) | Full | MacExplorer has no self-updater and no update check: no *Check for Updates…* item, no update setting, no updater framework in the bundle and no network request for updates. |
+| <a id="mac-g070"></a>MAC-G070 | Update mechanism (self-updater) | Full | MacExplorer ▸ Check for Updates… |
 | <a id="mac-g071"></a>MAC-G071 | Crash reporting (MetricKit and local crash logs) | Full | Help ▸ Collect Diagnostics… |
 | <a id="mac-g072"></a>MAC-G072 | "Collect Diagnostics…" bundle and logging policy | Full | Help ▸ Collect Diagnostics… |
 | <a id="mac-g073"></a>MAC-G073 | Settings schema versioning and migration | Full | Reset All Settings… |

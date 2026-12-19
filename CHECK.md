@@ -7304,9 +7304,15 @@ Hardware-dependent items are verified with disk images created by the tests (`hd
 - [ ] Verified by: AppTests/AppleEventRevealE2ETests (events built with `NSAppleEventDescriptor` and dispatched to the handler), manual: with MacExplorer as the file viewer, use "Show in Finder" in Safari's Downloads.
 
 ### MAC-G070 · Update mechanism (self-updater) (P1)
-- [ ] MacExplorer has no self-updater and no update check (D-16, D-31): the MacExplorer menu has no *Check for Updates…* item, Settings has no update setting, `MacExplorer.app/Contents/Frameworks` contains no updater framework, and the app makes no update request.
-- [ ] The user guide documents updating by installing the DMG of a newer release from GitHub Releases or with `make install`.
-- [ ] Verified by: AppTests/MainMenuE2ETests, manual: look at the MacExplorer menu, Settings and the app bundle.
+- [x] No update request before consent: `advanced.checkForUpdates` is off by default, the launch question is asked once with a window and sets it, and the question itself contacts nothing.
+- [x] Automatic checks run daily while allowed, stay silent when up to date or failing, honour Remind Me Later (+24 h) and Skip This Version; Check for Updates… also offers a skipped version and reports "up to date" and failures.
+- [x] The offer shows the versions, how the update installs (disk image or Homebrew) and the release notes without the installation notes; ⎋ means Remind Me Later.
+- [x] The disk image is only staged when its SHA-256 matches the `.sha256` asset and its app has the bundle identifier, the release's version and the running copy's designated requirement; otherwise nothing is staged and the disk image is ejected.
+- [x] The helper replaces the app only after MacExplorer quit, restores the previous copy on failure and opens the app; a Homebrew installation runs `brew update` and `brew upgrade --cask macexplorer` instead.
+- [x] A failed installation keeps the app running and offers the release page; a folder MacExplorer may not write to is reported.
+- [x] Builds without a signing certificate hide Check for Updates… and never check; snapshots and hosted tests never get the updater.
+- [ ] Manual: update a disk-image installation and a Homebrew installation of the previous release from the alert.
+- [ ] Verified by: ExplorerSystemTests/UpdateServiceTests, ExplorerCommandsTests/UpdateCommandsTests, manual: update an installed release from the alert.
 
 ### MAC-G071 · Crash reporting (MetricKit and local crash logs) (P1)
 - [x] After a forced crash of a test build, the next launch shows "MacExplorer quit unexpectedly last time." / „MacExplorer wurde beim letzten Mal unerwartet beendet.“ as a non-modal info bar with [Create Report…] and [Don't Show Again].
