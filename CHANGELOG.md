@@ -7,7 +7,11 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [1.0.3] - Unreleased
 
-- [RELEASE NOTES]
+### Fixed
+
+- Dragging a file out of a ZIP archive into an app that receives it through file coordination,
+  such as a 3D slicer with an STL or 3MF file, no longer makes MacExplorer quit unexpectedly. The
+  same applies to files dragged from a camera or phone and to images dragged out of the preview.
 
 ## [1.0.2] - 2026-12-16
 
