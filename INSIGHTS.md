@@ -1014,3 +1014,10 @@ platform integration. Newest entries at the top of each section.
   with `DYLD_INSERT_LIBRARIES` on the Debug build (not through `timeout`, which drops the
   variable). `configureDescriptorLimit` now touches `FileHandle.standardError` before it reads
   or sets the limit; the launch test accepts a limit at or above the specified one.
+- `NSFilePromiseProviderDelegate`: the SDK marks `fileNameForType` and
+  `operationQueue(for:)` `NS_SWIFT_UI_ACTOR`, and Swift 6 makes the witnesses main-actor even in a
+  `nonisolated` class. Foundation calls them on `com.apple.FileCoordination` when the receiver
+  asks through file coordination (Bambu Studio and other 3D slicers; Finder doesn't), so the
+  `@objc` thunk's isolation check trapped: dragging an STL or 3MF file out of a ZIP archive crashed
+  1.0.2. Every promise delegate declares its witnesses `nonisolated`;
+  `FilePromiseDelegateThreadingTests` calls them through Objective-C on a background queue.
