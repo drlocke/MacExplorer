@@ -14,6 +14,24 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   chooses the columns and their weights, or turns this off. Columns only get wider, never narrower
   than their own width.
 
+### Changed
+
+- Your home folder is one of the default pinned folders in Quick access. Existing installations get
+  it once at the top of the list; unpin it and it stays away.
+
+### Fixed
+
+- Searches in a folder, such as `*.3mf` in Downloads, no longer seem to run without end. Results
+  are read many times faster, appear while the search is still running, and Stop takes effect at
+  once. When Spotlight does not answer, or may not look into the folder and would return files from
+  the whole Mac instead, MacExplorer searches the folder itself.
+- Details view shows the colored tag dots after the names, and the cloud status badges on the icons.
+  They were missing unless the Tags or Availability status column was shown.
+- The colors of tags show in the Tags row of context menus, which drew every circle gray, and on
+  the files in search results and tag views.
+- An external drive that macOS has not fully described yet right after it was connected also
+  appears between This Mac and Network, not only inside This Mac.
+
 ## [1.0.4] - 2026-12-19
 
 ### Added

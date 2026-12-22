@@ -1489,6 +1489,7 @@ This checklist is the acceptance list for MacExplorer 1.0. It contains the Defin
 - [x] Name is always column 1 and cannot be unchecked in the header menu or Choose Details.
 - [x] A file named "a:b" on disk is displayed as "a/b".
 - [x] With check boxes and triangles on, the cell order is chevron, check box, icon, name, tag dots.
+- [x] Tagged files show their coloured dots after the name also without a Tags column.
 - [x] Verified by: ExplorerBrowserUITests/DetailsViewControllerTests, ExplorerDialogsUITests/ChooseDetailsSheetTests, ExplorerCoreTests/DisplayNameFormatterTests, ExplorerFileSystemTests/ColonNameFixtureTests, ExplorerBrowserUITests/SelectionControllerTests
 
 ### VIEW-029 · Folder and package sizes in the Size column (P2)
@@ -3293,7 +3294,7 @@ Acceptance criteria for PLAN.md §6.5. Test suites follow `<Package>Tests/<Compo
 - [ ] PANE-005 → see DEV-061 (tree order: PANE-002; status glyphs on nodes: PANE-016; node context menu: PANE-035)
 
 ### PANE-006 · Pinned Quick access folders (P0)
-- [x] A fresh store contains the pins Desktop, Downloads, Documents, Pictures, Music, Movies in this order, with system-localized names in German.
+- [x] A fresh store contains the pins home folder, Desktop, Downloads, Documents, Pictures, Music, Movies in this order, with system-localized names in German.
 - [x] Renaming and moving a pinned folder on the same volume keeps the pin pointing to it (bookmark resolution).
 - [x] Deleting a pinned folder leaves a dimmed row with a warning badge; opening it shows the NAV-150 sheet "Location is not available" / „Speicherort nicht verfügbar“ with the path in its text.
 - [x] Pinning a file is refused; pinning a volume, the Trash and This Mac succeeds.
@@ -3312,6 +3313,7 @@ Acceptance criteria for PLAN.md §6.5. Test suites follow `<Package>Tests/<Compo
 - [x] Clicking ⏏ or pressing `⌘E` with the row selected ejects it; the row disappears in all windows.
 - [x] An eject that fails because a file is open shows the message naming the volume (en and de).
 - [x] With `navigation.pane.removableDrivesAtTopLevel` off the volume appears only under This Mac.
+- [x] An external drive stands between This Mac and Network, at launch and when connected later, also while macOS does not describe its disk yet.
 - [ ] Verified by: ExplorerModelTests/NavigationTreeModelTests, ExplorerChromeUITests/NavigationPaneViewControllerTests, ExplorerSystemTests/VolumeEjectorTests; manual: USB stick insert/remove
 
 ### PANE-009 · Network node (P1)
@@ -4428,6 +4430,7 @@ Acceptance criteria for PLAN.md §6.6. Test suites follow `<Package>Tests/<Compo
 - [x] A file matched by both backends appears once.
 - [x] The details pane of a content hit shows "Matched in: Contents" / „Übereinstimmung in: Inhalt“; the status bar names the backend(s) used.
 - [x] `wordcount:>1000` in an indexed folder returns only items whose word count exceeds 1000 (evaluator post-filter).
+- [x] A folder search falls back to the crawler when Spotlight reports nothing for 10 s or returns results from outside the folder (no access: it ignores the scope).
 - [x] Verified by: ExplorerSearchTests/SearchPlannerTests, ExplorerSearchTests/SearchEngineTests.
 
 ### SRCH-020 · Incremental results and progress (P0)
@@ -6602,7 +6605,7 @@ Hardware-dependent items are verified with disk images created by the tests (`hd
 
 ### DEV-113 · Standard user folders (P0)
 - [x] ⇧⌘D, ⇧⌘O, ⌥⌘L and ⇧⌘H open Desktop, Documents, Downloads and the home folder; Go ▸ Pictures, Music and Movies open theirs.
-- [x] A fresh profile's Quick access pins are Desktop, Downloads, Documents, Pictures, Music, Movies in that order with the specified symbols.
+- [x] A fresh profile's Quick access pins are the home folder, Desktop, Downloads, Documents, Pictures, Music, Movies in that order with the specified symbols.
 - [x] German names come from the system (Schreibtisch, Dokumente, Downloads, Bilder, Musik, Filme).
 - [x] Verified by: ExplorerModelTests/SpecialFoldersTests, AppTests/NavigationE2ETests (de)
 
@@ -7189,6 +7192,7 @@ Hardware-dependent items are verified with disk images created by the tests (`hd
 - [x] With 2 of 3 selected items tagged "Red", choosing Red adds it to the third; choosing Red again removes it from all three; each is one undo step.
 - [x] Neither preset binds ⌃1…⌃7 or ⌃0 (catalog test); binding ⌃1 in Settings › Keyboard shows the "May be reserved by macOS" badge and, with Mission Control's Switch to Desktop 1 enabled in a fixture, the Mission Control note in English and German.
 - [x] The tag commands are disabled while a rename field is being edited.
+- [x] The circles of the Tags row have the colours of the favourite tags, in the menu bar and in every context menu.
 - [x] Verified by: ExplorerCommandsTests/TagCommandsTests, ExplorerCoreTests/CommandCatalogTests.
 
 ### MAC-G025 · Tags in the Home view (P2)

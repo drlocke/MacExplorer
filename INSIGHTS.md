@@ -1057,3 +1057,30 @@ platform integration. Newest entries at the top of each section.
 - The fill follows `NSView.frameDidChangeNotification` of the clip view, not the window: panes, a
   sidebar and a legacy scroller that appears change the width too. A switch of the scroller style
   without a visible scroller changes no frame, so `BrowserScrollView.onScrollerStyleChange` covers it.
+
+## Findings (Spotlight reading, tags, default pins)
+
+- Every `NSMetadataItem.value(forAttribute:)` is a round trip to the metadata server. Reading 21
+  attributes one by one took 7 s for the 1,700 items of a Downloads folder, 11 s with parallel
+  queries; `values(forAttributes:)` takes 0.4 s. `valueListAttributes` as a prefetch is slower (2.4 s).
+- Search as you type starts a query per prefix (`*`, `*.`, `*.3`), and those match everything. A
+  query that keeps reading after it was cancelled delays the next ones, and a read that reports
+  nothing until its end looks like a stall to `SpotlightGatheringBound`. `MetadataQuerySession`
+  therefore checks a cancellation flag at every item and yields slices of 256 results.
+- When the process may not read a folder (Files & Folders privacy), Spotlight ignores
+  `searchScopes` without an error and answers for the whole Mac. `SpotlightBackend` treats a result
+  outside the folder scope as a failure, and the engine crawls the folder instead, which also
+  reports the refusal. `xctest` has no access to `~/Downloads`, so a test cannot measure there.
+- A stalled query of a folder scope fails (`failsWhenStalled`) and falls back to the crawler after
+  10 s; computer-wide queries still end with partial results after the general bound.
+- Spotlight knows tag names without colours. `SearchResultsSession.tagColor` fills them in from the
+  tag registry. Menu circles get theirs through `CommandState.tagColor`; a command source that
+  drops the field draws gray circles.
+- The production listing (`getattrlistbulk`) reports no tags; every view has to request `.tags`
+  through `MetadataScheduler.setColumns` when it shows tag dots. Fakes that put tags on the listed
+  items hide a missing request: use `FakeFileSystem.setDetails` in tests.
+- A changed default of a seeded store never reaches existing profiles. `quick-access.json` carries
+  `defaultsRevision`: older lists get new default pins once, so an unpinned folder stays unpinned.
+- Tests that post mouse events for a real tracking loop (`NSTableHeaderView.mouseDown`) share one
+  event queue with every other test of the process. A stray `leftMouseUp` ends the tracking at
+  once; drain the mouse events before posting.
