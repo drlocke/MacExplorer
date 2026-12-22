@@ -169,6 +169,9 @@ struct DetailsColumnFillTests {
                                                    windowNumber: window.windowNumber, context: nil, eventNumber: 0, clickCount: 1,
                                                    pressure: type == .leftMouseUp ? 0 : 1))
         }
+        // Mouse events other tests of the process left in the shared queue would end the tracking early.
+        let mouse: NSEvent.EventTypeMask = [.leftMouseDown, .leftMouseDragged, .leftMouseUp]
+        while NSApplication.shared.nextEvent(matching: mouse, until: .distantPast, inMode: .eventTracking, dequeue: true) != nil {}
         for offset in [CGFloat(10), 25, 40] { NSApplication.shared.postEvent(try event(.leftMouseDragged, offset: offset), atStart: false) }
         NSApplication.shared.postEvent(try event(.leftMouseUp, offset: 40), atStart: false)
         header.mouseDown(with: try event(.leftMouseDown, offset: 0))
