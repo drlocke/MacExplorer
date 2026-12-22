@@ -84,6 +84,10 @@ final class DetailsViewController: NSViewController, BrowserLayout, ItemSurface,
     private var isApplyingColumns = false
     private var pendingReload = false
     private var columnWidthWork: Task<Void, Never>?
+    /// The columns' own widths: the stored ones, date columns widened to their values (D-22).
+    private var ownColumnWidths: [PropertyKey: CGFloat] = [:]
+    /// The widths last given to the columns: their own widths plus their share of the empty space.
+    private var displayedColumnWidths: [PropertyKey: CGFloat] = [:]
     private(set) var presentation = DetailsRowPresentation(iconSize: 16, fontSize: 13, valueFontSize: 13, showsCheckBoxes: false, showsTagDots: true,
                                                       requestsThumbnail: false, showsHiddenItems: false, underline: nil, truncatesInMiddle: false)
     private(set) lazy var sizer = ColumnSizer(controller: self)
@@ -173,6 +177,12 @@ final class DetailsViewController: NSViewController, BrowserLayout, ItemSurface,
         browserScrollView.drawsBackground = true
         browserScrollView.backgroundColor = .controlBackgroundColor
         browserScrollView.automaticallyAdjustsContentInsets = false
+        // The filling columns follow the width of the list: the window, the panes, a legacy
+        // scroller that appears (VIEW-025).
+        browserScrollView.contentView.postsFrameChangedNotifications = true
+        NotificationCenter.default.addObserver(self, selector: #selector(clipViewFrameDidChange(_:)), name: NSView.frameDidChangeNotification,
+                                               object: browserScrollView.contentView)
+        browserScrollView.onScrollerStyleChange = { [weak self] in self?.fillEmptySpace() }
         view = browserScrollView
     }
 
@@ -325,6 +335,7 @@ final class DetailsViewController: NSViewController, BrowserLayout, ItemSurface,
         let sortLevels = Dictionary(settings.sort.enumerated().map { ($0.element.key, ($0.offset + 1, $0.element.ascending)) }, uniquingKeysWith: { first, _ in first })
         let headerFont = Self.headerFont(context.environment.typography)
         var existing = Dictionary(outlineView.tableColumns.map { ($0.identifier.rawValue, $0) }, uniquingKeysWith: { first, _ in first })
+        var ownWidths: [PropertyKey: CGFloat] = [:]
         for (index, setting) in columns.enumerated() {
             let identifier = setting.key.rawValue
             let column: NSTableColumn
@@ -338,15 +349,13 @@ final class DetailsViewController: NSViewController, BrowserLayout, ItemSurface,
             }
             let descriptor = PropertyCatalog.descriptor(for: setting.key)
             column.minWidth = ColumnSetting.widthRange.lowerBound
-            column.maxWidth = ColumnSetting.widthRange.upperBound
             column.resizingMask = [.userResizingMask, .autoresizingMask]
             // A date column at its default width fits its widest value (D-22).
-            let width = ColumnWidths.effectiveWidth(
+            ownWidths[setting.key] = ColumnWidths.effectiveWidth(
                 of: setting.key, storedWidth: CGFloat(setting.width), defaultWidths: ColumnWidths.defaultWidths(of: setting.key, template: settings.template),
                 readableDateWidth: ColumnWidths.readableDateWidth(formatter: context.valueFormatter, context: context.valueContext, key: setting.key,
                                                                   fontSize: presentation.valueFontSize)
             )
-            if abs(column.width - width) > 0.5, headerView.resizedColumn < 0 { column.width = width }
             let title = descriptor?.title(in: titleContext) ?? setting.key.rawValue
             column.title = title
             column.headerToolTip = setting.key == .attributes ? PropertyCatalog.attributesLegend : title
@@ -373,10 +382,74 @@ final class DetailsViewController: NSViewController, BrowserLayout, ItemSurface,
         }
         let changedKeys = keys != columnKeys
         columnKeys = keys
+        ownColumnWidths = ownWidths
+        applyColumnWidths()
         headerView.needsDisplay = true
         if changedKeys {
             context.tab.metadata.setColumns(Set(keys))
             refreshVisibleRows()
+        }
+    }
+
+    // MARK: Filling the empty space (VIEW-025)
+
+    /// How the columns fill the list, `nil` while they keep their own widths: the feature is off,
+    /// or the columns share the window's width changes (`view.details.fitColumnsToWindow`).
+    private var columnFill: ColumnFill? {
+        guard let context, context.setting(AppSettings.Keys.viewDetailsFillEmptySpace),
+              !context.setting(AppSettings.Keys.viewDetailsFitColumnsToWindow) else { return nil }
+        let weights = context.setting(AppSettings.Keys.viewDetailsFillWeights)
+        return ColumnFill(availableWidth: browserScrollView.fillableWidth - columnMargins,
+                          weights: Dictionary(uniqueKeysWithValues: weights.map { (PropertyKey(rawValue: $0.key), $0.value) }))
+    }
+
+    /// The room the table's style adds before the first and after the last column; no column's
+    /// width contains it.
+    private var columnMargins: CGFloat {
+        guard outlineView.numberOfColumns > 0 else { return 0 }
+        let widths = outlineView.tableColumns.reduce(0) { $0 + $1.width + outlineView.intercellSpacing.width }
+        return max(0, outlineView.rect(ofColumn: outlineView.numberOfColumns - 1).maxX - widths)
+    }
+
+    /// The widths the columns get: their own widths plus their share of the empty space.
+    private func targetColumnWidths() -> [PropertyKey: CGFloat] {
+        columnFill?.widths(of: columnKeys.map { ($0, ownColumnWidths[$0] ?? 0) }) ?? ownColumnWidths
+    }
+
+    /// Gives the columns their widths, except while the user drags a divider.
+    private func applyColumnWidths() {
+        guard headerView.resizedColumn < 0 else { return }
+        let wasApplying = isApplyingColumns
+        isApplyingColumns = true
+        defer { isApplyingColumns = wasApplying }
+        let widths = targetColumnWidths()
+        let changes = outlineView.tableColumns.compactMap { column in
+            widths[PropertyKey(rawValue: column.identifier.rawValue)].map { (column: column, width: $0) }
+        }
+        // Narrower columns first: the columns never exceed the list in between.
+        for (column, width) in changes.sorted(by: { $0.width - $0.column.width < $1.width - $1.column.width }) {
+            // The limit is for the widths the user chooses; a filled column may exceed it.
+            column.maxWidth = max(ColumnSetting.widthRange.upperBound, width)
+            if abs(column.width - width) > 0.5 { column.width = width }
+        }
+        displayedColumnWidths = widths
+    }
+
+    /// Fills the list again after its width changed.
+    private func fillEmptySpace() {
+        guard columnFill != nil else { return }
+        applyColumnWidths()
+    }
+
+    @objc private func clipViewFrameDidChange(_ notification: Notification) { fillEmptySpace() }
+
+    /// Sets columns' own widths (Size Column to Fit, dragged dividers) and stores them per folder.
+    func setOwnColumnWidths(_ widths: [PropertyKey: CGFloat]) {
+        ownColumnWidths.merge(widths) { _, new in new }
+        applyColumnWidths()
+        guard !widths.isEmpty else { return }
+        context?.tab.updateView { settings in
+            for (key, width) in widths { settings.setWidth(Double(width), forColumn: key) }
         }
     }
 
@@ -1159,29 +1232,50 @@ final class DetailsViewController: NSViewController, BrowserLayout, ItemSurface,
         // Persist the user's widths per folder (VIEW-025), coalesced while the divider moves.
         columnWidthWork?.cancel()
         columnWidthWork = Task { [weak self] in
-            try? await Task.sleep(for: .milliseconds(250))
-            guard !Task.isCancelled, let self else { return }
-            self.persistColumnWidths(context)
+            repeat {
+                try? await Task.sleep(for: .milliseconds(250))
+                guard !Task.isCancelled else { return }
+                // The pointer rests with the button held down: the drag goes on.
+            } while self?.headerView.resizedColumn ?? -1 >= 0
+            self?.persistColumnWidths(context)
         }
     }
 
-    /// Stores the current widths in the view settings.
+    /// The divider was released: the widths are stored and the empty space is filled at once.
+    func headerDidEndTracking() {
+        guard columnWidthWork != nil, headerView.resizedColumn < 0, let context else { return }
+        persistColumnWidths(context)
+    }
+
+    /// Stores the widths the user gave the columns in the view settings; the room a column fills
+    /// is not part of its own width (``ColumnFill``).
     func persistColumnWidths(_ context: BrowserContext) {
-        let widths = Dictionary(outlineView.tableColumns.map { (PropertyKey(rawValue: $0.identifier.rawValue), Double($0.width)) },
-                                uniquingKeysWith: { first, _ in first })
-        context.tab.updateView { settings in
-            for (key, width) in widths { settings.setWidth(width, forColumn: key) }
+        columnWidthWork?.cancel()
+        columnWidthWork = nil
+        var changed: [PropertyKey: CGFloat] = [:]
+        for column in outlineView.tableColumns {
+            let key = PropertyKey(rawValue: column.identifier.rawValue)
+            guard let own = ownColumnWidths[key], let displayed = displayedColumnWidths[key] else { continue }
+            let width = ColumnFill.ownWidth(own, displayedWidth: displayed, draggedWidth: column.width)
+            if width != own { changed[key] = width }
         }
+        setOwnColumnWidths(changed)
     }
 
     func outlineView(_ outlineView: NSOutlineView, sizeToFitWidthOfColumn column: Int) -> CGFloat {
         guard outlineView.tableColumns.indices.contains(column) else { return 100 }
-        let width = sizer.fittingWidth(of: outlineView.tableColumns[column])
-        if let context {
-            let key = PropertyKey(rawValue: outlineView.tableColumns[column].identifier.rawValue)
-            Task { @MainActor in context.tab.updateView { $0.setWidth(Double(width), forColumn: key) } }
-        }
-        return width
+        let tableColumn = outlineView.tableColumns[column]
+        let key = PropertyKey(rawValue: tableColumn.identifier.rawValue)
+        let width = sizer.fittingWidth(of: tableColumn)
+        guard context != nil else { return width }
+        // AppKit gives the column the returned width: the fitting one plus its share of the
+        // empty space. The other filling columns follow.
+        ownColumnWidths[key] = width
+        let shown = targetColumnWidths()[key] ?? width
+        displayedColumnWidths[key] = shown
+        tableColumn.maxWidth = max(ColumnSetting.widthRange.upperBound, shown)
+        Task { @MainActor [weak self] in self?.setOwnColumnWidths([key: width]) }
+        return shown
     }
 
     func outlineView(_ outlineView: NSOutlineView, shouldShowCellExpansionFor tableColumn: NSTableColumn?, item: Any) -> Bool { true }

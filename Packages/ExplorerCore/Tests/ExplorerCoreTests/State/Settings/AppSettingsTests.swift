@@ -23,6 +23,8 @@ struct AppSettingsTests {
         ("general.tabs.openInBackground", .bool(false)),              // D-32
         ("general.tabs.newTabPosition", .string("end")),
         ("view.dateFormat", .string("short")),                        // D-22
+        ("view.details.fillEmptySpace", .bool(true)),                 // VIEW-025
+        ("view.details.fillWeights", .object(["name": .int(1)])),     // VIEW-025
         ("view.showHiddenItems", .bool(false)),
         ("view.hideFolderMergeConflicts", .bool(true)),
         ("view.network.previewAutoLoadLimitMB", .int(50)),
@@ -290,6 +292,13 @@ struct AppSettingsTests {
         #expect(settings.view.textSizePerLayout == ["icons": 16, "list": 13, "details": 15, "tiles": 13, "content": 13])
         #expect(settings.ui.isHomeSectionExpanded(.recent) == false)
         #expect(settings.ui.isHomeSectionExpanded(.favorites))
+    }
+
+    @Test func fillWeightsKeepKnownColumnsAndClampTheirWeights() {
+        let settings = AppSettings(schemaVersion: 1, values: [
+            "view.details.fillWeights": .object(["type": .int(40), "noSuchColumn": .int(2)]),
+        ])
+        #expect(settings.view.detailsFillWeights == ["type": 10])
     }
 
     @Test func corruptDocumentIsNotDecoded() {

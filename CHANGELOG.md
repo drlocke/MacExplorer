@@ -5,6 +5,15 @@ All notable changes to MacExplorer are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and MacExplorer
 uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- The columns of Details view fill the empty space next to the last column and follow the window
+  when it is resized. By default the Name column takes all of it; *Settings ▸ View ▸ Details view*
+  chooses the columns and their weights, or turns this off. Columns only get wider, never narrower
+  than their own width.
+
 ## [1.0.4] - 2026-12-19
 
 ### Added

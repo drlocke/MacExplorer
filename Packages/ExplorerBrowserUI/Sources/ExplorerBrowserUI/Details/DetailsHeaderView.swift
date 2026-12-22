@@ -14,6 +14,8 @@ protocol DetailsHeaderActions: AnyObject {
     func headerSelectAllClicked()
     /// The header menu was asked for (VIEW-021).
     func headerMenuRequested(_ key: PropertyKey?, invocation: ContextMenuPresenter.Invocation, in view: NSView)
+    /// The mouse button was released after a click, a column move or a dragged divider (VIEW-025).
+    func headerDidEndTracking()
     /// The keyboard left the header (↓, ⎋): focus the rows.
     func headerDidEndKeyboardFocus()
     /// Whether a column can move by `offset` places (Name stays first, VIEW-024).
@@ -365,6 +367,7 @@ final class DetailsHeaderView: NSTableHeaderView {
             }
         }
         super.mouseDown(with: event)
+        actions?.headerDidEndTracking()
     }
 
     override func rightMouseDown(with event: NSEvent) {

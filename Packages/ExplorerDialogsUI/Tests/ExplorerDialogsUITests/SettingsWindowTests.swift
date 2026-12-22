@@ -310,6 +310,37 @@ struct SettingsWindowTests {
         #expect(inLanguageSync("en") { model.dependencyNote(for: preloading) } == "Requires “Keep running when all windows are closed”.")
     }
 
+    /// VIEW-025: the switch, the list of filling columns and their weights.
+    @Test func theColumnsThatFillTheEmptySpaceAreEdited() async throws {
+        let fixture = try await SettingsFixture.make()
+        let model = fixture.model
+        let key = AppSettings.Keys.viewDetailsFillWeights.name
+        let rows = SettingsLayout.sections(for: .view).flatMap(\.rows)
+        let fill = try #require(rows.first { $0.key == "view.details.fillEmptySpace" })
+        let weights = try #require(rows.first { $0.key == key })
+        #expect(model.bool("view.details.fillEmptySpace") && model.isEnabled(fill) && model.isEnabled(weights))
+        #expect(model.columnFillEntries.map(\.key) == [.name] && model.columnFillEntries.first?.share == 1)
+        // The last column cannot be removed.
+        model.setColumnFillWeight(nil, for: .name)
+        #expect(model.columnFillEntries.map(\.key) == [.name])
+        #expect(!model.addableFillColumns.common.contains { $0.key == .name })
+        model.setColumnFillWeight(1, for: .type)
+        model.setColumnFillWeight(3, for: .name)
+        #expect(fixture.stored(key) == .object(["name": .int(3), "type": .int(1)]))
+        #expect(model.columnFillEntries.map(\.share) == [0.75, 0.25])
+        model.setColumnFillWeight(99, for: .type)
+        #expect(model.columnFillEntries.last?.weight == 10)
+        model.setColumnFillWeight(nil, for: .name)
+        #expect(model.columnFillEntries.map(\.key) == [.type])
+        model.undoManager.undo()
+        #expect(model.columnFillEntries.map(\.key) == [.name, .type])
+        model.setToggle(false, forKey: "view.details.fillEmptySpace")
+        #expect(!model.isEnabled(weights))
+        model.setToggle(true, forKey: "view.details.fitColumnsToWindow")
+        #expect(!model.isEnabled(fill))
+        #expect(inLanguageSync("en") { model.dependencyNote(for: fill) } == "Has no effect while “Fit columns to the window width” is on.")
+    }
+
     @Test func naturalLanguageSearchIsHiddenWithoutAppleIntelligence() async throws {
         let fixture = try await SettingsFixture.make()
         fixture.system.appleIntelligence = .unavailable(.deviceNotEligible)

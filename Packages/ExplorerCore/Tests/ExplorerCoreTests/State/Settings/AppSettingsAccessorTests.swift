@@ -81,6 +81,7 @@ struct AppSettingsAccessorTests {
         case .volumeUUID: ["8C2B1A70-1C1B-4B6C-9F0E-6C1B7F0A1D11", "0F7E0B2E-51C5-4A0C-8C0B-6E4B1C1F2A33"]
         case .typeIdentifier: ["public.html", "public.json"]
         case .driveLetter: ["D", "E"]
+        case .propertyKey: ["type", "size"]
         }
         return candidates.first { $0 != current } ?? candidates[0]
     }

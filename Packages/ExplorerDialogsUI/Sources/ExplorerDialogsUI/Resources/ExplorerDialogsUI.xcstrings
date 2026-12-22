@@ -25271,6 +25271,74 @@
         }
       }
     },
+    "setting.view.details.fillEmptySpace.help" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Columns get wider when there is room to the right of the last one, and never narrower than their own width."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spalten werden breiter, wenn rechts neben der letzten Spalte Platz ist, aber nie schmaler als ihre eigene Breite."
+          }
+        }
+      }
+    },
+    "setting.view.details.fillEmptySpace.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fill empty space with columns"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leeren Platz mit Spalten füllen"
+          }
+        }
+      }
+    },
+    "setting.view.details.fillWeights.help" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A column with weight 2 gets twice as much of the empty space as a column with weight 1. If a folder shows none of these columns, Name fills the space."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eine Spalte mit der Gewichtung 2 erhält doppelt so viel vom leeren Platz wie eine Spalte mit der Gewichtung 1. Zeigt ein Ordner keine dieser Spalten, füllt „Name“ den Platz."
+          }
+        }
+      }
+    },
+    "setting.view.details.fillWeights.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Columns that fill the empty space:"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spalten, die den leeren Platz füllen:"
+          }
+        }
+      }
+    },
     "setting.view.details.fitColumnsToWindow.label" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -26508,6 +26576,74 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "MacExplorer-Verlauf löschen …"
+          }
+        }
+      }
+    },
+    "settings.columnFill.add" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Column"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spalte hinzufügen"
+          }
+        }
+      }
+    },
+    "settings.columnFill.more" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More Columns"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weitere Spalten"
+          }
+        }
+      }
+    },
+    "settings.columnFill.remove" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Column"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Spalte entfernen"
+          }
+        }
+      }
+    },
+    "settings.columnFill.weight" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weight"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gewichtung"
           }
         }
       }
@@ -28848,6 +28984,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vorlagen anpassen …"
+          }
+        }
+      }
+    },
+    "settings.note.fitColumnsOn" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Has no effect while “Fit columns to the window width” is on."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ohne Wirkung, solange „Spalten an die Fensterbreite anpassen“ aktiviert ist."
           }
         }
       }

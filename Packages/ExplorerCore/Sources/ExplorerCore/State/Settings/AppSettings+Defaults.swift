@@ -11,6 +11,13 @@ extension AppSettings {
         uniqueKeysWithValues: LayoutFamily.allCases.map { ($0.rawValue, $0.defaultTextSize) }
     )
 
+    /// `view.details.fillWeights` default: Name, usually the longest text, takes all the empty
+    /// space (VIEW-025).
+    public static let defaultDetailsFillWeights: [String: Int] = [PropertyKey.name.rawValue: 1]
+
+    /// The accepted weights of `view.details.fillWeights`.
+    public static let detailsFillWeightRange: ClosedRange<Int> = 1...10
+
     /// `navigation.gallery.collection` default: Pictures, Desktop, Downloads (§5.5, PANE-058).
     /// Stored as home-relative paths; the store bookmarks them once the folders are resolved.
     public static let defaultGalleryCollection: [StoredBookmark] = [

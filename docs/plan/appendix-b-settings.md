@@ -178,6 +178,8 @@ The "Advanced settings" rows appear in the Windows 11 order of FO ▸ View (VIEW
 | `view.details.rememberExpandedFolders` | Bool | true | none | Remember expanded folders | Aufgeklappte Ordner merken | View › Details view | — | VIEWS-G237 |
 | `view.details.alternatingRows` | Bool | false | none | Use alternating row colors | Abwechselnde Zeilenfarben verwenden | View › Details view | — | VIEW-007 |
 | `view.details.fitColumnsToWindow` | Bool | false | none (columns may exceed the window) | Fit columns to the window width | Spalten an die Fensterbreite anpassen | View › Details view | — | VIEW-025 |
+| `view.details.fillEmptySpace` | Bool | true. ≠ Win (the room right of the last column stays empty): long names get the room | none | Fill empty space with columns | Leeren Platz mit Spalten füllen | View › Details view | no effect while `view.details.fitColumnsToWindow` is on | VIEW-025 |
+| `view.details.fillWeights` | Dictionary<PropertyKey, Int (1–10)> | name 1 | none | Columns that fill the empty space: | Spalten, die den leeren Platz füllen: | View › Details view | enabled with `view.details.fillEmptySpace` only; Name fills when none of the columns is shown | VIEW-025 |
 | `view.icons.folderContentPreviews` | Bool | true | none (folder peek always, Windows 10) | Show folder contents on folder icons | Ordnerinhalt auf Ordnersymbolen anzeigen | View › Icons and thumbnails | — | VIEW-155, PANE-041 |
 | `view.icons.tagDots` | Bool | true | none | Show tag colors next to names | Tag-Farben neben Namen anzeigen | View › Icons and thumbnails | — | VIEW-210 |
 | `view.icons.quarantineBadge` | Bool | false | none | Mark files downloaded from the internet | Aus dem Internet geladene Dateien kennzeichnen | View › Icons and thumbnails | — | VIEW-164 |

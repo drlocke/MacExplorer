@@ -458,6 +458,18 @@ extension AppSettings {
             set { settings[Keys.viewDetailsFitColumnsToWindow] = newValue }
         }
 
+        /// `view.details.fillEmptySpace`
+        public var detailsFillEmptySpace: Bool {
+            get { settings[Keys.viewDetailsFillEmptySpace] }
+            set { settings[Keys.viewDetailsFillEmptySpace] = newValue }
+        }
+
+        /// `view.details.fillWeights`
+        public var detailsFillWeights: [String: Int] {
+            get { settings[Keys.viewDetailsFillWeights] }
+            set { settings[Keys.viewDetailsFillWeights] = newValue }
+        }
+
         /// `view.icons.folderContentPreviews`
         public var iconsFolderContentPreviews: Bool {
             get { settings[Keys.viewIconsFolderContentPreviews] }

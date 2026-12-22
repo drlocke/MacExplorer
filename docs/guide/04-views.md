@@ -197,6 +197,14 @@ Details…**) opens the full list of properties: search for one, check it to sho
 Up** and **Move Down** to order the columns and set the **Width of selected column (in
 points)**. The changes apply when you click **OK**.
 
+**The empty space.** When the window is wider than the columns, the Name column takes the room
+that is left. Columns only ever get wider this way, never narrower than their own width, and they
+follow when you resize the window. Under **Settings ▸ View ▸ Details view** you choose which
+columns fill the space and give each a weight: a column with weight 2 gets twice as much as one
+with weight 1. If a folder shows none of the chosen columns, Name fills the space. Turn off
+**Fill empty space with columns** to keep every column at its own width. If you drag the divider
+of a filling column to the left, the column fills the space again when you let go.
+
 Columns are wider than the window? A horizontal scroll bar appears. Turn on **Settings ▸ View ▸
 Details view ▸ Fit columns to the window width** to make the columns share the window's width
 instead.
@@ -414,6 +422,7 @@ changes the icon size, not the text.
 | **Calculate folder sizes** | Off | Show the size of folders in the Size column |
 | **Shorten long names in the middle** | On | Keeps the end of long names, such as the number and extension, visible |
 | **Use alternating row colors** | Off | Striped rows in Details view |
+| **Fill empty space with columns** | On | The Name column, or the columns you choose, use the room next to the last column ([Columns in Details view](#columns-in-details-view)) |
 | **Show pop-up descriptions for items** | On | The tooltip with type, size and date when you point at an item |
 | **Show status bar** | On | The bar at the bottom of the window (also **View ▸ Status Bar**, ⌘/) |
 

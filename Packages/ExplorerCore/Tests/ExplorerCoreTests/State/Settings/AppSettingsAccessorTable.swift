@@ -67,6 +67,8 @@ extension AppSettingsAccessorTests {
         "view.details.rememberExpandedFolders",
         "view.details.alternatingRows",
         "view.details.fitColumnsToWindow",
+        "view.details.fillEmptySpace",
+        "view.details.fillWeights",
         "view.icons.folderContentPreviews",
         "view.icons.tagDots",
         "view.icons.quarantineBadge",
@@ -338,6 +340,8 @@ extension AppSettingsAccessorTests {
         result["view.details.rememberExpandedFolders"] = settings.view.detailsRememberExpandedFolders.settingValue
         result["view.details.alternatingRows"] = settings.view.detailsAlternatingRows.settingValue
         result["view.details.fitColumnsToWindow"] = settings.view.detailsFitColumnsToWindow.settingValue
+        result["view.details.fillEmptySpace"] = settings.view.detailsFillEmptySpace.settingValue
+        result["view.details.fillWeights"] = settings.view.detailsFillWeights.settingValue
         result["view.icons.folderContentPreviews"] = settings.view.iconsFolderContentPreviews.settingValue
         result["view.icons.tagDots"] = settings.view.iconsTagDots.settingValue
         result["view.icons.quarantineBadge"] = settings.view.iconsQuarantineBadge.settingValue

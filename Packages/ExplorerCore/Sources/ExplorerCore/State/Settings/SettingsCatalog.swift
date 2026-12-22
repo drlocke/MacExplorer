@@ -390,6 +390,18 @@ enum SettingsCatalog {
             featureIDs: ["VIEW-025"]
         ),
         SettingDescriptor(
+            key: Keys.viewDetailsFillEmptySpace.name,
+            valueType: .bool,
+            defaultValue: Keys.viewDetailsFillEmptySpace.defaultValue.settingValue,
+            featureIDs: ["VIEW-025"]
+        ),
+        SettingDescriptor(
+            key: Keys.viewDetailsFillWeights.name,
+            valueType: .dictionary(keys: .strings(.propertyKey), values: .integer(AppSettings.detailsFillWeightRange)),
+            defaultValue: Keys.viewDetailsFillWeights.defaultValue.settingValue,
+            featureIDs: ["VIEW-025"]
+        ),
+        SettingDescriptor(
             key: Keys.viewIconsFolderContentPreviews.name,
             valueType: .bool,
             defaultValue: Keys.viewIconsFolderContentPreviews.defaultValue.settingValue,

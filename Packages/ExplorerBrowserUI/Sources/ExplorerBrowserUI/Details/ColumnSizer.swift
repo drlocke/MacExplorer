@@ -73,23 +73,14 @@ final class ColumnSizer {
 
     /// Sizes one column and stores the width.
     func sizeColumnToFit(_ key: PropertyKey) {
-        guard let context = controller.context, let column = controller.tableColumn(for: key) else { return }
-        let width = fittingWidth(of: column)
-        column.width = width
-        context.tab.updateView { $0.setWidth(Double(width), forColumn: key) }
+        guard let column = controller.tableColumn(for: key) else { return }
+        controller.setOwnColumnWidths([key: fittingWidth(of: column)])
     }
 
     /// Sizes every column and stores the widths.
     func sizeAllColumnsToFit() {
-        guard let context = controller.context else { return }
-        var widths: [PropertyKey: Double] = [:]
-        for column in controller.outlineView.tableColumns {
-            let width = fittingWidth(of: column)
-            column.width = width
-            widths[PropertyKey(rawValue: column.identifier.rawValue)] = Double(width)
-        }
-        context.tab.updateView { settings in
-            for (key, width) in widths { settings.setWidth(width, forColumn: key) }
-        }
+        controller.setOwnColumnWidths(Dictionary(controller.outlineView.tableColumns.map {
+            (PropertyKey(rawValue: $0.identifier.rawValue), fittingWidth(of: $0))
+        }, uniquingKeysWith: { first, _ in first }))
     }
 }

@@ -35,6 +35,8 @@ public nonisolated enum SettingsCustomControl: String, Hashable, Sendable, CaseI
     // View
     /// Folder views: the explanation, [Apply to Folders] [Reset Folders] and the target line (B.4.5).
     case folderViews
+    /// The columns that fill the empty space, with their weights (`view.details.fillWeights`, VIEW-025).
+    case columnFillWeights
     // Search
     /// The default scope pop-up with [Use Finder's Setting] (`search.defaultScope`, SEARCH-G006).
     case defaultSearchScope
@@ -303,7 +305,11 @@ public nonisolated enum SettingsLayout {
         SettingsSection(.view, "details", rows: toggles([
             "view.details.disclosureTriangles", "view.details.rememberExpandedFolders", "view.details.alternatingRows",
             "view.details.fitColumnsToWindow",
-        ])),
+        ]) + [
+            SettingsRow("view.details.fillEmptySpace", .toggle, dependency: .enabledWhen(key: "view.details.fitColumnsToWindow", value: .bool(false))),
+            SettingsRow("view.details.fillWeights", .custom(.columnFillWeights),
+                        dependency: .enabledWhen(key: "view.details.fillEmptySpace", value: .bool(true))),
+        ]),
         SettingsSection(.view, "icons", rows: toggles([
             "view.icons.folderContentPreviews", "view.icons.tagDots", "view.icons.quarantineBadge", "view.icons.brokenAliasBadge",
             "view.icons.videoDurationBadge",

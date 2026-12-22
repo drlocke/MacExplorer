@@ -138,6 +138,10 @@ extension AppSettings {
         public static let viewDetailsAlternatingRows = SettingKey<Bool>("view.details.alternatingRows", default: false)
         /// `view.details.fitColumnsToWindow`
         public static let viewDetailsFitColumnsToWindow = SettingKey<Bool>("view.details.fitColumnsToWindow", default: false)
+        /// `view.details.fillEmptySpace`
+        public static let viewDetailsFillEmptySpace = SettingKey<Bool>("view.details.fillEmptySpace", default: true)
+        /// `view.details.fillWeights`
+        public static let viewDetailsFillWeights = SettingKey<[String: Int]>("view.details.fillWeights", default: AppSettings.defaultDetailsFillWeights)
         /// `view.icons.folderContentPreviews`
         public static let viewIconsFolderContentPreviews = SettingKey<Bool>("view.icons.folderContentPreviews", default: true)
         /// `view.icons.tagDots`

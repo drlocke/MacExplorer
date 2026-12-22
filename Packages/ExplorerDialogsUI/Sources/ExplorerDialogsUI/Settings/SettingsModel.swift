@@ -261,6 +261,7 @@ public final class SettingsModel {
     /// are closed”.", VIEWS-G220).
     public func dependencyNote(for row: SettingsRow) -> String? {
         guard case .enabledWhen(let key, _) = row.dependency, !isEnabled(row), row.key.map(isEditable) ?? true else { return nil }
+        if row.key == AppSettings.Keys.viewDetailsFillEmptySpace.name { return loc("settings.note.fitColumnsOn") }
         guard row.key == AppSettings.Keys.viewWindowPreloading.name, key == AppSettings.Keys.generalKeepRunningWithoutWindows.name else { return nil }
         return loc("settings.note.requiresKeepRunning")
     }

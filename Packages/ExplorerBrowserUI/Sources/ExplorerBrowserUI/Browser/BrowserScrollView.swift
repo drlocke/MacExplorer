@@ -57,6 +57,8 @@ final class BrowserScrollView: NSScrollView {
     var reducesMotion: () -> Bool = { false }
     /// Scrolling started or ended (live scrolling of the metadata scheduler and hover).
     var onLiveScroll: (@MainActor (Bool) -> Void)?
+    /// The scroller style changed (*Show scroll bars*, a mouse attached or removed).
+    var onScrollerStyleChange: (@MainActor () -> Void)?
     private var snapshotView: NSImageView?
 
     override func scrollWheel(with event: NSEvent) {
@@ -140,9 +142,17 @@ final class BrowserScrollView: NSScrollView {
     /// covers the last row after a switch from legacy (A11Y-G103).
     override var scrollerStyle: NSScroller.Style {
         didSet {
-            guard scrollerStyle != oldValue, let chrome = scrollerInsetChrome else { return }
-            applyScrollerInsets(bottomChrome: chrome)
+            guard scrollerStyle != oldValue else { return }
+            if let chrome = scrollerInsetChrome { applyScrollerInsets(bottomChrome: chrome) }
+            onScrollerStyleChange?()
         }
+    }
+
+    /// The width columns may fill without covering the last one with an overlay scroller
+    /// (VIEW-025, A11Y-G103); a legacy scroller already takes its room from the clip view.
+    var fillableWidth: CGFloat {
+        let overlay = scrollerStyle == .overlay ? NSScroller.scrollerWidth(for: .regular, scrollerStyle: .overlay) : 0
+        return contentView.bounds.width - contentInsets.left - contentInsets.right - overlay
     }
 
     /// Adds the overlay scroller width to the insets so the last row and column stay visible

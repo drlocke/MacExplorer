@@ -114,6 +114,8 @@ public enum SettingStringKind: String, Hashable, Sendable {
     case typeIdentifier
     /// A drive letter (`A`–`Z`).
     case driveLetter
+    /// A `PropertyKey` raw value of the property catalog.
+    case propertyKey
 }
 
 /// The keys a dictionary setting accepts.
@@ -362,6 +364,8 @@ public struct SettingDescriptor: Hashable, Sendable, Identifiable {
             return !string.isEmpty && string.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "." || $0 == "-") }
         case .volumeUUID:
             return UUID(uuidString: string) != nil || string == AppSettings.startupVolumeToken
+        case .propertyKey:
+            return PropertyCatalog.contains(PropertyKey(rawValue: string))
         case .driveLetter:
             return string.count == 1 && string.unicodeScalars.allSatisfy { ("A"..."Z").contains($0) }
         case .urlTemplate:

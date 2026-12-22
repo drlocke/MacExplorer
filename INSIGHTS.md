@@ -1042,3 +1042,18 @@ platform integration. Newest entries at the top of each section.
 - The update scheduler waits for a browser window before it asks or offers anything, so a launch
   at login shows no app-modal alert; `app.set` mirrors settings asynchronously, so the check waits
   (`settle`) for `ui.updates.lastCheck` before the next scheduler tick reads it.
+
+## Findings (filling columns)
+
+- Details columns have two widths (VIEW-025): their own one (stored per folder) and the displayed
+  one, which adds their share of the empty space. Never write `NSTableColumn.width` or store it
+  directly; `setOwnColumnWidths` stores and `applyColumnWidths` displays. Otherwise a filled width
+  becomes the column's own width and it no longer shrinks with the window.
+- `NSTableColumn` clamps `width` to `maxWidth`. A filled column may be wider than the 2,000 pt the
+  user can choose, so `maxWidth` rises with it.
+- `NSTableView` in the `.fullWidth` style draws a 6 pt margin before the first and after the last
+  column that no `NSTableColumn.width` contains (`rect(ofColumn:)` shows it). Columns whose widths
+  add up to the clip view's width are 12 pt too wide; measure `rect(ofColumn:).maxX` instead.
+- The fill follows `NSView.frameDidChangeNotification` of the clip view, not the window: panes, a
+  sidebar and a legacy scroller that appears change the width too. A switch of the scroller style
+  without a visible scroller changes no frame, so `BrowserScrollView.onScrollerStyleChange` covers it.

@@ -22,6 +22,7 @@ struct SettingsCustomRow: View {
         case .navigationClickSound: ClickSoundRow(model: model, row: row)
         case .language: LanguageRow(model: model)
         case .folderViews: FolderViewsRow(model: model)
+        case .columnFillWeights: ColumnFillWeightsRow(model: model, row: row)
         case .defaultSearchScope: DefaultSearchScopeRow(model: model, row: row)
         case .webSearchURL: WebSearchURLRow(model: model, row: row)
         case .contentTypes: ContentTypesRow(model: model, row: row)
@@ -53,6 +54,60 @@ struct SettingsCustomRow: View {
         case .defaultFileManager: DefaultFileManagerRow(model: model, row: row)
         case .driveLetters: DriveLettersRow(model: model, row: row)
         case .maintenance: MaintenanceRows(model: model)
+        }
+    }
+}
+
+// MARK: - View
+
+/// The columns that fill the empty space of Details view (VIEW-025): each with its share, its
+/// weight and −, and the Add Column menu.
+struct ColumnFillWeightsRow: View {
+    let model: SettingsModel
+    let row: SettingsRow
+
+    var body: some View {
+        let entries = model.columnFillEntries
+        VStack(alignment: .leading, spacing: 6) {
+            SettingsRowLabel(model: model, row: row, title: SettingsStrings.plainLabel(for: AppSettings.Keys.viewDetailsFillWeights.name))
+            ForEach(entries) { entry in
+                HStack(spacing: 8) {
+                    Text(entry.title).lineLimit(1)
+                    Spacer()
+                    Text(entry.share.formatted(.percent.precision(.fractionLength(0)).locale(LocalizationOverride.formattingLocale)))
+                        .foregroundStyle(.secondary)
+                        .monospacedDigit()
+                    Stepper(value: Binding(get: { entry.weight }, set: { model.setColumnFillWeight($0, for: entry.key) }),
+                            in: AppSettings.detailsFillWeightRange) {
+                        Text(verbatim: loc("settings.columnFill.weight") + " \(entry.weight)").monospacedDigit() // lint:allow the label, then its number
+                    }
+                    .fixedSize()
+                    .accessibilityLabel(loc("settings.columnFill.weight") + " " + entry.title) // lint:allow VoiceOver label: the control, then its column
+                    .accessibilityValue(Text(verbatim: "\(entry.weight)"))
+                    .accessibilityIdentifier("settings.columnFill.weight.\(entry.key.rawValue)")
+                    Button { model.setColumnFillWeight(nil, for: entry.key) } label: {
+                        Image(systemName: "minus.circle").accessibilityLabel(loc("settings.columnFill.remove") + " " + entry.title) // lint:allow VoiceOver label: the action, then its column
+                    }
+                    .buttonStyle(.borderless)
+                    .disabled(entries.count == 1)
+                    .help(loc("settings.columnFill.remove"))
+                    .accessibilityIdentifier("settings.columnFill.remove.\(entry.key.rawValue)")
+                }
+            }
+            Menu(loc("settings.columnFill.add")) {
+                let columns = model.addableFillColumns
+                ForEach(columns.common, id: \.key) { column in
+                    Button(column.title) { model.setColumnFillWeight(1, for: column.key) }
+                }
+                Divider()
+                Menu(loc("settings.columnFill.more")) {
+                    ForEach(columns.others, id: \.key) { column in
+                        Button(column.title) { model.setColumnFillWeight(1, for: column.key) }
+                    }
+                }
+            }
+            .fixedSize()
+            .accessibilityIdentifier("settings.columnFill.add")
         }
     }
 }

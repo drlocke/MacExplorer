@@ -169,7 +169,9 @@ A global shortcut needs ⌘ or ⌃ and can't be a shortcut that MacExplorer alre
 | Shorten long names in the middle | On | |
 | Highlight items under the pointer | On | |
 
-**Details view**: disclosure triangles (on), remember expanded folders (on), alternating row colors (off), fit columns to the window width (off).
+**Details view**: disclosure triangles (on), remember expanded folders (on), alternating row colors (off), fit columns to the window width (off), fill empty space with columns (on; it has no effect while the columns fit the window width).
+
+*Columns that fill the empty space* lists the columns that share the room next to the last column, each with its weight from 1 to 10; the standard is Name alone. **Add Column** adds one, **−** removes one. See [Columns in Details view](04-views.md#columns-in-details-view).
 
 **Icons and thumbnails**: folder contents on folder icons (on), tag colors next to names (on), mark files downloaded from the internet (off), mark broken aliases and links (on), duration on video thumbnails (off).
 

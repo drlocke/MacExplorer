@@ -1466,7 +1466,10 @@ This checklist is the acceptance list for MacExplorer 1.0. It contains the Defin
 - [x] Dragging a divider resizes the column between 20 and 2,000 pt; the width is restored after reopening the folder.
 - [x] With columns wider than the window a horizontal scroller appears and resizing the window keeps the widths.
 - [x] With "Fit columns to the window width" on, no horizontal scroller appears at any window width ≥ the sum of minimum widths.
-- [x] Verified by: ExplorerBrowserUITests/DetailsViewControllerTests
+- [x] By default Name fills the space right of the last column and follows the window width; every other column and all stored widths stay the same, and in a window narrower than the columns each has its own width.
+- [x] With `view.details.fillWeights` = name 3, type 1, Name gets three quarters and Type one quarter of the empty space; a folder without any weighted column gives it to Name.
+- [x] With "Fill empty space with columns" / „Leeren Platz mit Spalten füllen“ off, the columns have their stored widths at every window width.
+- [x] Verified by: ExplorerBrowserUITests/DetailsViewControllerTests, ExplorerBrowserUITests/ColumnFillTests, ExplorerBrowserUITests/DetailsColumnFillTests, ExplorerDialogsUITests/SettingsWindowTests
 
 ### VIEW-026 · Size Column to Fit / Size All Columns to Fit (P1)
 - [x] Double-clicking the Name divider widens the column so the longest name (fixture: 80 characters) is not truncated.

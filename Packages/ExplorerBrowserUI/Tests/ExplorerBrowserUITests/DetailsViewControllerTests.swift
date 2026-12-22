@@ -20,7 +20,8 @@ struct DetailsViewControllerTests {
         #expect(tableKeys == settingsKeys)
         #expect(tableKeys.first == .name)
         for (column, setting) in zip(fixture.outline.tableColumns, fixture.tab.viewSettings.columns) {
-            #expect(abs(column.width - setting.width) < 1)
+            // Name fills the empty space (VIEW-025).
+            #expect(setting.key == .name ? column.width >= setting.width : abs(column.width - setting.width) < 1)
             #expect(column.minWidth == 20)
             #expect(column.maxWidth == 2000)
             #expect(column.resizingMask.contains(.userResizingMask))

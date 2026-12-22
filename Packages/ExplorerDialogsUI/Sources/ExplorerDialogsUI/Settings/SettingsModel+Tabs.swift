@@ -718,6 +718,57 @@ extension SettingsModel {
         defaultFileManager = await environment.system.defaultFileManagerStatus()
     }
 
+    // MARK: Columns that fill the empty space (VIEW-025)
+
+    /// A column that fills the empty space of Details view.
+    public struct ColumnFillEntry: Hashable, Identifiable {
+        /// The column.
+        public let key: PropertyKey
+        /// The localized column title.
+        public let title: String
+        /// The weight (1–10).
+        public let weight: Int
+        /// The part of the empty space the column gets when every filling column is shown (0…1).
+        public let share: Double
+        public var id: PropertyKey { key }
+    }
+
+    /// The filling columns: Name first, then by title. Without any stored column Name fills.
+    public var columnFillEntries: [ColumnFillEntry] {
+        let weights = columnFillWeights
+        let total = Double(weights.values.reduce(0, +))
+        return weights.map { key, weight in
+            ColumnFillEntry(key: PropertyKey(rawValue: key), title: Self.columnTitle(PropertyKey(rawValue: key)), weight: weight, share: Double(weight) / total)
+        }.sorted { ($0.key == .name ? 0 : 1, $0.title, $0.key.rawValue) < ($1.key == .name ? 0 : 1, $1.title, $1.key.rawValue) }
+    }
+
+    /// The columns that can be added: the common ones of the header menu, then all others by title.
+    public var addableFillColumns: (common: [(key: PropertyKey, title: String)], others: [(key: PropertyKey, title: String)]) {
+        let used = Set(columnFillWeights.keys)
+        let common = ([.name] + PropertyCatalog.commonHeaderColumns).filter { !used.contains($0.rawValue) }
+        let others = PropertyCatalog.keys.filter { !used.contains($0.rawValue) && !common.contains($0) }
+        return (common.map { ($0, Self.columnTitle($0)) },
+                others.map { ($0, Self.columnTitle($0)) }.sorted { $0.1.localizedStandardCompare($1.1) == .orderedAscending })
+    }
+
+    /// Sets the weight of a column, or with `nil` removes the column. The last column stays:
+    /// turning the feature off is the switch above the list.
+    public func setColumnFillWeight(_ weight: Int?, for key: PropertyKey) {
+        var weights = columnFillWeights
+        weights[key.rawValue] = weight.map { min(max($0, AppSettings.detailsFillWeightRange.lowerBound), AppSettings.detailsFillWeightRange.upperBound) }
+        guard !weights.isEmpty else { return }
+        set(weights, for: AppSettings.Keys.viewDetailsFillWeights)
+    }
+
+    private var columnFillWeights: [String: Int] {
+        let stored = settings[AppSettings.Keys.viewDetailsFillWeights]
+        return stored.isEmpty ? AppSettings.defaultDetailsFillWeights : stored
+    }
+
+    private static func columnTitle(_ key: PropertyKey) -> String {
+        PropertyCatalog.descriptor(for: key)?.title(in: .column) ?? key.rawValue
+    }
+
     // MARK: Drive letters (NAV-053)
 
     /// The drive letter assignments in letter order.

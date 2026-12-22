@@ -167,7 +167,9 @@ struct ColumnHeaderMenuTests {
         let textWidth = NSAttributedString(string: long, attributes: [.font: font]).size().width
         #expect(column.width > textWidth)
         #expect(column.width <= 2_000)
-        #expect(fixture.tab.viewSettings.columns.first?.width == Double(column.width))
+        // Name may be wider than its own width while it fills the empty space (VIEW-025).
+        let own = try #require(fixture.tab.viewSettings.columns.first?.width)
+        #expect(own > textWidth && own <= Double(column.width))
         let cell = try #require(fixture.outline.view(atColumn: 0, row: 1, makeIfNecessary: true) as? NameCellView)
         cell.layoutSubtreeIfNeeded()
         #expect(!cell.isNameTruncated)
