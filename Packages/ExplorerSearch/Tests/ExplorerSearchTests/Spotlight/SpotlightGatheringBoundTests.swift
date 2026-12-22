@@ -68,6 +68,18 @@ struct SpotlightGatheringBoundTests {
         #expect(events == ["results:a.txt", "gathered"])
     }
 
+    @Test(arguments: [false, true])
+    func aStalledQueryThatShallFailEndsWithATimeout(isLive: Bool) async throws {
+        // Folder searches crawl instead of waiting for a silent metadata server (SRCH-099).
+        let query = ScriptedQuery()
+        var request = Self.request(isLive: isLive)
+        request.failsWhenStalled = true
+        let bounded = SpotlightGatheringBound.bounded(query.stream, request: request, control: nil, stallTimeout: .milliseconds(150))
+        let error = await #expect(throws: ExplorerError.self) { _ = try await Self.collect(bounded) }
+        #expect(error?.kind == .timeout)
+        try await eventually { !query.terminated.values.isEmpty }
+    }
+
     @Test func steadyReportsAreNotCutOff() async throws {
         // Reports every 250 ms for longer than the 1.5 s bound: the gaps count, not the total.
         let query = ScriptedQuery()

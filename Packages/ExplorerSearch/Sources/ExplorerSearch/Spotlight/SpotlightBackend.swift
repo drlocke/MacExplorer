@@ -11,6 +11,11 @@ import Foundation
 /// loading their extended properties). Live queries keep reporting added, changed and removed
 /// items (SRCH-028). With *Zipped (Compressed) Folders* on, a follow-up query lists the archives
 /// of the scope (`kMDItemContentTypeTree == "public.archive"`) and searches their entries.
+///
+/// Folder scopes are guarded in two ways, both ending in the engine's crawler fallback: a query
+/// that reports nothing for ``folderStallTimeout`` fails, and so does one that returns items from
+/// outside its folders. Spotlight silently searches the whole Mac when the app may not read the
+/// folder (Privacy & Security ▸ Files & Folders).
 public struct SpotlightBackend: SearchBackend {
     /// The Spotlight query runner.
     public let runner: any SpotlightQuerying
@@ -24,6 +29,9 @@ public struct SpotlightBackend: SearchBackend {
         self.runner = runner
         self.control = control
     }
+
+    /// How long a query of folders may gather without a report before the crawler takes over.
+    static let folderStallTimeout: Duration = .seconds(10)
 
     /// The compiler options of a sub-plan.
     static func compilerOptions(for subPlan: SearchSubPlan, job: SearchJob) -> SpotlightQueryCompiler.Options {
@@ -52,9 +60,15 @@ public struct SpotlightBackend: SearchBackend {
         if let implicitFilter = job.plan.implicitFilter { query = .and([query, implicitFilter]) }
         let request = SpotlightQueryRequest(
             predicate: predicate, scopes: subPlan.spotlightScopes, attributes: SpotlightItemFactory.attributes(for: query),
-            isLive: job.isLive
+            isLive: job.isLive, stallTimeout: canCrawl(subPlan, job: job) ? folderStallTimeout : nil, failsWhenStalled: canCrawl(subPlan, job: job)
         )
         return (request, compilation)
+    }
+
+    /// Whether the crawler can answer the sub-plan instead: folder scopes, except the raw query
+    /// of a Finder smart folder, which only Spotlight understands (SRCH-091).
+    static func canCrawl(_ subPlan: SearchSubPlan, job: SearchJob) -> Bool {
+        !subPlan.roots.isEmpty && (job.request.rawSpotlightQuery ?? "").isEmpty
     }
 
     /// Compiles the query, runs it and post-filters the candidates (see the type description).
@@ -78,10 +92,17 @@ public struct SpotlightBackend: SearchBackend {
             return
         }
         let processor = CandidateProcessor(subPlan: subPlan, job: job, compilation: compilation)
+        let scope = SpotlightFolderScope(roots: subPlan.roots)
+        let canCrawl = Self.canCrawl(subPlan, job: job)
         var gathered = false
         for try await event in runner.run(request, control: control) {
             switch event {
-            case .results(let results):
+            case .results(let found):
+                let results = found.filter(scope.contains)
+                if results.count < found.count, canCrawl {
+                    Log.search.notice("Spotlight ignored the folder scope (no access to the folder?)")
+                    throw ExplorerError(.unsupported, itemName: "Spotlight")
+                }
                 // A large delivery (the initial gathering of a big folder) is processed in chunks,
                 // so the first rows appear before every candidate was checked (SRCH-020).
                 for chunk in Self.chunks(of: results) {
@@ -97,7 +118,9 @@ public struct SpotlightBackend: SearchBackend {
                 gathered = true
                 continuation.yield(.gathered)
                 if !job.isLive { return }
-            case .changes(let added, let removed, let changed):
+            case .changes(let allAdded, let removed, let allChanged):
+                let added = allAdded.filter(scope.contains)
+                let changed = allChanged.filter(scope.contains)
                 let addedHits = await processor.hits(for: added)
                 if !addedHits.isEmpty { continuation.yield(.hits(addedHits)) }
                 var removedIDs = removed.map { ItemID(url: SearchPaths.canonicalURL($0)) }
@@ -135,10 +158,11 @@ public struct SpotlightBackend: SearchBackend {
         )
         let filter = job.resultFilter(for: subPlan, roots: Self.filterRoots(subPlan))
         let matcher = job.matcher(for: subPlan)
+        let scope = SpotlightFolderScope(roots: subPlan.roots)
         do {
             for try await event in runner.run(request, control: nil) {
                 guard case .results(let results) = event else { continue }
-                for result in results {
+                for result in results where scope.contains(result) {
                     if Task.isCancelled { return }
                     let item = SpotlightItemFactory.item(from: result)
                     guard filter.accepts(item), ArchiveSearchProvider.isSearchableArchive(item) else { continue }
@@ -164,6 +188,31 @@ public struct SpotlightBackend: SearchBackend {
             }
         }
         return roots
+    }
+}
+
+/// The folders of a Spotlight sub-plan, to recognize results from elsewhere. Folders are compared
+/// as given and with their symbolic links resolved (Spotlight reports real paths), without case.
+struct SpotlightFolderScope: Sendable {
+    private let paths: [String]
+
+    init(roots: [URL]) {
+        var paths = Set<String>()
+        for root in roots {
+            for url in [root, root.resolvingSymlinksInPath()] { paths.insert(Self.key(url)) }
+        }
+        self.paths = Array(paths)
+    }
+
+    private static func key(_ url: URL) -> String {
+        SearchPaths.canonicalPath(url.path(percentEncoded: false)).precomposedStringWithCanonicalMapping.lowercased()
+    }
+
+    /// Whether a result lies in one of the folders (always for computer-wide scopes).
+    func contains(_ result: SpotlightResult) -> Bool {
+        guard !paths.isEmpty else { return true }
+        let path = Self.key(result.url)
+        return paths.contains { SearchPaths.isPath(path, inside: $0) }
     }
 }
 

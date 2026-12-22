@@ -47,6 +47,29 @@ struct SpotlightBackendTests {
         if case .queryString(let query) = request.predicate { #expect(!query.contains("kMDItemFSInvisible")) } else { Issue.record("predicate") }
     }
 
+    @Test func resultsFromOutsideTheFolderFailTheQuery() async throws {
+        // Without access to the folder, Spotlight ignores the scope and searches the whole Mac.
+        let runner = FakeSpotlightRunner(results: [result("/Users/alex/Documents/report.txt"), result("/Users/alex/Elsewhere/report.txt")])
+        await #expect(throws: ExplorerError.self) {
+            _ = try await TestSupport.collect(SpotlightBackend(runner: runner).run(subPlan(), job: TestSupport.job("report", home: home)))
+        }
+        // The case of the path and its normalization do not matter.
+        let same = FakeSpotlightRunner(results: [result("/users/ALEX/documents/report.txt")])
+        let events = try await TestSupport.collect(SpotlightBackend(runner: same).run(subPlan(), job: TestSupport.job("report", home: home)))
+        #expect(TestSupport.hits(in: events).count == 1)
+        #expect(SpotlightFolderScope(roots: []).contains(result("/anywhere/report.txt")), "computer-wide searches have no folders")
+    }
+
+    @Test func onlyFolderSearchesFailWhenStalled() async throws {
+        let request = try #require(SpotlightBackend.request(for: subPlan(), job: TestSupport.job("report", home: home))?.0)
+        #expect(request.failsWhenStalled && request.stallTimeout == SpotlightBackend.folderStallTimeout)
+        var everywhere = subPlan()
+        everywhere.roots = []
+        everywhere.spotlightScopes = [.localComputer]
+        let wide = try #require(SpotlightBackend.request(for: everywhere, job: TestSupport.job("report", home: home))?.0)
+        #expect(!wide.failsWhenStalled && wide.stallTimeout == nil)
+    }
+
     @Test func aLargeDeliveryIsCheckedAndDeliveredInChunks() async throws {
         // SRCH-020: the first rows of a big initial gathering arrive before every candidate was
         // checked; every candidate is still checked once.

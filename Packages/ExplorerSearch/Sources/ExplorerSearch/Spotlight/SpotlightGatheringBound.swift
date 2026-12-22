@@ -12,8 +12,9 @@ import Synchronization
 /// `stallTimeout` without any event before gathering finished, it reports gathering as finished
 /// with what arrived so far (no value lists). A query that is not live then ends; a live query
 /// keeps running, later results still arrive as ``SpotlightEvent/results(_:)``, and the real end
-/// of gathering is not reported a second time. Time while the query's control pauses updates
-/// (hidden tabs, TABS-G12) does not count.
+/// of gathering is not reported a second time. A request with
+/// ``SpotlightQueryRequest/failsWhenStalled`` ends with a timeout error instead. Time while the
+/// query's control pauses updates (hidden tabs, TABS-G12) does not count.
 enum SpotlightGatheringBound {
     /// The default time a query may gather without reporting anything.
     static let defaultStallTimeout: Duration = .seconds(30)
@@ -27,6 +28,7 @@ enum SpotlightGatheringBound {
         let (stream, continuation) = AsyncThrowingStream.makeStream(of: SpotlightEvent.self, throwing: (any Error).self)
         let state = GatheringState()
         let isLive = request.isLive
+        let failsWhenStalled = request.failsWhenStalled
         let forwarding = Task {
             do {
                 for try await event in base {
@@ -61,7 +63,7 @@ enum SpotlightGatheringBound {
                     let quiet = ContinuousClock.now - state.lastActivity
                     guard quiet >= stallTimeout else { return .wait(stallTimeout - quiet) }
                     state.gatheringFinished = true
-                    if !isLive { state.isEnded = true }
+                    if !isLive || failsWhenStalled { state.isEnded = true }
                     return .reportStall(quiet)
                 }
                 switch action {
@@ -69,6 +71,11 @@ enum SpotlightGatheringBound {
                     return
                 case .wait(let remaining):
                     wait = max(remaining, .milliseconds(10))
+                case .reportStall(let quiet) where failsWhenStalled:
+                    Log.search.notice("Spotlight query reported nothing for \(quiet.components.seconds, privacy: .public) s while gathering; it failed")
+                    forwarding.cancel()
+                    continuation.finish(throwing: ExplorerError(.timeout, itemName: "Spotlight"))
+                    return
                 case .reportStall(let quiet):
                     Log.search.notice("Spotlight query reported nothing for \(quiet.components.seconds, privacy: .public) s while gathering; treated as gathered")
                     continuation.yield(.finishedGathering(valueLists: [:]))

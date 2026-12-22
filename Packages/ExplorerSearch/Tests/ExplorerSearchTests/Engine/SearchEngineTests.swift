@@ -238,6 +238,20 @@ struct SearchEngineTests {
         #expect(run.summary?.sourcesUsed.contains(.crawler) == true)
     }
 
+    @Test(arguments: [true, false])
+    func aFolderSearchSpotlightCannotAnswerIsCrawled(ignoresScope: Bool) async throws {
+        // `*.3mf` in Downloads without access for Spotlight, and with a silent metadata server.
+        let directory = try TemporaryDirectory()
+        try directory.createFile("part.3mf")
+        try directory.createFile("other.txt")
+        let elsewhere = FakeSpotlightRunner(results: [SpotlightResult(url: URL(fileURLWithPath: "/Users/alex/Elsewhere/foreign.3mf"))])
+        let runner: any SpotlightQuerying = ignoresScope ? elsewhere : BoundedTestRunner(base: SilentSpotlightRunner(), stallTimeout: .milliseconds(200))
+        let engine = engine(volumes: [TestSupport.volume(directory.url.path, name: "Fixture", status: .enabled)], spotlight: runner)
+        let run = try await TestSupport.run(engine.search(SearchRequest(query: "*.3mf", scope: .folder(directory.url)), settings: noLiveSettings()))
+        #expect(run.hits.map(\.item.name) == ["part.3mf"])
+        #expect(run.summary?.sourcesUsed.contains(.crawler) == true)
+    }
+
     @Test func aTemporaryFolderOnAnIndexedVolumeIsCrawled() async throws {
         // SRCH-022: Spotlight never indexes the temporary folders; the default engine crawls them.
         let directory = try TemporaryDirectory()

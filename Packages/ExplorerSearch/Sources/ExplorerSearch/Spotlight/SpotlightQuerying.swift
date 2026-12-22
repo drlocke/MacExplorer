@@ -102,12 +102,19 @@ public struct SpotlightQueryRequest: Sendable, Hashable {
     public var valueListAttributes: [String]
     /// `notificationBatchingInterval` (0.2 s, SRCH-020).
     public var batchingInterval: Double
+    /// How long this query may gather without reporting anything, when that is shorter than the
+    /// runner's own bound; `nil` uses the runner's bound.
+    public var stallTimeout: Duration?
+    /// A stalled query fails instead of counting as gathered, so the caller can answer the
+    /// search another way (folder searches crawl, SRCH-099).
+    public var failsWhenStalled: Bool
 
     /// Creates a request; the defaults gather once with the base attributes.
     public init(
         predicate: SpotlightPredicate, scopes: [SpotlightScope], attributes: [String] = SpotlightItemFactory.baseAttributes,
         sortAttribute: String? = nil, sortAscending: Bool = true, limit: Int? = nil, isLive: Bool = false,
-        valueListAttributes: [String] = [], batchingInterval: Double = 0.2
+        valueListAttributes: [String] = [], batchingInterval: Double = 0.2,
+        stallTimeout: Duration? = nil, failsWhenStalled: Bool = false
     ) {
         self.predicate = predicate
         self.scopes = scopes
@@ -118,6 +125,8 @@ public struct SpotlightQueryRequest: Sendable, Hashable {
         self.isLive = isLive
         self.valueListAttributes = valueListAttributes
         self.batchingInterval = batchingInterval
+        self.stallTimeout = stallTimeout
+        self.failsWhenStalled = failsWhenStalled
     }
 }
 
