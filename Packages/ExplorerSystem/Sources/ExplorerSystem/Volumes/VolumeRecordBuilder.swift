@@ -154,6 +154,9 @@ public enum VolumeRecordBuilder {
             if opticalFileSystemTypes.contains(type) { return .optical }
             if resources?.isInternal == true { return .internalDisk }
             if resources?.isRemovable == true || mount.flags.contains(.removable) { return .usbDrive }
+            // Right after mounting, DiskArbitration may not describe the disk yet: a volume that
+            // is known not to be internal still belongs beside This Mac.
+            if mount.bsdName != nil, resources?.isInternal == false { return .externalDisk }
             return .other
         }
         if disk.isDiskImage { return .diskImage }

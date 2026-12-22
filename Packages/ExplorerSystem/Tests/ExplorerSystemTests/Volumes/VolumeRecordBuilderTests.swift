@@ -101,6 +101,9 @@ struct VolumeRecordBuilderTests {
         KindCase(label: "internal without a disk description",
                  mount: MountEntry(mountPoint: "/Volumes/Int", mountedFrom: "/dev/disk9s1", fileSystemType: "apfs", flags: [.local]),
                  resources: DeviceFixtures.resources(name: "Int", isInternal: true), kind: .internalDisk),
+        KindCase(label: "external SSD without a disk description",
+                 mount: MountEntry(mountPoint: "/Volumes/T7", mountedFrom: "/dev/disk9s1", fileSystemType: "apfs", flags: [.local]),
+                 resources: DeviceFixtures.resources(name: "T7", isInternal: false), kind: .externalDisk),
     ]
 
     @Test(arguments: kindCases)

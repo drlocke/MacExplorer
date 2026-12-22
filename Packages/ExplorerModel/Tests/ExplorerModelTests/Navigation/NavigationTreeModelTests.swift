@@ -192,6 +192,29 @@ struct NavigationTreeModelTests {
         }
     }
 
+    /// PANE-008: external drives stand between This Mac and Network, whether they were there at
+    /// launch or were connected later, in both section styles.
+    @Test(arguments: ["separators", "headings"])
+    func externalDrivesStandBetweenThisMacAndNetwork(style: String) async throws {
+        let fixture = try await makeFixture(settings: [AppSettings.Keys.navigationPaneSectionStyle.name: .string(style)])
+        let startup = FakeVolumeEvents.volume(name: "Macintosh HD", mountPoint: "/", uuid: "BOOT", kind: .startup)
+        let ssd = FakeVolumeEvents.volume(name: "T7", mountPoint: "/Volumes/T7", uuid: "T7", kind: .externalDisk)
+        let stick = FakeVolumeEvents.volume(name: "Stick", mountPoint: "/Volumes/Stick", uuid: "STICK")
+        try await fixture.setVolumes([startup, ssd])
+        let (_, tree) = try await tree(fixture)
+        func rows() -> [String] {
+            let nodes = style == "headings" ? tree.children(of: "heading:locations") : tree.rootNodes
+            guard let start = nodes.firstIndex(where: { $0.kind == .thisMac }), let end = nodes.firstIndex(where: { $0.kind == .network }), start < end
+            else { return [] }
+            return nodes[(start + 1)..<end].map(\.title)
+        }
+        #expect(rows() == ["T7"])
+        try await fixture.setVolumes([startup, ssd, stick])
+        try await fixture.advance(until: "the connected drive appears") { rows() == ["Stick", "T7"] }
+        try await fixture.setVolumes([startup, stick])
+        try await fixture.advance(until: "the ejected drive leaves") { rows() == ["Stick"] }
+    }
+
     /// DEV-024: a locked encrypted volume is listed under This Mac with its padlock even while
     /// empty drives are hidden (the default), and opening the node asks for the password.
     @Test func aLockedEncryptedVolumeIsListedUnderThisMacWithItsPadlock() async throws {
