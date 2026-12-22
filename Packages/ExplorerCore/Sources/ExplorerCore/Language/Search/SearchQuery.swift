@@ -238,6 +238,19 @@ public indirect enum SearchQuery: Hashable, Sendable {
         }
     }
 
+    /// Whether a folder listing alone answers the query (`*.pdf`, `size:>1mb`): it reads names and
+    /// file-system attributes only, never contents or extended metadata.
+    public var isAnsweredByListing: Bool {
+        switch self {
+        case .and(let operands), .or(let operands): operands.allSatisfy(\.isAnsweredByListing)
+        case .not(let operand): operand.isAnsweredByListing
+        case .restriction(let restriction):
+            !restriction.property.keys.isEmpty && restriction.property.keys.allSatisfy { PropertyCatalog.descriptor(for: $0)?.tier == .t0 }
+        case .term(let term): term.hasWildcards
+        case .all, .nothing: true
+        }
+    }
+
     /// The catalog properties the query reads (for loading T2/T3 values before evaluation).
     public var referencedProperties: Set<PropertyKey> {
         switch self {

@@ -13,9 +13,10 @@ import Foundation
 /// of the scope (`kMDItemContentTypeTree == "public.archive"`) and searches their entries.
 ///
 /// Folder scopes are guarded in two ways, both ending in the engine's crawler fallback: a query
-/// that reports nothing for ``folderStallTimeout`` fails, and so does one that returns items from
-/// outside its folders. Spotlight silently searches the whole Mac when the app may not read the
-/// folder (Privacy & Security ▸ Files & Folders).
+/// that reports nothing for ``folderStallTimeout`` fails, and so does one that returns only items
+/// from outside its folders: Spotlight silently searches the whole Mac when the app may not read
+/// the folder (Privacy & Security ▸ Files & Folders). Single results from outside are stale paths
+/// of the index and are dropped.
 public struct SpotlightBackend: SearchBackend {
     /// The Spotlight query runner.
     public let runner: any SpotlightQuerying
@@ -95,11 +96,13 @@ public struct SpotlightBackend: SearchBackend {
         let scope = SpotlightFolderScope(roots: subPlan.roots)
         let canCrawl = Self.canCrawl(subPlan, job: job)
         var gathered = false
+        var foundInside = false
         for try await event in runner.run(request, control: control) {
             switch event {
             case .results(let found):
                 let results = found.filter(scope.contains)
-                if results.count < found.count, canCrawl {
+                if !results.isEmpty { foundInside = true }
+                if !foundInside, !found.isEmpty, canCrawl {
                     Log.search.notice("Spotlight ignored the folder scope (no access to the folder?)")
                     throw ExplorerError(.unsupported, itemName: "Spotlight")
                 }

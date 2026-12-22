@@ -1068,11 +1068,17 @@ platform integration. Newest entries at the top of each section.
   nothing until its end looks like a stall to `SpotlightGatheringBound`. `MetadataQuerySession`
   therefore checks a cancellation flag at every item and yields slices of 256 results.
 - When the process may not read a folder (Files & Folders privacy), Spotlight ignores
-  `searchScopes` without an error and answers for the whole Mac. `SpotlightBackend` treats a result
-  outside the folder scope as a failure, and the engine crawls the folder instead, which also
-  reports the refusal. `xctest` has no access to `~/Downloads`, so a test cannot measure there.
-- A stalled query of a folder scope fails (`failsWhenStalled`) and falls back to the crawler after
-  10 s; computer-wide queries still end with partial results after the general bound.
+  `searchScopes` without an error and answers for the whole Mac. `SpotlightBackend` fails when the
+  first results all lie outside the folder, and the engine crawls it instead, which also reports the
+  refusal. A single result from outside is a stale path of the index (seen once in Downloads for
+  `*`), so it is dropped and is no reason to crawl.
+- Never make a folder search wait for a Spotlight timeout. The engine crawls beside a query that has
+  not reported anything after `companionCrawlDelay` (300 ms). A crawl answers queries of names and
+  file-system attributes completely (`SearchQuery.isAnsweredByListing`), so the search finishes with
+  it; content terms still wait for Spotlight, whose silence ends after `folderStallTimeout`.
+- `xctest` started by xcodebuild has no access to `~/Downloads`; started from a terminal with
+  `xcrun xctest -XCTest <Test> <bundle>` it inherits the terminal's access. Never leave such a probe
+  in a suite: without access its query walks the index of the whole Mac.
 - Spotlight knows tag names without colours. `SearchResultsSession.tagColor` fills them in from the
   tag registry. Menu circles get theirs through `CommandState.tagColor`; a command source that
   drops the field draws gray circles.

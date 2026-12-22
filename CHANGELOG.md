@@ -23,8 +23,8 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Searches in a folder, such as `*.3mf` in Downloads, no longer seem to run without end. Results
   are read many times faster, appear while the search is still running, and Stop takes effect at
-  once. When Spotlight does not answer, or may not look into the folder and would return files from
-  the whole Mac instead, MacExplorer searches the folder itself.
+  once. When Spotlight does not answer right away, or may not look into the folder and would return
+  files from the whole Mac instead, MacExplorer searches the folder itself without waiting.
 - Details view shows the colored tag dots after the names, and the cloud status badges on the icons.
   They were missing unless the Tags or Availability status column was shown.
 - The colors of tags show in the Tags row of context menus, which drew every circle gray, and on

@@ -423,6 +423,11 @@ struct AQSParserTests {
         }
     }
 
+    @Test(arguments: [("*.pdf", true), ("*.3mf OR *.stl", true), ("NOT *.pdf", true), ("report", false), ("*.pdf invoice", false), ("content:x", false)])
+    func onlyNameAndAttributeQueriesAreAnsweredByAListing(text: String, expected: Bool) {
+        #expect(AQSParser(language: .english).parse(text).isAnsweredByListing == expected)
+    }
+
     @Test func undIsAWordWithEnglishUI() {
         #expect(Self.english.parse("rot UND blau") == .and([.term(.init("rot")), .term(.init("UND")), .term(.init("blau"))]))
         #expect(Self.german.parse("rot UND blau") == Self.german.parse("rot AND blau"))

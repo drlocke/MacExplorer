@@ -252,6 +252,52 @@ struct SearchEngineTests {
         #expect(run.summary?.sourcesUsed.contains(.crawler) == true)
     }
 
+    /// SRCH-099: nobody waits for a silent metadata server. Without a stall timeout at all, the
+    /// crawl beside the query answers `*.pdf`, and names match at once for a content search.
+    @Test func aSilentSpotlightDoesNotDelayAFolderSearch() async throws {
+        let directory = try TemporaryDirectory()
+        for index in 0..<300 { try directory.createFile("Folder \(index % 10)/file \(index).\(index % 3 == 0 ? "pdf" : "txt")") }
+        let engine = engine(volumes: [TestSupport.volume(directory.url.path, name: "Fixture", status: .enabled)], spotlight: SilentSpotlightRunner())
+        let start = ContinuousClock.now
+        let run = try await TestSupport.run(engine.search(SearchRequest(query: "*.pdf", scope: .folder(directory.url)), settings: noLiveSettings()))
+        #expect(run.hits.count == 100)
+        #expect(ContinuousClock.now - start < .seconds(5), "far below the stall timeout, also on a busy Mac")
+        var names: [String] = []
+        for try await event in engine.search(SearchRequest(query: "file", scope: .folder(directory.url)), settings: noLiveSettings()) {
+            if case .added(let hits) = event { names += hits.map(\.item.name) }
+            if names.count == 300 { break }
+        }
+        #expect(names.count == 300, "the names are listed while the contents are still awaited")
+    }
+
+    /// A crawl that could not read a folder is not complete, so the answer of Spotlight still counts.
+    @Test func anIncompleteCrawlWaitsForSpotlight() async throws {
+        let volume = TestSupport.volume("/Volumes/Data", name: "Data", status: .enabled)
+        let folder = URL(fileURLWithPath: "/Volumes/Data/Docs", isDirectory: true)
+        let locked = "/Volumes/Data/Docs/Locked"
+        let enumerator = FakeDirectoryEnumerator(
+            tree: ["/Volumes/Data/Docs": [FakeDirectoryEnumerator.folder(locked), FakeDirectoryEnumerator.file("/Volumes/Data/Docs/a.pdf")]],
+            errors: [locked: ExplorerError(.accessDenied)]
+        )
+        let hit = SearchHit(item: FakeDirectoryEnumerator.file(locked + "/b.pdf"), sources: [.spotlight])
+        let late = LateBackend(delay: .seconds(1), hits: [hit])
+        let engine = engine(volumes: [volume], overrides: [.spotlight: late], enumerator: enumerator)
+        let run = try await TestSupport.run(engine.search(SearchRequest(query: "*.pdf", scope: .folder(folder)), settings: noLiveSettings()))
+        #expect(Set(run.hits.map(\.item.name)) == ["a.pdf", "b.pdf"])
+    }
+
+    @Test func aFolderIsNotCrawledWhenSpotlightAnswersInTime() async throws {
+        let directory = try TemporaryDirectory()
+        try directory.createFile("report.pdf")
+        let enumerator = FakeDirectoryEnumerator(tree: [:])
+        let answer = FakeSpotlightRunner(results: [SpotlightResult(url: directory.url.appendingPathComponent("report.pdf"))])
+        let engine = engine(volumes: [TestSupport.volume(directory.url.path, name: "Fixture", status: .enabled)], enumerator: enumerator, spotlight: answer)
+        let run = try await TestSupport.run(engine.search(SearchRequest(query: "*.pdf", scope: .folder(directory.url)), settings: noLiveSettings()))
+        #expect(run.hits.map(\.item.name) == ["report.pdf"])
+        #expect(run.summary?.sourcesUsed == [.spotlight])
+        #expect(enumerator.callCount == 0)
+    }
+
     @Test func aTemporaryFolderOnAnIndexedVolumeIsCrawled() async throws {
         // SRCH-022: Spotlight never indexes the temporary folders; the default engine crawls them.
         let directory = try TemporaryDirectory()
@@ -310,5 +356,23 @@ struct BoundedTestRunner: SpotlightQuerying {
 
     func run(_ request: SpotlightQueryRequest, control: SpotlightQueryControl?) -> AsyncThrowingStream<SpotlightEvent, any Error> {
         SpotlightGatheringBound.bounded(base.run(request, control: control), request: request, control: control, stallTimeout: stallTimeout)
+    }
+}
+
+/// A backend that reports its hits only after a while.
+struct LateBackend: SearchBackend {
+    let delay: Duration
+    let hits: [SearchHit]
+
+    func run(_ subPlan: SearchSubPlan, job: SearchJob) -> AsyncThrowingStream<BackendEvent, any Error> {
+        AsyncThrowingStream { continuation in
+            let task = Task {
+                try? await Task.sleep(for: delay)
+                continuation.yield(.hits(hits))
+                continuation.yield(.gathered)
+                continuation.finish()
+            }
+            continuation.onTermination = { _ in task.cancel() }
+        }
     }
 }

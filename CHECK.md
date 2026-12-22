@@ -4430,7 +4430,9 @@ Acceptance criteria for PLAN.md §6.6. Test suites follow `<Package>Tests/<Compo
 - [x] A file matched by both backends appears once.
 - [x] The details pane of a content hit shows "Matched in: Contents" / „Übereinstimmung in: Inhalt“; the status bar names the backend(s) used.
 - [x] `wordcount:>1000` in an indexed folder returns only items whose word count exceeds 1000 (evaluator post-filter).
-- [x] A folder search falls back to the crawler when Spotlight reports nothing for 10 s or returns results from outside the folder (no access: it ignores the scope).
+- [x] A folder search whose Spotlight query stays silent for 300 ms is crawled beside it; `*.pdf` finishes with the crawl, while a plain term lists its name matches at once and waits for the content matches.
+- [x] A folder search is crawled at once when Spotlight returns only results from outside the folder (no access: it ignores the scope); single stale paths of the index are dropped.
+- [x] A folder is not crawled when Spotlight answers in time.
 - [x] Verified by: ExplorerSearchTests/SearchPlannerTests, ExplorerSearchTests/SearchEngineTests.
 
 ### SRCH-020 · Incremental results and progress (P0)

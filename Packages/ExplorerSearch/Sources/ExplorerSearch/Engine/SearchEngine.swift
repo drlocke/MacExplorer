@@ -47,6 +47,8 @@ public final class SearchEngine: Sendable {
         public var batchSize: Int
         /// Subtrees Spotlight never indexes, crawled on every volume (the temporary folders).
         public var neverIndexedPaths: [String]
+        /// How long Spotlight may stay silent about a folder before the crawler starts beside it.
+        public var companionCrawlDelay: Duration
 
         /// Creates dependencies; the defaults are the production implementations of this package.
         public init(
@@ -65,8 +67,10 @@ public final class SearchEngine: Sendable {
             backendOverrides: [SearchSubPlan.Backend: any SearchBackend] = [:],
             batchInterval: Duration = .milliseconds(200),
             batchSize: Int = 500,
-            neverIndexedPaths: [String] = SearchPaths.temporaryRoots
+            neverIndexedPaths: [String] = SearchPaths.temporaryRoots,
+            companionCrawlDelay: Duration = .milliseconds(300)
         ) {
+            self.companionCrawlDelay = companionCrawlDelay
             self.neverIndexedPaths = neverIndexedPaths
             self.directoryEnumerator = directoryEnumerator
             self.archiveListing = archiveListing
@@ -184,6 +188,8 @@ public final class SearchEngine: Sendable {
         case event(Int, BackendEvent)
         case ended(Int, (any Error)?)
         case tick
+        /// Time to crawl beside a Spotlight sub-plan that has not reported anything.
+        case startCompanion(Int)
     }
 
     func drive(_ request: SearchRequest, settings: SearchSettings, locations: Locations, query override: SearchQuery?, continuation: AsyncThrowingStream<SearchEvent, any Error>.Continuation) async {
@@ -229,6 +235,32 @@ public final class SearchEngine: Sendable {
             })
         }
         for index in subPlans.indices { start(index) }
+        // SRCH-099: a folder is crawled beside a Spotlight query that stays silent, so the search
+        // never waits for the metadata server. Spotlight usually answers first and nothing is
+        // crawled. The crawl takes over when the query fails.
+        var companions: [Int: Int] = [:]
+        // The folders a companion could not read: they only matter when its results count.
+        var companionSkips: [Int: [SkippedFolder]] = [:]
+        var heardFrom = Set<Int>()
+        func startCrawler(for index: Int) -> Int {
+            var crawl = subPlans[index]
+            crawl.backend = .crawler
+            crawl.matchesContentsForTerms = request.options.includesFileContents
+            crawl.parallelism = SearchPlanner.parallelism(for: crawl.volumeClass)
+            subPlans.append(crawl)
+            state.expect(crawl)
+            start(subPlans.count - 1)
+            return subPlans.count - 1
+        }
+        let companionDelay = dependencies.companionCrawlDelay
+        let companionTimer = Task {
+            try? await Task.sleep(for: companionDelay)
+            guard !Task.isCancelled else { return }
+            for (index, subPlan) in plan.subPlans.enumerated()
+            where subPlan.backend == .spotlight && !subPlan.volumeClass.usesNetworkPolicy && SpotlightBackend.canCrawl(subPlan, job: job) {
+                sink.yield(.startCompanion(index))
+            }
+        }
         let interval = dependencies.batchInterval
         let ticker = Task {
             while !Task.isCancelled {
@@ -238,6 +270,7 @@ public final class SearchEngine: Sendable {
         }
         defer {
             ticker.cancel()
+            companionTimer.cancel()
             for task in tasks { task.cancel() }
             sink.finish()
         }
@@ -248,28 +281,40 @@ public final class SearchEngine: Sendable {
                 case .tick:
                     state.flush(into: continuation, force: false)
                     if let progress = state.progressIfChanged() { continuation.yield(.progress(progress)) }
+                case .startCompanion(let index):
+                    guard !heardFrom.contains(index), !state.gathered.contains(index), !state.ended.contains(index) else { continue }
+                    companions[index] = startCrawler(for: index)
                 case .event(let index, let event):
+                    heardFrom.insert(index)
+                    if case .skippedFolder(let folder) = event, companions.values.contains(index) {
+                        companionSkips[index, default: []].append(folder)
+                        continue
+                    }
                     state.apply(event, from: index, continuation: continuation)
+                    guard case .gathered = event else { break }
+                    if let companion = companions[index], !state.gathered.contains(companion) {
+                        // Spotlight answered after all: the rest of the crawl is not needed.
+                        tasks[companion].cancel()
+                        companionSkips[companion] = nil
+                        state.markEnded(companion)
+                    } else if query.isAnsweredByListing, companionSkips[index] == nil,
+                              let spotlight = companions.first(where: { $0.value == index })?.key {
+                        // The crawl read every name: Spotlight has nothing to add.
+                        state.gathered.insert(spotlight)
+                    }
                 case .ended(let index, let error):
                     if let error, !(error is CancellationError), !Task.isCancelled {
                         Log.search.error("Search backend \(subPlans[index].backend.rawValue, privacy: .public) failed: \(ExplorerError.logDescription(of: error), privacy: .public)")
                         // A failed Spotlight query of folder roots falls back to crawling them.
-                        if subPlans[index].backend == .spotlight, !subPlans[index].roots.isEmpty, !state.gathered.contains(index) {
-                            var fallback = subPlans[index]
-                            fallback.backend = .crawler
-                            fallback.matchesContentsForTerms = request.options.includesFileContents
-                            fallback.parallelism = SearchPlanner.parallelism(for: fallback.volumeClass)
-                            state.gathered.insert(index)
-                            state.ended.insert(index)
-                            subPlans.append(fallback)
-                            state.expect(fallback)
-                            start(subPlans.count - 1)
-                            continue
+                        if subPlans[index].backend == .spotlight, !subPlans[index].roots.isEmpty, !state.gathered.contains(index),
+                           companions[index] == nil {
+                            _ = startCrawler(for: index)
                         }
                     }
                     state.markEnded(index)
                 }
                 if state.allGathered, !state.didFinish {
+                    for folder in companionSkips.values.joined() where !state.skippedFolders.contains(folder) { state.skippedFolders.append(folder) }
                     state.flush(into: continuation, force: true)
                     state.didFinish = true
                     continuation.yield(.finished(state.summary()))

@@ -47,12 +47,16 @@ struct SpotlightBackendTests {
         if case .queryString(let query) = request.predicate { #expect(!query.contains("kMDItemFSInvisible")) } else { Issue.record("predicate") }
     }
 
-    @Test func resultsFromOutsideTheFolderFailTheQuery() async throws {
+    @Test func onlyResultsFromOutsideTheFolderFailTheQuery() async throws {
         // Without access to the folder, Spotlight ignores the scope and searches the whole Mac.
-        let runner = FakeSpotlightRunner(results: [result("/Users/alex/Documents/report.txt"), result("/Users/alex/Elsewhere/report.txt")])
+        let runner = FakeSpotlightRunner(results: [result("/Users/alex/Other/report.txt"), result("/Users/alex/Elsewhere/report.txt")])
         await #expect(throws: ExplorerError.self) {
             _ = try await TestSupport.collect(SpotlightBackend(runner: runner).run(subPlan(), job: TestSupport.job("report", home: home)))
         }
+        // A single one is a stale path of the index.
+        let stray = FakeSpotlightRunner(results: [result("/Users/alex/Elsewhere/report.txt"), result("/Users/alex/Documents/report.txt")])
+        let kept = try await TestSupport.collect(SpotlightBackend(runner: stray).run(subPlan(), job: TestSupport.job("report", home: home)))
+        #expect(TestSupport.hits(in: kept).map(\.item.url.path) == ["/Users/alex/Documents/report.txt"])
         // The case of the path and its normalization do not matter.
         let same = FakeSpotlightRunner(results: [result("/users/ALEX/documents/report.txt")])
         let events = try await TestSupport.collect(SpotlightBackend(runner: same).run(subPlan(), job: TestSupport.job("report", home: home)))
