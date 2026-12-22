@@ -142,4 +142,10 @@ struct MenuToolTipTests {
         #expect(state.toolTip == "Windows virtual hard disks can’t be mounted on a Mac.")
         #expect(DispatcherCommandSource.menuState(.enabled).toolTip == nil)
     }
+
+    /// MAC-G024: the colour of a favourite tag reaches the circle of the Tags row.
+    @Test func theTagColourReachesTheMenuState() {
+        #expect(DispatcherCommandSource.menuState(CommandState(title: .text("Red"), tagColor: .red)).tagColor == .red)
+        #expect(DispatcherCommandSource.menuState(.enabled).tagColor == nil)
+    }
 }

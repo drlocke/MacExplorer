@@ -340,9 +340,11 @@ public final class GalleryLocationProvider: LocationProvider {
         }, isIncluded: { item in
             !item.isFolderLike && !item.url.path(percentEncoded: false).contains(".photoslibrary/")
         }, make: { [weak app] in
-            SearchResultsSession(request: Self.request, run: SearchRun(request: Self.request), runner: runner, scheduler: scheduler,
-                                 settings: { app?.settings ?? AppSettings() }, locations: SearchEngine.Locations(galleryRoots: gallery.roots),
-                                 seed: nil, alwaysLive: true)
+            let session = SearchResultsSession(request: Self.request, run: SearchRun(request: Self.request), runner: runner, scheduler: scheduler,
+                                               settings: { app?.settings ?? AppSettings() },
+                                               locations: SearchEngine.Locations(galleryRoots: gallery.roots), seed: nil, alwaysLive: true)
+            session.tagColor = { app?.stores.tags.entry(named: $0)?.color ?? .none }
+            return session
         })
     }
 }

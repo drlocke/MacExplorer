@@ -73,7 +73,7 @@ final class DispatcherCommandSource: MenuCommandSource {
         case nil: break
         }
         return MenuItemState(isHidden: state.isHidden, isEnabled: state.isEnabled && !state.isHidden, check: check,
-                             titleOverride: titleOverride, titleText: titleText, toolTip: state.toolTip)
+                             titleOverride: titleOverride, titleText: titleText, tagColor: state.tagColor, toolTip: state.toolTip)
     }
 
     /// The command payload of a dynamic menu entry: its URL, else its identifier.

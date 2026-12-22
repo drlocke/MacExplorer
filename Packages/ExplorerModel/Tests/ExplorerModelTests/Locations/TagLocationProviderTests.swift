@@ -26,6 +26,19 @@ struct TagLocationProviderTests {
         #expect(crumbs.last?.kind == .tag)
     }
 
+    /// Spotlight reports tag names without colours: the hits get those of the tag registry.
+    @Test(arguments: [Location.tag(TagRef(name: "Work")), .search(SearchRequest(query: "a", scope: .thisMac))])
+    func hitsTakeTheColoursOfTheTagRegistry(location: Location) async throws {
+        let fixture = try await ModelFixture.make()
+        _ = fixture.app.stores.tags.add("Work", color: .blue)
+        let tab = try await fixture.open(location, untilFinal: false)
+        let tags = [FinderTag(name: "work"), FinderTag(name: "Unknown"), FinderTag(name: "Red", color: .red)]
+        let item = FileItem(url: URL(filePath: fixture.home + "/a.txt"), kind: .file, tags: tags)
+        fixture.fakes.search.send(.added([SearchHit(item: item, sources: [.spotlight])]))
+        fixture.fakes.search.send(.finished(SearchSummary(hitCount: 1)))
+        try await fixture.waitForItems(of: tab) { $0.first?.tags.map(\.color) == [.blue, .none, .red] }
+    }
+
     @Test func tagViewsStayLiveWithLiveResultsOff() async throws {
         let fixture = try await ModelFixture.make(settings: [AppSettings.Keys.searchLiveResults.name: .bool(false)])
         let tab = try await fixture.open(.tag(TagRef(name: "Work")), untilFinal: false)

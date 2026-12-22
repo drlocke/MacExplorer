@@ -104,6 +104,8 @@ public final class SearchResultsProvider: LocationProvider {
     /// Network page, a host's shares, the Libraries root, All Tags, a device; SRCH-001): the
     /// listed items, matched without recursion. `nil` for every other scope.
     public var listedItems: (SearchRequest) -> [FileItem]? = { _ in nil }
+    /// The colour of a tag name (the tag registry): Spotlight and the name index know only names.
+    public var tagColor: (String) -> TagColor = { _ in .none }
     private var runs: [String: WeakReference<SearchRun>] = [:]
     private var seeds: [String: [FileItem]] = [:]
 
@@ -138,6 +140,7 @@ public final class SearchResultsProvider: LocationProvider {
         }
         let session = SearchResultsSession(request: request, run: run, runner: runner, scheduler: scheduler, settings: settings,
                                            locations: locations(request), seed: seeds.removeValue(forKey: key))
+        session.tagColor = tagColor
         if request.scope == .home, request.connector == nil { session.homeItems = homeItems() }
         if request.scope == .trash, request.connector == nil { session.trashItems = trashItems() }
         if request.connector == nil, let listed = listedItems(request) { session.listedItems = listed }
@@ -316,6 +319,8 @@ final class SearchResultsSession: LocationSession {
     var trashItems: [FileItem] = []
     /// The listing filtered in memory (SRCH-001: the Network page, a host's shares …).
     var listedItems: [FileItem] = []
+    /// The colour of a tag name, for hits whose source reports names only.
+    var tagColor: (String) -> TagColor = { _ in .none }
 
     /// A search session; `alwaysLive` keeps it live regardless of `search.liveResults` (tag
     /// views, Gallery; SEARCH-G014, PANE-066).
@@ -392,9 +397,12 @@ final class SearchResultsSession: LocationSession {
         }
     }
 
-    /// A hit's item with the Home boost of its rank (SRCH-014).
+    /// A hit's item with the colours of its tags and the Home boost of its rank (SRCH-014).
     private func rankedItem(for hit: SearchHit) -> FileItem {
         var item = Self.item(for: hit)
+        for index in item.tags.indices where item.tags[index].color == .none {
+            item.tags[index].color = tagColor(item.tags[index].name)
+        }
         let boost = homeItems.boost(for: item.id)
         if boost > 0 { item.extra[.searchRank] = .integer(Int64(hit.rank) + boost) }
         return item

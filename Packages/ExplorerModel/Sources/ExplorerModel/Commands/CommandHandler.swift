@@ -47,10 +47,12 @@ public nonisolated struct CommandState: Hashable, Sendable {
     /// The message reported through ``UserFeedback`` when the disabled command is invoked by key
     /// (A11Y-G121: "Nothing to paste"); `nil` = no feedback.
     public var unavailableMessage: String?
+    /// The colour of the tag the command stands for (the Tags colour row, MAC-G024).
+    public var tagColor: TagColor?
 
     /// A state.
     public init(isEnabled: Bool = true, checkState: CommandCheckState = .off, isHidden: Bool = false, title: CommandTitle? = nil,
-                alternate: CommandID? = nil, toolTip: String? = nil, unavailableMessage: String? = nil) {
+                alternate: CommandID? = nil, toolTip: String? = nil, unavailableMessage: String? = nil, tagColor: TagColor? = nil) {
         self.isEnabled = isEnabled
         self.checkState = checkState
         self.isHidden = isHidden
@@ -58,6 +60,7 @@ public nonisolated struct CommandState: Hashable, Sendable {
         self.alternate = alternate
         self.toolTip = toolTip
         self.unavailableMessage = unavailableMessage
+        self.tagColor = tagColor
     }
 
     /// Enabled, unchecked.

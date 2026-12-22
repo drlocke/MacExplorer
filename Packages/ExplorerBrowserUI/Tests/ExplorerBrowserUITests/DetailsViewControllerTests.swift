@@ -1,6 +1,7 @@
 import AppKit
 import ExplorerCore
 import ExplorerDesign
+import ExplorerFileSystem
 import ExplorerModel
 import ExplorerTestSupport
 import Foundation
@@ -29,6 +30,22 @@ struct DetailsViewControllerTests {
         }
         let sizeColumn = try #require(fixture.outline.tableColumns.first { $0.identifier.rawValue == PropertyKey.size.rawValue })
         #expect((sizeColumn.headerCell as? DetailsHeaderCell)?.alignment == .right)
+    }
+
+    /// The listing reports no tags; they are read with the details of the visible rows, also
+    /// without a Tags column.
+    @Test func theNamesShowTheirTagDotsWithoutATagsColumn() async throws {
+        let fixture = try await BrowserFixture.make()
+        fixture.files(["a.txt"], in: "Documents")
+        var details = ItemDetails()
+        details.tags = [FinderTag(name: "Work", color: .blue)]
+        fixture.fileSystem.setDetails(details, for: fixture.home + "/Documents/a.txt")
+        try await fixture.open("Documents")
+        #expect(!fixture.tab.viewSettings.columns.contains { $0.key == .tags })
+        func cell() -> NameCellView? { fixture.outline.view(atColumn: 0, row: 0, makeIfNecessary: true) as? NameCellView }
+        try await eventuallyOnMain("the dot appears") { cell()?.tagDots.isHidden == false && cell()?.tagDots.tags.map(\.color) == [.blue] }
+        try await fixture.set(false, for: AppSettings.Keys.viewIconsTagDots)
+        #expect(cell()?.tagDots.isHidden == true)
     }
 
     @Test func checkingAColumnAddsItAtTheEndAndRemovingItDropsIt() async throws {

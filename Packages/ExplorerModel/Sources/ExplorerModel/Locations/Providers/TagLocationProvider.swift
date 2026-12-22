@@ -170,6 +170,8 @@ public final class TagLocationProvider: LocationProvider {
             let settings = settings
             let session = SearchResultsSession(request: request, run: SearchRun(request: request), runner: runner, scheduler: scheduler,
                                                settings: settings, locations: SearchEngine.Locations(), seed: nil, alwaysLive: true)
+            let store = store
+            session.tagColor = { store.entry(named: $0)?.color ?? .none }
             // Scan These Drives takes effect with the next run (refresh) of the view.
             session.locationsProvider = { [weak self] in SearchEngine.Locations(tagScanRoots: self?.scannedRoots(for: tag) ?? []) }
             return session

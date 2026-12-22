@@ -288,7 +288,7 @@ final class DetailsViewController: NSViewController, BrowserLayout, ItemSurface,
             ? context.setting(AppSettings.Keys.generalSingleClickUnderline) : nil
         presentation = DetailsRowPresentation(
             iconSize: iconSize, fontSize: fontSize, valueFontSize: fontSize, showsCheckBoxes: checkBoxes,
-            showsTagDots: context.setting(AppSettings.Keys.viewIconsTagDots), requestsThumbnail: iconSize >= 32 && settings.showIconPreview
+            showsTagDots: context.app.volumePolicy.policy(for: context.tab.location).showsTagDots, requestsThumbnail: iconSize >= 32 && settings.showIconPreview
                 && !context.setting(AppSettings.Keys.viewAlwaysShowIcons),
             showsHiddenItems: context.showsHiddenItems, underline: underline, truncatesInMiddle: context.setting(AppSettings.Keys.viewTruncateInMiddle)
         )
@@ -385,10 +385,11 @@ final class DetailsViewController: NSViewController, BrowserLayout, ItemSurface,
         ownColumnWidths = ownWidths
         applyColumnWidths()
         headerView.needsDisplay = true
-        if changedKeys {
-            context.tab.metadata.setColumns(Set(keys))
-            refreshVisibleRows()
-        }
+        // The name cell also shows alias and cloud badges and the tag dots, whatever columns are shown.
+        var needed = Set(keys).union([.linkTarget, .cloudStatus])
+        if presentation.showsTagDots { needed.insert(.tags) }
+        context.tab.metadata.setColumns(needed)
+        if changedKeys { refreshVisibleRows() }
     }
 
     // MARK: Filling the empty space (VIEW-025)

@@ -90,7 +90,7 @@ final class TagCommands: CommandHandler {
 
     private func favoriteToggleState(slot: Int, in context: CommandContext) -> CommandState {
         guard let tag = Self.favoriteTag(slot: slot, in: context.app) else { return .hidden }
-        var state = CommandState(isEnabled: canEditTags(in: context), title: .text(tag.name))
+        var state = CommandState(isEnabled: canEditTags(in: context), title: .text(tag.name), tagColor: tag.color)
         let carrying = context.fileItems.filter { item in item.tags.contains { $0.reference == tag } }.count
         if carrying > 0 { state.checkState = carrying == context.fileItems.count ? .on : .mixed }
         return state

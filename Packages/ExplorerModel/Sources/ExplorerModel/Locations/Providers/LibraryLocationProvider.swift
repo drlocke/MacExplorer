@@ -24,6 +24,8 @@ public final class LibraryLocationProvider: LocationProvider {
     public var runner: (any SearchRunning)?
     /// The settings those queries follow (hidden items, the index).
     public var settings: () -> AppSettings = { AppSettings() }
+    /// The colour of a tag name (the tag registry), for the hits of those queries.
+    public var tagColor: (String) -> TagColor = { _ in .none }
     private let store: LibraryStore
     private let scheduler: any ModelScheduling
     private let homeDirectory: URL
@@ -134,12 +136,16 @@ public final class LibraryLocationProvider: LocationProvider {
         let settings = settings
         let home = homeDirectory
         let request = Self.subfolderRequest(of: id)
+        let tagColor = tagColor
         return WrappingLocationSession(observe: { changed in
             [.observing(store.changes(), skipsFirst: true) { _ in changed() }]
         }, isIncluded: { !$0.isFolderLike }, make: {
             let roots = store.library(id)?.locations.map { Self.url(of: $0, home: home) } ?? []
-            return SearchResultsSession(request: request, run: SearchRun(request: request), runner: runner, scheduler: scheduler, settings: settings,
-                                        locations: SearchEngine.Locations(libraryRoots: [id: roots]), seed: nil, alwaysLive: true)
+            let session = SearchResultsSession(request: request, run: SearchRun(request: request), runner: runner, scheduler: scheduler,
+                                               settings: settings, locations: SearchEngine.Locations(libraryRoots: [id: roots]), seed: nil,
+                                               alwaysLive: true)
+            session.tagColor = tagColor
+            return session
         })
     }
 

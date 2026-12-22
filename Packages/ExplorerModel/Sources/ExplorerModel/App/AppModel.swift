@@ -360,6 +360,9 @@ public final class AppModel {
         for provider in providers.all { locationProviders.register(provider, priority: 10) }
         virtualProviders = providers
         searchProvider.locations = { [weak self] _ in self?.searchLocations() ?? SearchEngine.Locations() }
+        let tags = stores.tags
+        searchProvider.tagColor = { tags.entry(named: $0)?.color ?? .none }
+        libraryProvider.tagColor = searchProvider.tagColor
         // SRCH-014: Home searches list Home's favourite and recent files first.
         searchProvider.homeItems = { [weak self] in
             guard let home = self?.home, home.hasLoaded else { return HomeSearchItems() }

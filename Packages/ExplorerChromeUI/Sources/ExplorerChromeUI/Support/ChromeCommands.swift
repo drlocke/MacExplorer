@@ -122,7 +122,7 @@ final class ChromeMenuCommandSource: MenuCommandSource {
 
     func state(for command: CommandID) -> MenuItemState {
         let state = commandState(for: command)
-        var item = MenuItemState(isHidden: state.isHidden, isEnabled: state.isEnabled, check: Self.check(state.checkState))
+        var item = MenuItemState(isHidden: state.isHidden, isEnabled: state.isEnabled, check: Self.check(state.checkState), tagColor: state.tagColor)
         switch state.title {
         case .selection(let selection)?: item.titleOverride = selection
         case .text(let text)?: item.titleText = text

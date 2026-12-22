@@ -40,6 +40,7 @@ import Testing
         try await fixture.select(["Documents/a.txt"], in: tab)
         let first = fixture.state(.fileToggleFavoriteTag1)
         #expect(first.title == .text("Red"))
+        #expect(first.tagColor == .red, "the menus draw the row's circles in it")
         #expect(fixture.title(.fileToggleFavoriteTag1, in: fixture.context()) == "Red")
         #expect(fixture.state(.fileToggleFavoriteTag2).title == .text("Blue"))
         #expect(fixture.state(.fileToggleFavoriteTag3).isHidden, "empty slot")
