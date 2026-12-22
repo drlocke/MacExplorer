@@ -477,7 +477,7 @@ These are user data in their own versioned files (§4.8); the Settings window ma
 
 | Data | Store / file | Edited from | Feature IDs |
 |---|---|---|---|
-| Quick access pins (default: Desktop, Downloads, Documents, Pictures, Music, Movies) | `QuickAccessStore` | Pin/Unpin, drag in the navigation pane, Finder sidebar import | PANE-006, PANE-043, MAC-G030 |
+| Quick access pins (default: home folder, Desktop, Downloads, Documents, Pictures, Music, Movies) | `QuickAccessStore` | Pin/Unpin, drag in the navigation pane, Finder sidebar import | PANE-006, PANE-043, MAC-G030 |
 | Favorites, recent files, frequent folders, hidden recents/frequents | `FavoritesStore`, `RecentItemsStore` | Home context menus, Clear MacExplorer History | PANE-042, PANE-045, PANE-047 |
 | Libraries (locations, save location, optimize for, show in navigation pane) | `LibraryStore` | Library Properties | DEV-107, DEV-108, PANE-011 |
 | Search history, saved searches | `SearchHistoryStore`, `SavedSearchStore` | search field, Save Search | SRCH-084, SRCH-089 |

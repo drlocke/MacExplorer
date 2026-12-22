@@ -205,7 +205,7 @@ struct AppConfiguration {
             storage: InMemorySettingsStorage(), managedPreferences: StaticManagedPreferences(), launchArguments: settingsArguments,
             finderPreferences: FinderPreferencesReader(domains: StaticPreferenceDomains([:])), seedsFromFinder: false
         )
-        let pins = ["Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies"].map { home.appending(component: $0, directoryHint: .isDirectory) } // posix-name: standard folder names of the fixture
+        let pins = [home] + ["Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies"].map { home.appending(component: $0, directoryHint: .isDirectory) } // posix-name: standard folder names of the fixture
         let options = StoreSet.Options(
             settings: settings, quickAccess: QuickAccessStore.Options(defaultFolders: pins), recentItems: RecentItemsStore.Options(excludedRoots: []),
             tagColorResolver: StaticTagColorResolver(), savedSearchDirectory: root.appending(component: "Saved Searches", directoryHint: .isDirectory)

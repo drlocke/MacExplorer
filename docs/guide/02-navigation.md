@@ -359,7 +359,7 @@ The navigation pane on the left lists the places you need most. From top to bott
 |---|---|
 | **Home** and **Gallery** | The start page and your photo timeline |
 | **Cloud** | iCloud Drive, then other cloud storage (OneDrive, Dropbox, Google Drive…) when installed |
-| **Quick access** | Your pinned folders. At first: Desktop, Downloads, Documents, Pictures, Music, Movies |
+| **Quick access** | Your pinned folders. At first: your home folder, Desktop, Downloads, Documents, Pictures, Music, Movies |
 | **Locations** | **This Mac** (standard folders and drives), USB drives and memory cards, connected iPhones and cameras, **Network**, and **Libraries** when you turn them on |
 | **Tags** and **Trash** | Your Finder tags (with **All Tags…**) and the Trash |
 

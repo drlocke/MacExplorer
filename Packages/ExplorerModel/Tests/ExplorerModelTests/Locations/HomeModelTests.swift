@@ -40,11 +40,11 @@ struct HomeModelTests {
         let projects = try fixture.realFolder("Projects")
         for _ in 0..<3 { _ = await fixture.app.stores.recentItems.recordFolderVisit(projects, origin: .user) }
         let home = await loaded(fixture)
-        #expect(home.quickAccess.map(\.item.displayName) == ["Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies", "Projects"])
-        #expect(home.quickAccess.prefix(6).allSatisfy { $0.role == .pinned && $0.pinID != nil && $0.isAvailable })
+        #expect(home.quickAccess.dropFirst().map(\.item.displayName) == ["Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies", "Projects"])
+        #expect(home.quickAccess.prefix(7).allSatisfy { $0.role == .pinned && $0.pinID != nil && $0.isAvailable })
         #expect(home.quickAccess.last?.role == .frequent)
         #expect(home.quickAccess.last?.subtitle == "~")
-        #expect(Set(home.quickAccess.map(\.id)).count == 7, "every tile has its own identity")
+        #expect(Set(home.quickAccess.map(\.id)).count == 8, "every tile has its own identity")
     }
 
     /// PANE-165: on a German Mac the Quick access tiles (and This Mac's Folders) show the
@@ -58,8 +58,8 @@ struct HomeModelTests {
             fixture.fileSystem.setDetails(details, for: fixture.home + "/" + name)
         }
         let home = await loaded(fixture)
-        #expect(home.quickAccess.map(\.item.displayName) == ["Schreibtisch", "Downloads", "Dokumente", "Bilder", "Musik", "Filme"])
-        #expect(home.quickAccess.map(\.item.name) == ["Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies"], "the on-disk names stay")
+        #expect(home.quickAccess.dropFirst().map(\.item.displayName) == ["Schreibtisch", "Downloads", "Dokumente", "Bilder", "Musik", "Filme"])
+        #expect(home.quickAccess.dropFirst().map(\.item.name) == ["Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies"], "the on-disk names stay")
         let folders = await ThisMacContents.folderItems(app: fixture.app)
         #expect(Set(folders.map(\.displayName)) == ["Schreibtisch", "Dokumente", "Downloads", "Bilder", "Musik", "Filme"])
     }

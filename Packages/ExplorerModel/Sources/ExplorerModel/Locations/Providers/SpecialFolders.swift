@@ -16,7 +16,7 @@ public nonisolated struct SpecialFolders: Sendable {
     /// The Folders group of This Mac, in the fixed order of DEV-001.
     public static let thisMacFolders: [Folder] = [.desktop, .documents, .downloads, .music, .pictures, .movies]
     /// The default Quick access pins, in the order of PANE-006.
-    public static let defaultPins: [Folder] = [.desktop, .downloads, .documents, .pictures, .music, .movies]
+    public static let defaultPins: [Folder] = [.home, .desktop, .downloads, .documents, .pictures, .music, .movies]
     /// The AirDrop window (`go.airDrop`).
     public static let airDropApplication = URL(filePath: "/System/Library/CoreServices/Finder.app/Contents/Applications/AirDrop.app",
                                                 directoryHint: .isDirectory)

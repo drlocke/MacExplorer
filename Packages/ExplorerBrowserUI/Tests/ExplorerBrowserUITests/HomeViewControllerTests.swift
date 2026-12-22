@@ -132,7 +132,7 @@ struct HomeViewControllerTests {
         let home = try await openHome(fixture)
         let quick = try #require(section(home, .quickAccess))
         let pinned = quick.entries.filter { $0.role == .pinned }
-        #expect(pinned.map(\.item.name) == ["Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies"])
+        #expect(pinned.dropFirst().map(\.item.name) == ["Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies"])
         #expect(quick.entries.first { $0.role == .frequent }?.item.name == "Projects")
         let desktop = try #require(pinned.first)
         #expect(home.accessibilityElement(for: desktop.id) is HomeTileView)
@@ -375,8 +375,8 @@ struct HomeViewControllerTests {
         let fixture = try await makeFixture()
         let home = try await openHome(fixture)
         let quick = try #require(section(home, .quickAccess))
-        let desktop = quick.entries[0]
-        let target = try #require(home.frame(of: .item(quick.entries[3].id)))
+        let desktop = quick.entries[1]
+        let target = try #require(home.frame(of: .item(quick.entries[4].id)))
         let info = FakeDraggingInfo(urls: [desktop.item.url], location: home.documentView.convert(NSPoint(x: target.midX + 4, y: target.midY), to: nil))
         defer { info.release() }
         OwnDragRegistry.register(OwnDrag(items: [desktop.item], isSecondaryButton: false, sourceTabID: fixture.tab.id), sequenceNumber: info.sequence)
@@ -384,7 +384,7 @@ struct HomeViewControllerTests {
         #expect(home.dragUpdated(info) == .move)
         #expect(home.documentView.insertionMarkFrame != nil)
         #expect(home.performDrop(info))
-        try await refresh(fixture) { self.section(home, .quickAccess)?.entries.firstIndex { $0.item.name == "Desktop" } == 3 }
+        try await refresh(fixture) { self.section(home, .quickAccess)?.entries.firstIndex { $0.item.name == "Desktop" } == 4 }
         #expect(home.documentView.insertionMarkFrame == nil)
     }
 

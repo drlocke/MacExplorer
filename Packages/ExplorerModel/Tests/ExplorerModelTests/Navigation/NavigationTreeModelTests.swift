@@ -49,8 +49,8 @@ struct NavigationTreeModelTests {
     @Test func defaultRootsFollowTheWindows11Order() async throws {
         let fixture = try await makeFixture()
         let (_, tree) = try await tree(fixture)
-        #expect(kinds(tree) == ["home", "gallery", "|", "pin", "pin", "pin", "pin", "pin", "pin", "|", "thisMac", "network", "|", "tags", "trash"])
-        #expect(tree.rootNodes.filter { $0.kind == .pin }.map(\.title) == ["Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies"])
+        #expect(kinds(tree) == ["home", "gallery", "|", "pin", "pin", "pin", "pin", "pin", "pin", "pin", "|", "thisMac", "network", "|", "tags", "trash"])
+        #expect(tree.rootNodes.filter { $0.kind == .pin }.dropFirst().map(\.title) == ["Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies"])
         #expect(tree.rootNodes.filter { $0.kind == .pin }.allSatisfy { $0.isPinned && $0.isAvailable })
         #expect(!tree.rootNodes.contains { $0.kind == .libraries || $0.kind == .systemRoot })
     }
@@ -117,7 +117,7 @@ struct NavigationTreeModelTests {
             try await fixture.set(true, for: key)
             try await fixture.advance(until: "\(key.name) returns") { tree.rootNodes.filter { $0.kind != .separator }.count == before }
         }
-        #expect(fixture.app.stores.quickAccess.pins.count == 6, "hiding Quick access keeps the pins")
+        #expect(fixture.app.stores.quickAccess.pins.count == 7, "hiding Quick access keeps the pins")
         try await fixture.set(true, for: AppSettings.Keys.navigationPaneShowLibraries)
         try await fixture.advance(until: "libraries show") { tree.rootNodes.contains { $0.kind == .libraries } }
         try await fixture.set(true, for: AppSettings.Keys.navigationPaneShowSystemRoot)
@@ -137,7 +137,7 @@ struct NavigationTreeModelTests {
         let (_, tree) = try await tree(fixture)
         #expect(kinds(tree) == ["home", "gallery", "#quickAccess", "#locations", "#tags"])
         #expect(tree.isExpanded("heading:quickAccess"))
-        #expect(tree.children(of: "heading:quickAccess").count == 6)
+        #expect(tree.children(of: "heading:quickAccess").count == 7)
         #expect(tree.children(of: "heading:locations").map(\.kind) == [.thisMac, .network, .trash])
         #expect(LocalizationOverride.withLanguage("de") { NavigationSection.allCases.map(\.title) } == ["Cloud", "Schnellzugriff", "Orte", "Tags"])
         #expect(LocalizationOverride.withLanguage("en") { NavigationSection.allCases.map(\.title) } == ["Cloud", "Quick access", "Locations", "Tags"])
@@ -224,7 +224,7 @@ struct NavigationTreeModelTests {
         fixture.fileSystem.addFolder(fixture.home + "/Desktop/Screenshots")
         fixture.fileSystem.addFolder(fixture.home + "/Desktop/.hidden")
         let (_, tree) = try await tree(fixture)
-        #expect(kinds(tree) == ["home", "gallery", "|", "pin", "pin", "pin", "pin", "pin", "pin", "|", "desktopRoot"])
+        #expect(kinds(tree) == ["home", "gallery", "|", "pin", "pin", "pin", "pin", "pin", "pin", "pin", "|", "desktopRoot"])
         await tree.expandAndWait(NavigationTreeModel.RootID.desktop)
         let children = tree.children(of: NavigationTreeModel.RootID.desktop)
         #expect(children.map(\.kind) == [.folder, .thisMac, .libraries, .network, .systemSettings, .trash, .folder])
@@ -472,13 +472,13 @@ struct NavigationTreeModelTests {
         let (_, tree) = try await tree(fixture)
         let first = try #require(tree.rootNodes.firstIndex { $0.kind == .pin })
         #expect(tree.pinInsertionIndex(parentID: nil, childIndex: first) == 0)
-        #expect(tree.pinInsertionIndex(parentID: nil, childIndex: first + 6) == 6)
+        #expect(tree.pinInsertionIndex(parentID: nil, childIndex: first + 7) == 7)
         #expect(tree.pinInsertionIndex(parentID: nil, childIndex: first - 1) == nil)
-        #expect(tree.pinInsertionIndex(parentID: nil, childIndex: first + 7) == nil)
+        #expect(tree.pinInsertionIndex(parentID: nil, childIndex: first + 8) == nil)
         #expect(tree.pinInsertionIndex(parentID: NavigationTreeModel.RootID.thisMac, childIndex: 0) == nil)
         let projects = try fixture.realFolder("Projects")
         await tree.pinFolders([projects], at: 1)
-        try await eventuallyOnMain("inserted") { tree.rootNodes.filter { $0.kind == .pin }.map(\.title).prefix(2) == ["Desktop", "Projects"] }
+        try await eventuallyOnMain("inserted") { tree.rootNodes.filter { $0.kind == .pin }.dropFirst().map(\.title).prefix(1) == ["Projects"] }
         let movies = try pin(tree, named: "Movies")
         tree.movePin(try #require(movies.pinID), to: 0)
         try await eventuallyOnMain("moved") { tree.rootNodes.first { $0.kind == .pin }?.title == "Movies" }

@@ -38,8 +38,8 @@ public struct QuickAccessPin: Hashable, Codable, Sendable, Identifiable {
 /// The pinned Quick access folders of the navigation pane and Home (PANE-006, PANE-028,
 /// PANE-043, PANE-041, MAC-G030).
 ///
-/// A fresh store holds the default pins Desktop, Downloads, Documents, Pictures, Music, Movies
-/// in this order (from `FileManager.urls(for:in:)`, injectable). Any folder, volume root,
+/// A fresh store holds the default pins home folder, Desktop, Downloads, Documents, Pictures,
+/// Music, Movies in this order (from `FileManager.urls(for:in:)`, injectable). Any folder, volume root,
 /// network share, cloud folder, saved search or virtual location can be pinned; files cannot
 /// (they go to Favorites, PANE-045). The order is the pin order; pins survive renames and moves
 /// of their target (bookmarks), and a pin whose target is gone stays listed (``resolvedPins()``
@@ -112,7 +112,7 @@ public final class QuickAccessStore: PersistentStore {
 
     /// Store-specific options.
     public struct Options: Sendable {
-        /// The default pins in order (Desktop, Downloads, Documents, Pictures, Music, Movies).
+        /// The default pins in order (the home folder, Desktop, Downloads, Documents, Pictures, Music, Movies).
         public var defaultFolders: [URL]
 
         public init(defaultFolders: [URL]) {
@@ -125,12 +125,13 @@ public final class QuickAccessStore: PersistentStore {
             let directories: [FileManager.SearchPathDirectory] = [
                 .desktopDirectory, .downloadsDirectory, .documentDirectory, .picturesDirectory, .musicDirectory, .moviesDirectory,
             ]
-            return Options(defaultFolders: directories.compactMap { fileManager.urls(for: $0, in: .userDomainMask).first })
+            return Options(defaultFolders: [fileManager.homeDirectoryForCurrentUser]
+                + directories.compactMap { fileManager.urls(for: $0, in: .userDomainMask).first })
         }
 
         /// The standard folder names inside `home` (tests with a temporary home).
         public static func defaults(inHome home: URL) -> Options {
-            Options(defaultFolders: ["Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies"].map {
+            Options(defaultFolders: [home] + ["Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies"].map {
                 home.appendingPathComponent($0, isDirectory: true) // posix-name: standard folder name
             })
         }
@@ -138,13 +139,18 @@ public final class QuickAccessStore: PersistentStore {
 
     struct Document: StoreDocument {
         static let currentVersion = 1
-        static let knownKeys: Set<String> = ["pins"]
+        static let knownKeys: Set<String> = ["pins", "defaultsRevision"]
+        /// The revision of the default pins: 2 added the home folder.
+        static let currentDefaultsRevision = 2
         var pins: [QuickAccessPin] = []
+        /// The default pins this list was offered already (files without the key: 1).
+        var defaultsRevision = currentDefaultsRevision
 
         init(pins: [QuickAccessPin] = []) { self.pins = pins }
         init(from decoder: any Decoder) throws {
             let c = try decoder.container(keyedBy: CodingKeys.self)
             pins = c.decodeLossyArray(QuickAccessPin.self, forKey: .pins)
+            defaultsRevision = (try? c.decodeIfPresent(Int.self, forKey: .defaultsRevision)) ?? 1
         }
     }
 
@@ -157,6 +163,21 @@ public final class QuickAccessStore: PersistentStore {
         self.store = store
         self.environment = environment
         self.options = options
+        addNewDefaultPins()
+    }
+
+    /// Pins the home folder once in lists written before it became a default pin: at the top,
+    /// unless it is pinned already or the user removed every pin. Unpinning it afterwards lasts.
+    private func addNewDefaultPins() {
+        guard store.read(\.defaultsRevision) < Document.currentDefaultsRevision else { return }
+        let home = QuickAccessTarget.folder(environment.bookmarks.bookmark(for: environment.homeDirectory))
+        let offersHome = options.defaultFolders.contains { $0.standardizedFileURL.path == environment.homeDirectory.standardizedFileURL.path }
+        let date = environment.clock.now()
+        _ = store.mutateReturningDocument { document in
+            document.defaultsRevision = Document.currentDefaultsRevision
+            guard offersHome, !document.pins.isEmpty, !document.pins.contains(where: { sameTarget($0.target, home) }) else { return }
+            document.pins.insert(QuickAccessPin(target: home, dateAdded: date), at: 0)
+        }
     }
 
     private static func defaultDocument(environment: StoreEnvironment, options: Options) -> Document {

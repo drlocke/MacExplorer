@@ -26,7 +26,7 @@ struct SpecialFoldersTests {
 
     @Test func ordersAndSymbolsFollowTheSpecification() {
         #expect(SpecialFolders.thisMacFolders == [.desktop, .documents, .downloads, .music, .pictures, .movies])
-        #expect(SpecialFolders.defaultPins == [.desktop, .downloads, .documents, .pictures, .music, .movies])
+        #expect(SpecialFolders.defaultPins == [.home, .desktop, .downloads, .documents, .pictures, .music, .movies])
         #expect(SpecialFolders.symbolName(for: .desktop) == "menubar.dock.rectangle")
         #expect(SpecialFolders.symbolName(for: .documents) == "doc")
         #expect(SpecialFolders.symbolName(for: .downloads) == "arrow.down.circle")
@@ -39,12 +39,12 @@ struct SpecialFoldersTests {
     @Test func freshProfilesPinTheDefaultFoldersInOrder() async throws {
         let fixture = try await ModelFixture.make()
         let names = fixture.app.stores.quickAccess.pins.compactMap { $0.target.bookmark?.path }.map { ($0 as NSString).lastPathComponent }
-        #expect(names == ["Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies"])
+        #expect(names == [(fixture.home as NSString).lastPathComponent, "Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies"])
         let symbols = fixture.app.stores.quickAccess.pins.compactMap { pin -> String? in
             guard let bookmark = pin.target.bookmark else { return nil }
             return fixture.app.specialFolders.symbolName(forFolderAt: LibraryLocationProvider.url(of: bookmark, home: fixture.app.homeDirectory))
         }
-        #expect(symbols == ["menubar.dock.rectangle", "arrow.down.circle", "doc", "photo", "music.note", "film"])
+        #expect(symbols == ["house", "menubar.dock.rectangle", "arrow.down.circle", "doc", "photo", "music.note", "film"])
     }
 
     @Test func finderUnionRootsAreTheDefaults() {

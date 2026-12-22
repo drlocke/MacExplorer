@@ -25,11 +25,11 @@ struct QuickAccessStoreTests {
         pins.compactMap { $0.target.bookmark?.path }.map { ($0 as NSString).lastPathComponent }
     }
 
-    @Test func freshStoreHasTheSixDefaultPinsInOrder() throws {
+    @Test func freshStoreHasTheDefaultPinsInOrder() throws {
         let fixture = try StoreFixture()
         let store = open(fixture)
         #expect(store.loadStatus == .created)
-        #expect(paths(store.pins, fixture) == ["Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies"])
+        #expect(paths(store.pins, fixture) == ["home", "Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies"])
         #expect(store.pins.allSatisfy { $0.target.bookmark?.hasBookmarkData == true })
     }
 
@@ -38,13 +38,37 @@ struct QuickAccessStoreTests {
         let store = open(fixture)
         _ = await store.pin(Location.trash)
         let resolved = await store.resolvedPins()
-        #expect(resolved.first?.displayName == FileManager.default.displayName(atPath: fixture.home.appendingPathComponent("Desktop").path))
+        #expect(resolved.dropFirst().first?.displayName == FileManager.default.displayName(atPath: fixture.home.appendingPathComponent("Desktop").path))
         #expect(resolved.last?.displayName == nil)
     }
 
-    @Test func productionDefaultsAreTheSixStandardFolders() {
+    @Test func productionDefaultsAreTheHomeFolderAndTheStandardFolders() {
         let names = QuickAccessStore.Options.standard.defaultFolders.map(\.lastPathComponent)
-        #expect(names == ["Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies"])
+        #expect(names == [FileManager.default.homeDirectoryForCurrentUser.lastPathComponent, "Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies"])
+    }
+
+    @Test func anOlderListGetsTheHomeFolderOnce() throws {
+        let fixture = try StoreFixture()
+        let seed = open(fixture)
+        seed.unpin(fixture.home)
+        seed.flushSynchronously()
+        // Take the marker out: what an older version wrote.
+        let url = fixture.directory.fileURL(StoreFileName.quickAccess)
+        var object = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
+        object["defaultsRevision"] = nil
+        try JSONSerialization.data(withJSONObject: object).write(to: url)
+
+        let updated = open(fixture)
+        #expect(paths(updated.pins, fixture) == ["home", "Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies"])
+        updated.unpin(fixture.home)
+        updated.flushSynchronously()
+        #expect(!open(fixture).isPinned(fixture.home), "unpinning it lasts")
+    }
+
+    @Test func anOlderEmptyListStaysEmpty() throws {
+        let fixture = try StoreFixture()
+        try fixture.writeStoreFile(StoreFileName.quickAccess, #"{"version":1,"pins":[]}"#)
+        #expect(open(fixture).pins.isEmpty)
     }
 
     @Test func pinsSurviveARelaunch() async throws {
@@ -88,7 +112,7 @@ struct QuickAccessStoreTests {
         #expect(entry.status == .missing)
         #expect(!entry.isAvailable)
         #expect(entry.url?.path == folder.path)
-        #expect(store.pins.count == 7)
+        #expect(store.pins.count == 8)
     }
 
     @Test func filesAreRefusedVolumesAndVirtualLocationsArePinned() async throws {
@@ -111,7 +135,7 @@ struct QuickAccessStoreTests {
             Issue.record("pinning twice must not duplicate")
             return
         }
-        #expect(store.pins.count == 9)
+        #expect(store.pins.count == 10)
     }
 
     @Test func tagViewsAndSavedSearchesCanBePinned() async throws {
@@ -145,23 +169,23 @@ struct QuickAccessStoreTests {
         let a = try fixture.folder("A"), b = try fixture.folder("B")
         let store = open(fixture)
         _ = await store.pin([a, b], at: 1)
-        #expect(paths(store.pins, fixture).prefix(3) == ["Desktop", "A", "B"])
+        #expect(paths(store.pins, fixture).prefix(3) == ["home", "A", "B"])
     }
 
     @Test func reorderingWithMoveUpAndMoveDown() async throws {
         let fixture = try StoreFixture()
         let store = open(fixture)
-        let first = store.pins[0].id, last = store.pins[5].id
+        let first = store.pins[0].id, last = store.pins[6].id
         #expect(!store.canMoveUp(first))
         #expect(store.canMoveDown(first))
         #expect(!store.canMoveDown(last))
         #expect(store.moveDown(first) == 1)
-        #expect(paths(store.pins, fixture).prefix(2) == ["Downloads", "Desktop"])
+        #expect(paths(store.pins, fixture).prefix(2) == ["Desktop", "home"])
         #expect(store.moveUp(first) == 0)
         #expect(store.moveUp(first) == nil)
-        store.move(from: 5, to: 0)
+        store.move(from: 6, to: 0)
         #expect(paths(store.pins, fixture).first == "Movies")
-        store.move(id: last, to: 5)
+        store.move(id: last, to: 6)
         #expect(paths(store.pins, fixture).last == "Movies")
     }
 
@@ -170,12 +194,12 @@ struct QuickAccessStoreTests {
         let store = open(fixture)
         let documents = fixture.home.appendingPathComponent("Documents")
         let removed = try #require(store.unpin(documents))
-        #expect(removed.index == 2)
+        #expect(removed.index == 3)
         #expect(!store.isPinned(documents))
         store.restore(removed)
-        #expect(paths(store.pins, fixture)[2] == "Documents")
+        #expect(paths(store.pins, fixture)[3] == "Documents")
         store.restore(removed)
-        #expect(store.pins.count == 6)
+        #expect(store.pins.count == 7)
     }
 
     @Test func restoreDefaultPinsAddsMissingDefaultsAndKeepsUserPins() async throws {
@@ -187,7 +211,7 @@ struct QuickAccessStoreTests {
         store.unpin(fixture.home.appendingPathComponent("Desktop"))
         let added = await store.restoreDefaultPins()
         #expect(added.count == 2)
-        #expect(Set(paths(store.pins, fixture)) == ["Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies", "Mine"])
+        #expect(Set(paths(store.pins, fixture)) == ["home", "Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies", "Mine"])
         #expect(await store.restoreDefaultPins().isEmpty)
     }
 
@@ -198,7 +222,7 @@ struct QuickAccessStoreTests {
         let windowB = StreamRecorder(store.changes())
         let folder = try fixture.folder("Shared")
         _ = await store.pin(folder)
-        try await eventually { windowA.elements.last?.count == 7 && windowB.elements.last?.count == 7 }
+        try await eventually { windowA.elements.last?.count == 8 && windowB.elements.last?.count == 8 }
     }
 
     @Test func importMergesWithoutDuplicatesAndKeepsUnresolvedPinsAsUnavailable() async throws {
@@ -241,7 +265,7 @@ struct QuickAccessStoreTests {
         try fixture.writeStoreFile(StoreFileName.quickAccess, "][")
         let store = open(fixture)
         #expect(store.loadStatus.recoveredFromCorruption)
-        #expect(store.pins.count == 6)
+        #expect(store.pins.count == 7)
     }
 
     @Test func resetReturnsToTheDefaults() async throws {
@@ -250,7 +274,7 @@ struct QuickAccessStoreTests {
         _ = await store.pin(try fixture.folder("X"))
         store.flushSynchronously()
         store.reset()
-        #expect(store.pins.count == 6)
+        #expect(store.pins.count == 7)
         #expect(!fixture.storeFileExists(StoreFileName.quickAccess))
     }
 
@@ -261,7 +285,7 @@ struct QuickAccessStoreTests {
         await store.flush()
         let json = try fixture.storeJSON(StoreFileName.quickAccess)
         #expect(json["version"] as? Int == 1)
-        #expect((json["pins"] as? [Any])?.count == 7)
+        #expect((json["pins"] as? [Any])?.count == 8)
     }
 }
 
