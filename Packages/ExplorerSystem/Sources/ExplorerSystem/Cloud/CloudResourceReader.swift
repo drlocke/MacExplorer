@@ -159,12 +159,12 @@ public struct SystemCloudResourceReader: CloudResourceAccessing {
         }
     }
 
-    /// Whether an error is `NSFileProviderError.localVersionConflictingWithServer` (−1006).
+    /// Whether an error is `NSFileProviderError.localVersionConflictingWithServer` (−2015).
     static func isConflict(_ error: any Error) -> Bool {
         let nsError = error as NSError
-        if nsError.domain == "NSFileProviderErrorDomain", nsError.code == -1006 { return true }
+        if nsError.domain == "NSFileProviderErrorDomain", nsError.code == -2015 { return true }
         if let underlying = nsError.userInfo[NSUnderlyingErrorKey] as? NSError {
-            return underlying.domain == "NSFileProviderErrorDomain" && underlying.code == -1006
+            return underlying.domain == "NSFileProviderErrorDomain" && underlying.code == -2015
         }
         return false
     }

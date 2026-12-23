@@ -180,9 +180,9 @@ struct CloudStatusServiceTests {
     }
 
     @Test func conflictErrorsAreRecognized() {
-        #expect(SystemCloudResourceReader.isConflict(NSError(domain: "NSFileProviderErrorDomain", code: -1006)))
+        #expect(SystemCloudResourceReader.isConflict(NSError(domain: "NSFileProviderErrorDomain", code: -2015)))
         #expect(SystemCloudResourceReader.isConflict(NSError(domain: NSCocoaErrorDomain, code: 1,
-                                                             userInfo: [NSUnderlyingErrorKey: NSError(domain: "NSFileProviderErrorDomain", code: -1006)])))
+                                                             userInfo: [NSUnderlyingErrorKey: NSError(domain: "NSFileProviderErrorDomain", code: -2015)])))
         #expect(!SystemCloudResourceReader.isConflict(NSError(domain: "NSFileProviderErrorDomain", code: -1005)))
     }
 
