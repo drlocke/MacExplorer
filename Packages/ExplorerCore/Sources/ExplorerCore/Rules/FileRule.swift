@@ -90,10 +90,19 @@ public struct FileRule: Hashable, Sendable, Identifiable {
     }
 
     /// Whether two rules do the same (name and state left out): decides whether an edited rule
-    /// has changes to apply.
+    /// has changes to apply. Values that the chosen subject or action does not use do not count.
     public func behavesLike(_ other: FileRule) -> Bool {
-        trigger == other.trigger && folderPath == other.folderPath && includesSubfolders == other.includesSubfolders
-            && conditions == other.conditions && actions == other.actions && conflicts == other.conflicts
+        guard folderPath == other.folderPath, includesSubfolders == other.includesSubfolders, conflicts == other.conflicts else { return false }
+        return Self.isSame(trigger, other.trigger) && Self.isSame(conditions, other.conditions) && Self.isSame(actions, other.actions)
+    }
+
+    /// Whether two parts are equal, or are stored in the same way.
+    private static func isSame<Part: Equatable & Encodable>(_ part: Part, _ other: Part) -> Bool {
+        if part == other { return true }
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = .sortedKeys
+        guard let data = try? encoder.encode(part) else { return false }
+        return data == (try? encoder.encode(other))
     }
 }
 

@@ -19638,7 +19638,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leert die Liste. Danach lässt sich hier nichts mehr rückgängig machen; deine Dateien bleiben, wie sie sind."
+            "value" : "Leert die Liste. Danach lässt sich hier nichts mehr widerrufen; deine Dateien bleiben, wie sie sind."
           }
         },
         "en" : {
@@ -19674,7 +19674,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hier erscheint alles, was deine Regeln tun, und hier kannst du es rückgängig machen."
+            "value" : "Hier erscheint alles, was deine Regeln tun, und hier kannst du es widerrufen."
           }
         },
         "en" : {
@@ -19728,7 +19728,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rückgängig"
+            "value" : "Widerrufen"
           }
         },
         "en" : {
@@ -19746,7 +19746,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„%@“ rückgängig machen"
+            "value" : "„%@“ widerrufen"
           }
         },
         "en" : {
@@ -19836,7 +19836,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„%@“ rückgängig gemacht"
+            "value" : "„%@“ widerrufen"
           }
         },
         "en" : {
@@ -21024,7 +21024,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Einfügen"
+            "value" : "Platzhalter"
           }
         },
         "en" : {
@@ -21528,7 +21528,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beginne mit „on run argv“; der Pfad des Objekts ist „item 1 of argv“. Ein Skript darf alles, was du darfst, und wird nicht rückgängig gemacht."
+            "value" : "Beginne mit „on run argv“; der Pfad des Objekts ist „item 1 of argv“. Ein Skript darf alles, was du darfst, und lässt sich nicht widerrufen."
           }
         },
         "en" : {
@@ -21546,7 +21546,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Pfad des Objekts ist \"$1\" (mit den Anführungszeichen). Ein Skript darf alles, was du darfst, und wird nicht rückgängig gemacht."
+            "value" : "$1 ist der Pfad des Objekts; schreibe ihn im Skript in gerade Anführungszeichen. Ein Skript darf alles, was du darfst, und lässt sich nicht widerrufen."
           }
         },
         "en" : {
@@ -21828,7 +21828,7 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "„%@“ konnte nicht rückgängig gemacht werden."
+            "value" : "„%@“ konnte nicht widerrufen werden."
           }
         },
         "en" : {

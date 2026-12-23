@@ -35,6 +35,11 @@ import Testing
         #expect(decoded.behavesLike(rule))
         #expect(decoded.isEnabled)
         #expect(decoded.includesExistingItems)
+        #expect(decoded.actions[0].message == RuleAction().message, "another action starts with the usual suggestion")
+        #expect(decoded.conditions.allConditions[0].age == RuleCondition().age)
+        var edited = decoded
+        edited.actions[0].folderPath = "/Users/alex/Other"
+        #expect(!edited.behavesLike(rule))
     }
 
     @Test func partsOfANewerVersionAreKeptAndTurnTheRuleOff() throws {

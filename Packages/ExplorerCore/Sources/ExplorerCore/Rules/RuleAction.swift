@@ -174,11 +174,15 @@ extension RuleAction: Codable {
         let style = try? c.decodeIfPresent(RenameStyle.self, forKey: RuleCodingKey("renameStyle"))
         self.init(
             id: c.value("id", default: UUID()), kind ?? .notify, folderPath: c.value("folder", default: ""),
-            subfolder: RulePattern(c.value("subfolder", default: "")), renameStyle: (style ?? nil) ?? .pattern,
-            namePattern: RulePattern(c.value("namePattern", default: "")), text: c.value("text", default: ""),
+            renameStyle: (style ?? nil) ?? .pattern, text: c.value("text", default: ""),
             replacement: c.value("replacement", default: ""), tags: c.value("tags", default: []), applicationPath: c.value("application", default: ""),
-            message: RulePattern(c.value("message", default: "")), shortcutName: c.value("shortcut", default: ""), script: c.value("script", default: "")
+            shortcutName: c.value("shortcut", default: ""), script: c.value("script", default: "")
         )
+        // A missing value of this action stays empty; the values of other actions start with the
+        // usual suggestions, for when the user picks another action.
+        subfolder = RulePattern(c.value("subfolder", default: kind == .sortIntoSubfolder ? "" : subfolder.text))
+        namePattern = RulePattern(c.value("namePattern", default: kind == .rename && renameStyle == .pattern ? "" : namePattern.text))
+        message = RulePattern(c.value("message", default: kind == .notify ? "" : message.text))
         if kind == nil || (kind == .rename && (style ?? nil) == nil) { unsupported = try SettingValue(from: decoder) }
     }
 

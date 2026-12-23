@@ -489,11 +489,14 @@ extension RuleCondition: Codable {
         let subject = try? c.decode(Subject.self, forKey: RuleCodingKey("subject"))
         let comparison = try? c.decode(Comparison.self, forKey: RuleCodingKey("comparison"))
         let kind = try? c.decodeIfPresent(RuleItemKind.self, forKey: RuleCodingKey("kind"))
-        self.init(
-            id: c.value("id", default: UUID()), subject ?? .name, comparison, text: c.value("text", default: ""), kind: (kind ?? nil) ?? .pdf,
-            size: c.value("size", default: 0), sizeUnit: c.value("sizeUnit", default: .megabytes), age: c.value("age", default: 0),
-            ageUnit: c.value("ageUnit", default: .days), date: c.value("date", default: .distantPast)
-        )
+        // A missing value of this condition stays empty; the values of other subjects start with
+        // the usual suggestions, for when the user picks another subject.
+        self.init(id: c.value("id", default: UUID()), subject ?? .name, comparison, text: c.value("text", default: ""), kind: (kind ?? nil) ?? .pdf)
+        size = c.value("size", default: valueKind == .size ? 0 : size)
+        sizeUnit = c.value("sizeUnit", default: sizeUnit)
+        age = c.value("age", default: valueKind == .age ? 0 : age)
+        ageUnit = c.value("ageUnit", default: ageUnit)
+        date = c.value("date", default: valueKind == .date ? .distantPast : date)
         let isKnown = subject.map { known in comparison.map { known.comparisons.contains($0) } ?? false } ?? false
         if !isKnown || (subject == .kind && (kind ?? nil) == nil) { unsupported = try SettingValue(from: decoder) }
     }

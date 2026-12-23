@@ -335,7 +335,8 @@ public final class RulesWindowModel {
     /// Adds the rules of a file; they are off.
     public func importRules() async {
         guard let url = await actions.chooseImportFile() else { return }
-        guard let data = try? Data(contentsOf: url), let ids = center.importRules(data) else {
+        let contents = try? Data(contentsOf: url) // lint:allow reads the rules file the user chose in the open panel
+        guard let data = contents, let ids = center.importRules(data) else {
             _ = await actions.ask(AlertContent(message: loc("rules.import.failed"), informativeText: loc("rules.import.failedInfo"), style: .warning,
                                                buttons: [DialogButtonSpec(id: "ok", title: loc("rules.button.ok"), role: .default)]))
             return

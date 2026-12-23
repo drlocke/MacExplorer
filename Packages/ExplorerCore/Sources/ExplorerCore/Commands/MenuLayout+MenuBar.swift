@@ -724,6 +724,7 @@ extension MenuLayout {
             .dynamicSubmenu(.toolsCustomActions, .customActions, trailing: [.separator, .command(.toolsEditCustomActions)]),
             .command(.toolsFolderActionsSetup),
             .command(.toolsAutomaticRules),
+            .command(.toolsCreateRuleForFolder),
             .separator,
             .submenu(.toolsSystemMenu, [
                 .command(.toolsSystemSettings),

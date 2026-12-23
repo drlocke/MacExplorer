@@ -1379,6 +1379,7 @@ Rules:
 - `tools.customActions` ▸ ⟨dynamic: custom actions; --- `tools.editCustomActions`⟩
 - `tools.folderActionsSetup`
 - `tools.automaticRules`
+- `tools.createRuleForFolder`
 - ---
 - `tools.systemMenu` ▸
   - `tools.systemSettings`

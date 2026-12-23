@@ -12,7 +12,7 @@
 |---|---|---|---|
 | <a id="rule-001"></a>RULE-001 | Automatic Rules window with the list of rules | Full | Tools ▸ Automatic Rules |
 | <a id="rule-002"></a>RULE-002 | What starts a rule | Full | An item appears in the folder (with or without its subfolders), an item changes, a time is reached (every hour, day or week), the drive with the folder is connected, or only Run Now. |
-| <a id="rule-003"></a>RULE-003 | A rule as a sentence, with templates | Full | Create Rule for This Folder… |
+| <a id="rule-003"></a>RULE-003 | A rule as a sentence, with templates | Full | Tools ▸ Create Rule for This Folder… |
 | <a id="rule-004"></a>RULE-004 | Conditions | Full | Name, extension, kind, size, date created, modified, added and last opened (also as an age: "older than 30 days"), tags, text inside, download address, folder path, and "search", which accepts the whole search syntax and so every property. |
 | <a id="rule-005"></a>RULE-005 | Actions | Full | Move, copy, sort into subfolders (year, month, kind, extension, website …), rename (pattern, replace text, add text, change case), add and remove tags, compress, extract, create an alias, open with an app, move to the Trash, show a … |
 | <a id="rule-006"></a>RULE-006 | Taken names and no permanent deletion | Full | When the name is taken, both items stay and the new one gets a number: "Report (2).pdf". Optional: skip the item, or replace, where the replaced item goes to the Trash. |

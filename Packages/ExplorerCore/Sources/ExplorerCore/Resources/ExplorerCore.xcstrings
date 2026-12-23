@@ -27833,7 +27833,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Rückgängig gemacht"
+            "value": "Widerrufen"
           }
         },
         "en": {
@@ -29597,7 +29597,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Text dahinter einfügen"
+            "value": "Text anhängen"
           }
         },
         "en": {
@@ -29615,7 +29615,7 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Text davor einfügen"
+            "value": "Text voranstellen"
           }
         },
         "en": {
