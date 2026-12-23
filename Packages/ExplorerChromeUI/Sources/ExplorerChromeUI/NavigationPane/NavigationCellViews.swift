@@ -177,7 +177,7 @@ final class NavigationCellView: NSTableCellView {
         self.node = node
         metrics = context.metrics
         let titleFont = context.isCurrent ? NSFont.systemFont(ofSize: metrics.fontSize, weight: .semibold) : NSFont.systemFont(ofSize: metrics.fontSize)
-        let titleColor: NSColor = node.isAvailable && node.status != .disconnected && node.kind != .saveWorkspace ? .labelColor : .secondaryLabelColor
+        let titleColor: NSColor = node.isAvailable && node.status != .disconnected && node.kind != .saveWorkspace && node.kind != .newServer ? .labelColor : .secondaryLabelColor
         titleField.rowFont = titleFont
         titleField.font = titleFont
         titleField.textColor = titleColor
@@ -208,7 +208,13 @@ final class NavigationCellView: NSTableCellView {
         shortcutLabel.isHidden = context.shortcut == nil
         shortcutLabel.stringValue = context.shortcut ?? ""
         shortcutLabel.font = NSFont.systemFont(ofSize: max(10, metrics.fontSize - 2))
-        if let symbol = NavigationNodeFacts.cloudStatusSymbol(of: node) {
+        statusGlyph.contentTintColor = .secondaryLabelColor
+        if let reachability = node.reachability {
+            // The symbols differ in shape; the color only repeats them (SRV-008).
+            statusGlyph.image = SymbolCatalog.image(reachability.symbolName, pointSize: 11)
+            statusGlyph.contentTintColor = Theme.reachability(reachability)
+            showsStatus = true
+        } else if let symbol = NavigationNodeFacts.cloudStatusSymbol(of: node) {
             statusGlyph.image = SymbolCatalog.image(symbol, pointSize: 11)
             showsStatus = NavigationNodeFacts.showsStatusWithoutHover(node, alwaysShows: context.alwaysShowsAvailability) || context.isHovered
         } else {
@@ -269,7 +275,7 @@ final class NavigationCellView: NSTableCellView {
     /// than its file-system icon.
     static func usesSymbol(_ node: NavigationNode, style: AppSettings.NavigationPaneIconStyle) -> Bool {
         switch node.kind {
-        case .tag, .allTags, .tags, .workspace, .saveWorkspace, .home, .gallery, .network, .networkHost, .networkShare, .thisMac, .trash, .libraries, .library,
+        case .server, .serverGroup, .serverWay, .newServer, .tag, .allTags, .tags, .workspace, .saveWorkspace, .home, .gallery, .network, .networkHost, .networkShare, .thisMac, .trash, .libraries, .library,
              .quickAccessGroup, .systemSettings, .device:
             return true
         default:
@@ -391,7 +397,8 @@ final class NavigationSeparatorView: NSTableCellView {
 }
 
 /// A section heading ("Cloud", "Quick access", "Locations", "Tags"; headings style): a level-1
-/// accessibility heading that expands and collapses its section (PANE-002, A11Y-G007).
+/// accessibility heading that expands and collapses its section (PANE-002, A11Y-G007). The
+/// heading of the servers has a + button (SRV-001).
 @MainActor
 final class NavigationHeadingView: NSTableCellView {
     static let identifier = NSUserInterfaceItemIdentifier("navigationPane.heading")
@@ -403,12 +410,28 @@ final class NavigationHeadingView: NSTableCellView {
     nonisolated static let headingLevel = 1
 
     let titleField = NSTextField(labelWithString: "")
+    /// Adds an entry to the section; hidden without ``onAdd``.
+    let addButton = AccessibleButton(symbolName: "plus", label: AccessibleControlLabel(command: .serverNew))
+    /// What the + button does.
+    var onAdd: (() -> Void)? {
+        didSet {
+            addButton.isHidden = onAdd == nil
+            needsLayout = true
+        }
+    }
 
     override init(frame frameRect: NSRect) {
         super.init(frame: frameRect)
         identifier = Self.identifier
         // Not the `textField` outlet: AppKit dims that one in group rows as soon as they are inserted
         // later, and the headings would differ.
+        addButton.image = SymbolCatalog.image("plus", accessibilityDescription: nil, pointSize: 11)
+        addButton.contentTintColor = .secondaryLabelColor
+        addButton.toolTip = addButton.controlLabel.label
+        addButton.target = self
+        addButton.action = #selector(add(_:))
+        addButton.isHidden = true
+        addSubview(addButton)
         titleField.font = NSFont.systemFont(ofSize: NSFont.smallSystemFontSize, weight: .semibold)
         titleField.textColor = .secondaryLabelColor
         titleField.setAccessibilityElement(false)
@@ -431,8 +454,14 @@ final class NavigationHeadingView: NSTableCellView {
     override func layout() {
         super.layout()
         let height = ceil(titleField.intrinsicContentSize.height)
-        titleField.frame = mirroredIfNeeded(NSRect(x: 2, y: ((bounds.height - height) / 2).rounded(), width: max(0, bounds.width - 4), height: height))
+        let button: CGFloat = addButton.isHidden ? 0 : 20
+        titleField.frame = mirroredIfNeeded(NSRect(x: 2, y: ((bounds.height - height) / 2).rounded(), width: max(0, bounds.width - 4 - button), height: height))
+        addButton.frame = mirroredIfNeeded(NSRect(x: bounds.width - button - 2, y: ((bounds.height - button) / 2).rounded(), width: button, height: button))
     }
+
+    @objc private func add(_ sender: Any?) { onAdd?() }
+
+    override func accessibilityChildren() -> [Any]? { addButton.isHidden ? [] : [addButton] }
 
     /// The heading level (`NSAccessibilityHeadingLevelAttribute`); AppKit has no protocol method.
     @available(macOS, deprecated: 10.10)

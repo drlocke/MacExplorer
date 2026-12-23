@@ -15,6 +15,8 @@ public nonisolated enum CommandFinderAction: Hashable, Sendable {
     case tab(UUID)
     /// Shows a workspace.
     case workspace(UUID)
+    /// Connects to a server over its default way in.
+    case server(UUID)
     /// Shows a setting.
     case setting(SettingsDestination)
     /// Opens a typed path or address.
@@ -161,9 +163,9 @@ public final class CommandFinder {
     // MARK: Folders, tabs and workspaces
 
     /// Everything the models know without looking at the disk: the folders of the Go menu, the
-    /// drives, cloud storage, tags, open tabs and workspaces.
+    /// drives, cloud storage, tags, open tabs, workspaces and servers.
     func immediateItems(in context: CommandContext) -> [Item] {
-        standardFolders() + drives() + tags() + openTabs(excluding: context.tab) + workspaces()
+        standardFolders() + drives() + tags() + openTabs(excluding: context.tab) + workspaces() + servers()
     }
 
     /// The pins, frequent and recent folders, favorites and saved searches of the last time.
@@ -284,6 +286,16 @@ public final class CommandFinder {
                                                       detail: info.toolTip == info.baseTitle ? "" : info.toolTip, icon: .location(tab.focusedSide.location)),
                             action: .tab(tab.id))
             }
+        }
+    }
+
+    private func servers() -> [Item] {
+        app.servers.list.serversInOrder.map { server in
+            let group = server.groupID.flatMap { app.servers.list.group($0)?.name }
+            return Item(entry: CommandFinderEntry(id: .init(.server, server.id.uuidString), title: server.name,
+                                                  detail: [group, server.address].compactMap { $0 }.joined(separator: " – "),
+                                                  icon: .symbol(server.system.symbolName)),
+                        action: .server(server.id))
         }
     }
 

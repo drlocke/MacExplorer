@@ -30,6 +30,7 @@ public nonisolated enum MenuTargets {
         if case .trash? = location { return items.isEmpty ? .trashBackground : .trashItem }
         guard let item = items.first else { return backgroundKind(for: location) }
         guard items.count == 1 else { return .multipleItems }
+        if let target = ServerItems.target(of: item) { return target.menuKind }
         if case .gallery? = location { return .galleryItem }
         switch item.kind {
         case .volume:
@@ -68,6 +69,7 @@ public nonisolated enum MenuTargets {
         case .home?: .homeBackground
         case .thisMac?: .thisMacBackground
         case .network?, .networkHost?: .networkBackground
+        case .servers(group: let group)?: group == nil ? .serversHeader : .serverGroup
         default: .folderBackground
         }
     }

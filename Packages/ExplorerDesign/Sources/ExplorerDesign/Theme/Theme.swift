@@ -1,4 +1,5 @@
 import AppKit
+import ExplorerCore
 import Foundation
 
 /// The semantic colour tokens of MacExplorer (VIEW-146, A11Y-G090, A11Y-G093).
@@ -171,6 +172,15 @@ public nonisolated enum Theme {
 
     /// Names and symbols of items on one side of a comparison only: the accent colour, readable as text.
     public static let comparisonOneSided = dynamic(.comparisonOneSided)
+
+    /// The symbol of a server's reachability; its shape says the same without the color (SRV-008).
+    public static func reachability(_ reachability: ServerReachability) -> NSColor {
+        switch reachability {
+        case .reachable: encryptedName
+        case .noService, .notReachable: comparisonDifferent
+        case .checking, .unknown: .secondaryLabelColor
+        }
+    }
 
     /// The row of a changed line.
     public static let comparisonDifferentFill = dynamic(.comparisonDifferentFill)

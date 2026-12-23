@@ -192,10 +192,10 @@ final class NetworkCommands: CommandHandler {
         case .networkDisconnect:
             if let host = Self.host(in: context) {
                 // DEVICES-G1: every volume of the computer; the saved mappings stay.
-                return await disconnect(app.network.mountedVolumes(of: host), removingMappings: false, in: context)
+                return await Self.disconnect(app.network.mountedVolumes(of: host), removingMappings: false, in: context, environment: environment)
             }
             // DEV-048: Disconnect removes the mapping, Eject keeps it.
-            return await disconnect(Self.networkVolumes(in: context), removingMappings: true, in: context)
+            return await Self.disconnect(Self.networkVolumes(in: context), removingMappings: true, in: context, environment: environment)
         case .networkConnectAs:
             return await connectAs(in: context)
         case .networkForgetPassword:
@@ -253,7 +253,9 @@ final class NetworkCommands: CommandHandler {
         let store = app.stores.networkLocations
         let request = ConnectToServerRequest(recentServers: store.recentServers, favoriteServers: store.favoriteServers)
         guard let result = await dialogs.connectToServer(request, anchor: context.dialogAnchor) else { return .cancelled }
-        switch await Self.connect(to: result.url, usingDifferentCredentials: result.usesOtherCredentials, in: context, environment: environment) {
+        let connection = await Self.connect(to: result.url, usingDifferentCredentials: result.usesOtherCredentials, in: context, environment: environment)
+        if result.keepsAsServer, connection != .cancelled, connection != .failed { app.servers.keep(result.url, windowID: context.window?.id, tabID: context.tab?.id) }
+        switch connection {
         case .cancelled:
             return .cancelled
         case .failed, .openedRemoteAccess:
@@ -298,9 +300,10 @@ final class NetworkCommands: CommandHandler {
     /// Connects to an address of Connect to Server or Map Network Drive: vnc://, rdp:// and
     /// ssh:// open Screen Sharing, the RDP client or Terminal (DEVICES-G5); file-sharing
     /// addresses are recorded as recent servers and mounted with the system authentication UI,
-    /// and the path below the share is kept (`smb://nas/share/Projects/2026`).
-    static func connect(to url: URL, usingDifferentCredentials: Bool = false, in context: CommandContext,
-                        environment: CommandEnvironment) async -> ServerConnection {
+    /// and the path below the share is kept (`smb://nas/share/Projects/2026`). `explanation` can
+    /// name a likely reason of a failure instead of the plain error (SRV-008).
+    static func connect(to url: URL, usingDifferentCredentials: Bool = false, in context: CommandContext, environment: CommandEnvironment,
+                        explanation: ((ExplorerError) async -> String?)? = nil) async -> ServerConnection {
         let app = context.app
         if case .remoteAccess(let remote)? = NetworkPathParser.parse(url.absoluteString) {
             guard let network = environment.network else {
@@ -326,7 +329,7 @@ final class NetworkCommands: CommandHandler {
         } catch {
             let failure = error.asExplorerError
             if failure.kind == .network(.userCancelled) || failure.kind == .cancelled { return .cancelled }
-            context.report(failure)
+            if let reason = await explanation?(failure) { context.report(reason, error: true) } else { context.report(failure) }
             return .failed
         }
     }
@@ -336,7 +339,7 @@ final class NetworkCommands: CommandHandler {
     private func disconnectNetworkDrives(in context: CommandContext) async -> CommandResult {
         let app = context.app
         let selected = Self.networkVolumes(in: context)
-        if !selected.isEmpty { return await disconnect(selected, removingMappings: true, in: context) }
+        if !selected.isEmpty { return await Self.disconnect(selected, removingMappings: true, in: context, environment: environment) }
         let store = app.stores.networkLocations
         var volumes = app.volumes.networkVolumes
         // Mappings whose share is not mounted: only the saved mapping is removed.
@@ -351,7 +354,7 @@ final class NetworkCommands: CommandHandler {
             guard !volumes.isEmpty || !unmounted.isEmpty else { return .cancelled }
         }
         // The mappings of shares that stay connected (a failed or declined disconnect) are kept.
-        let result = volumes.isEmpty ? .performed : await disconnect(volumes, removingMappings: true, in: context)
+        let result = volumes.isEmpty ? .performed : await Self.disconnect(volumes, removingMappings: true, in: context, environment: environment)
         for drive in unmounted { _ = store.removeMapping(drive.id) }
         return result
     }
@@ -380,7 +383,8 @@ final class NetworkCommands: CommandHandler {
 
     /// Unmounts network volumes; a share with open files asks before a forced disconnect
     /// (DEV-048). `removingMappings` also deletes their saved mappings.
-    private func disconnect(_ volumes: [VolumeRecord], removingMappings: Bool, in context: CommandContext) async -> CommandResult {
+    static func disconnect(_ volumes: [VolumeRecord], removingMappings: Bool, in context: CommandContext,
+                           environment: CommandEnvironment) async -> CommandResult {
         let app = context.app
         guard let network = environment.network, !volumes.isEmpty else { return .unavailable }
         var failures = await network.disconnect(volumes, force: false)
@@ -485,19 +489,25 @@ final class NetworkCommands: CommandHandler {
         guard let host = Self.host(in: context), let network = environment.network else { return .unavailable }
         let user = app.network.mountedVolumes(of: host).first?.sessionUser
         do throws(RemoteAccessFailure) {
-            try await network.remoteDesktop(host: app.network.connectionHost(for: host), user: user)
+            try await network.remoteDesktop(host: app.network.connectionHost(for: host), port: nil, user: user)
         } catch {
-            guard case .noRemoteDesktopClient = error, let dialogs = app.dialogs else {
-                context.report(error.message, error: true)
-                return .performed
-            }
-            let request = AlertRequest(message: error.message, buttons: [
-                AlertButton(id: "appStore", title: RemoteAccessLauncher.openAppStoreTitle, role: .default), .cancel,
-            ])
-            if await dialogs.showAlert(request, anchor: context.dialogAnchor).buttonID == "appStore" {
-                _ = await app.services.applications.openWithDefaultHandler(RemoteAccessLauncher.windowsAppStoreURL)
-            }
+            await Self.reportRemoteAccessFailure(error, in: context)
         }
         return .performed
+    }
+
+    /// Reports why an app did not open; without a Remote Desktop client the alert offers the one
+    /// in the App Store.
+    static func reportRemoteAccessFailure(_ failure: RemoteAccessFailure, in context: CommandContext) async {
+        guard case .noRemoteDesktopClient = failure, let dialogs = context.app.dialogs else {
+            context.report(failure.message, error: true)
+            return
+        }
+        let request = AlertRequest(message: failure.message, buttons: [
+            AlertButton(id: "appStore", title: RemoteAccessLauncher.openAppStoreTitle, role: .default), .cancel,
+        ])
+        if await dialogs.showAlert(request, anchor: context.dialogAnchor).buttonID == "appStore" {
+            _ = await context.app.services.applications.openWithDefaultHandler(RemoteAccessLauncher.windowsAppStoreURL)
+        }
     }
 }

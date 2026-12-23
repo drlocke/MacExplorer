@@ -63,6 +63,10 @@ public final class FakeServices {
     public var homeDirectory: URL
     /// Network discovery.
     public let networkBrowser = FakeNetworkBrowser()
+    /// The reachability checks of the server list.
+    public let serverChecker = FakeServerChecker()
+    /// The hosts of the SSH configuration.
+    public let sshConfig = FakeSSHConfig()
     /// Share lists.
     public let shareLister = FakeShareLister()
     /// Cameras and phones.
@@ -166,6 +170,7 @@ public final class FakeServices {
         services.locations.burnFolderRoot = burnFolderRoot
         services.folderSizes = folderSizes
         services.git = git
+        services.servers = ServerServices(checker: serverChecker, sshConfig: sshConfig)
         services.temporaryNames = temporaryNames
         services.foreignProgress = foreignProgress
         return services

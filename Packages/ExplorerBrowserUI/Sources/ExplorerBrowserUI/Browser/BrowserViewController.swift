@@ -93,6 +93,7 @@ public final class BrowserViewController: NSViewController, BrowserViewControlli
         .home: { HomeViewController() },
         .gallery: { GalleryViewController() },
         .comparison: { ComparisonViewController() },
+        .servers: { ServersPageController() },
     ]
 
     /// A controller for a tab (use ``BrowserViewCache/controller(for:environment:)``).
@@ -178,6 +179,7 @@ public final class BrowserViewController: NSViewController, BrowserViewControlli
         case .home where layoutFactories[.home] != nil: .home
         case .gallery where layoutFactories[.gallery] != nil: .gallery
         case .comparison: .comparison
+        case .servers: .servers
         default: family(for: tab.viewSettings.layout)
         }
     }

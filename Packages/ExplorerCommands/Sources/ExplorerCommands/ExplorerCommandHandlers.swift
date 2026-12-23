@@ -116,6 +116,7 @@ public enum ExplorerCommandHandlers {
             TabCommands(environment: environment),
             TwoFoldersCommands(environment: environment),
             WorkspaceCommands(environment: environment),
+            ServerCommands(environment: environment),
             CompareCommands(environment: environment),
             WindowCommands(environment: environment),
             AddressCommands(environment: environment),

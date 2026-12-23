@@ -56,6 +56,19 @@ enum SnapshotDialogs {
             let items = tab.contents.snapshot.items.filter { !$0.isFolderLike }
             let request = BulkRenameRequest(items: Array(items.prefix(3)), lastRules: [])
             return await reviewSheet("batchRename") { _ = await coordinator.bulkRename(request, anchor: anchor) }
+        case .serverEditor:
+            let list = SnapshotFixture.servers()
+            guard let nas = list.servers.first(where: { $0.address == "nas.local" }) else { return [:] }
+            let request = ServerEditorRequest(server: nas, isNew: false, groups: list.groups.map(\.name), groupName: list.groups.first?.name ?? "")
+            var reviews = await reviewSheet("serverEditor") { _ = await coordinator.editServer(request, anchor: anchor) }
+            let new = ServerEditorRequest(server: ServerEntry(name: "", address: "", system: .linux, ways: [ServerWay(kind: .ssh)]), isNew: true, groups: request.groups)
+            reviews.merge(await reviewSheet("serverEditor.new") { _ = await coordinator.editServer(new, anchor: anchor) }) { _, new in new }
+            let connect = ConnectToServerRequest(initialAddress: "smb://nas.local/media")
+            reviews.merge(await reviewSheet("connectToServer") { _ = await coordinator.connectToServer(connect, anchor: anchor) }) { _, new in new }
+            return reviews
+        case .sshImport:
+            let request = SSHImportRequest(hosts: SnapshotFixture.sshHosts, existing: ["raspberry"], groups: SnapshotFixture.servers().groups.map(\.name))
+            return await reviewSheet("sshImport") { _ = await coordinator.chooseSSHHosts(request, anchor: anchor) }
         case .chooseDetails:
             let request = ChooseDetailsRequest(location: tab.location, columns: tab.resolvedView.settings.columns)
             return await reviewSheet("chooseDetails") { _ = await coordinator.chooseDetails(request, anchor: anchor) }

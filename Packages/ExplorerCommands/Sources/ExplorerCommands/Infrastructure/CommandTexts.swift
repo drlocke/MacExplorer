@@ -112,6 +112,37 @@ nonisolated enum CommandTexts {
     /// "Nothing to copy: the items are the same or missing on this side."
     static var compareNothingToCopy: String { loc("compare.nothingToCopy") }
 
+    // MARK: Servers (SRV-001 … SRV-010)
+
+    /// "Open" for a group.
+    static var openServerGroup: String { loc("server.group.open") }
+    /// "Open in New Tab" for a group.
+    static var openServerGroupInNewTab: String { loc("server.group.openInNewTab") }
+    /// "“web1” added to the servers".
+    static func serverAdded(_ name: String) -> String { loc("server.added \(name)") }
+    /// "web1: Reachable".
+    static func serverChecked(_ name: String, _ status: String) -> String { loc("servers.feedback.checked \(name) \(status)") }
+    /// "Reachable: 2 of 3 servers".
+    static func serversChecked(reachable: Int, of count: Int) -> String { loc("servers.feedback.checkedAll \(reachable) \(count)") }
+    /// "3 servers added".
+    static func serversImported(_ count: Int) -> String { loc("server.imported \(count)") }
+    /// The name of a new group until the user types one.
+    static var newServerGroupName: String { loc("server.group.newName") }
+    /// "Remove “web1” from the list?"
+    static func removeServerQuestion(_ name: String) -> String { loc("server.remove.question \(name)") }
+    /// "Remove the group “Work” with 3 servers from the list?"
+    static func removeServerGroupQuestion(_ name: String, servers: Int) -> String {
+        servers == 0 ? loc("server.remove.emptyGroup \(name)") : loc("server.remove.group \(name) \(servers)")
+    }
+    /// Only the entry goes.
+    static var removeServerDetail: String { loc("server.remove.detail") }
+    /// "Remove".
+    static var removeServerButton: String { loc("server.remove.button") }
+    /// No host to import.
+    static var noSSHHosts: String { loc("server.import.empty") }
+    /// Where the hosts are looked for.
+    static var noSSHHostsDetail: String { loc("server.import.empty.detail") }
+
     // MARK: Workspaces (TAB-085, TAB-086)
 
     /// "Update “Taxes” with Current Tabs".

@@ -377,7 +377,7 @@ public nonisolated enum SettingsLayout {
         SettingsSection(.navigation, "pane", rows: toggles([
             "navigation.pane.alwaysShowAvailabilityStatus", "navigation.pane.expandToOpenFolder", "navigation.pane.showAllFolders",
             "navigation.pane.showLibraries", "navigation.pane.showNetwork", "navigation.pane.showThisMac", "navigation.pane.showHome",
-            "navigation.pane.showGallery", "navigation.pane.showCloudProviders", "navigation.pane.showWorkspaces", "navigation.pane.showQuickAccess",
+            "navigation.pane.showGallery", "navigation.pane.showCloudProviders", "navigation.pane.showWorkspaces", "navigation.pane.showQuickAccess", "navigation.pane.showServers",
             "navigation.pane.removableDrivesAtTopLevel", "navigation.pane.showTags", "navigation.pane.showRecentTags",
             "navigation.pane.showTrash", "navigation.pane.showDevices", "navigation.pane.showSystemRoot",
         ]) + [

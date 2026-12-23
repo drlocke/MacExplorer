@@ -54,6 +54,8 @@ public enum DialogCall {
     case showAutomaticRules(folder: URL?)
     case askArchivePassword(ArchivePasswordRequest)
     case confirmComparisonCopy(ComparisonCopyRequest)
+    case editServer(ServerEditorRequest)
+    case chooseSSHHosts(SSHImportRequest)
 
     /// A short name of the call ("confirmDelete", "showAlert" …) for assertions.
     public var name: String {
@@ -101,6 +103,8 @@ public enum DialogCall {
         case .showAutomaticRules: "showAutomaticRules"
         case .askArchivePassword: "askArchivePassword"
         case .confirmComparisonCopy: "confirmComparisonCopy"
+        case .editServer: "editServer"
+        case .chooseSSHHosts: "chooseSSHHosts"
         }
     }
 }
@@ -171,6 +175,10 @@ public final class RecordingDialogPresenter: DialogPresenting {
     public var newAliasResult: NewAliasResult?
     /// Answers Connect to Server.
     public var connectToServerResult: ConnectToServerResult?
+    /// The answer to ``editServer(_:anchor:)``: what the user makes of the request.
+    public var editServerAnswer: ((ServerEditorRequest) -> ServerEditorResult?)?
+    /// The answer to ``chooseSSHHosts(_:anchor:)``.
+    public var sshHostsAnswer: ((SSHImportRequest) -> SSHImportResult?)?
     /// Answers Add a Network Location.
     public var addNetworkLocationResult: AddNetworkLocationResult?
     /// Answers the onboarding.
@@ -399,6 +407,16 @@ public final class RecordingDialogPresenter: DialogPresenting {
         return connectToServerResult
     }
 
+    public func editServer(_ request: ServerEditorRequest, anchor: DialogAnchor) async -> ServerEditorResult? {
+        calls.append(.editServer(request))
+        return editServerAnswer?(request)
+    }
+
+    public func chooseSSHHosts(_ request: SSHImportRequest, anchor: DialogAnchor) async -> SSHImportResult? {
+        calls.append(.chooseSSHHosts(request))
+        return sshHostsAnswer?(request)
+    }
+
     public func addNetworkLocation(anchor: DialogAnchor) async -> AddNetworkLocationResult? {
         calls.append(.addNetworkLocation)
         return addNetworkLocationResult
@@ -587,6 +605,8 @@ public final class RecordingChromeController: ChromeControlling {
     public var showsWorkspaceRows = true
     /// The workspaces whose rows started a rename.
     public private(set) var renamedWorkspaces: [UUID] = []
+    /// The servers and groups whose rows started a rename.
+    public private(set) var renamedServerEntries: [ServerTarget] = []
     /// The area that has the focus.
     public var focusedArea: ChromeArea? = .content
     /// The areas F6 cycles through (visible areas).
@@ -651,6 +671,12 @@ public final class RecordingChromeController: ChromeControlling {
     public func renameSelectedNavigationNode() -> Bool {
         calls.append("renameSelectedNavigationNode")
         return canRenameSelectedNavigationNode && focusedArea == .navigationPane
+    }
+
+    public func beginRenamingServerEntry(_ target: ServerTarget) -> Bool {
+        calls.append("beginRenamingServerEntry")
+        renamedServerEntries.append(target)
+        return true
     }
 
     public func beginRenamingWorkspace(_ id: UUID) -> Bool {

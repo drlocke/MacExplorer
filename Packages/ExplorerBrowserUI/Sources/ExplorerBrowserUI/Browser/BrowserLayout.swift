@@ -22,6 +22,8 @@ public enum BrowserLayoutFamily: String, Hashable, Sendable, CaseIterable {
     case gallery
     /// A comparison (CMP-001): two folders or two files, no items of its own.
     case comparison
+    /// The overview of a group of servers or of all servers (SRV-004).
+    case servers
 
     /// The family of a layout.
     public init(_ layout: ViewLayout) {

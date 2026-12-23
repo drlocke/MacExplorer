@@ -122,7 +122,7 @@ public final class DynamicCommandMenus {
     /// Camera and Share menus, which the menus build from AppKit).
     public static let supportedSources: Set<MenuLayout.DynamicSource> = Set<MenuLayout.DynamicSource>([
         .history, .recentFolders, .frequentFolders, .pinnedFolders, .cloudProviders, .tags, .sortColumns, .groupColumns, .columns,
-        .destinations, .extractDestinations, .templates, .openWithApps, .recentSearches, .kindFilters, .folderTypes, .workspaceSymbols,
+        .destinations, .extractDestinations, .templates, .openWithApps, .recentSearches, .kindFilters, .folderTypes, .workspaceSymbols, .serverWays,
         .comparisonTabs,
     ]).union(areaSources)
 
@@ -147,6 +147,7 @@ public final class DynamicCommandMenus {
         case .kindFilters: kindFilterEntries(in: context)
         case .folderTypes: folderTypeEntries(in: context)
         case .workspaceSymbols: workspaceSymbolEntries(in: context)
+        case .serverWays: serverWayEntries(in: context)
         case .comparisonTabs: comparisonTabEntries(in: context)
         default: await areaEntries(for: source, parent: parent, in: context)
         }

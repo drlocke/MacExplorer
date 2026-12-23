@@ -3087,6 +3087,326 @@
         }
       }
     },
+    "server.added %@": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ zu den Servern hinzugefügt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” added to the servers"
+          }
+        }
+      }
+    },
+    "server.group.newName": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Gruppe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Group"
+          }
+        }
+      }
+    },
+    "server.group.open": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
+          }
+        }
+      }
+    },
+    "server.group.openInNewTab": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In neuem Tab öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in New Tab"
+          }
+        }
+      }
+    },
+    "server.import.empty": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es gibt keine Hosts zum Importieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "There are no hosts to import"
+          }
+        }
+      }
+    },
+    "server.import.empty.detail": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer sucht sie in der Datei „.ssh/config“ in deinem Benutzerordner."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer looks for them in the file “.ssh/config” in your home folder."
+          }
+        }
+      }
+    },
+    "server.imported %lld": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Server hinzugefügt"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Server hinzugefügt"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld server added"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld servers added"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "server.remove.button": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entfernen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove"
+          }
+        }
+      }
+    },
+    "server.remove.detail": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur der Eintrag wird entfernt. Der Server und seine Dateien bleiben, wie sie sind."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only the entry is removed. The server and its files stay as they are."
+          }
+        }
+      }
+    },
+    "server.remove.emptyGroup %@": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppe „%@“ aus der Liste entfernen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove the group “%@” from the list?"
+          }
+        }
+      }
+    },
+    "server.remove.group %@ %lld": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gruppe „%1$@“ und %#@servers@ aus der Liste entfernen?"
+          },
+          "substitutions": {
+            "servers": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ihren %2$lld Server"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "ihre %2$lld Server"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove the group “%1$@” and %#@servers@ from the list?"
+          },
+          "substitutions": {
+            "servers": {
+              "argNum": 2,
+              "formatSpecifier": "lld",
+              "variations": {
+                "plural": {
+                  "one": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "its %2$lld server"
+                    }
+                  },
+                  "other": {
+                    "stringUnit": {
+                      "state": "translated",
+                      "value": "its %2$lld servers"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "server.remove.question %@": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ aus der Liste entfernen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove “%@” from the list?"
+          }
+        }
+      }
+    },
+    "servers.feedback.checked %@ %@": {
+      "comment": "Status bar after Check Again (SRV-008).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "servers.feedback.checkedAll %lld %lld": {
+      "comment": "Status bar after Check Again (SRV-008).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erreichbar: %1$lld von %2$lld Servern"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reachable: %1$lld of %2$lld servers"
+          }
+        }
+      }
+    },
     "share.mail.attachFiles.attach": {
       "extractionState": "manual",
       "localizations": {

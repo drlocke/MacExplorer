@@ -22,6 +22,8 @@ public nonisolated enum VirtualItemTarget: Hashable, Codable, Sendable {
     /// An optical drive without a disc (DEV-040, listed only with `view.hideEmptyDrives` off):
     /// nothing opens; Eject opens its tray.
     case opticalDrive(id: String)
+    /// Connects to a server over one of its ways in, `nil`: the default one (SRV-003).
+    case server(UUID, way: UUID?)
 }
 
 /// The connection state a virtual item shows (badges and status texts).

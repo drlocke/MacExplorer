@@ -374,6 +374,11 @@ public final class OpenIntentResolver {
                 app.feedback.report(Self.emptyOpticalDriveText(name: item.displayName), category: .feedback, kind: .error, windowID: window?.id,
                                     beep: true)
                 return true
+            case .server?:
+                let context = CommandContext(app: app, window: window, tab: tab, surface: .programmatic, clickedItem: item, items: [item])
+                let inNewTab = gesture == .middleClick || gesture == .commandClick
+                _ = await app.dispatcher.perform(inNewTab ? .serverOpenInNewTab : .serverOpen, in: context)
+                return true
             case .location?, nil:
                 return false
             }

@@ -221,6 +221,7 @@ struct AppConfiguration {
                 services.pasteboard = SystemPasteboard(pasteboard)
                 services.locations.network = nil
                 services.locations.devices = nil
+                services.servers = ServerServices(checker: SnapshotServerChecker())
                 services.locations.trash = nil
                 services.locations.recentFiles = nil
                 services.locations.tagUsage = nil

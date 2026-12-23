@@ -84,6 +84,8 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
     public static let keyboardNavigationDelay: TimeInterval = 0.15
     /// The pasteboard type of dragged pins (PANE-028).
     public static let pinPasteboardType = NSPasteboard.PasteboardType("de.macexplorer.pin")
+    /// A dragged server or group (SRV-002): `server:<id>` or `group:<id>`.
+    static let serverPasteboardType = NSPasteboard.PasteboardType("de.macexplorer.server")
     /// The height of separator rows.
     static let separatorHeight: CGFloat = 10
 
@@ -147,7 +149,7 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         outlineView.delegate = self
         outlineView.target = self
         outlineView.doubleAction = #selector(doubleClicked(_:))
-        outlineView.registerForDraggedTypes(ChromeDropSupport.registeredTypes + [Self.pinPasteboardType])
+        outlineView.registerForDraggedTypes(ChromeDropSupport.registeredTypes + [Self.pinPasteboardType, Self.serverPasteboardType])
         outlineView.setDraggingSourceOperationMask([.copy, .move, .link, .generic], forLocal: false)
         outlineView.setDraggingSourceOperationMask(.every, forLocal: true)
         scrollView.documentView = outlineView
@@ -591,6 +593,7 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         if row.isHeading, let node = row.node {
             let view = (outlineView.makeView(withIdentifier: NavigationHeadingView.identifier, owner: self) as? NavigationHeadingView) ?? NavigationHeadingView()
             view.configure(title: node.title, isExpanded: tree.isExpanded(node.id))
+            view.onAdd = node.kind == .heading(.servers) ? { [weak self] in self?.perform(.serverNew, on: node, surface: .pane) } : nil
             return view
         }
         switch row.content {
@@ -738,11 +741,11 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         if fromPointer {
             keyboardNavigation.cancel()
             navigate(to: node)
-            // A workspace row is a button: the selection stays on the open folder.
-            if Self.isWorkspaceRow(node) { restoreSelection(nil) }
+            // A workspace or server row is a button: the selection stays on the open folder.
+            if Self.isActionRow(node) { restoreSelection(nil) }
         } else {
-            // The arrows never replace the tabs: ↩ opens a workspace.
-            guard !Self.isWorkspaceRow(node) else {
+            // The arrows never replace the tabs or connect: ↩ opens the row.
+            guard !Self.isActionRow(node) else {
                 keyboardNavigation.cancel()
                 return
             }
@@ -756,6 +759,12 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
 
     /// The rows of the workspaces section: they act on the window instead of showing a folder.
     private static func isWorkspaceRow(_ node: NavigationNode) -> Bool { node.kind == .workspace || node.kind == .saveWorkspace }
+
+    /// A server, a way in and New Server…: a click connects or opens the sheet.
+    private static func isServerRow(_ node: NavigationNode) -> Bool { node.kind == .server || node.kind == .serverWay || node.kind == .newServer }
+
+    /// The rows that act when clicked and never stay selected.
+    private static func isActionRow(_ node: NavigationNode) -> Bool { isWorkspaceRow(node) || isServerRow(node) }
 
     /// The next selection change comes from a click (navigates at once).
     func notePointerSelection() {
@@ -850,6 +859,11 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
             perform(node.kind == .saveWorkspace ? .workspaceSaveTabs : opens, on: node, surface: .pane)
             return
         }
+        if Self.isServerRow(node) {
+            let opens: CommandID = gesture == .primary || gesture == .openInNewWindow ? .serverOpen : .serverOpenInNewTab
+            perform(node.kind == .newServer ? .serverNew : opens, on: node, surface: .pane)
+            return
+        }
         let app = app
         let tab = windowModel.activeTab
         if let location = node.location {
@@ -908,7 +922,7 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
     /// (``nodePayloads(for:)``).
     func overlay(for node: NavigationNode) -> ChromeCommandOverlay {
         let own: Set<CommandID> = [.fileOpen, .fileOpenInNewTab, .fileOpenInNewWindow, .fileRename, .fileNewFolder, .windowShowContextMenu, .navRenameTag, .workspaceRename,
-                                   .fileQuickLook, .fileQuickLookFullScreen]
+                                   .serverRename, .fileQuickLook, .fileQuickLookFullScreen]
         return ChromeCommandOverlay(state: { [weak self] command in
             guard let self, own.contains(command) else { return nil }
             return self.ownState(of: command, node: node)
@@ -931,6 +945,11 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         switch command {
         case .fileOpen, .fileOpenInNewTab, .fileOpenInNewWindow:
             if Self.isWorkspaceRow(node) { return CommandState.chromeEnabled(command != .fileOpenInNewTab) }
+            if node.kind == .newServer { return CommandState.chromeEnabled(command == .fileOpen) }
+            if Self.isServerRow(node) {
+                guard command != .fileOpenInNewWindow else { return .disabled }
+                return app.dispatcher.state(of: command == .fileOpen ? .serverOpen : .serverOpenInNewTab, in: nodeContext(node, surface: .pane))
+            }
             return CommandState.chromeEnabled(node.isSelectable && (node.location != nil || !VirtualItems.isVirtual(node.item) || node.kind == .pin))
         case .fileRename:
             // Rename Volume… (DEV-016, PANE-031): the drive commands decide (local, writable,
@@ -938,10 +957,12 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
             // tag row renames the tag.
             if node.kind == .volume { return volumeRenameState(node) }
             if node.kind == .tag { return CommandState.chromeEnabled(canRenameTag(node)) }
-            if node.kind == .workspace { return .enabled }
+            if node.kind == .workspace || node.kind == .server || node.kind == .serverGroup { return .enabled }
             return CommandState.chromeEnabled(node.capabilities.canRename && node.folderURL != nil)
         case .workspaceRename:
             return node.kind == .workspace ? .enabled : nil
+        case .serverRename:
+            return node.kind == .server || node.kind == .serverGroup ? .enabled : nil
         case .navRenameTag:
             // Without a tag row (the tag view's own menus) ExplorerCommands handles it.
             guard node.kind == .tag else { return nil }
@@ -971,6 +992,9 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
             beginRename(node)
         case .workspaceRename:
             guard node.kind == .workspace else { return nil }
+            beginRename(node)
+        case .serverRename:
+            guard node.kind == .server || node.kind == .serverGroup else { return nil }
             beginRename(node)
         case .navRenameTag:
             guard node.kind == .tag else { return nil }
@@ -1095,6 +1119,9 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         case .navCollapseAll: collapseAll(node)
         case .fileMoveToTrash where node.kind == .workspace, .fileDeletePermanently where node.kind == .workspace:
             perform(.workspaceDelete, on: node, surface: .keyboard)
+        case .fileMoveToTrash where node.serverTarget != nil, .fileDeletePermanently where node.serverTarget != nil:
+            // A way in has no entry of its own to remove; the sheet of the server does it.
+            perform(node.kind == .serverWay ? .serverEdit : .serverRemove, on: node, surface: .keyboard)
         case .fileQuickLook, .fileQuickLookFullScreen:
             // Space on a row without a folder (This Mac, Home, Gallery, Network, Tags, the Trash
             // root) has nothing to preview: the user hears the alert sound and reads why
@@ -1294,6 +1321,12 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
                 add(command) { [weak self] in _ = self?.perform(command, on: node, surface: .pane) }
             }
         }
+        if node.serverTarget != nil {
+            for command in [CommandID.serverCheckAgain, .serverEdit, .serverMakeDefault, .serverRename, .serverMoveUp, .serverMoveDown, .serverRemove]
+            where app.dispatcher.state(of: command, in: nodeContext(node, surface: .contextMenu)).isEnabled {
+                add(command) { [weak self] in _ = self?.perform(command, on: node, surface: .pane) }
+            }
+        }
         if node.kind == .pin {
             add(.navMovePinUp) { [weak self] in _ = self?.perform(.navMovePinUp, on: node, surface: .pane) }
             add(.navMovePinDown) { [weak self] in _ = self?.perform(.navMovePinDown, on: node, surface: .pane) }
@@ -1397,6 +1430,12 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
             let context = nodeContext(node, surface: .pane, payload: .string(name))
             let dispatcher = app.dispatcher
             Task { _ = await dispatcher.perform(.workspaceRename, in: context) }
+            return
+        }
+        if node.serverTarget != nil {
+            let context = nodeContext(node, surface: .pane, payload: .string(name))
+            let dispatcher = app.dispatcher
+            Task { _ = await dispatcher.perform(.serverRename, in: context) }
             return
         }
         guard let url = node.folderURL else { return }
@@ -1522,6 +1561,16 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
             pasteboardItem.setString(pinID.uuidString, forType: Self.pinPasteboardType)
             hasContent = true
         }
+        switch node.serverTarget {
+        case .server(let id)?:
+            pasteboardItem.setString("server:" + id.uuidString, forType: Self.serverPasteboardType)
+            hasContent = true
+        case .group(let id)?:
+            pasteboardItem.setString("group:" + id.uuidString, forType: Self.serverPasteboardType)
+            hasContent = true
+        default:
+            break
+        }
         return hasContent ? pasteboardItem : nil
     }
 
@@ -1544,6 +1593,10 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         case pin(index: Int, urls: [URL])
         /// Reorders a pin.
         case movePin(UUID, index: Int)
+        /// Moves a server to a position of a group, `nil`: without a group (SRV-002).
+        case moveServer(UUID, group: UUID?, index: Int)
+        /// Moves a group of servers.
+        case moveServerGroup(UUID, index: Int)
         /// Refused.
         case refused
 
@@ -1552,6 +1605,8 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
             case (.onto(let a, let x), .onto(let b, let y)): a.id == b.id && x == y
             case (.pin(let a, let x), .pin(let b, let y)): a == b && x == y
             case (.movePin(let a, let x), .movePin(let b, let y)): a == b && x == y
+            case (.moveServer(let a, let g, let x), .moveServer(let b, let h, let y)): a == b && g == h && x == y
+            case (.moveServerGroup(let a, let x), .moveServerGroup(let b, let y)): a == b && x == y
             case (.refused, .refused): true
             default: false
             }
@@ -1563,6 +1618,7 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         let pasteboard = info.draggingPasteboard
         if ChromeDropSupport.isTabDrag(pasteboard) { return .refused }
         let parentRow = item as? NavigationRow
+        if let dragged = pasteboard.string(forType: Self.serverPasteboardType) { return serverDropPlan(dragged, onto: parentRow?.node, childIndex: childIndex) }
         if childIndex != NSOutlineViewDropOnItemIndex {
             let parentID = parentRow?.node?.id
             guard let pinIndex = tree.pinInsertionIndex(parentID: parentID, childIndex: childIndex) else { return .refused }
@@ -1587,6 +1643,38 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         return .onto(node, decision)
     }
 
+    /// Where a dragged server or group lands: between the servers of a group, on a group, among
+    /// the servers without one, or between the groups. Nothing else takes them.
+    func serverDropPlan(_ dragged: String, onto node: NavigationNode?, childIndex: Int) -> DropPlan {
+        let parts = dragged.split(separator: ":", maxSplits: 1).map(String.init)
+        guard parts.count == 2, let id = UUID(uuidString: parts[1]), let node else { return .refused }
+        let list = app.servers.list
+        let isInside = childIndex != NSOutlineViewDropOnItemIndex
+        if parts[0] == "group" {
+            guard node.kind == .heading(.servers), isInside, childIndex <= list.groups.count, let source = list.groups.firstIndex(where: { $0.id == id }),
+                  childIndex != source, childIndex != source + 1 else { return .refused }
+            return .moveServerGroup(id, index: childIndex)
+        }
+        guard let server = list.server(id) else { return .refused }
+        let group: UUID?
+        let index: Int
+        if case .group(let target)? = node.serverTarget {
+            group = target
+            index = isInside ? childIndex : list.servers(in: target).count
+        } else if node.kind == .heading(.servers) {
+            // The groups come first: a server cannot stand between them.
+            guard !isInside || childIndex >= list.groups.count else { return .refused }
+            group = nil
+            index = isInside ? childIndex - list.groups.count : list.servers(in: nil).count
+        } else {
+            return .refused
+        }
+        if list.groupID(of: server) == group, let source = list.servers(in: group).firstIndex(where: { $0.id == id }), index == source || index == source + 1 {
+            return .refused
+        }
+        return .moveServer(id, group: group, index: index)
+    }
+
     public func outlineView(_ outlineView: NSOutlineView, validateDrop info: any NSDraggingInfo, proposedItem item: Any?, proposedChildIndex index: Int) -> NSDragOperation {
         isDragging = true
         var plan = dropPlan(for: info, item: item, childIndex: index)
@@ -1602,7 +1690,7 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         case .pin:
             dropSupport.hideHUD()
             return .link
-        case .movePin:
+        case .movePin, .moveServer, .moveServerGroup:
             dropSupport.hideHUD()
             return .move
         case .refused:
@@ -1631,6 +1719,12 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
             tree.movePin(pinID, to: pinIndex)
             finishDrag()
             return true
+        case .moveServer(let id, let group, let index):
+            finishDrag()
+            return app.servers.update(.move, windowID: windowModel.id, tabID: windowModel.activeTab?.id) { $0.moveServer(id, toGroup: group, at: index) }
+        case .moveServerGroup(let id, let index):
+            finishDrag()
+            return app.servers.update(.move, windowID: windowModel.id, tabID: windowModel.activeTab?.id) { $0.moveGroup(id, to: index) }
         case .refused:
             finishDrag()
             return false

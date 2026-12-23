@@ -119,6 +119,8 @@ public struct AppServices {
     /// Change signals, shortcuts and scripts of the automatic rules (RULE-002, RULE-005). The
     /// default does nothing; only the live services watch and run.
     public var rules: any RuleServicing = InactiveRuleServices()
+    /// The reachability check and the SSH configuration of the server list (SRV-008, SRV-009).
+    public var servers = ServerServices()
 
     /// Services from explicit instances (tests and the composition root).
     public init(
@@ -285,6 +287,8 @@ public struct AppServices {
         services.git = LiveGitStatus(service: GitStatusService(processRunner: processRunner))
         // RULE-002, RULE-005: nothing is watched or run before a rule is on.
         services.rules = LiveRuleServices()
+        // SRV-008, SRV-009: both work only when the user opens a server or the import.
+        services.servers = ServerServices(checker: ServerProber(), sshConfig: SSHConfigReader(homeDirectory: home))
         return services
     }
 }

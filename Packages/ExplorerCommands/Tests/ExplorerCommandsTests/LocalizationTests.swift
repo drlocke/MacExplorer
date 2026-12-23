@@ -13,12 +13,13 @@ nonisolated struct LocalizationTests {
     /// Keys with integer placeholders that are not counts (positions).
     static let nonCountKeys: Set<String> = [
         "accessibility.column.moved %@ %lld", "accessibility.item.moved %@ %lld %lld", "cloud.conflicts.question %@ %lld", "column.filter.bucket %@ %lld",
+        "servers.feedback.checkedAll %lld %lld",
     ]
 
     /// The key prefixes this package owns.
     static let prefixes = [
         "accessibility.", "address.", "clipboard.", "cloud.", "column.", "command.", "common.", "compare.", "debug.", "defaultBrowser.", "drive.", "file.", "help.",
-        "image.", "library.", "media.", "nav.", "network.", "open.", "otherSide.", "print.", "search.", "share.", "tag.", "tools.", "trash.", "update.", "view.", "window.",
+        "image.", "library.", "media.", "nav.", "network.", "open.", "otherSide.", "print.", "search.", "server.", "servers.", "share.", "tag.", "tools.", "trash.", "update.", "view.", "window.",
         "workspace.",
     ]
 

@@ -50,7 +50,7 @@ public final class CommandDispatcher {
                                    anchorRect: CGRect? = nil) -> CommandContext {
         let items: [FileItem]? = switch targetKind {
         case .folderBackground, .trashBackground, .homeBackground, .thisMacBackground, .networkBackground, .searchResultsBackground,
-             .tagViewBackground, .navigationBackground, .tabStripBackground, .statusBar, .commandBar, .columnHeader, .groupHeader:
+             .tagViewBackground, .navigationBackground, .serversHeader, .tabStripBackground, .statusBar, .commandBar, .columnHeader, .groupHeader:
             []
         default:
             nil

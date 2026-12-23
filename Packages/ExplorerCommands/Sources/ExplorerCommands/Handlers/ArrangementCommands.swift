@@ -70,6 +70,8 @@ final class ArrangementCommands: CommandHandler {
         guard let tab = context.tab, context.location != .gallery else { return .disabled }
         // The pairs of a comparison keep the order of the folder trees (CMP-002).
         if tab.comparison != nil { return .disabled }
+        // Servers keep the order the user gave them (SRV-002).
+        if case .servers = tab.location { return .disabled }
         let settings = tab.viewSettings
         if let key = Self.sortKeys[command] { return .toggle(settings.sort.first?.key == key) }
         if let key = Self.groupKeys[command] { return .toggle(settings.groupBy == key) }

@@ -103,12 +103,12 @@ extension CommandContext {
         }
     }
 
-    /// Whether the tab shows a fixed page without view settings (Home, Gallery): the layout
+    /// Whether the tab shows a fixed page without view settings (Home, Gallery, servers): the layout
     /// commands are disabled there (PANE-054).
     var isFixedPage: Bool {
         guard let tab else { return true }
         switch tab.location {
-        case .home, .gallery: return true
+        case .home, .gallery, .servers: return true
         default: return tab.resolvedView.isFixedPage && tab.directory != nil
         }
     }

@@ -139,6 +139,7 @@ nonisolated enum SettingsStrings {
         "navigation.pane.showQuickAccess": locKey("setting.navigation.pane.showQuickAccess.label"),
         "navigation.pane.removableDrivesAtTopLevel": locKey("setting.navigation.pane.removableDrivesAtTopLevel.label"),
         "navigation.pane.showWorkspaces": locKey("setting.navigation.pane.showWorkspaces.label"),
+        "navigation.pane.showServers": locKey("setting.navigation.pane.showServers.label"),
         "navigation.pane.showTags": locKey("setting.navigation.pane.showTags.label"),
         "navigation.pane.showRecentTags": locKey("setting.navigation.pane.showRecentTags.label"),
         "navigation.pane.showTrash": locKey("setting.navigation.pane.showTrash.label"),
