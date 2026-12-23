@@ -190,7 +190,7 @@ public final class SettingsWindowController: NSObject, NSWindowDelegate {
             case .contentTypes, .hiddenContextMenuCommands: return 230
             case .contextMenuPreview: return 360
             case .indexTable, .nameIndexLocations, .gitRepositories, .galleryCollection: return 170
-            case .trashVolumes, .homeSections, .editors, .aiActions, .quickActions, .driveLetters: return 150
+            case .trashVolumes, .cloudSpace, .homeSections, .editors, .aiActions, .quickActions, .driveLetters: return 150
             case .folderViews, .defaultFileManager, .columnFillWeights: return 100
             default: return 44
             }

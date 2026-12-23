@@ -454,6 +454,7 @@ public final class FileOperationCenter {
                 followCloudUploads(outcome, state: state)
             }
             refreshCapacities(outcome, state: state)
+            app.cloudSpace.operationFinished(outcome, kind: progress.kind)
             app.storage.operationFinished(outcome, destination: state.destinationFolder, kind: progress.kind)
             for tab in app.allTabs { tab.comparisons.operationFinished(outcome) }
             if isAutomatic { announcer.forget(id) } else { announcer.finished(state, outcome: outcome) }

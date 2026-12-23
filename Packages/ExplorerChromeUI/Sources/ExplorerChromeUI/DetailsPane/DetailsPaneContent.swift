@@ -154,6 +154,8 @@ public nonisolated struct DetailsPaneContent: Hashable, Sendable {
     public var originalEmail: URL?
     /// "Matched in: Name, Contents" for a search result (SRCH-099, SRCH-108), `nil` elsewhere.
     public var matchedIn: String? = nil
+    /// What it means that the item is only in the cloud (DEV-213), `nil` for items on this Mac.
+    public var cloudNote: String? = nil
 
     /// The content without a selection or tab.
     public static let empty = DetailsPaneContent(mode: .empty, header: Header(title: "", subtitle: nil, items: [], symbolName: nil, canRename: false),

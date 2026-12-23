@@ -260,7 +260,7 @@ struct ContextMenuLayoutTests {
     @Test func navigationPaneNodes() {
         #expect(text(.navigationHome) == "file.openInNewTab file.openInNewWindow | view.customizeHome | nav.showHome")
         #expect(text(.navigationGallery) == "file.openInNewTab file.openInNewWindow | view.manageCollection | nav.showGallery")
-        #expect(text(.navigationCloudRoot) == "file.open file.openInNewTab file.openInNewWindow | file.pinToQuickAccess | cloud.downloadNow cloud.keepOnDevice cloud.freeUpSpace | cloud.openProviderApp | edit.copyAsPath tools.openInTerminal | file.properties")
+        #expect(text(.navigationCloudRoot) == "file.open file.openInNewTab file.openInNewWindow | file.pinToQuickAccess | cloud.downloadNow cloud.keepOnDevice cloud.freeUpSpaceInCloud | cloud.openProviderApp | edit.copyAsPath tools.openInTerminal | file.properties")
         #expect(text(.navigationCloudRoot, facts: [.iCloud]).contains("cloud.openProviderApp cloud.iCloudSettings |"))
         #expect(text(.navigationThisMac) == "nav.expand | file.openInNewTab file.openInNewWindow | file.pinToQuickAccess | network.connectToServer network.mapNetworkDrive network.disconnectNetworkDrive network.addNetworkLocation | drive.ejectAll | tools.diskUtility tools.aboutThisMac | nav.showThisMac")
         #expect(text(.navigationNetwork, facts: [.nodeExpanded]) == "nav.collapse | file.openInNewTab file.openInNewWindow | file.pinToQuickAccess | network.connectToServer network.mapNetworkDrive network.disconnectNetworkDrive | network.settings | nav.showNetwork")

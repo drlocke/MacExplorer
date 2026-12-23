@@ -8,6 +8,10 @@ public enum CloudProviderKind: String, Sendable, Hashable, Codable, CaseIterable
     case dropbox
     case googleDrive
     case box
+    case nextcloud
+    case protonDrive
+    case synologyDrive
+    case egnyte
     case other
 
     /// The app that owns the provider ("Open %@", DEV-071); `nil` for iCloud Drive (System
@@ -19,16 +23,26 @@ public enum CloudProviderKind: String, Sendable, Hashable, Codable, CaseIterable
         case .dropbox: "com.getdropbox.dropbox"
         case .googleDrive: "com.google.drivefs"
         case .box: "com.box.desktop"
+        case .nextcloud: "com.nextcloud.desktopclient"
+        case .protonDrive: "ch.protonmail.drive"
+        case .synologyDrive: "com.synology.CloudStationUI"
+        case .egnyte: "com.egnyte.DesktopApp"
         }
     }
 
-    /// The provider from the prefix of a `~/Library/CloudStorage` folder name.
+    /// The provider from the prefix of a `~/Library/CloudStorage` folder name. Only names and
+    /// bundle identifiers that the makers document are listed (DEV-213); every other cloud works
+    /// as ``other``, just without "Open %@".
     init(folderPrefix: String) {
         switch folderPrefix.lowercased().replacingOccurrences(of: " ", with: "") {
         case "onedrive": self = .oneDrive
         case "dropbox": self = .dropbox
         case "googledrive": self = .googleDrive
         case "box": self = .box
+        case "nextcloud": self = .nextcloud
+        case "protondrive": self = .protonDrive
+        case "synologydrive": self = .synologyDrive
+        case "egnyte": self = .egnyte
         default: self = .other
         }
     }
@@ -210,6 +224,10 @@ public struct CloudProviderDetector: Sendable {
         case .dropbox: "Dropbox"
         case .googleDrive: "Google Drive"
         case .box: "Box"
+        case .nextcloud: "Nextcloud"
+        case .protonDrive: "Proton Drive"
+        case .synologyDrive: "Synology Drive"
+        case .egnyte: "Egnyte"
         case .iCloudDrive, .other: prefix
         }
         let account = parts.count > 1 ? parts[1] : nil

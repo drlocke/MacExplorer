@@ -327,7 +327,49 @@ public struct TrashVolumeRow: Hashable, Sendable, Identifiable {
     public var id: String { uuid ?? name }
 }
 
+/// One cloud of Settings ▸ Files ▸ Cloud (DEV-210).
+public struct CloudSpaceSetting: Hashable, Sendable, Identifiable {
+    /// The cloud ("OneDrive-Personal", the key of `files.cloud.freeAfterUpload`).
+    public var id: String
+    /// "OneDrive – Personal".
+    public var name: String
+    /// When uploaded files are freed.
+    public var policy: AppSettings.CloudFreePolicy
+    /// Why MacExplorer does not free anything there at the moment.
+    public var problem: String?
+}
+
 extension SettingsModel {
+    /// The clouds of this Mac with their setting (DEV-210).
+    public var cloudSpaceClouds: [CloudSpaceSetting] {
+        app.cloudRoots.compactMap { root in
+            guard let id = app.cloudIdentifier(of: root.path) else { return nil }
+            let problem = app.cloudSpace.problems[id].map { CloudSpaceCenter.explanation(of: $0, cloudName: root.name) }
+            return CloudSpaceSetting(id: id, name: root.name, policy: settings.files.cloudFreePolicy(for: id), problem: problem)
+        }
+    }
+
+    /// Sets when uploaded files of a cloud are freed.
+    public func setCloudFreePolicy(_ policy: AppSettings.CloudFreePolicy, cloudID: String) {
+        let key = AppSettings.Keys.filesCloudFreeAfterUpload.name
+        var map = value(forKey: key)?.objectValue ?? [:]
+        map[cloudID] = policy.settingValue
+        write(.object(map), forKey: key)
+    }
+
+    /// Asks a cloud again that did not free space.
+    public func tryAgainToFreeSpace(cloudID: String) { app.cloudSpace.tryAgain(cloudID) }
+
+    /// The title of a choice.
+    static func title(of policy: AppSettings.CloudFreePolicy) -> String {
+        switch policy {
+        case .never: loc("settings.cloudSpace.never")
+        case .afterUpload: loc("settings.cloudSpace.afterUpload")
+        case .afterOneDay: loc("settings.cloudSpace.afterOneDay")
+        case .afterSevenDays: loc("settings.cloudSpace.afterSevenDays")
+        }
+    }
+
     /// The connected volumes with their space available and effective Trash policy.
     public var trashVolumes: [TrashVolumeRow] {
         let formatter = DialogFormatter(settings: settings)

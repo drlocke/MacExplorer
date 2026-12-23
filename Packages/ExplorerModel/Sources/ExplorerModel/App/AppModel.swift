@@ -79,6 +79,9 @@ public final class AppModel {
     /// The automatic rules (RULE-001). They run only after ``RulesCenter/start()``.
     public var rules: RulesCenter { rulesStorage }
     @ObservationIgnored private var rulesStorage: RulesCenter!
+    /// Frees the space of uploaded cloud files (DEV-210), only after ``CloudSpaceCenter/start()``.
+    public var cloudSpace: CloudSpaceCenter { cloudSpaceStorage }
+    @ObservationIgnored private var cloudSpaceStorage: CloudSpaceCenter!
     /// The providers of the virtual locations (registered with ``locationProviders``).
     @ObservationIgnored public private(set) var virtualProviders = VirtualLocationProviders()
     /// Model-to-model events (``addObserver(_:)``).
@@ -326,6 +329,7 @@ public final class AppModel {
         storageGallery = GalleryModel(app: self)
         storageStorage = StorageCenter(app: self)
         rulesStorage = RulesCenter(app: self)
+        cloudSpaceStorage = CloudSpaceCenter(app: self)
         folderProvider.dependencies.volumeLookup = { [weak self] url in self?.volumes.volume(containing: url) }
         searchProvider.settings = { [weak self] in self?.settings ?? AppSettings() }
         locationProviders.register(folderProvider, priority: 0)
@@ -769,6 +773,29 @@ public final class AppModel {
         if iCloudSyncedHomeFolders.contains(where: { isInside($0.modelPath) }) { return .iCloudDrive }
         guard let root = cloudRoots.first(where: { isInside($0.path) }) else { return nil }
         return root.path.contains("com~apple~CloudDocs") ? .iCloudDrive : .providerDomain
+    }
+
+    /// The cloud a path lies in: "iCloudDrive", or the folder name of `~/Library/CloudStorage`
+    /// ("OneDrive-Personal"), as `CloudProvider.id`; `nil` outside cloud folders.
+    public func cloudIdentifier(of path: String) -> String? {
+        let url = URL(filePath: path)
+        switch cloudFolderKind(of: url) {
+        case nil: return nil
+        case .iCloudDrive: return "iCloudDrive"
+        case .providerDomain:
+            let path = url.modelPath
+            let storage = Location.normalizedPath(homeDirectory.modelPath) + "/Library/CloudStorage/"
+            if path.hasPrefix(storage) { return path.dropFirst(storage.count).split(separator: "/").first.map(String.init) }
+            return cloudRoots.first { Location.path(path, isInside: $0.path) }.map { ($0.path as NSString).lastPathComponent }
+        }
+    }
+
+    /// The name of the cloud a path lies in ("OneDrive – Personal"), for messages; `nil` outside
+    /// cloud folders.
+    public func cloudName(of path: String) -> String? {
+        guard let identifier = cloudIdentifier(of: path) else { return nil }
+        if let root = cloudRoots.first(where: { cloudIdentifier(of: $0.path) == identifier }) { return root.name }
+        return identifier == "iCloudDrive" ? "iCloud Drive" : identifier
     }
 
     /// The name rules of a folder's volume (OPS-086).
@@ -1521,6 +1548,7 @@ public final class AppModel {
         nameIndex?.stop()
         sessionSave.cancel()
         rules.stop()
+        cloudSpace.stop()
         operations.stopFollowingEngine()
         for token in cloudWatchTokens { token.cancel() }
         cloudWatchTokens.removeAll()

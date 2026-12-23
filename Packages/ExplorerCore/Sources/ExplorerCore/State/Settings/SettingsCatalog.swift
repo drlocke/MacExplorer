@@ -1066,6 +1066,12 @@ enum SettingsCatalog {
             featureIDs: ["MAC-G040", "MAC-G041", "MAC-G042"]
         ),
         SettingDescriptor(
+            key: Keys.filesCloudFreeAfterUpload.name,
+            valueType: .dictionary(keys: .strings(.text), values: .enumeration(AppSettings.CloudFreePolicy.storedValues)),
+            defaultValue: Keys.filesCloudFreeAfterUpload.defaultValue.settingValue,
+            featureIDs: ["DEV-210"]
+        ),
+        SettingDescriptor(
             key: Keys.filesEjectRemovesMacHelperFiles.name,
             valueType: .bool,
             defaultValue: Keys.filesEjectRemovesMacHelperFiles.defaultValue.settingValue,

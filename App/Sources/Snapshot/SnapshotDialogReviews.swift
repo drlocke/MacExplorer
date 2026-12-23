@@ -4,6 +4,7 @@ import ExplorerCore
 import ExplorerDialogsUI
 import ExplorerModel
 import ExplorerOperations
+import ExplorerSystem
 import Foundation
 
 /// The dialogs `--snapshot-dialog` reviews besides the browser window (MAC-G088, PANE-165): the
@@ -59,6 +60,12 @@ enum SnapshotDialogs {
         case .chooseDetails:
             let request = ChooseDetailsRequest(location: tab.location, columns: tab.resolvedView.settings.columns)
             return await reviewSheet("chooseDetails") { _ = await coordinator.chooseDetails(request, anchor: anchor) }
+        case .freeUpCloud:
+            let cloud = CloudProvider(id: "OneDrive-Personal", kind: .oneDrive, providerName: "OneDrive", accountName: "Personal",
+                                      rootURL: home.appending(path: "Library/CloudStorage/OneDrive-Personal", directoryHint: .isDirectory))
+            return await reviewSheet("freeUpCloud", settles: .milliseconds(500)) {
+                _ = await coordinator.cloud.freeUpSpace(in: cloud, app: environment.app, service: SnapshotCloudSpace(cloud: cloud), anchor: anchor)
+            }
         case .folderPicker:
             let item = tab.selection.selectedItems.first?.url ?? home.appending(components: "Documents", "Meeting notes.md")
             let request = FolderPickerRequest(purpose: .moveTo, itemCount: 1, initialFolder: home.appending(component: "Documents", directoryHint: .isDirectory),
@@ -243,5 +250,20 @@ enum SnapshotDialogs {
     static func closeVisibleDialogs() {
         for presentation in host.visible { presentation.window.close() }
     }
+}
+
+/// Sample numbers for the sheet Free Up Space in a cloud. It looks at no file and frees none.
+private nonisolated struct SnapshotCloudSpace: CloudSpaceServicing {
+    let cloud: CloudProvider
+
+    func clouds() async -> [CloudProvider] { [cloud] }
+    func roots(of cloud: CloudProvider) async -> [URL] { [cloud.rootURL] }
+    func obstacle(for url: URL) async -> CloudSpaceObstacle? { .unknownStatus }
+    func free(_ url: URL) async -> CloudSpaceOutcome { .skipped(.unknownStatus) }
+    func survey(_ urls: [URL], progress: (@Sendable (CloudSpaceSurvey.Tally) -> Void)?) async throws(CancellationError) -> CloudSpaceSurvey {
+        let files = (0..<120).map { CloudSpaceSurvey.File(path: cloud.rootURL.path + "/\($0)", bytes: 104_857_600, lastUsed: .distantPast) }
+        return CloudSpaceSurvey(freeable: files, kept: [.keptOnDevice: .init(count: 12, bytes: 3_400_000_000), .notUploaded: .init(count: 1, bytes: 52_000_000)])
+    }
+    func openApp(of cloud: CloudProvider) async -> Bool { false }
 }
 #endif

@@ -443,6 +443,9 @@ public final class DetailsPaneModel {
                                          sharingStatus: sharingStatus(for: item, formatter: formatter), related: related, originalEmail: originalEmail(for: item))
         // What a search result matched (SRCH-099): its name, its contents, its properties.
         if tab.search.isActive { content.matchedIn = tab.search.matchedInText(for: item) }
+        if item.isCloudOnly, let cloud = app.cloudName(of: item.url.path(percentEncoded: false)) {
+            content.cloudNote = item.kind == .folder ? loc("detailsPane.cloudOnly.folder \(cloud)") : loc("detailsPane.cloudOnly.file \(cloud)")
+        }
         return content
     }
 

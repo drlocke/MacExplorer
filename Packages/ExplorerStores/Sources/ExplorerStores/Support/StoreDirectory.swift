@@ -55,6 +55,8 @@ public enum StoreFileName {
     public static let rules = "rules.json"
     /// `RulesStore`: what the rules did and handled (RULE-007, RULE-009).
     public static let ruleHistory = "rule-history.json"
+    /// `CloudSpaceStore`: files whose space is freed after the upload (DEV-210).
+    public static let cloudSpace = "cloud-space.json"
     /// `SearchHistoryStore` (SRCH-084).
     public static let searchHistory = "search-history.json"
     /// `CommandUsageStore` (PAL-006).

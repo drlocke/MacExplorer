@@ -433,6 +433,9 @@ public protocol CommandPanelPresenting: AnyObject {
     /// versions of a cloud item with Keep This Version, Keep Both and Keep All; it resolves the
     /// conflict itself.
     func resolveCloudConflicts(of item: URL, anchor: DialogAnchor) async -> CommandSheetOutcome
+    /// Free Up Space in a cloud (DEV-212): the sheet that says how much of the cloud is on this Mac
+    /// and what can be freed, frees it and sums up. `completed` when files were freed.
+    func freeUpSpace(in cloud: CloudProvider, anchor: DialogAnchor) async -> CommandSheetOutcome
     /// Blur Background (DEV-132): the sheet with the preview and the intensity; it saves the
     /// copy, or replaces the original after a confirmation and registers Edit ▸ Undo.
     func blurBackground(_ image: URL, anchor: DialogAnchor) async -> CommandSheetOutcome

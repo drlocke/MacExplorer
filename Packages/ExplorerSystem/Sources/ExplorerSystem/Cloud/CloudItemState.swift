@@ -246,6 +246,7 @@ public struct CloudItemState: Sendable, Hashable {
         if let errorMessage, !errorMessage.isEmpty, availability == .error { return loc("cloud.status.errorTooltip \(localizedText) \(errorMessage)") }
         if availability == .pinned { return loc("cloud.status.pinnedTooltip \(localizedText)") }
         if isWaitingToUpload, availability == .syncing { return Self.waitingToUploadText }
+        if availability == .cloudOnly { return loc("cloud.status.cloudOnlyTooltip \(localizedText)") }
         return localizedText
     }
 

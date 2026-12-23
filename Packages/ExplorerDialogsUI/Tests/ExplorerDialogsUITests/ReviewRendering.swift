@@ -10,6 +10,7 @@ import ExplorerStores
 import ExplorerSystem
 import Foundation
 import ExplorerTestSupport
+import SwiftUI
 import Testing
 @testable import ExplorerDialogsUI
 
@@ -224,6 +225,39 @@ struct ReviewRendering {
             }
             let rename = BulkRenameSheet(request: BulkRenameRequest(items: items, lastRules: []), nameRules: .apfs)
             try Self.write(try #require(rename.window.contentView), name: "bulkRename-\(language)")
+        }
+    }
+
+    /// Free Up Space in a cloud in its four states, and the row of Settings ▸ Files (DEV-210, DEV-212).
+    @Test(arguments: ["en", "de"]) func cloudSpace(language: String) async throws {
+        let fixture = try await SettingsFixture.make { temp, fakes in
+            let home = temp.url("Users/alex").path
+            fakes.cloudRoots.set(roots: [.init(path: home + "/Library/CloudStorage/OneDrive-Personal", name: "OneDrive – Personal"),
+                                         .init(path: home + "/Library/CloudStorage/GoogleDrive-a", name: "Google Drive")], iCloudDrive: nil)
+        }
+        try await eventuallyOnMain("cloud roots load") { fixture.model.cloudSpaceClouds.count == 2 }
+        fixture.model.setCloudFreePolicy(.afterSevenDays, cloudID: "OneDrive-Personal")
+        let now = Date(timeIntervalSinceReferenceDate: 800_000_000)
+        let files = (0..<120).map { CloudSpaceSurvey.File(path: "/f/\($0).mov", bytes: 104_857_600, lastUsed: now.addingTimeInterval(-Double($0) * 86_400), dateAdded: nil) }
+        let survey = CloudSpaceSurvey(freeable: files, kept: [.keptOnDevice: .init(count: 12, bytes: 3_400_000_000), .notUploaded: .init(count: 1, bytes: 52_000_000)])
+        var freeing = CloudSpaceSummary(), freed = CloudSpaceSummary(), refused = CloudSpaceSummary()
+        (freeing.freed, freeing.checkedCount) = (.init(count: 50, bytes: 5_242_880_000), 50)
+        (freed.freed, freed.stayed, freed.checkedCount) = (.init(count: 117, bytes: 12_268_339_200), [.open: 1, .justChanged: 2], 120)
+        (refused.refusedCount, refused.checkedCount, refused.isStoppedByCloud) = (3, 3, true)
+        let phases: [(String, FreeUpCloudModel.Phase)] = [("counting", .counting(.init(count: 48, bytes: 5_033_164_800))), ("ready", .ready),
+                                                          ("freeing", .freeing(freeing)),
+                                                          ("finished", .finished(freed)), ("refused", .finished(refused))]
+        try Self.inLanguage(language) {
+            let cloud = FakeCloudSpace.oneDrive(home: fixture.app.homeDirectory)
+            for (name, phase) in phases {
+                let model = FreeUpCloudModel(cloud: cloud, service: fixture.base.fakes.cloudSpace, center: fixture.app.cloudSpace, now: now, survey: survey, phase: phase)
+                let sheet = FreeUpCloudSheet(model: model, formatter: fixture.base.environment.formatter)
+                try Self.write(try #require(sheet.window.contentView), name: "cloudSpace-\(name)-\(language)")
+            }
+            let row = SettingsRow("files.cloud.freeAfterUpload", .custom(.cloudSpace))
+            let view = NSHostingView(rootView: Form { Section(SettingsStrings.sections["files.cloud"].map(locDynamic) ?? "") { CloudSpaceRow(model: fixture.model, row: row) } }.formStyle(.grouped))
+            view.frame = NSRect(x: 0, y: 0, width: 640, height: 260)
+            try Self.write(view, name: "cloudSpace-settings-\(language)", drawsThroughAppKit: true)
         }
     }
 }

@@ -634,7 +634,7 @@ extension ContextMenuLayout {
             .separator,
             .command(.filePinToQuickAccess),
             .separator,
-            .command(.cloudDownloadNow), .command(.cloudKeepOnDevice), .command(.cloudFreeUpSpace),
+            .command(.cloudDownloadNow), .command(.cloudKeepOnDevice), .command(.cloudFreeUpSpaceInCloud),
             .separator,
             .command(.cloudOpenProviderApp), .command(.cloudICloudSettings, when: .has(.iCloud)),
             .separator,

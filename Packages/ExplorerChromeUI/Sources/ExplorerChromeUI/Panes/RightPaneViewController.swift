@@ -304,7 +304,8 @@ public final class RightPaneViewController: NSViewController, PreviewPaneDelegat
         // why there is no preview and reads nothing.
         let isLimitedAccess = windowModel.activeTab.map(StatusBarView.isLimitedAccess) ?? false
         return PreviewItem(id: item.id, url: item.url, displayName: item.displayName, contentType: item.contentType, kind: item.kind, size: item.size,
-                           modificationDate: item.dateModified, isDataless: isDataless, cloudProviderName: nil,
+                           modificationDate: item.dateModified, isDataless: isDataless,
+                           cloudProviderName: isDataless ? app.cloudName(of: item.url.path(percentEncoded: false)) : nil,
                            isQuarantined: item.flags.contains(.quarantined) ? true : nil, volumeClass: volume?.volumeClass ?? .localFast,
                            linkTarget: item.linkTarget, isLimitedAccess: isLimitedAccess)
     }

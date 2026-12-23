@@ -91,6 +91,18 @@ extension AppSettings.Files {
         overrides[volumeUUID] = value
         trashRemoveImmediately = overrides
     }
+
+    /// When uploaded files of a cloud are freed (DEV-210). `cloudID` is the folder name of the
+    /// cloud ("OneDrive-Personal"), "iCloudDrive" for iCloud Drive.
+    public func cloudFreePolicy(for cloudID: String) -> AppSettings.CloudFreePolicy {
+        cloudFreeAfterUpload[cloudID] ?? .standard
+    }
+
+    /// Sets when uploaded files of a cloud are freed. The choice is stored even when it is the
+    /// default, so a later default never changes what the user chose.
+    public mutating func setCloudFreePolicy(_ policy: AppSettings.CloudFreePolicy, for cloudID: String) {
+        cloudFreeAfterUpload[cloudID] = policy
+    }
 }
 
 extension AppSettings.Keyboard {

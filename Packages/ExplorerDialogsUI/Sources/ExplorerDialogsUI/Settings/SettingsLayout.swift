@@ -63,6 +63,8 @@ public nonisolated enum SettingsCustomControl: String, Hashable, Sendable, CaseI
     // Files
     /// The volumes with their Trash policy (`files.trash.removeImmediately`, DEV-101).
     case trashVolumes
+    /// When uploaded files are freed, per cloud (`files.cloud.freeAfterUpload`, DEV-210).
+    case cloudSpace
     /// "Limit the Trash size to:" (`files.trash.maxSizeGB`, DEV-101).
     case trashMaxSize
     /// The read-only 30-day row with [Open Finder Settings] (DEV-102).
@@ -437,6 +439,7 @@ public nonisolated enum SettingsLayout {
             SettingsRow("files.ejectRemovesMacHelperFiles", .toggle),
             SettingsRow(nil, .custom(.trashAutomaticRemoval)),
         ]),
+        SettingsSection(.files, "cloud", rows: [SettingsRow("files.cloud.freeAfterUpload", .custom(.cloudSpace))]),
         SettingsSection(.files, "names", rows: [
             SettingsRow("files.copyNaming", .popUp),
             SettingsRow("files.aliasKind", .popUp),

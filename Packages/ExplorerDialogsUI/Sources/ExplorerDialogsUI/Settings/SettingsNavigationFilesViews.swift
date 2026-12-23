@@ -323,6 +323,40 @@ struct TrashVolumesRow: View {
     }
 }
 
+/// Each cloud with the pop-up "Free up space after uploading" (DEV-210) and, when a cloud does not
+/// free space, the reason with [Try Again].
+struct CloudSpaceRow: View {
+    let model: SettingsModel
+    let row: SettingsRow
+
+    var body: some View {
+        let key = AppSettings.Keys.filesCloudFreeAfterUpload.name
+        let clouds = model.cloudSpaceClouds
+        VStack(alignment: .leading, spacing: 8) {
+            Text(SettingsStrings.plainLabel(for: key))
+            if clouds.isEmpty {
+                Text(loc("settings.cloudSpace.noClouds")).foregroundStyle(.secondary)
+            }
+            ForEach(clouds) { cloud in
+                VStack(alignment: .leading, spacing: 4) {
+                    Picker(cloud.name, selection: Binding(get: { cloud.policy }, set: { model.setCloudFreePolicy($0, cloudID: cloud.id) })) {
+                        ForEach(AppSettings.CloudFreePolicy.allCases, id: \.self) { Text(SettingsModel.title(of: $0)).tag($0) }
+                    }
+                    .disabled(!model.isEditable(key))
+                    .accessibilityIdentifier("setting.\(key).\(cloud.id)")
+                    if let problem = cloud.problem {
+                        SettingsNote(text: problem, symbolName: "exclamationmark.triangle")
+                        Button(loc("settings.cloudSpace.tryAgain")) { model.tryAgainToFreeSpace(cloudID: cloud.id) }
+                            .controlSize(.small)
+                            .accessibilityIdentifier("settings.cloudSpace.tryAgain.\(cloud.id)")
+                    }
+                }
+            }
+            SettingsRowNotes(model: model, row: row)
+        }
+    }
+}
+
 /// "Limit the Trash size to:" as a check box with a number of GB (`nil` = no limit).
 struct TrashMaxSizeRow: View {
     let model: SettingsModel

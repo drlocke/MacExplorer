@@ -4,8 +4,8 @@ import ExplorerSystem
 import Foundation
 
 /// The cloud commands (DEV-062 … DEV-075, D-13): the provider submenu titled with the
-/// provider's name, Download Now, Always Keep on This Device, Free Up Space, Pause / Resume
-/// Syncing, Don't Sync This Item, Resolve Conflicts…, Open <Provider> and iCloud Settings….
+/// provider's name, Download Now, Always Keep on This Device, Free Up Space (of items and of a
+/// whole cloud, DEV-212), Pause / Resume Syncing, Don't Sync This Item, Resolve Conflicts…, Open <Provider> and iCloud Settings….
 ///
 /// The items are those of iCloud Drive and File Provider domains; the location's folder is
 /// the target when nothing is selected. The actions run through ExplorerSystem's
@@ -18,7 +18,7 @@ final class CloudCommands: CommandHandler {
     }
 
     let commandIDs: [CommandID] = [
-        .cloudMenu, .cloudProviderMenu, .cloudDownloadNow, .cloudKeepOnDevice, .cloudFreeUpSpace, .cloudPauseSync, .cloudExcludeFromSync,
+        .cloudMenu, .cloudProviderMenu, .cloudDownloadNow, .cloudKeepOnDevice, .cloudFreeUpSpace, .cloudFreeUpSpaceInCloud, .cloudPauseSync, .cloudExcludeFromSync,
         .cloudResolveConflicts, .cloudOpenProviderApp, .cloudICloudSettings,
     ]
 
@@ -63,6 +63,10 @@ final class CloudCommands: CommandHandler {
             return .toggle(items.allSatisfy { $0.cloudStatus == .pinned })
         case .cloudFreeUpSpace:
             return .enabledIf(items.contains { $0.cloudStatus != .cloudOnly })
+        case .cloudFreeUpSpaceInCloud:
+            guard let provider = provider(in: context) else { return .hidden }
+            guard environment.panels != nil, context.app.services.cloudSpace != nil else { return .disabled }
+            return CommandState(title: .selection(.name(provider.displayName)))
         case .cloudPauseSync:
             guard !items.isEmpty else { return .disabled }
             let paused = items.contains { $0.cloudStatus == .paused }
@@ -115,7 +119,14 @@ final class CloudCommands: CommandHandler {
                 app.undo.register(Self.keepOnDeviceStep(changed, keep: !keep, cloud: cloud, app: app), windowID: context.window?.id, tabID: context.tab?.id)
             }
         case .cloudFreeUpSpace:
+            // The folder of a whole cloud is nothing to free without looking first (DEV-212).
+            if let provider = items.count == 1 ? provider(in: context) : nil, provider.rootURL.standardizedFileURL.path == urls[0].standardizedFileURL.path {
+                return await freeUpSpace(in: provider, context: context)
+            }
             report(await cloud.freeUpSpace(urls), in: context)
+        case .cloudFreeUpSpaceInCloud:
+            guard let provider = provider(in: context) else { return .unavailable }
+            return await freeUpSpace(in: provider, context: context)
         case .cloudPauseSync:
             return await togglePause(items, cloud: cloud, in: context)
         case .cloudExcludeFromSync:
@@ -143,6 +154,18 @@ final class CloudCommands: CommandHandler {
         }
         Self.refreshCloudViews(of: app, cloud: cloud)
         return .performed
+    }
+
+    /// Free Up Space in a whole cloud (DEV-212): the sheet counts, frees and says what happened.
+    private func freeUpSpace(in cloud: CloudProvider, context: CommandContext) async -> CommandResult {
+        guard let panels = environment.panels else { return .unavailable }
+        switch await panels.freeUpSpace(in: cloud, anchor: context.dialogAnchor) {
+        case .completed:
+            if let service = environment.cloud { Self.refreshCloudViews(of: context.app, cloud: service) }
+            return .performed
+        case .cancelled: return .cancelled
+        case .unsupported: return .unavailable
+        }
     }
 
     /// The undo step of Always Keep on This Device (DEV-064): it sets the state of `urls` to

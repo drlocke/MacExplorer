@@ -265,6 +265,7 @@ extension AppE2E {
             (.fileOperations, ["fileOperations", "fileOperations.details"]),
             (.batchRename, ["batchRename"]),
             (.chooseDetails, ["chooseDetails"]),
+            (.freeUpCloud, ["freeUpCloud"]),
         ]
 
         /// Clipped texts of the main dialogs that are known defects of ExplorerDialogsUI

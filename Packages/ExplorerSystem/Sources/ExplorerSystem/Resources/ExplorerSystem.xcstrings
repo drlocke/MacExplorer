@@ -1503,6 +1503,24 @@
         }
       }
     },
+    "cloud.status.cloudOnlyTooltip %@": {
+      "comment": "Tooltip of a cloud-only item (DEV-213); %@ is the status.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@. Belegt keinen Speicherplatz auf diesem Mac. Beim Öffnen wird das Objekt geladen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@. Takes up no space on this Mac. Opening it downloads it."
+          }
+        }
+      }
+    },
     "cloud.status.errorTooltip %@ %@": {
       "comment": "Volumes, network, cloud and devices (ExplorerSystem).",
       "extractionState": "manual",
@@ -1733,6 +1751,258 @@
           "stringUnit": {
             "state": "translated",
             "value": "Anzeigen"
+          }
+        }
+      }
+    },
+    "cloudSpace.obstacle.conflict": {
+      "comment": "Why the local copy of a cloud file stays on this Mac (DEV-211). Follows a number or a file name after a dash.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mehrere Versionen im Konflikt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "several versions in conflict"
+          }
+        }
+      }
+    },
+    "cloudSpace.obstacle.downloading": {
+      "comment": "Why the local copy of a cloud file stays on this Mac (DEV-211). Follows a number or a file name after a dash.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "wird noch geladen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "still downloading"
+          }
+        }
+      }
+    },
+    "cloudSpace.obstacle.excluded": {
+      "comment": "Why the local copy of a cloud file stays on this Mac (DEV-211). Follows a number or a file name after a dash.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "von der Synchronisierung ausgeschlossen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "excluded from sync"
+          }
+        }
+      }
+    },
+    "cloudSpace.obstacle.justChanged": {
+      "comment": "Why the local copy of a cloud file stays on this Mac (DEV-211). Follows a number or a file name after a dash.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "gerade erst geändert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "changed a moment ago"
+          }
+        }
+      }
+    },
+    "cloudSpace.obstacle.keptOnDevice": {
+      "comment": "Why the local copy of a cloud file stays on this Mac (DEV-211). Follows a number or a file name after a dash.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "immer auf diesem Gerät beibehalten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "always kept on this device"
+          }
+        }
+      }
+    },
+    "cloudSpace.obstacle.missing": {
+      "comment": "Why the local copy of a cloud file stays on this Mac (DEV-211). Follows a number or a file name after a dash.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nicht mehr vorhanden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "no longer there"
+          }
+        }
+      }
+    },
+    "cloudSpace.obstacle.notAPlainFile": {
+      "comment": "Why the local copy of a cloud file stays on this Mac (DEV-211). Follows a number or a file name after a dash.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Link oder besondere Datei"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "link or special file"
+          }
+        }
+      }
+    },
+    "cloudSpace.obstacle.notInCloud": {
+      "comment": "Why the local copy of a cloud file stays on this Mac (DEV-211). Follows a number or a file name after a dash.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nicht mit der Cloud synchronisiert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not synced with the cloud"
+          }
+        }
+      }
+    },
+    "cloudSpace.obstacle.notUploaded": {
+      "comment": "Why the local copy of a cloud file stays on this Mac (DEV-211). Follows a number or a file name after a dash.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "noch nicht hochgeladen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "not uploaded yet"
+          }
+        }
+      }
+    },
+    "cloudSpace.obstacle.open": {
+      "comment": "Why the local copy of a cloud file stays on this Mac (DEV-211). Follows a number or a file name after a dash.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in einer App geöffnet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open in an app"
+          }
+        }
+      }
+    },
+    "cloudSpace.obstacle.partOfPackage": {
+      "comment": "Why the local copy of a cloud file stays on this Mac (DEV-211). Follows a number or a file name after a dash.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Teil eines Dokuments, das als Ganzes bleiben muss"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "part of a document that has to stay as a whole"
+          }
+        }
+      }
+    },
+    "cloudSpace.obstacle.syncPaused": {
+      "comment": "Why the local copy of a cloud file stays on this Mac (DEV-211). Follows a number or a file name after a dash.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Synchronisierung angehalten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "syncing is paused"
+          }
+        }
+      }
+    },
+    "cloudSpace.obstacle.transferError": {
+      "comment": "Why the local copy of a cloud file stays on this Mac (DEV-211). Follows a number or a file name after a dash.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "letzte Synchronisierung fehlgeschlagen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the last sync failed"
+          }
+        }
+      }
+    },
+    "cloudSpace.obstacle.unknownStatus": {
+      "comment": "Why the local copy of a cloud file stays on this Mac (DEV-211). Follows a number or a file name after a dash.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Upload-Status unbekannt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "upload status unknown"
           }
         }
       }

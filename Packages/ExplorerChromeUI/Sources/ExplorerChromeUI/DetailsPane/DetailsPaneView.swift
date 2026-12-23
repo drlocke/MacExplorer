@@ -210,6 +210,13 @@ struct DetailsPaneView: View {
                             .multilineTextAlignment(.center)
                             .accessibilityIdentifier("detailsPane.matchedIn")
                     }
+                    if let note = content.cloudNote {
+                        Label { Text(note).fixedSize(horizontal: false, vertical: true) } icon: { Image(systemName: "icloud") }
+                            .font(font(12))
+                            .foregroundStyle(.secondary)
+                            .accessibilityElement(children: .combine)
+                            .accessibilityIdentifier("detailsPane.cloudNote")
+                    }
                     if !content.actions.isEmpty { actions(content) }
                     if let status = content.sharingStatus {
                         Label { Text(status) } icon: { Image(systemName: "person.2") }

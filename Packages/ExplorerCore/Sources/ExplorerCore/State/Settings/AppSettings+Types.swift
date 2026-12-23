@@ -291,6 +291,33 @@ extension AppSettings {
         case ask, keep, empty
     }
 
+    /// `files.cloud.freeAfterUpload` of one cloud (DEV-210): when the local copy of a file that
+    /// came into the cloud through MacExplorer is freed. The file itself stays in the cloud.
+    public enum CloudFreePolicy: String, SettingEnum {
+        /// Keep the local copy.
+        case never
+        /// As soon as the provider reports the file as uploaded.
+        case afterUpload
+        /// Uploaded, and not opened for a day.
+        case afterOneDay
+        /// Uploaded, and not opened for seven days.
+        case afterSevenDays
+
+        /// The policy of a cloud the user set nothing for: the only place that decides the
+        /// default. Off until freeing is checked with real accounts of other providers (D-135).
+        public static let standard: CloudFreePolicy = .never
+
+        /// How long a file must not have been opened; `nil` for ``never``.
+        public var unopenedInterval: TimeInterval? {
+            switch self {
+            case .never: nil
+            case .afterUpload: 0
+            case .afterOneDay: 86_400
+            case .afterSevenDays: 604_800
+            }
+        }
+    }
+
     /// `files.trash.doubleClick` (CMD-284).
     public enum TrashDoubleClick: String, SettingEnum {
         case properties, quickLook

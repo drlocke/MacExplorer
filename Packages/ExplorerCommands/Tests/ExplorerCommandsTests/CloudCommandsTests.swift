@@ -202,6 +202,39 @@ import Testing
         #expect(fixture.panels.sheets.conflictItems.count == 2)
     }
 
+    // MARK: DEV-212
+
+    /// Free Up Space in a whole cloud opens the sheet, which counts first; nothing is freed
+    /// before that.
+    @Test func freeUpSpaceInACloudOpensTheSheet() async throws {
+        let (fixture, _, tab) = try await setup()
+        #expect(fixture.state(.cloudFreeUpSpaceInCloud).title == .selection(.name("OneDrive")), "the folder of the cloud is the target")
+        #expect(await fixture.perform(.cloudFreeUpSpaceInCloud) == .unavailable, "no sheet, nothing freed")
+        fixture.panels.sheets.freeUpCloud = .cancelled
+        #expect(await fixture.perform(.cloudFreeUpSpaceInCloud) == .cancelled)
+        fixture.panels.sheets.freeUpCloud = .completed
+        #expect(await fixture.perform(.cloudFreeUpSpaceInCloud) == .performed)
+        try await fixture.select(["Cloud/local.txt"], in: tab)
+        #expect(await fixture.perform(.cloudFreeUpSpaceInCloud) == .performed, "from an item in the cloud too")
+        #expect(fixture.panels.calls == Array(repeating: "freeUpSpace:OneDrive", count: 4))
+        #expect(fixture.cloud.calls.isEmpty)
+    }
+
+    /// The plain Free Up Space on the folder of a whole cloud looks first, too.
+    @Test func freeUpSpaceOnTheFolderOfACloudOpensTheSheet() async throws {
+        let (fixture, _, _) = try await setup()
+        fixture.panels.sheets.freeUpCloud = .completed
+        #expect(await fixture.perform(.cloudFreeUpSpace) == .performed)
+        #expect(fixture.panels.calls == ["freeUpSpace:OneDrive"])
+        #expect(fixture.cloud.calls.isEmpty)
+    }
+
+    @Test func outsideACloudThereIsNoFreeUpSpaceInACloud() async throws {
+        let (fixture, _, _) = try await setup()
+        _ = try await fixture.openWindow(at: "Documents")
+        #expect(fixture.state(.cloudFreeUpSpaceInCloud).isHidden)
+    }
+
     // MARK: DEV-072
 
     @Test func iCloudDriveOffersICloudSettings() async throws {

@@ -3589,6 +3589,662 @@
         }
       }
     },
+    "cloudSpace.age.all" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212). Pop-up “Free up:”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Dateien"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All files"
+          }
+        }
+      }
+    },
+    "cloudSpace.age.days %lld" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212). Pop-up “Free up:”; 30 or 90 days.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nur Dateien, die %lld Tag nicht geöffnet wurden"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Nur Dateien, die %lld Tage nicht geöffnet wurden"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Only files not opened for %lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Only files not opened for %lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "cloudSpace.result.cancelled" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast abgebrochen, bevor alle Dateien an der Reihe waren. Der Rest bleibt auf diesem Mac."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You stopped before all files had their turn. The rest stays on this Mac."
+          }
+        }
+      }
+    },
+    "cloudSpace.result.freed %@ %lld" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212). A size and a number of files.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ freigegeben. %#@files@ jetzt nur noch in der Cloud."
+          },
+          "substitutions" : {
+            "files" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%2$lld Datei ist"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%2$lld Dateien sind"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ freed. %#@files@ now only in the cloud."
+          },
+          "substitutions" : {
+            "files" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%2$lld file is"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%2$lld files are"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "cloudSpace.result.nothing" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es wurde kein Speicherplatz freigegeben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No space was freed."
+          }
+        }
+      }
+    },
+    "cloudSpace.result.refused %lld %@" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212). A number of files and the cloud.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ hat %#@files@ nicht freigegeben."
+          },
+          "substitutions" : {
+            "files" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$lld Datei"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$lld Dateien"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%2$@ didn’t free %#@files@."
+          },
+          "substitutions" : {
+            "files" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$lld file"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$lld files"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "cloudSpace.result.stayed %lld %@" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212). A number of files and why they stay: “3 files stay on this Mac: open in an app”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@files@ auf diesem Mac: %2$@"
+          },
+          "substitutions" : {
+            "files" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$lld Datei bleibt"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$lld Dateien bleiben"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%#@files@ on this Mac: %2$@"
+          },
+          "substitutions" : {
+            "files" : {
+              "argNum" : 1,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$lld file stays"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%1$lld files stay"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "cloudSpace.sheet.counting" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien werden gezählt … Dafür wird nichts geladen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Counting… Nothing is downloaded for this."
+          }
+        }
+      }
+    },
+    "cloudSpace.sheet.countingFound %@" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212). %@: “1.2 GB (3 files)”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dateien werden gezählt … Bisher gefunden: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Counting… Found %@ so far"
+          }
+        }
+      }
+    },
+    "cloudSpace.sheet.done" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212). Button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Done"
+          }
+        }
+      }
+    },
+    "cloudSpace.sheet.explanation" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Dateien bleiben in der Cloud. Nur ihre Kopien auf diesem Mac werden entfernt. Wenn du eine Datei öffnest, wird sie wieder geladen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your files stay in the cloud. Only their copies on this Mac are removed. When you open a file, it is downloaded again."
+          }
+        }
+      }
+    },
+    "cloudSpace.sheet.files" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212). Label of the pop-up that chooses the files.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freigeben:"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free up:"
+          }
+        }
+      }
+    },
+    "cloudSpace.sheet.free" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212). Button.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Freigeben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free Up"
+          }
+        }
+      }
+    },
+    "cloudSpace.sheet.freeAmount %@" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212). Button; %@ is a size.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ freigeben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free Up %@"
+          }
+        }
+      }
+    },
+    "cloudSpace.sheet.freeable" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kann freigegeben werden:"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can be freed:"
+          }
+        }
+      }
+    },
+    "cloudSpace.sheet.freeableSpoken %@" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212). VoiceOver; %@: “1.2 GB (3 files)”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kann freigegeben werden: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can be freed: %@"
+          }
+        }
+      }
+    },
+    "cloudSpace.sheet.freeing %@ %@" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212). Two sizes.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ von %2$@ freigegeben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ of %2$@ freed"
+          }
+        }
+      }
+    },
+    "cloudSpace.sheet.kept" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bleibt auf diesem Mac:"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stays on this Mac:"
+          }
+        }
+      }
+    },
+    "cloudSpace.sheet.nothingStays" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing"
+          }
+        }
+      }
+    },
+    "cloudSpace.sheet.reason %@ %@" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212). Why files stay and how many: “not uploaded yet: 1.2 GB (3 files)”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• %1$@: %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "• %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "cloudSpace.sheet.stored" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem Mac:"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On this Mac:"
+          }
+        }
+      }
+    },
+    "cloudSpace.sheet.tally %@ %lld" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212). A size and a number of files.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (%#@files@)"
+          },
+          "substitutions" : {
+            "files" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%2$lld Datei"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%2$lld Dateien"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (%#@files@)"
+          },
+          "substitutions" : {
+            "files" : {
+              "argNum" : 2,
+              "formatSpecifier" : "lld",
+              "variations" : {
+                "plural" : {
+                  "one" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%2$lld file"
+                    }
+                  },
+                  "other" : {
+                    "stringUnit" : {
+                      "state" : "translated",
+                      "value" : "%2$lld files"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "cloudSpace.sheet.title %@" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212). %@ is the cloud, e.g. OneDrive – Personal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Speicherplatz in %@ freigeben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free Up Space in %@"
+          }
+        }
+      }
+    },
+    "cloudSpace.sheet.unreadable %lld" : {
+      "comment" : "Sheet Free Up Space in a cloud (DEV-212).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Ordner konnte nicht gelesen werden und ist nicht mitgezählt."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Ordner konnten nicht gelesen werden und sind nicht mitgezählt."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld folder couldn’t be read and isn’t counted."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld folders couldn’t be read and aren’t counted."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "commandBar.customize.add" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -23007,6 +23663,42 @@
         }
       }
     },
+    "setting.files.cloud.freeAfterUpload.help" : {
+      "comment" : "Settings ▸ Files ▸ Cloud (DEV-210).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Für Dateien, die du mit MacExplorer in die Cloud kopierst, bewegst oder sicherst. Sobald sie hochgeladen sind, werden ihre Kopien auf diesem Mac entfernt. Die Dateien bleiben in der Cloud und werden beim Öffnen wieder geladen. Dateien, die immer auf diesem Gerät beibehalten werden, bleiben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "For files you copy, move or save into the cloud with MacExplorer. Once they are uploaded, their copies on this Mac are removed. The files stay in the cloud and are downloaded again when you open them. Files that are always kept on this device stay."
+          }
+        }
+      }
+    },
+    "setting.files.cloud.freeAfterUpload.label" : {
+      "comment" : "Settings ▸ Files ▸ Cloud (DEV-210).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach dem Hochladen Speicherplatz freigeben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Free up space after uploading"
+          }
+        }
+      }
+    },
     "setting.files.confirmOpeningMoreThan.help" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -29603,6 +30295,114 @@
         }
       }
     },
+    "settings.cloudSpace.afterOneDay" : {
+      "comment" : "Settings ▸ Files ▸ Cloud (DEV-210).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach 1 Tag ohne Öffnen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After 1 day without opening"
+          }
+        }
+      }
+    },
+    "settings.cloudSpace.afterSevenDays" : {
+      "comment" : "Settings ▸ Files ▸ Cloud (DEV-210).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach 7 Tagen ohne Öffnen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "After 7 days without opening"
+          }
+        }
+      }
+    },
+    "settings.cloudSpace.afterUpload" : {
+      "comment" : "Settings ▸ Files ▸ Cloud (DEV-210).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direkt nach dem Hochladen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Right after the upload"
+          }
+        }
+      }
+    },
+    "settings.cloudSpace.never" : {
+      "comment" : "Settings ▸ Files ▸ Cloud (DEV-210).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nie"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Never"
+          }
+        }
+      }
+    },
+    "settings.cloudSpace.noClouds" : {
+      "comment" : "Settings ▸ Files ▸ Cloud (DEV-210).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf diesem Mac gibt es keinen Cloud-Ordner."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There is no cloud folder on this Mac."
+          }
+        }
+      }
+    },
+    "settings.cloudSpace.tryAgain" : {
+      "comment" : "Settings ▸ Files ▸ Cloud (DEV-210).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erneut versuchen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try Again"
+          }
+        }
+      }
+    },
     "settings.columnFill.add" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -32704,6 +33504,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Archive und Festplattenimages"
+          }
+        }
+      }
+    },
+    "settings.section.files.cloud" : {
+      "comment" : "Settings ▸ Files ▸ Cloud (DEV-210).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cloud"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cloud"
           }
         }
       }

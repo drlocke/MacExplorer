@@ -799,6 +799,10 @@ final class RecordingPanels: CommandPanelPresenting {
         sheets.conflictItems.append(item)
         return sheets.cloudConflicts
     }
+    func freeUpSpace(in cloud: CloudProvider, anchor: DialogAnchor) async -> CommandSheetOutcome {
+        calls.append("freeUpSpace:\(cloud.id)")
+        return sheets.freeUpCloud
+    }
     func blurBackground(_ image: URL, anchor: DialogAnchor) async -> CommandSheetOutcome {
         calls.append("blurBackground:\(image.lastPathComponent)")
         sheets.blurredImages.append(image)
@@ -838,6 +842,7 @@ extension RecordingPanels {
         var diskImagePasswords: [DiskImagePasswordChoice] = [.unsupported]
         var burn: BurnOptionsChoice = .unsupported
         var cloudConflicts: CommandSheetOutcome = .unsupported
+        var freeUpCloud: CommandSheetOutcome = .unsupported
         var blurBackground: CommandSheetOutcome = .unsupported
         var summarize: CommandSheetOutcome = .unsupported
         var cleanUpVolumes: [VolumeRecord] = []

@@ -186,6 +186,7 @@ public enum CommandFinderCatalog {
         .archiveCompressToZip: locKey("commandFinder.keywords.compress"),
         .archiveExtractAll: locKey("commandFinder.keywords.extract"),
         .cloudFreeUpSpace: locKey("commandFinder.keywords.freeUpSpace"),
+        .cloudFreeUpSpaceInCloud: locKey("commandFinder.keywords.freeUpSpace"),
         .compareSelection: locKey("commandFinder.keywords.compare"),
         .driveEject: locKey("commandFinder.keywords.eject"),
         .driveFormat: locKey("commandFinder.keywords.format"),

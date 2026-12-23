@@ -916,6 +916,42 @@
         }
       }
     },
+    "detailsPane.cloudOnly.file %@": {
+      "comment": "Details pane: what it means that an item is only in the cloud (DEV-213). %@ is the cloud, e.g. OneDrive – Personal.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur in %@. Belegt keinen Speicherplatz auf diesem Mac. Beim Öffnen wird die Datei geladen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only in %@. Takes up no space on this Mac. Opening it downloads it."
+          }
+        }
+      }
+    },
+    "detailsPane.cloudOnly.folder %@": {
+      "comment": "Details pane: what it means that an item is only in the cloud (DEV-213). %@ is the cloud, e.g. OneDrive – Personal.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur in %@. Beim Öffnen des Ordners wird die Liste geladen, aber nicht die Dateien darin."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only in %@. Opening the folder loads its list, but not the files in it."
+          }
+        }
+      }
+    },
     "detailsPane.copy": {
       "extractionState": "manual",
       "localizations": {

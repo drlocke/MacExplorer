@@ -458,6 +458,26 @@ struct SettingsWindowTests {
         #expect(model.trashSizeLimit == nil)
     }
 
+    // MARK: Cloud (DEV-210)
+
+    @Test func theCloudSectionListsEachCloudWithItsChoice() async throws {
+        let fixture = try await SettingsFixture.make { temp, fakes in
+            let home = temp.url("Users/alex").path
+            fakes.cloudRoots.set(roots: [.init(path: home + "/Library/CloudStorage/OneDrive-Personal", name: "OneDrive – Personal"),
+                                         .init(path: home + "/Library/CloudStorage/GoogleDrive-a", name: "Google Drive")], iCloudDrive: nil)
+        }
+        let model = fixture.model
+        try await eventuallyOnMain("cloud roots load") { model.cloudSpaceClouds.count == 2 }
+        #expect(model.cloudSpaceClouds.map(\.name) == ["OneDrive – Personal", "Google Drive"])
+        #expect(model.cloudSpaceClouds.allSatisfy { $0.policy == .never && $0.problem == nil }, "off until the user turns it on")
+        model.setCloudFreePolicy(.afterSevenDays, cloudID: "OneDrive-Personal")
+        #expect(fixture.stored("files.cloud.freeAfterUpload") == .object(["OneDrive-Personal": AppSettings.CloudFreePolicy.afterSevenDays.settingValue]))
+        #expect(model.cloudSpaceClouds.map(\.policy) == [.afterSevenDays, .never], "each cloud has its own choice")
+        #expect(SettingsLayout.sections(for: .files).contains { $0.id == "files.cloud" })
+        let titles = inLanguageSync("de") { AppSettings.CloudFreePolicy.allCases.map { SettingsModel.title(of: $0) } }
+        #expect(titles == ["Nie", "Direkt nach dem Hochladen", "Nach 1 Tag ohne Öffnen", "Nach 7 Tagen ohne Öffnen"])
+    }
+
     @Test func theThirtyDayRowReflectsFinder() async throws {
         let fixture = try await SettingsFixture.make()
         let model = fixture.model

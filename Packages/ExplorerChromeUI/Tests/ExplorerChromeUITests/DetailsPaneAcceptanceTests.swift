@@ -202,6 +202,27 @@ import UniformTypeIdentifiers
         #expect(LocalizationOverride.withLanguage("de") { model.rebuild(); return model.content.sharingStatus } == "Nicht geteilt")
     }
 
+    /// DEV-213: a cloud-only file says in plain words where it is and what opening does.
+    @Test func cloudOnlyItemsSayWhatThatMeans() async throws {
+        let fixture = try await ChromeFixture.make()
+        let root = fixture.home + "/Documents"
+        fixture.files(["local.txt"])
+        var file = fixture.fakes.fileSystem.addFile(root + "/online.txt")
+        file.cloudStatus = .cloudOnly
+        fixture.fakes.fileSystem.add(file)
+        fixture.fakes.cloudRoots.set(roots: [.init(path: root, name: "OneDrive – Personal")], iCloudDrive: nil)
+        fixture.app.refreshCloudRoots()
+        try await eventuallyOnMain("cloud roots load") { !fixture.app.cloudRoots.isEmpty }
+        let (window, model) = try await makeModel(fixture)
+        try await show(["online.txt"], in: window, model: model, fixture: fixture)
+        #expect(LocalizationOverride.withLanguage("en") { model.rebuild(); return model.content.cloudNote }
+            == "Only in OneDrive – Personal. Takes up no space on this Mac. Opening it downloads it.")
+        #expect(LocalizationOverride.withLanguage("de") { model.rebuild(); return model.content.cloudNote }
+            == "Nur in OneDrive – Personal. Belegt keinen Speicherplatz auf diesem Mac. Beim Öffnen wird die Datei geladen.")
+        try await show(["local.txt"], in: window, model: model, fixture: fixture)
+        #expect(model.content.cloudNote == nil)
+    }
+
     @Test func sharedCloudItemsShowTheOwnerAndThePermission() async throws {
         let fixture = try await ChromeFixture.make()
         fixture.files(["plan.pages", "budget.numbers", "mine.key"])

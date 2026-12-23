@@ -1148,6 +1148,12 @@ extension AppSettings {
             set { settings[Keys.filesICloudWarnBeforeRemoving] = newValue }
         }
 
+        /// `files.cloud.freeAfterUpload`
+        public var cloudFreeAfterUpload: [String: CloudFreePolicy] {
+            get { settings[Keys.filesCloudFreeAfterUpload] }
+            set { settings[Keys.filesCloudFreeAfterUpload] = newValue }
+        }
+
         /// `files.ejectRemovesMacHelperFiles`
         public var ejectRemovesMacHelperFiles: Bool {
             get { settings[Keys.filesEjectRemovesMacHelperFiles] }

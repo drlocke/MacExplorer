@@ -2417,6 +2417,60 @@
         }
       }
     },
+    "cloudSpace.problem.refused %@" : {
+      "comment" : "Title or text of the notification and of the hint in Settings when a cloud doesn't free space (DEV-211). %@ is the cloud, e.g. OneDrive – Personal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hat die Dateien auf diesem Mac behalten. Sie sind sicher, und MacExplorer fragt nicht weiter nach. Vielleicht kannst du den Speicherplatz in der App der Cloud selbst freigeben."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ kept the files on this Mac. They are safe, and MacExplorer won’t ask again. You may be able to free up space in the cloud’s own app."
+          }
+        }
+      }
+    },
+    "cloudSpace.problem.title %@" : {
+      "comment" : "Title or text of the notification and of the hint in Settings when a cloud doesn't free space (DEV-211). %@ is the cloud, e.g. OneDrive – Personal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ gibt keinen Speicherplatz frei"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ doesn’t free up space"
+          }
+        }
+      }
+    },
+    "cloudSpace.problem.unknownStatus %@" : {
+      "comment" : "Title or text of the notification and of the hint in Settings when a cloud doesn't free space (DEV-211). %@ is the cloud, e.g. OneDrive – Personal.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ gibt nicht an, ob deine Dateien hochgeladen sind. Sicherheitshalber lässt MacExplorer sie auf diesem Mac."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ doesn’t say whether your files are uploaded. To be safe, MacExplorer keeps them on this Mac."
+          }
+        }
+      }
+    },
     "commandFinder.address.go" : {
       "extractionState" : "manual",
       "localizations" : {

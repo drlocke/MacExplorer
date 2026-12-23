@@ -4007,6 +4007,42 @@
         }
       }
     },
+    "command.cloud.freeUpSpaceInCloud.title": {
+      "comment": "Command title: frees the local copies of a whole cloud (DEV-212).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicherplatz in der Cloud freigeben …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free Up Space in Cloud…"
+          }
+        }
+      }
+    },
+    "command.cloud.freeUpSpaceInCloud.title.named %@": {
+      "comment": "Command title; %@ is the cloud (OneDrive, iCloud Drive). DEV-212.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicherplatz in %@ freigeben …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free Up Space in %@…"
+          }
+        }
+      }
+    },
     "command.cloud.iCloudSettings.title": {
       "extractionState": "manual",
       "localizations": {

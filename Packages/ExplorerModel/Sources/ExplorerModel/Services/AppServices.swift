@@ -120,6 +120,9 @@ public struct AppServices {
     /// default does nothing; only the live services watch and run.
     public var rules: any RuleServicing = InactiveRuleServices()
 
+    /// Frees the local copies of cloud files (DEV-210 … DEV-212); `nil` = never.
+    public var cloudSpace: (any CloudSpaceServicing)?
+
     /// Services from explicit instances (tests and the composition root).
     public init(
         fileSystem: any FileSystemAccess, lister: any FolderListing, watcher: any FolderWatching, details: any ItemDetailsLoading,
@@ -285,6 +288,8 @@ public struct AppServices {
         services.git = LiveGitStatus(service: GitStatusService(processRunner: processRunner))
         // RULE-002, RULE-005: nothing is watched or run before a rule is on.
         services.rules = LiveRuleServices()
+        // DEV-210: nothing is freed before a cloud's setting, a rule or the user asks for it.
+        services.cloudSpace = LiveCloudSpace(status: cloudService)
         return services
     }
 }

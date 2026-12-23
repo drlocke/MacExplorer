@@ -178,6 +178,7 @@ extension AppSettingsAccessorTests {
         "files.trash.maxSizeGB",
         "files.trash.doubleClick",
         "files.iCloud.warnBeforeRemoving",
+        "files.cloud.freeAfterUpload",
         "files.ejectRemovesMacHelperFiles",
         "files.copyNaming",
         "files.aliasKind",
@@ -456,6 +457,7 @@ extension AppSettingsAccessorTests {
         result["files.trash.maxSizeGB"] = settings.files.trashMaxSizeGB.settingValue
         result["files.trash.doubleClick"] = settings.files.trashDoubleClick.settingValue
         result["files.iCloud.warnBeforeRemoving"] = settings.files.iCloudWarnBeforeRemoving.settingValue
+        result["files.cloud.freeAfterUpload"] = settings.files.cloudFreeAfterUpload.settingValue
         result["files.ejectRemovesMacHelperFiles"] = settings.files.ejectRemovesMacHelperFiles.settingValue
         result["files.copyNaming"] = settings.files.copyNaming.settingValue
         result["files.aliasKind"] = settings.files.aliasKind.settingValue

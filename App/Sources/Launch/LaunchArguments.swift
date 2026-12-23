@@ -116,6 +116,8 @@ nonisolated struct LaunchArguments: Hashable, Sendable {
         /// The File Operations window whose copy waits in its row for the answer to a read error
         /// (the row's error buttons; A11Y-G135).
         case fileOperationsError
+        /// Free Up Space in a cloud with sample numbers (DEV-212).
+        case freeUpCloud
     }
 
     /// A transient state of the window the snapshot renders (A11Y-G135).

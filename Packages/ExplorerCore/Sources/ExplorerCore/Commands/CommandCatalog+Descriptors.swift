@@ -10,7 +10,7 @@ extension CommandCatalog {
     /// Every command of Appendix A §2 plus the D-56 additions, in catalog order.
     static func makeDescriptors() -> [CommandDescriptor] {
         var list: [CommandDescriptor] = []
-        list.reserveCapacity(522)
+        list.reserveCapacity(523)
         appendAppCommands(to: &list)
         appendFileCommands(to: &list)
         appendEditCommands(to: &list)
@@ -3426,6 +3426,14 @@ extension CommandCatalog {
             titleKeys: [.standard: locKey("command.cloud.freeUpSpace.title")]
         ))
         list.append(CommandDescriptor(
+            id: .cloudFreeUpSpaceInCloud,
+            kind: .action,
+            symbolName: "icloud.slash",
+            featureIDs: ["DEV-212"],
+            titleKeys: [.standard: locKey("command.cloud.freeUpSpaceInCloud.title")],
+            parameterizedTitles: [.name]
+        ))
+        list.append(CommandDescriptor(
             id: .cloudPauseSync,
             kind: .toggle,
             symbolName: "pause.circle",
@@ -3996,6 +4004,7 @@ extension CommandCatalog {
         case .driveDecrypt: loc("command.drive.decrypt.title.named \(name)")
         case .driveUnlock: loc("command.drive.unlock.title.named \(name)")
         case .trashEmptyVolume: loc("command.trash.emptyVolume.title.named \(name)")
+        case .cloudFreeUpSpaceInCloud: loc("command.cloud.freeUpSpaceInCloud.title.named \(name)")
         case .cloudOpenProviderApp: loc("command.cloud.openProviderApp.title.named \(name)")
         case .toolsUninstallApp: loc("command.tools.uninstallApp.title.named \(name)")
         default: nil

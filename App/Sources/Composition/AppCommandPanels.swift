@@ -559,6 +559,12 @@ final class AppCommandPanels: CommandPanelPresenting {
         return outcome == .cancelled ? .cancelled : .completed
     }
 
+    /// Free Up Space in a cloud (DEV-212).
+    func freeUpSpace(in cloud: CloudProvider, anchor: DialogAnchor) async -> CommandSheetOutcome {
+        guard let coordinator, let app else { return .unsupported }
+        return await coordinator.cloud.freeUpSpace(in: cloud, app: app, anchor: anchor) ? .completed : .cancelled
+    }
+
     /// Blur Background (DEV-132): the editor sheet saves the copy, or replaces the original after
     /// its confirmation and registers Edit ▸ Undo itself.
     func blurBackground(_ image: URL, anchor: DialogAnchor) async -> CommandSheetOutcome {

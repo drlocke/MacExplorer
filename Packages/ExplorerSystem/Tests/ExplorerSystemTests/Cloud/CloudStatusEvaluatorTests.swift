@@ -35,6 +35,16 @@ struct CloudProviderDetectorTests {
         let box = try #require(Self.detector.provider(for: Self.home.appendingPathComponent("Library/CloudStorage/Box-Box/x")))
         #expect(box.kind == .box)
         #expect(box.appBundleIdentifier == "com.box.desktop")
+        for (folder, name, kind, app) in [
+            ("Nextcloud-alex@cloud.example.com", "Nextcloud", CloudProviderKind.nextcloud, "com.nextcloud.desktopclient"),
+            ("ProtonDrive-alex@example.com", "Proton Drive", .protonDrive, "ch.protonmail.drive"),
+            ("SynologyDrive", "Synology Drive", .synologyDrive, "com.synology.CloudStationUI"),
+            ("Egnyte-example", "Egnyte", .egnyte, "com.egnyte.DesktopApp"),
+        ] {
+            let provider = try #require(Self.detector.provider(for: Self.home.appendingPathComponent("Library/CloudStorage/\(folder)/x")))
+            #expect(provider.kind == kind && provider.providerName == name && provider.appBundleIdentifier == app)
+            #expect(provider.id == folder)
+        }
         let other = try #require(Self.detector.provider(for: Self.home.appendingPathComponent("Library/CloudStorage/pCloudDrive-alex/x")))
         #expect(other.kind == .other)
         #expect(other.providerName == "pCloudDrive")

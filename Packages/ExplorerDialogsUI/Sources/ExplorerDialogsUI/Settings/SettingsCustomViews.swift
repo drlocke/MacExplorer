@@ -34,6 +34,7 @@ struct SettingsCustomRow: View {
         case .galleryCollection: GalleryCollectionRow(model: model, row: row)
         case .importFinderSidebar: ImportFinderSidebarRow(model: model)
         case .trashVolumes: TrashVolumesRow(model: model, row: row)
+        case .cloudSpace: CloudSpaceRow(model: model, row: row)
         case .trashMaxSize: TrashMaxSizeRow(model: model, row: row)
         case .trashAutomaticRemoval: TrashAutomaticRemovalRow(model: model)
         case .newItemsButtons: NewItemsButtonsRow(model: model)

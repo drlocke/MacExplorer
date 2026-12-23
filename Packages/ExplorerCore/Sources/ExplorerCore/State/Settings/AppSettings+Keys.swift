@@ -368,6 +368,8 @@ extension AppSettings {
         public static let filesTrashDoubleClick = SettingKey<TrashDoubleClick>("files.trash.doubleClick", default: .properties)
         /// `files.iCloud.warnBeforeRemoving`
         public static let filesICloudWarnBeforeRemoving = SettingKey<Bool>("files.iCloud.warnBeforeRemoving", default: true)
+        /// `files.cloud.freeAfterUpload`
+        public static let filesCloudFreeAfterUpload = SettingKey<[String: CloudFreePolicy]>("files.cloud.freeAfterUpload", default: [:])
         /// `files.ejectRemovesMacHelperFiles`
         public static let filesEjectRemovesMacHelperFiles = SettingKey<Bool>("files.ejectRemovesMacHelperFiles", default: false)
         /// `files.copyNaming`

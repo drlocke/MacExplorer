@@ -66,6 +66,17 @@ public final class CloudStatusService: Sendable {
     /// Whether the item is inside a cloud folder (a path lookup, see ``provider(for:)``).
     public func isCloudItem(_ url: URL) -> Bool { currentDetector.isCloudItem(url) }
 
+    /// The provider of an item and the root its pins stop at, checking whether Desktop and
+    /// Documents are stored in iCloud Drive now; `nil` outside cloud folders.
+    func location(of url: URL) async -> (provider: CloudProvider, root: URL)? {
+        let base = detector, probe = reportsUbiquitousItem, synced = syncedHomeFolders
+        return await queue.perform {
+            let detector = Self.effectiveDetector(for: [url], base: base, probe: probe, synced: synced)
+            guard let provider = detector.provider(for: url), let root = detector.root(for: url) else { return nil }
+            return (provider, root)
+        }
+    }
+
     // MARK: iCloud Desktop & Documents (DEV-075)
 
     /// The home folders stored in iCloud Drive as last checked.

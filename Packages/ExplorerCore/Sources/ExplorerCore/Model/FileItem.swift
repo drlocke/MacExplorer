@@ -222,6 +222,10 @@ public struct FileItem: Identifiable, Hashable, Sendable {
     /// Whether the item is shown as a folder (sorted with folders, opened by navigating).
     public var isFolderLike: Bool { kind.isContainer }
 
+    /// Whether the item is only listed here and its contents are in the cloud (DEV-062): reading
+    /// it would download it.
+    public var isCloudOnly: Bool { flags.contains(.dataless) || cloudStatus == .cloudOnly }
+
     /// The file name extension without the dot ("" for folders and names without one).
     public var fileExtension: String {
         kind == .folder || kind == .volume ? "" : (name as NSString).pathExtension

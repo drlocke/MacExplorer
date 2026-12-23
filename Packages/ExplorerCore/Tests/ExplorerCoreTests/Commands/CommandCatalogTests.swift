@@ -13,7 +13,7 @@ struct CommandCatalogTests {
         for id in ids {
             #expect(CommandCatalog.isWellFormed(id), "\(id) does not match the category pattern")
         }
-        #expect(ids.count == 522)
+        #expect(ids.count == 523)
     }
 
     @Test func everyGeneratedConstantHasADescriptorOrIsAnAlias() throws {
@@ -259,6 +259,7 @@ struct CommandCatalogTests {
         ("search.findInCurrentFolder", "Downloads", "Find in “Downloads”", "In „Downloads“ suchen"),
         ("column.filter", "Size", "Filter “Size”", "„Size“ filtern"),
         ("trash.emptyVolume", "Backup", "Empty Trash on “Backup”…", "Papierkorb auf „Backup“ entleeren\u{00A0}…"),
+        ("cloud.freeUpSpaceInCloud", "OneDrive", "Free Up Space in OneDrive…", "Speicherplatz in OneDrive freigeben\u{00A0}…"),
         ("cloud.openProviderApp", "OneDrive", "Open OneDrive", "OneDrive öffnen"),
         ("tools.uninstallApp", "Pages", "Uninstall “Pages”…", "„Pages“ deinstallieren\u{00A0}…"),
         ("sort.byColumn", "Album", "Album", "Album"),

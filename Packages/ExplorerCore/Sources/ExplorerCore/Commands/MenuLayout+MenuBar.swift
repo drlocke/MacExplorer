@@ -703,6 +703,7 @@ extension MenuLayout {
                 .command(.cloudDownloadNow),
                 .command(.cloudKeepOnDevice),
                 .command(.cloudFreeUpSpace),
+                .command(.cloudFreeUpSpaceInCloud),
                 .separator,
                 .command(.cloudPauseSync),
                 .command(.cloudExcludeFromSync),

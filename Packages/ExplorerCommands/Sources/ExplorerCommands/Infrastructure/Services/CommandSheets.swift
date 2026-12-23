@@ -337,6 +337,7 @@ public extension CommandPanelPresenting {
     func askDiskImagePassword(imageName: String, isRetry: Bool, anchor: DialogAnchor) async -> DiskImagePasswordChoice { .unsupported }
     func chooseBurnOptions(imageName: String, burners: [OpticalDrive], anchor: DialogAnchor) async -> BurnOptionsChoice { .unsupported }
     func resolveCloudConflicts(of item: URL, anchor: DialogAnchor) async -> CommandSheetOutcome { .unsupported }
+    func freeUpSpace(in cloud: CloudProvider, anchor: DialogAnchor) async -> CommandSheetOutcome { .unsupported }
     func blurBackground(_ image: URL, anchor: DialogAnchor) async -> CommandSheetOutcome { .unsupported }
     func summarize(_ document: URL, anchor: DialogAnchor) async -> CommandSheetOutcome { .unsupported }
     func newAliasWizard(in folder: URL, anchor: DialogAnchor) async -> NewAliasWizardChoice { .unsupported }

@@ -19,6 +19,8 @@ public final class FakeServices {
     public let cloudRoots = FakeCloudRoots()
     /// Cloud facts of operations.
     public let cloud = FakeCloudStatus()
+    /// Freeing the space of cloud files.
+    public let cloudSpace = FakeCloudSpace()
     /// Volume events.
     public let volumes = FakeVolumeEvents()
     /// Network mounting.
@@ -168,6 +170,7 @@ public final class FakeServices {
         services.git = git
         services.temporaryNames = temporaryNames
         services.foreignProgress = foreignProgress
+        services.cloudSpace = cloudSpace
         return services
     }
 }

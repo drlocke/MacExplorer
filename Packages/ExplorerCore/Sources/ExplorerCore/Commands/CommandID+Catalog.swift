@@ -892,6 +892,8 @@ public extension CommandID {
     static let cloudKeepOnDevice = CommandID("cloud.keepOnDevice")
     /// Free Up Space
     static let cloudFreeUpSpace = CommandID("cloud.freeUpSpace")
+    /// Free Up Space in %@…
+    static let cloudFreeUpSpaceInCloud = CommandID("cloud.freeUpSpaceInCloud")
     /// Pause Syncing / Resume Syncing
     static let cloudPauseSync = CommandID("cloud.pauseSync")
     /// Don't Sync This Item

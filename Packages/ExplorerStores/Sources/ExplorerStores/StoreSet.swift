@@ -97,6 +97,8 @@ public final class StoreSet: Sendable {
     public let workspaces: WorkspaceStore
     /// Automatic rules and their activity (RULE-001).
     public let rules: RulesStore
+    /// Cloud files whose space is freed after the upload (DEV-210).
+    public let cloudSpace: CloudSpaceStore
     /// Mapped drives, network locations and servers (DEV-044, DEV-049).
     public let networkLocations: NetworkLocationStore
     /// The tag registry (MAC-G022).
@@ -124,6 +126,7 @@ public final class StoreSet: Sendable {
         session: SessionStore,
         workspaces: WorkspaceStore,
         rules: RulesStore,
+        cloudSpace: CloudSpaceStore,
         networkLocations: NetworkLocationStore,
         tags: TagRegistryStore,
         customActions: CustomActionsStore,
@@ -146,6 +149,7 @@ public final class StoreSet: Sendable {
         self.session = session
         self.workspaces = workspaces
         self.rules = rules
+        self.cloudSpace = cloudSpace
         self.networkLocations = networkLocations
         self.tags = tags
         self.customActions = customActions
@@ -171,6 +175,7 @@ public final class StoreSet: Sendable {
         async let session = SessionStore.open(environment, options: options.session)
         async let workspaces = WorkspaceStore.open(environment)
         async let rules = RulesStore.open(environment)
+        async let cloudSpace = CloudSpaceStore.open(environment)
         async let networkLocations = NetworkLocationStore.open(environment)
         async let tags = TagRegistryStore.open(environment, colorResolver: options.tagColorResolver)
         async let customActions = CustomActionsStore.open(environment)
@@ -196,6 +201,7 @@ public final class StoreSet: Sendable {
             session: session,
             workspaces: workspaces,
             rules: rules,
+            cloudSpace: cloudSpace,
             networkLocations: networkLocations,
             tags: tags,
             customActions: customActions,
@@ -206,7 +212,7 @@ public final class StoreSet: Sendable {
     /// Every store with a file.
     public var persistentStores: [any PersistentStore] {
         [settings, keyBindings, commandBar, quickAccess, favorites, recentItems, recentDestinations, addressHistory, searchHistory,
-         commandUsage, viewSettings, libraries, session, workspaces, rules, networkLocations, tags, customActions, searchConnectors]
+         commandUsage, viewSettings, libraries, session, workspaces, rules, cloudSpace, networkLocations, tags, customActions, searchConnectors]
     }
 
     /// Export and import of settings (MAC-G075).
