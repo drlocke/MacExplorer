@@ -407,7 +407,8 @@ final class NavigationHeadingView: NSTableCellView {
     override init(frame frameRect: NSRect) {
         super.init(frame: frameRect)
         identifier = Self.identifier
-        textField = titleField
+        // Not the `textField` outlet: AppKit dims that one in group rows as soon as they are inserted
+        // later, and the headings would differ.
         titleField.font = NSFont.systemFont(ofSize: NSFont.smallSystemFontSize, weight: .semibold)
         titleField.textColor = .secondaryLabelColor
         titleField.setAccessibilityElement(false)
