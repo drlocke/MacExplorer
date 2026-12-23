@@ -416,7 +416,8 @@ public nonisolated struct LiveGitStatus: GitStatusProviding {
         let service = service
         return await withCheckedContinuation { continuation in
             DispatchQueue(label: "de.macexplorer.model.gitRepository").async {
-                continuation.resume(returning: service.repository(for: folder, settings: settings))
+                // A folder that is only in the cloud is not loaded to look for ".git" (DEV-067).
+                continuation.resume(returning: withIOPolicy(.doNotMaterialize) { service.repository(for: folder, settings: settings) })
             }
         }
     }

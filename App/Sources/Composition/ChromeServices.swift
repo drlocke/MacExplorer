@@ -61,7 +61,7 @@ final class GitSummaryService: GitSummaryProviding {
 
     func summary(for folder: URL) async -> GitSummary? {
         let options = Self.integrationSettings(settings())
-        guard options.showsStatus, let repository = service.repository(for: folder, settings: options) else { return nil }
+        guard options.showsStatus, let repository = await LiveGitStatus(service: service).repository(for: folder, settings: options) else { return nil }
         switch await service.repositoryInfo(of: repository) {
         case .success(let info):
             return Self.summary(of: info, folder: folder)
@@ -84,7 +84,7 @@ final class GitSummaryService: GitSummaryProviding {
         return AsyncStream(bufferingPolicy: .bufferingNewest(1)) { continuation in
             let task = Task {
                 let options = Self.integrationSettings(settings())
-                let repository = await Task.detached(priority: .utility) { service.repository(for: folder, settings: options) }.value
+                let repository = await LiveGitStatus(service: service).repository(for: folder, settings: options)
                 guard let repository, !Task.isCancelled else {
                     continuation.finish()
                     return

@@ -160,6 +160,8 @@ public struct GitRepositoryLocator: Sendable {
     public static func isRemoteOrCloud(_ url: URL) -> Bool {
         let path = url.path
         if path.contains("/Library/Mobile Documents/") || path.contains("/Library/CloudStorage/") { return true }
-        return (try? url.resourceValues(forKeys: [.volumeIsLocalKey]))?.volumeIsLocal == false
+        if (try? url.resourceValues(forKeys: [.volumeIsLocalKey]))?.volumeIsLocal == false { return true }
+        // iCloud Desktop & Documents: the path says nothing, the item does.
+        return CloudProviderDetector.reportsUbiquitousItem(url)
     }
 }
