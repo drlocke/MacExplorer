@@ -158,7 +158,7 @@ final class AddressCommands: CommandHandler {
                 let mountPoint: URL
                 do {
                     // NAV-049: the connection sheet with Cancel is shown while the share mounts.
-                    mountPoint = try await ConnectionProgress.mount(url, mounter: mounter, environment: environment, anchor: context.dialogAnchor)
+                    mountPoint = try await ConnectionProgress.mount(url, mounter: mounter, environment: environment, anchor: context.dialogAnchor).mountPoint
                 } catch {
                     let failure = error.asExplorerError
                     if failure.kind == .network(.userCancelled) || failure.kind == .cancelled { return .cancelled }

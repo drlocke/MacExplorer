@@ -271,14 +271,9 @@ final class NetworkCommands: CommandHandler {
         }
     }
 
-    /// Opens a network location that was just added (DEV-049): shares mount and open like
-    /// Connect to Server, web and FTP addresses open with their default handler.
+    /// Opens a network location that was just added (DEV-049): it mounts and opens like the saved
+    /// entry does later, WebDAV (http, https) and FTP addresses included.
     private func openNetworkLocation(_ url: URL, in context: CommandContext) async {
-        let scheme = url.scheme?.lowercased() ?? ""
-        guard !["http", "https", "ftp", "ftps"].contains(scheme) else {
-            _ = await context.app.services.applications.openWithDefaultHandler(url)
-            return
-        }
         guard case .mounted(_, let folder) = await Self.connect(to: url, in: context, environment: environment) else { return }
         if let tab = context.tab {
             await tab.navigate(to: .folder(at: folder))
@@ -324,21 +319,16 @@ final class NetworkCommands: CommandHandler {
         }
         guard let mounter = app.services.networkMounter else { return .failed }
         app.stores.networkLocations.recordRecentServer(url)
-        let mountPoint: URL
         do {
-            mountPoint = try await ConnectionProgress.mount(url, usingDifferentCredentials: usingDifferentCredentials, mounter: mounter,
-                                                            environment: environment, anchor: context.dialogAnchor)
+            let mounted = try await ConnectionProgress.mount(url, usingDifferentCredentials: usingDifferentCredentials, mounter: mounter,
+                                                             environment: environment, anchor: context.dialogAnchor)
+            return .mounted(mountPoint: mounted.mountPoint, folder: mounted.folder)
         } catch {
             let failure = error.asExplorerError
             if failure.kind == .network(.userCancelled) || failure.kind == .cancelled { return .cancelled }
             context.report(failure)
             return .failed
         }
-        var folder = mountPoint
-        for component in url.pathComponents.dropFirst(2) where component != "/" {
-            folder = folder.appending(component: component, directoryHint: .isDirectory) // posix-name: component of the share's path
-        }
-        return .mounted(mountPoint: mountPoint, folder: folder)
     }
 
     /// Disconnect Network Drive… (DEV-048): the selected network drives, otherwise the drives

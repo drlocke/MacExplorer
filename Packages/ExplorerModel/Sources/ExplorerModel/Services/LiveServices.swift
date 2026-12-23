@@ -181,6 +181,11 @@ public nonisolated struct LiveNetworkMounter: NetworkMounting {
     public func mount(_ url: URL, usingDifferentCredentials: Bool) async throws -> URL {
         try await mounter.mount(url.absoluteString, mode: usingDifferentCredentials ? .forceUI : .allowUI).mountPoint
     }
+
+    public func connect(to url: URL, usingDifferentCredentials: Bool) async throws -> MountedAddress {
+        let result = try await mounter.mount(url.absoluteString, mode: usingDifferentCredentials ? .forceUI : .allowUI)
+        return MountedAddress(mountPoint: result.mountPoint, folder: result.navigationURL)
+    }
 }
 
 // MARK: - Operations

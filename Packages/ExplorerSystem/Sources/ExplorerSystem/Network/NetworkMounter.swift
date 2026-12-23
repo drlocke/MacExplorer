@@ -295,22 +295,20 @@ public struct NetworkMounter: Sendable {
         guard let fileSystem = NetworkFileSystem(scheme: address.scheme), await isSupported(fileSystem) else {
             throw ExplorerError.network(.unsupportedServer, server: address.host)
         }
-        guard let url = address.mountURL else { throw ExplorerError.network(.invalidAddress, server: address.host) }
-        if mode != .forceUI, let existing = NetworkPathParser.mountedURL(for: address, mounts: await mountedShares()) {
-            return NetworkMountResult(mountPoint: mountPointOf(existing, innerPath: address.innerPath), navigationURL: existing,
-                                      wasAlreadyMounted: true)
+        guard let url = address.connectionURL else { throw ExplorerError.network(.invalidAddress, server: address.host) }
+        if mode != .forceUI, let existing = NetworkPathParser.mountedFolder(for: address, mounts: await mountedShares()) {
+            return NetworkMountResult(mountPoint: existing.mount.mountPoint, navigationURL: existing.folder, wasAlreadyMounted: true)
         }
         let options = NetFSMountOptions(mode: mode, allowsLoopback: allowsLoopback, mountsAtMountDirectory: mountDirectory != nil)
         do {
             let mountPoints = try await netFS.mount(url, at: mountDirectory, options: options)
             guard let mountPoint = mountPoints.first else { throw ExplorerError.network(.unreachable, server: address.host) }
             reportSuccessfulConnection(to: address.host)
-            return NetworkMountResult(mountPoint: mountPoint, navigationURL: Self.appending(address.innerPath, to: mountPoint),
+            return NetworkMountResult(mountPoint: mountPoint, navigationURL: Self.appending(address.pathBelowConnection, to: mountPoint),
                                       wasAlreadyMounted: false)
         } catch let failure as NetFSMountFailure {
-            if failure.status == EEXIST, let existing = NetworkPathParser.mountedURL(for: address, mounts: await mountedShares()) {
-                return NetworkMountResult(mountPoint: mountPointOf(existing, innerPath: address.innerPath), navigationURL: existing,
-                                          wasAlreadyMounted: true)
+            if failure.status == EEXIST, let existing = NetworkPathParser.mountedFolder(for: address, mounts: await mountedShares()) {
+                return NetworkMountResult(mountPoint: existing.mount.mountPoint, navigationURL: existing.folder, wasAlreadyMounted: true)
             }
             throw await mapError(failure.status, host: address.host, mode: mode)
         } catch is CancellationError {
@@ -437,12 +435,6 @@ public struct NetworkMounter: Sendable {
     static func appending(_ innerPath: String, to mountPoint: URL) -> URL {
         var url = mountPoint
         for part in innerPath.split(separator: "/") { url.append(component: String(part)) }
-        return url
-    }
-
-    private func mountPointOf(_ url: URL, innerPath: String) -> URL {
-        var url = url
-        for _ in innerPath.split(separator: "/") { url.deleteLastPathComponent() }
         return url
     }
 

@@ -452,12 +452,7 @@ public final class OpenIntentResolver {
     public func mountAndLocate(_ url: URL, window: WindowModel?) async -> Location? {
         guard let mounter = app.services.networkMounter else { return nil }
         do {
-            let mountPoint = try await mounter.mount(url)
-            var folder = mountPoint
-            for component in url.pathComponents.dropFirst(2) where component != "/" {
-                folder = folder.appending(component: component, directoryHint: .isDirectory) // posix-name: a POSIX component of the mounted URL’s path
-            }
-            return .folderLocation(folder)
+            return .folderLocation(try await mounter.connect(to: url, usingDifferentCredentials: false).folder)
         } catch {
             let explorerError = error.asExplorerError
             if case .network(.userCancelled) = explorerError.kind { return nil }

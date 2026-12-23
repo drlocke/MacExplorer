@@ -148,9 +148,39 @@ public nonisolated protocol NetworkMounting: Sendable {
     /// and a new session opens ("Connect using different credentials", DEV-044). Default:
     /// ``mount(_:)``.
     func mount(_ url: URL, usingDifferentCredentials: Bool) async throws -> URL
+    /// Mounts what the complete address `url` names and returns the mount point with the folder
+    /// the address leads to (`smb://nas/share/Projects`, `https://cloud/dav/files`). Default:
+    /// ``mount(_:usingDifferentCredentials:)`` and the path below the share.
+    func connect(to url: URL, usingDifferentCredentials: Bool) async throws -> MountedAddress
+}
+
+/// Where a mounted address leads.
+public nonisolated struct MountedAddress: Hashable, Sendable {
+    /// The mount point of the share.
+    public var mountPoint: URL
+    /// The folder the address names: the mount point or a folder below it.
+    public var folder: URL
+
+    /// A mounted address.
+    public init(mountPoint: URL, folder: URL) {
+        self.mountPoint = mountPoint
+        self.folder = folder
+    }
 }
 
 public extension NetworkMounting {
+    func connect(to url: URL, usingDifferentCredentials: Bool) async throws -> MountedAddress {
+        let mountPoint = try await mount(url, usingDifferentCredentials: usingDifferentCredentials)
+        var folder = mountPoint
+        if case .address(let address)? = NetworkPathParser.parse(url.absoluteString) {
+            for component in address.pathBelowConnection.split(separator: "/") {
+                folder = folder.appending(component: String(component), directoryHint: .isDirectory) // posix-name: a POSIX component of the mounted URL’s path
+            }
+        }
+        return MountedAddress(mountPoint: mountPoint, folder: folder)
+    }
+
+
     func mount(_ url: URL, usingDifferentCredentials: Bool) async throws -> URL {
         try await mount(url)
     }

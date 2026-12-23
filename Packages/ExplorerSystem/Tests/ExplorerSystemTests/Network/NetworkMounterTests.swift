@@ -114,6 +114,33 @@ struct NetworkMounterTests {
         #expect(harness.netFS.calls.count == 1, "Connect As… always opens a new session")
     }
 
+    /// A WebDAV collection and an NFS export mount as the folder they name; the root of such a
+    /// server is often not shared at all (`https://cloud/remote.php/dav/files/me`).
+    @Test func webDAVAndNFSMountTheNamedFolder() async throws {
+        let harness = try Harness()
+        harness.netFS.setFallback(.success([URL(fileURLWithPath: "/Volumes/me", isDirectory: true)]))
+        let dav = try await harness.mounter.mount(Self.address("https://cloud.example.com:8443/remote.php/dav/files/me"))
+        #expect(harness.netFS.calls.last?.url.absoluteString == "https://cloud.example.com:8443/remote.php/dav/files/me")
+        #expect(dav.navigationURL.path == "/Volumes/me")
+        let nfs = try await harness.mounter.mount(Self.address("nfs://nas/volume1/media"))
+        #expect(harness.netFS.calls.last?.url.absoluteString == "nfs://nas/volume1/media")
+        #expect(nfs.navigationURL.path == "/Volumes/me")
+        let ftp = try await harness.mounter.mount(Self.address("ftp://ftp.example.com/pub"))
+        #expect(harness.netFS.calls.last?.url.absoluteString == "ftp://ftp.example.com/")
+        #expect(ftp.navigationURL.path == "/Volumes/me/pub")
+    }
+
+    @Test func aFolderBelowAMountedCollectionReusesTheMount() async throws {
+        let mounted = [NetworkPathParser.MountedShare(mountPoint: URL(fileURLWithPath: "/Volumes/files", isDirectory: true),
+                                                      remountURL: URL(string: "https://cloud.example.com/dav/files")!)]
+        let harness = try Harness(mounted: mounted)
+        let result = try await harness.mounter.mount(Self.address("https://cloud.example.com/dav/files/Plans/2026"))
+        #expect(result.wasAlreadyMounted)
+        #expect(result.mountPoint.path == "/Volumes/files")
+        #expect(result.navigationURL.path == "/Volumes/files/Plans/2026")
+        #expect(harness.netFS.calls.isEmpty)
+    }
+
     @Test func eexistReusesTheExistingMountSilently() async throws {
         let mounted = [NetworkPathParser.MountedShare(mountPoint: URL(fileURLWithPath: "/Volumes/share-1", isDirectory: true),
                                                       remountURL: URL(string: "smb://server/share")!)]

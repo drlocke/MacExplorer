@@ -63,6 +63,9 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   the files in search results and tag views.
 - An external drive that macOS has not fully described yet right after it was connected also
   appears between This Mac and Network, not only inside This Mac.
+- A new network location with a web (WebDAV) or FTP address opens in MacExplorer when "Open this
+  network location" is on; it opened in the browser. WebDAV and NFS addresses with a folder, such as
+  `https://cloud.example.com/remote.php/dav/files/me`, connect to that folder.
 
 ## [1.0.4] - 2026-12-19
 
