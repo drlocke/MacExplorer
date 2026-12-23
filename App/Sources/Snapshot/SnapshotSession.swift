@@ -567,16 +567,7 @@ final class SnapshotSession {
             store.save(window.captureWorkspace(name: name, symbolName: symbol))
         }
         if let first = store.workspaces.first { window.openWorkspace(first) }
-        let sides = window.activeStripTab?.sides ?? []
-        for side in sides { await waitUntilLoaded(side) }
-        // Works around an app bug: when the window already showed a tab with two folders,
-        // `SplitContentViewController.show(_:)` updates outside its tracker, and the sides read
-        // "0 items" until something it observes changes. Making each side active once does that;
-        // remove this loop when the bug is fixed.
-        for side in sides.reversed() {
-            window.focusSide(side)
-            try? await Task.sleep(for: .milliseconds(200))
-        }
+        for side in window.activeStripTab?.sides ?? [] { await waitUntilLoaded(side) }
         window.navigationTree.workspacesChanged()
     }
 

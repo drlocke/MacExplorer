@@ -1174,7 +1174,6 @@ platform integration. Newest entries at the top of each section.
   blocks, so the disk space analysis counts them (`SnapshotFixture.addLargeFiles`).
 - Home shows the parent folder of each pin. For the fixture's home folder that is the temporary
   folder of the Mac that renders, so the Home pictures leave this pin out.
-- Open bug: `SplitContentViewController.show(_:)` calls `update()` outside its tracker when it already
-  shows a tab with two folders. After a switch to another such tab, or to a workspace with one, both
-  status lines keep reading "0 items" until a side is clicked. `tracker?.updateNow()` in the `else`
-  branch corrected it in a trial build. `SnapshotSession.showWorkspaces` works around it.
+- A view that takes over new models must re-read them through its `ObservationTracker`
+  (`updateNow()`). A plain `update()` call shows the right values once but keeps observing the old
+  models: the sides of a second split tab stayed at "0 items" until a click.

@@ -55,6 +55,21 @@ import Testing
         #expect(window.activeTab !== companion)
     }
 
+    @Test func anotherSplitTabKeepsItsCountsUpToDate() async throws {
+        let fixture = try await ChromeFixture.make()
+        let (window, controller, _) = try await split(fixture)
+        // The window already shows a split tab, so the same content controller takes the new sides.
+        let second = window.openTab(at: fixture.location("Downloads"))
+        let companion = try #require(window.openSplit(at: fixture.location("Documents")))
+        try await eventuallyOnMain("the new sides are shown") { controller.splitContent.sides.map(\.tab.id) == [second.id, companion.id] }
+        try await fixture.waitUntilLoaded(second)
+        try await fixture.waitUntilLoaded(companion)
+        #expect(!companion.contents.snapshot.items.isEmpty)
+        try await eventuallyOnMain("the status lines follow the loaded folders") {
+            controller.splitContent.sides.allSatisfy { $0.statusLabel.stringValue == SplitSideView.statusText(of: $0.tab) }
+        }
+    }
+
     @Test func switchingOffShowsTheActiveFolderAlone() async throws {
         let fixture = try await ChromeFixture.make()
         let (window, controller, companion) = try await split(fixture)

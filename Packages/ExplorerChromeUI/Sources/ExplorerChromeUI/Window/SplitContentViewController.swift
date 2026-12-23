@@ -53,7 +53,8 @@ final class SplitContentViewController: NSViewController {
             side.host(controller)
             return side
         }
-        if tracker == nil { tracker = ObservationTracker.track { [weak self] in self?.update() } } else { update() }
+        // The update has to run inside the tracker: it then observes the folders of the new sides.
+        if let tracker { tracker.updateNow() } else { tracker = ObservationTracker.track { [weak self] in self?.update() } }
         view.needsLayout = true
     }
 
