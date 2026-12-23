@@ -289,7 +289,7 @@ public final class UpdateService: Sendable {
             let manager = FileManager.default
             for prefix in prefixes {
                 let brew = prefix.appending(components: "bin", "brew")
-                let caskroom = prefix.appending(components: "Caskroom", Self.caskName, directoryHint: .isDirectory)
+                let caskroom = prefix.appending(components: "Caskroom", Self.caskName, directoryHint: .isDirectory) // posix-name: the fixed name of the cask
                 if manager.isExecutableFile(atPath: brew.path), manager.fileExists(atPath: caskroom.path) { return .homebrew(brew: brew) }
             }
             return .diskImage
@@ -328,7 +328,7 @@ public final class UpdateService: Sendable {
 
     /// Downloads and checks the disk image in `work`, then copies its app next to `target`.
     private func stage(_ update: AvailableUpdate, in work: URL, target: URL, parent: URL) async throws(UpdateFailure) -> PreparedUpdate {
-        let image = work.appending(component: "MacExplorer-\(update.version).dmg")
+        let image = work.appending(component: "MacExplorer-\(update.version).dmg") // posix-name: a version of digits and dots
         let mount = work.appending(component: "mount", directoryHint: .isDirectory)
         try await createDirectory(work)
         do {
@@ -340,7 +340,7 @@ public final class UpdateService: Sendable {
 
         try await run("/usr/bin/hdiutil", ["attach", "-nobrowse", "-readonly", "-noautoopen", "-mountpoint", mount.path, image.path], timeout: .seconds(300))
         let staging = parent.appending(component: ".MacExplorer-update-\(UUID().uuidString)", directoryHint: .isDirectory) // posix-name: a generated UUID folder
-        let staged = staging.appending(component: target.lastPathComponent, directoryHint: .isDirectory)
+        let staged = staging.appending(component: target.lastPathComponent, directoryHint: .isDirectory) // posix-name: the bundle's own on-disk name
         do {
             let mounted = mount.appending(component: "MacExplorer.app", directoryHint: .isDirectory)
             try await checkApp(mounted, version: update.version)
