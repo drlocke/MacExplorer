@@ -2,7 +2,6 @@ import AppKit
 import ExplorerBrowserUI
 import ExplorerCore
 import ExplorerModel
-import ExplorerModelTestSupport
 import ExplorerTestSupport
 import Foundation
 import Testing
