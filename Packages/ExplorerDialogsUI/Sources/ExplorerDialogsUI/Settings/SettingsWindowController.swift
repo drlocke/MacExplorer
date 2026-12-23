@@ -95,10 +95,11 @@ public final class SettingsWindowController: NSObject, NSWindowDelegate {
     public var isShown: Bool { presenter.isVisible(window) }
 
     /// Shows the window on `tab` (`nil` = the last selected tab) and highlights `section`
-    /// (`<tab>.<section>`, the deep links of §B.1.2).
-    public func show(tab: SettingsTab? = nil, section: String? = nil) {
+    /// (`<tab>.<section>`, the deep links of §B.1.2), and for a moment one of its rows (PAL-005).
+    public func show(tab: SettingsTab? = nil, section: String? = nil, row: String? = nil) {
         if let tab { select(tab) }
         model.highlightedSection = section
+        model.highlight(row: row)
         if !isShown {
             window.center()
             startObservingActivation()
@@ -230,6 +231,7 @@ public final class SettingsWindowController: NSObject, NSWindowDelegate {
     public func windowWillClose(_ notification: Notification) {
         stopObservingActivation()
         model.highlightedSection = nil
+        model.highlight(row: nil)
     }
 }
 

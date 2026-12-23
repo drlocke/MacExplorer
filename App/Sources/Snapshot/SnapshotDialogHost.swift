@@ -65,6 +65,7 @@ final class SnapshotSettingsSystemServices: SettingsSystemServicing {
     func restoreFinderAsDefault() async throws(ExplorerError) {}
     func open(_ pane: SystemSettingsPane) {}
     func openLanguageSettings() {}
+    func openSystemSettings(_ url: URL) {}
     func openFinderSettings() {}
     var removesOldTrashItems: Bool { false }
     var finderSearchScope: AppSettings.SearchDefaultScope? { nil }

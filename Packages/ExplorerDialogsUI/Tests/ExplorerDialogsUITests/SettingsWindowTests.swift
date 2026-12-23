@@ -53,6 +53,43 @@ struct SettingsWindowTests {
         #expect(SettingsLayout.sections(for: .files).contains { $0.id == "files.deleteTrash" })
     }
 
+    /// Find Command or Folder… (PAL-005): every setting of the window is found by its name in both
+    /// languages and leads to its row.
+    @Test func everySettingIsADestination() throws {
+        let destinations = inLanguageSync("de") { SettingsDestinations.all() }
+        #expect(Set(destinations.map(\.id)).count == destinations.count)
+        for destination in destinations {
+            #expect(!destination.title.isEmpty && !destination.path.isEmpty, "\(destination.id)")
+            #expect(!destination.title.hasPrefix("setting"), "\(destination.id) has no text")
+            guard case .settings(let tab, let section, let row) = destination.target else { continue }
+            let target = try #require(SettingsLayout.sections(for: tab).first { $0.id == section }, "\(destination.id)")
+            if let row { #expect(target.rows.contains { $0.id == row }, "\(destination.id)") }
+        }
+        let keys = SettingsLayout.allSections.flatMap(\.rows).filter { $0.dependency != .requiresAppleIntelligence }.compactMap(\.key)
+        let missing = Set(keys).subtracting(destinations.map(\.id)).filter { SettingsStrings.labels[$0] != nil }
+        #expect(missing.isEmpty, "\(missing)")
+        let position = try #require(destinations.first { $0.id == "general.tabs.newTabPosition" })
+        #expect(position.path == "Allgemein ▸ Tabs")
+        #expect(position.otherTitles.count == 2, "found in English as well")
+        #expect(!position.keywords.isEmpty, "found by its choices")
+        let appearance = try #require(destinations.last)
+        #expect(appearance.id == SettingsDestinations.appearanceID)
+        #expect(appearance.keywords.contains { $0.localizedCaseInsensitiveContains("dunkel") } && appearance.keywords.contains { $0.contains("dark") })
+    }
+
+    @Test func aDestinationMarksItsRowForAMomentAndTheAppearanceOpensSystemSettings() async throws {
+        let fixture = try await SettingsFixture.make()
+        let (controller, _) = fixture.makeWindow()
+        controller.show(tab: .general, section: "general.tabs", row: "general.tabs.newTabPosition")
+        #expect(controller.selectedTab == .general)
+        #expect(controller.model.highlightedSection == "general.tabs")
+        #expect(controller.model.highlightedRow == "general.tabs.newTabPosition")
+        controller.show(tab: .general, section: "general.tabs")
+        #expect(controller.model.highlightedRow == nil)
+        let url = try #require(URL(string: SettingsDestinations.appearanceSettingsURL))
+        #expect(url.scheme == "x-apple.systempreferences")
+    }
+
     @Test func theWindowUsesTheModelsUndoManager() async throws {
         let fixture = try await SettingsFixture.make()
         let (controller, _) = fixture.makeWindow()

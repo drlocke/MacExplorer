@@ -1057,6 +1057,50 @@ public protocol DialogPresenting: AnyObject {
     /// What copying items of a comparison to the other side changes (CMP-008); `true` = Copy.
     /// Default: `false`, so a presenter without the sheet never copies unseen.
     func confirmComparisonCopy(_ request: ComparisonCopyRequest, anchor: DialogAnchor) async -> Bool
+
+    /// Every setting Find Command or Folder… can jump to, in the order of the Settings window
+    /// (PAL-005). Default: none.
+    func settingsDestinations() -> [SettingsDestination]
+    /// Opens the Settings window at a setting, scrolled into view and marked, or the page of
+    /// System Settings the destination names (PAL-005). Default: ``showSettings(tab:section:)``.
+    func showSettings(_ destination: SettingsDestination)
+}
+
+/// A setting Find Command or Folder… can jump to (PAL-005).
+public nonisolated struct SettingsDestination: Identifiable, Hashable, Sendable {
+    /// Where the setting is.
+    public enum Target: Hashable, Sendable {
+        /// A section of the Settings window, and the row in it when there is one for the setting.
+        case settings(SettingsTab, section: String, row: String?)
+        /// A page of System Settings, for what macOS decides (light or dark appearance).
+        case systemSettings(URL)
+    }
+
+    /// The identity ("tabs.newTabPosition"); it stays the same in every language.
+    public var id: String
+    /// Where the setting is.
+    public var target: Target
+    /// The name of the setting.
+    public var title: String
+    /// Where it is, as text ("General ▸ Tabs").
+    public var path: String
+    /// The symbol of its tab.
+    public var symbolName: String
+    /// The name in the other languages.
+    public var otherTitles: [String]
+    /// Further words it is found by (its choices, terms from Windows).
+    public var keywords: [String]
+
+    /// A destination.
+    public init(id: String, target: Target, title: String, path: String, symbolName: String, otherTitles: [String] = [], keywords: [String] = []) {
+        self.id = id
+        self.target = target
+        self.title = title
+        self.path = path
+        self.symbolName = symbolName
+        self.otherTitles = otherTitles
+        self.keywords = keywords
+    }
 }
 
 /// The preview of a copy between the sides of a comparison (CMP-008).
@@ -1139,6 +1183,13 @@ public extension DialogPresenting {
     func askArchivePassword(_ request: ArchivePasswordRequest, anchor: DialogAnchor) async -> ArchivePasswordAnswer? { nil }
 
     func confirmComparisonCopy(_ request: ComparisonCopyRequest, anchor: DialogAnchor) async -> Bool { false }
+
+    func settingsDestinations() -> [SettingsDestination] { [] }
+
+    func showSettings(_ destination: SettingsDestination) {
+        guard case .settings(let tab, let section, _) = destination.target else { return }
+        showSettings(tab: tab, section: section)
+    }
 
     func chooseFolders(_ request: FolderPickerRequest, anchor: DialogAnchor) async -> [URL]? {
         var single = request

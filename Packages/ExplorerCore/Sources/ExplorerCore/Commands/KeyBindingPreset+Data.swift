@@ -8,7 +8,7 @@ extension KeyBindingPreset {
     /// The complete Windows preset: an entry for every command, `[]` = explicitly unbound.
     static func makeWindowsTable() -> [CommandID: [KeyShortcut]] {
         var table: [CommandID: [KeyShortcut]] = [:]
-        table.reserveCapacity(519)
+        table.reserveCapacity(520)
         table[.appAbout] = []
         table[.appCheckForUpdates] = []
         table[.appSettings] = [KeyShortcut(KeyChord(",", [.command]))]
@@ -245,6 +245,7 @@ extension KeyBindingPreset {
         table[.goRecents] = [KeyShortcut(KeyChord("f", [.shift, .command]))]
         table[.goAirDrop] = [KeyShortcut(KeyChord("r", [.shift, .command]))]
         table[.goGoToFolder] = [KeyShortcut(KeyChord("g", [.shift, .command]))]
+        table[.goFindCommandOrFolder] = [KeyShortcut(KeyChord("p", [.option, .command]))]
         table[.tabNew] = [KeyShortcut(KeyChord("t", [.command]))]
         table[.tabClose] = [KeyShortcut(KeyChord("w", [.command]))]
         table[.tabCloseOthers] = []

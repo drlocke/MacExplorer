@@ -208,3 +208,49 @@ struct RecentDestinationsStoreTests {
         #expect(recovered.storedDestinations.isEmpty)
     }
 }
+
+/// `CommandUsageStore` (PAL-006).
+@Suite(.timeLimit(.minutes(3)))
+struct CommandUsageStoreTests {
+    @Test func theLastUsedEntryComesFirstAndOftenUsedOnesScoreHigher() throws {
+        let fixture = try StoreFixture()
+        let store = CommandUsageStore.openSynchronously(fixture.environment)
+        for key in ["command:file.rename", "command:file.rename", "command:file.rename", "folder:/Users/alex/Downloads"] {
+            #expect(store.record(key))
+            fixture.clock.advance(by: 60)
+        }
+        #expect(store.recentKeys == ["folder:/Users/alex/Downloads", "command:file.rename"])
+        let scores = store.scores()
+        #expect(scores["command:file.rename", default: 0] > scores["folder:/Users/alex/Downloads", default: 0])
+        #expect(scores["command:file.copy"] == nil)
+        fixture.clock.advance(by: 60 * 24 * 3600)
+        #expect(store.scores()["command:file.rename", default: 0] < scores["command:file.rename", default: 0], "the past fades")
+    }
+
+    @Test func entriesAndUsesAreLimitedAndSurviveARelaunch() async throws {
+        let fixture = try StoreFixture()
+        let store = CommandUsageStore.openSynchronously(fixture.environment)
+        for index in 0..<(CommandUsageStore.limit + 5) { store.record("command:\(index)") }
+        for _ in 0..<(CommandUsageStore.visitLimit + 5) { store.record("command:last") }
+        #expect(store.storedEntries.count == CommandUsageStore.limit)
+        #expect(store.storedEntries.first?.visits.count == CommandUsageStore.visitLimit)
+        #expect(!store.recentKeys.contains("command:0"))
+        await store.flush()
+        let reopened = await CommandUsageStore.open(fixture.environment)
+        #expect(reopened.recentKeys == store.recentKeys)
+    }
+
+    @Test func nothingIsRecordedOrOfferedWhileTheHistoryIsOff() throws {
+        let fixture = try StoreFixture()
+        let store = CommandUsageStore.openSynchronously(fixture.environment)
+        store.record("command:file.rename")
+        store.isRecordingEnabled = false
+        #expect(!store.record("command:file.copy"))
+        #expect(store.recentKeys.isEmpty && store.scores().isEmpty)
+        store.isRecordingEnabled = true
+        #expect(store.recentKeys == ["command:file.rename"])
+        #expect(!store.record(""))
+        store.removeAll()
+        #expect(store.storedEntries.isEmpty)
+    }
+}

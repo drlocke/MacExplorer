@@ -592,6 +592,7 @@ extension MenuLayout {
             .dynamicSubmenu(.goRecentFolders, .recentFolders, trailing: [.separator, .command(.goClearRecentFolders)]),
             .dynamicSubmenu(.goHistory, .history),
             .separator,
+            .command(.goFindCommandOrFolder),
             .command(.goGoToFolder),
             .command(.addressEdit),
             .command(.addressShowHistory),

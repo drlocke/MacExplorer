@@ -2417,6 +2417,40 @@
         }
       }
     },
+    "commandFinder.address.go" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open this path"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diesen Pfad öffnen"
+          }
+        }
+      }
+    },
+    "commandFinder.search %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Search for “%@”"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach „%@“ suchen"
+          }
+        }
+      }
+    },
     "comparison.announce.stopped" : {
       "extractionState" : "manual",
       "localizations" : {

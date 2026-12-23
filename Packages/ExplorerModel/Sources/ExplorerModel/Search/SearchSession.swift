@@ -220,6 +220,11 @@ public final class SearchSession {
         return app.titles.info(for: location, cachedTitle: nil).baseTitle
     }
 
+    /// The name of the folder a new search starts in.
+    var baseTitle: String {
+        tab.map { title(of: baseLocation(of: $0), in: $0) } ?? ""
+    }
+
     private func baseLocation(of tab: TabModel) -> Location {
         if case .search(let current) = tab.location { return current.scope }
         return tab.location

@@ -17,6 +17,7 @@ public final class RecordingSettingsSystemServices: SettingsSystemServicing {
         case restoreFinder
         case open(SystemSettingsPane)
         case openLanguageSettings
+        case openSystemSettings(URL)
         case openFinderSettings
         case playSound(String)
         case rebuildIndex(URL)
@@ -99,6 +100,7 @@ public final class RecordingSettingsSystemServices: SettingsSystemServicing {
 
     public func open(_ pane: SystemSettingsPane) { calls.append(.open(pane)) }
     public func openLanguageSettings() { calls.append(.openLanguageSettings) }
+    public func openSystemSettings(_ url: URL) { calls.append(.openSystemSettings(url)) }
     public func openFinderSettings() { calls.append(.openFinderSettings) }
     public func systemSoundNames() -> [String] { sounds }
     public func playSound(_ settingValue: String) { calls.append(.playSound(settingValue)) }

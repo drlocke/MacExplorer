@@ -164,7 +164,7 @@ struct MenuLayoutTests {
     @Test func goToolsWindowHelpMenus() {
         let go = MenuText.render(MenuLayout.menu(.go).elements)
         #expect(go.hasPrefix("go.back go.forward go.up go.enclosingInNewTab | go.home go.gallery go.thisMac go.network go.libraries go.tags go.trash |"))
-        #expect(go.hasSuffix("| go.goToFolder address.edit address.showHistory address.menu | network.connectToServer"))
+        #expect(go.hasSuffix("| go.findCommandOrFolder go.goToFolder address.edit address.showHistory address.menu | network.connectToServer"))
         let tools = MenuText.render(MenuLayout.menu(.tools).elements)
         #expect(tools.hasPrefix("compare.menu | network.mapNetworkDrive network.disconnectNetworkDrive network.addNetworkLocation network.removeNetworkLocation network.menu | drive.menu drive.diskImageMenu cloud.menu tools.librariesMenu |"))
         #expect(tools.hasSuffix("| nav.importFinderFavorites tools.clearHistory app.settings"))
@@ -190,7 +190,7 @@ struct MenuLayoutTests {
             "go.home go.gallery go.thisMac go.network go.libraries go.tags go.trash",
             "go.homeFolder go.desktop go.documents go.downloads go.pictures go.music go.movies go.applications go.utilities go.library go.iCloudDrive go.cloudStorage go.recents go.airDrop",
             "go.pinnedFolders go.frequentFolders go.recentFolders go.history",
-            "go.goToFolder address.edit address.showHistory address.menu",
+            "go.findCommandOrFolder go.goToFolder address.edit address.showHistory address.menu",
             "network.connectToServer",
         ].joined(separator: " | "))
         let dynamic: [(CommandID, MenuLayout.DynamicSource)] = [
@@ -212,7 +212,7 @@ struct MenuLayoutTests {
         ("go.home", "⌥⇧⌘H"), ("go.homeFolder", "⇧⌘H"), ("go.desktop", "⇧⌘D"), ("go.documents", "⇧⌘O"),
         ("go.downloads", "⌥⌘L"), ("go.applications", "⇧⌘A"), ("go.utilities", "⇧⌘U"), ("go.library", "⇧⌘L"),
         ("go.iCloudDrive", "⇧⌘I"), ("go.network", "⇧⌘K"), ("go.trash", "⇧⌘B"), ("go.recents", "⇧⌘F"),
-        ("go.airDrop", "⇧⌘R"), ("go.goToFolder", "⇧⌘G"), ("address.edit", "⌘L"), ("network.connectToServer", "⌘K"),
+        ("go.airDrop", "⇧⌘R"), ("go.goToFolder", "⇧⌘G"), ("go.findCommandOrFolder", "⌥⌘P"), ("address.edit", "⌘L"), ("network.connectToServer", "⌘K"),
     ])
     func goMenuShowsTheWindowsPresetKeys(id: String, chord: String) throws {
         let command = CommandID(id)

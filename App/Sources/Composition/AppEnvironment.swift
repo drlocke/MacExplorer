@@ -233,6 +233,7 @@ final class AppEnvironment {
         commandEnvironment = commands
         commandHandlers = ExplorerCommandHandlers.install(in: app, environment: commands)
         chrome.commandMenuEntries = ChromeMenuEntries.provider(commandHandlers.menus)
+        app.commandFinder.menuItems = CommandFinderMenuItems.provider(commandHandlers.menus)
         dynamicMenus = DynamicMenuProvider(app: app, commandMenus: commandHandlers.menus, icons: chrome.icons)
         let menuTarget = MenuCommandTarget(app: app)
         self.menuTarget = menuTarget
@@ -443,7 +444,8 @@ final class AppEnvironment {
     /// Starts the background services of a launch after the session restore: the volume users
     /// of an eject (DEVICES-G10), the reconnection of mapped drives (DEV-045), AutoPlay
     /// (DEV-025), the recovery of journals that wait for a volume (OPS-G010) and MetricKit
-    /// (MAC-G071). The app model runs the name index itself (SRCH-106).
+    /// (MAC-G071), and prepares the entries of Find Command or Folder… (PAL-002). The app model
+    /// runs the name index itself (SRCH-106).
     func startBackgroundServices() {
         autoPlay.start()
         recovery?.start()
@@ -453,6 +455,7 @@ final class AppEnvironment {
         }
         networkReconnection?.start(triggers: configuration.reconnectTriggers)
         metricKit?.start()
+        app.commandFinder.prepare()
     }
 
     private func settingsChanged() {

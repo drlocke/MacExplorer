@@ -53,6 +53,8 @@ public enum StoreFileName {
     public static let workspaces = "workspaces.json"
     /// `SearchHistoryStore` (SRCH-084).
     public static let searchHistory = "search-history.json"
+    /// `CommandUsageStore` (PAL-006).
+    public static let commandUsage = "command-usage.json"
     /// `NetworkLocationStore` (DEV-044, DEV-049).
     public static let networkLocations = "mappedDrives.json"
     /// `AddressHistoryStore` (NAV-062).

@@ -112,6 +112,7 @@ public enum ExplorerCommandHandlers {
             ViewCommands(environment: environment),
             ArrangementCommands(),
             GoCommands(environment: environment),
+            CommandFinderCommands(environment: environment),
             TabCommands(environment: environment),
             TwoFoldersCommands(environment: environment),
             WorkspaceCommands(environment: environment),

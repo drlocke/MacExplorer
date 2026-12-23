@@ -490,7 +490,7 @@ Decisions taken while consolidating the research and the catalogs. They override
 
 ## 6. Feature specification
 
-The complete Windows File Explorer inventory (1 579 research IDs, see `docs/research/`) is specified in ten areas; an eleventh area specifies comparing, which Windows does not have. Each area has a detailed specification file in `docs/plan/features/` with, for every feature: priority (P0 core / P1 standard / P2 extended), feasibility on macOS (full / partial / n/a with the Mac alternative), owner package and component, exact behaviour, Mac implementation and notes. Features whose topic belongs to another area are listed as cross-references. The tables below are the index; the Definition of Done of every ID is in `CHECK.md`.
+The complete Windows File Explorer inventory (1 579 research IDs, see `docs/research/`) is specified in ten areas; further areas specify what Windows does not have, such as comparing (§6.11) and finding commands and folders (§6.13). Each area has a detailed specification file in `docs/plan/features/` with, for every feature: priority (P0 core / P1 standard / P2 extended), feasibility on macOS (full / partial / n/a with the Mac alternative), owner package and component, exact behaviour, Mac implementation and notes. Features whose topic belongs to another area are listed as cross-references. The tables below are the index; the Definition of Done of every ID is in `CHECK.md`.
 
 ### 6.1 Navigation, address bar and history
 
@@ -2178,6 +2178,20 @@ Detailed specification: [`docs/plan/features/11-compare.md`](docs/plan/features/
 | CMP-011 | Ways to start a comparison | P1 | full | ExplorerCommands |
 | CMP-012 | Differences and copying by keyboard | P1 | full | ExplorerCommands |
 | CMP-013 | Comparisons with VoiceOver | P1 | full | ExplorerBrowserUI |
+
+### 6.13 Finding commands and folders
+
+Detailed specification: [`docs/plan/features/13-command-finder.md`](docs/plan/features/13-command-finder.md) · acceptance: `CHECK.md` §13
+
+| ID | Feature | Priority | Feasibility | Owner |
+|---|---|---|---|---|
+| PAL-001 | One field for commands, folders and settings | P1 | full | ExplorerChromeUI |
+| PAL-002 | Entries and where they come from | P1 | full | ExplorerModel |
+| PAL-003 | Tolerant matching in both languages | P1 | full | ExplorerCore |
+| PAL-004 | Running a command from the panel | P1 | full | ExplorerModel |
+| PAL-005 | Folders, tabs, settings and typed paths | P1 | full | ExplorerCommands |
+| PAL-006 | Recently and often used entries | P1 | full | ExplorerStores |
+| PAL-007 | Keyboard and VoiceOver in the panel | P1 | full | ExplorerChromeUI |
 
 
 ## 7. Finder replacement integration

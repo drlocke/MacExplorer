@@ -103,6 +103,11 @@ public final class SettingsModel {
     public internal(set) var newerVersionNotice: String?
     /// The row the window highlights after a deep link (B.1.2), `nil` when none.
     public var highlightedSection: String?
+    /// The row the window marks for a moment after a jump to one setting (PAL-005).
+    public private(set) var highlightedRow: String?
+    @ObservationIgnored private var highlightTask: Task<Void, Never>?
+    /// How long a row stays marked.
+    static let rowHighlightDuration: Duration = .seconds(3)
     /// Increases with every settings change (views that cache derived data observe it).
     public internal(set) var revision = 0
     /// The confirmation of the last Maintenance action ("Settings exported to …").
@@ -240,6 +245,18 @@ public final class SettingsModel {
     public func set<Value>(_ value: Value, for key: SettingKey<Value>) { write(value.settingValue, forKey: key.name) }
 
     // MARK: Rows
+
+    /// Marks a row for a moment, so that the eye finds it after a jump (PAL-005).
+    func highlight(row: String?) {
+        highlightTask?.cancel()
+        highlightedRow = row
+        guard row != nil else { return }
+        highlightTask = Task { [weak self] in
+            try? await Task.sleep(for: Self.rowHighlightDuration)
+            guard !Task.isCancelled else { return }
+            self?.highlightedRow = nil
+        }
+    }
 
     /// Whether a row is shown (its dependency on Apple Intelligence).
     public func isVisible(_ row: SettingsRow) -> Bool {

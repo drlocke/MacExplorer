@@ -397,6 +397,7 @@ Every command of the app, grouped by category in the fixed category order. Colum
 | go.cloudStorage | Cloud Storage | Cloud-Speicher | externaldrive.badge.icloud | — |  | — | dynamic list | PANE-005, DEV-061 |
 | go.recents | Recents | Zuletzt benutzt | clock | ⇧⌘F |  | — | action | CMD-378, PANE-046, DEV-114 |
 | go.airDrop | AirDrop | AirDrop | dot.radiowaves.left.and.right | ⇧⌘R |  | — | action | CMD-378, DEV-114, DEV-139 |
+| go.findCommandOrFolder | Find Command or Folder… | Befehl oder Ordner finden … | text.magnifyingglass | ⌥⌘P |  | — | action | PAL-001, PAL-002, PAL-003, PAL-004, PAL-005, PAL-006, PAL-007 |
 | go.goToFolder | Go to Folder… | Gehe zum Ordner … | arrow.right.circle | ⇧⌘G |  | Alt+D, Win+R | action | CMD-300, CMD-378, CMD-432, NAV-030, NAV-040, NAV-041, NAV-042, NAV-043, NAV-051, DEV-050, DEV-118 |
 | tab.new | New Tab | Neuer Tab | plus.rectangle.on.rectangle | ⌘T · middle-click on the empty tab strip |  | Ctrl+T | action | CMD-321, CMD-379, TAB-002, TAB-003, TAB-035, NAV-121 |
 | tab.close | Close Tab | Tab schließen | xmark | ⌘W · middle-click on a tab |  | Ctrl+W, Ctrl+F4, middle-click | action | CMD-045, CMD-322, CMD-347, TAB-004, TAB-005, TAB-006, TAB-007 |
@@ -770,6 +771,10 @@ Standard macOS text bindings apply in all three fields (`⌥←`/`⌥→` word, 
 | Chord | Behaviour | Scope | Feature IDs |
 |---|---|---|---|
 | `↩` / `⎋`, `⌘.` | Default button / Cancel in every alert and sheet. | D | CMD-458, NAV-022 |
+| `↑` / `↓`, `PgUp` / `PgDn`, `⌘↑` / `⌘↓` | Find Command or Folder…: move the mark by one, by six, to the first / last entry. The keyboard stays in the text field. | panel | PAL-007 |
+| `↩` / `⌘↩` | Find Command or Folder…: run or open the marked entry / open a folder in a new tab. | panel | PAL-004, PAL-005 |
+| `⇥`, `→` at the end of the text | Find Command or Folder…: put the path of the marked folder into the field. | panel | PAL-005 |
+| `⎋`, `⌘.`, `⌘W`, the command's shortcut | Find Command or Folder…: close. Every other chord with `⌘` or `⌃` is kept from the browser window. | panel | PAL-001, PAL-007 |
 | `⌘R` / `⌘S` / `⌘L` | "Replace or Skip Files": Replace the files in the destination / Skip these files / Let me decide for each file. **No default button** (`↩` does nothing, avoids data loss); `⎋` stops the operation. | D | OPS-059, A11Y-G013 |
 | `Space` | Toggle the focused check box ("File Conflicts" list, any check box with Keyboard navigation). | D | OPS-060, CMD-455, A11Y-G014 |
 | `⌘T` / `⌘S` | Error dialog: Try Again / Skip (`⎋` = Cancel). | D | OPS-065 |
@@ -1258,6 +1263,7 @@ Rules:
 - `go.recentFolders` ▸ ⟨dynamic: recent folders; --- `go.clearRecentFolders`⟩
 - `go.history` ▸ ⟨dynamic: back/forward list of the active tab, current entry checked⟩
 - ---
+- `go.findCommandOrFolder`
 - `go.goToFolder`
 - `address.edit`
 - `address.showHistory`
@@ -2104,6 +2110,7 @@ Every place where the Windows key (or an earlier research proposal) could not be
 | 65 | Status bar `⌘/`, Hidden items `⇧⌘.` on German | as is | `⌘/` becomes `⌘ß`; unlocalized it would land on `⇧⌘7` (system) | Localization stays on; menus show `⌘ß` | MENUS-G1, MENUS-G6 |
 | 66 | Conflict dialog access keys (Alt+R/S/L) | `⌘R` / `⌘S` / `⌘L` in the sheet | Same chords as Refresh / Save Search / Edit Address | Sheet scope wins while attached (§1.4 precedence); no default button | OPS-059, A11Y-G013 |
 | 67 | Properties dialog Ctrl+1…9 | `⌘1`…`⌘9` | Same chords as Go to tab *n* | Scope P (Properties window is key) | CMD-452, A11Y-G015 |
+| 68 | Find Command or Folder… (command palettes elsewhere use `⇧⌘P`) | `⌥⌘P` | `⇧⌘P` is Preview Pane, as in Finder, and `⌥⇧⌘P` Details Pane; in Finder `⌥⌘P` is Show Path Bar, which has no command here because the address bar is always shown | `⌥⌘P` in both presets | PAL-001 |
 
 ---
 
