@@ -134,8 +134,9 @@ struct CommandFinderRankingTests {
         #expect(CommandFinderEntry.ID("command") == nil)
     }
 
-    /// The bound is generous (the machine may be busy): a frame is 16 ms, a run takes about 1–2 ms
-    /// in Release.
+    /// A frame is 16 ms, a run takes 1–3 ms in Release. The tests run the Debug code, which is about
+    /// a hundred times slower, on a machine that may be busy: the bound only catches a wrong order
+    /// of growth.
     @Test func everyKeyPressIsFast() {
         let commands = CommandFinderCatalog.menuBar(preset: .windows).commands.map(\.entry)
         let folders = (1...400).map { entry(.folder, "Folder \($0)", detail: "/Users/alex/Projects/Client \($0)/Files") }
@@ -144,7 +145,7 @@ struct CommandFinderRankingTests {
         let best = ["r", "ren", "umben", "downlaods", "zzzz", "sort by size"].map { query in
             (0..<5).map { _ in clock.measure { _ = sections(query, entries) } }.min() ?? .zero
         }
-        for time in best { #expect(time < .milliseconds(250), "\(time)") }
+        for time in best { #expect(time < .seconds(1), "\(time)") }
     }
 }
 
