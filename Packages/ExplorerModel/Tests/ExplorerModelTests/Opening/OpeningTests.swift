@@ -498,6 +498,26 @@ import Testing
         #expect(await resolver.item(for: cloud, in: nil).url?.lastPathComponent == "Big.mov.png")
     }
 
+    /// An alias or link to a cloud-only file follows the same setting as the file itself.
+    @Test func linksToCloudOnlyFilesShowTheThumbnailWhenDownloadsAreOff() async throws {
+        let fixture = try await ModelFixture.make()
+        let resolver = fixture.app.quickLook
+        let cloud = fixture.fileSystem.addFile(fixture.home + "/Documents/Big.mov", flags: [.dataless])
+        let local = fixture.fileSystem.addFile(fixture.home + "/Documents/Small.mov")
+        func link(to target: URL, _ name: String) -> FileItem {
+            var item = FileItem.file(fixture.home + "/Desktop/" + name, kind: .alias)
+            item.linkTarget = target
+            return item
+        }
+        let unlisted = URL(filePath: fixture.home + "/Cloud/Clip.mov")
+        fixture.fileSystem.setItemError(ExplorerError(.notDownloaded), for: fixture.home + "/Cloud/Clip.mov")
+        #expect(await resolver.item(for: link(to: cloud.url, "Big"), in: nil).url == cloud.url)
+        try await fixture.set(false, for: AppSettings.Keys.viewQuickLookDownloadCloudFiles)
+        #expect(await resolver.item(for: link(to: cloud.url, "Big"), in: nil).url?.lastPathComponent == "Big.png")
+        #expect(await resolver.item(for: link(to: unlisted, "Clip"), in: nil).url?.lastPathComponent == "Clip.png")
+        #expect(await resolver.item(for: link(to: local.url, "Small"), in: nil).url == local.url)
+    }
+
     // MARK: MAC-G010
 
     @Test func quarantinedWebFilesAreBlockedUntilPreviewAnyway() async throws {

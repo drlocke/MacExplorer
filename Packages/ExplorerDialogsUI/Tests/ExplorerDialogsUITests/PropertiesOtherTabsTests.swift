@@ -121,6 +121,24 @@ struct CustomizeTabTests {
         #expect(icon.target.dialogPath == url.dialogPath)
     }
 
+    /// The preview is read off the main thread, from the file the user picked.
+    @Test func theChosenPictureIsPreviewed() async throws {
+        let fixture = try await PropertiesFixture.make()
+        let picture = fixture.file("Pictures/beach.png")
+        try FileManager.default.createDirectory(at: picture.deletingLastPathComponent(), withIntermediateDirectories: true)
+        let bitmap = try #require(NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 8, pixelsHigh: 6, bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true,
+                                                   isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0))
+        try #require(bitmap.representation(using: .png, properties: [:])).write(to: picture)
+        let controller = try await fixture.open([fixture.folder("Holiday")])
+        let tab = try #require(controller.tab(.customize) as? CustomizeTab)
+        await tab.pendingLoad?.value
+        #expect(tab.pictureView.image == nil)
+        controller.model.changes.folderPicture = .set(picture)
+        try await eventuallyOnMain("the preview is shown") { tab.pictureView.image != nil }
+        controller.model.changes.folderPicture = nil
+        #expect(tab.pictureView.image == nil)
+    }
+
     @Test func withoutWriteAccessTheIconButtonIsDisabled() async throws {
         let fixture = try await PropertiesFixture.make()
         fixture.dataSource.setAccess(EffectiveAccess(canRead: true, canWrite: false, canExecute: true, canDelete: false))
@@ -217,6 +235,31 @@ struct AliasTabTests {
         #expect(!tab.showOriginalButton.isEnabled)
     }
 
+    /// DEV-067: an alias file that is only in the cloud was not read, so it is not called broken.
+    @Test func cloudOnlyAliasesSayThatTheyAreInTheCloud() async throws {
+        let fixture = try await PropertiesFixture.make()
+        let url = fixture.file("Desktop/Cloud alias", flags: [.dataless], kind: .alias)
+        let controller = try await inLanguage("en") { try await fixture.open([url]) }
+        let tab = try #require(controller.tab(.alias) as? AliasTab)
+        #expect(tab.originalValue.stringValue == withLanguage("en") { ExplorerError(.notDownloaded).message })
+    }
+
+    /// DEV-067: an original below a folder that is only in the cloud cannot be resolved without
+    /// loading the folder; it is not missing.
+    @Test func anOriginalBelowACloudOnlyFolderIsNotMissing() async throws {
+        let temp = try TemporaryDirectory(prefix: "AliasTabTests")
+        let original = try temp.createFile("Cloud/Report.pdf", contents: "pdf")
+        let alias = temp.url("Report alias")
+        try URL.writeBookmarkData(try original.bookmarkData(options: .suitableForBookmarkFile), to: alias)
+        let recorded = try #require(LinkResolver.targetInfo(ofAliasAt: alias).targetPath)
+        try FileManager.default.removeItem(at: original)
+        let fileSystem = FakeFileSystem()
+        let source = LivePropertiesDataSource(fileSystem: fileSystem, computerName: "Test Mac")
+        #expect(await source.aliasFacts(of: alias).original == nil, "deleted")
+        fileSystem.setItemError(ExplorerError(.notDownloaded), for: recorded)
+        #expect(await source.aliasFacts(of: alias).original?.dialogPath == URL(filePath: recorded).dialogPath)
+    }
+
     @Test func symbolicLinksShowTheStoredTarget() async throws {
         let fixture = try await PropertiesFixture.make()
         let url = fixture.file("Documents/latest", kind: .symlink)
@@ -273,6 +316,15 @@ struct SignatureTabTests {
     @Test func plainFilesHaveNoSignatureTab() async throws {
         let fixture = try await PropertiesFixture.make()
         let controller = try await fixture.open([fixture.file("Documents/a.txt")])
+        #expect(!controller.tabIDs.contains(.signature))
+    }
+
+    /// DEV-067: looking for a signature would download the file.
+    @Test func cloudOnlyItemsHaveNoSignatureTab() async throws {
+        let fixture = try await PropertiesFixture.make()
+        let url = fixture.file("Downloads/Setup.pkg", flags: [.dataless])
+        fixture.dataSource.setSignature(CodeSignatureDetails(url: url, signature: .adHoc(identifier: "setup"), validity: .valid), for: url)
+        let controller = try await fixture.open([url])
         #expect(!controller.tabIDs.contains(.signature))
     }
 

@@ -169,6 +169,24 @@ struct GalleryRenderingTests {
         #expect(gallery.imageDescription(of: plain.id) == nil)
         #expect(!LocalizationOverride.$language.withValue("en") { gallery.accessibilityLabel(of: plain) }.contains("“"))
     }
+
+    /// DEV-067: a picture that is only in the cloud is not downloaded to read its description.
+    @Test func cloudOnlyPicturesAreNotReadForTheirDescription() async throws {
+        let fixture = try await BrowserFixture.make()
+        try writeCaptionedJPEG(to: fixture.home + "/Pictures/beach.jpg", caption: "Two people on a beach at sunset")
+        try writeCaptionedJPEG(to: fixture.home + "/Pictures/cloud.jpg", caption: "A cloud")
+        let local = fixture.picture("beach.jpg", taken: BrowserFixture.date(2026, 9, 2), width: 8, height: 6)
+        var cloudOnly = fixture.picture("cloud.jpg", taken: BrowserFixture.date(2026, 9, 1), width: 8, height: 6)
+        cloudOnly.flags.insert(.dataless)
+        fixture.environment.imageProvider = SizedThumbnailProvider()
+        let gallery = try await openGallery(fixture, items: [local, cloudOnly])
+        // The descriptions are read one after the other: the cloud-only one would be there first.
+        gallery.requestImageDescription(of: cloudOnly)
+        gallery.requestImageDescription(of: local)
+        try await eventuallyOnMain("the local description is read") { gallery.imageDescription(of: local.id) != nil }
+        await fixture.settle()
+        #expect(gallery.imageDescription(of: cloudOnly.id) == nil)
+    }
 }
 
 /// PANE-066: scrolling a large Gallery keeps the main thread's blocks short and the decoded

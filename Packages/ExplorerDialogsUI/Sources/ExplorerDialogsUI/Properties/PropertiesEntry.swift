@@ -281,7 +281,8 @@ enum PropertiesLoader {
         case .windowsShortcut: entry.shellLink = await dataSource.shellLink(at: url)
         default: break
         }
-        if entry.kind == .application || entry.kind == .file || entry.kind == .package {
+        // Finding a signature reads the file: an item that is only in the cloud has no Signature tab (DEV-067).
+        if !item.flags.contains(.dataless), entry.kind == .application || entry.kind == .file || entry.kind == .package {
             entry.showsSignatureTab = await dataSource.showsSignatureTab(for: url)
         }
         return entry

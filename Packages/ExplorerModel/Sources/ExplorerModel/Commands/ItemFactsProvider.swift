@@ -96,7 +96,8 @@ public final class ItemFactsProvider {
         }
         if items.count == 1, let item = items.first, Self.isApplication(item) {
             if isInApplicationsFolder(item.url) { facts.insert(.inApplicationsFolder) }
-            if isAppleSilicon {
+            // An app that is only in the cloud is not downloaded to look at its executable (DEV-067).
+            if isAppleSilicon, !item.flags.contains(.dataless) {
                 let key = Self.universalKey(item.url)
                 if let universal = universalCache[key] {
                     if universal { facts.insert(.universalAppOnAppleSilicon) }
@@ -297,7 +298,7 @@ public final class ItemFactsProvider {
     nonisolated static let bundleIsUniversal: @Sendable (URL) async -> Bool = { url in
         await withCheckedContinuation { continuation in
             DispatchQueue(label: "de.macexplorer.model.bundleArchitectures").async {
-                let architectures = Set((Bundle(url: url)?.executableArchitectures ?? []).map(\.intValue))
+                let architectures = withIOPolicy(.doNotMaterialize) { Set((Bundle(url: url)?.executableArchitectures ?? []).map(\.intValue)) }
                 let universal = architectures.contains(NSBundleExecutableArchitectureARM64) && architectures.contains(NSBundleExecutableArchitectureX86_64)
                 continuation.resume(returning: universal)
             }

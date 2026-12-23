@@ -56,7 +56,8 @@ public protocol BookmarkResolving: Sendable {
 }
 
 /// Bookmark creation and resolution with Foundation's bookmark APIs (no security scope: the app
-/// is not sandboxed, Appendix B §B.0.2).
+/// is not sandboxed, Appendix B §B.0.2). Nothing is downloaded (DEV-067): pins, recent items,
+/// libraries and sessions are resolved without the user asking for their contents.
 public struct SystemBookmarkResolver: BookmarkResolving {
     /// The resolution options: never show UI and never mount a volume, so reading settings, pins
     /// or the session never mounts a server (VIEWS-G260, TAB-070, §6.10.12 R4).
@@ -71,7 +72,9 @@ public struct SystemBookmarkResolver: BookmarkResolving {
     public func bookmark(for url: URL) -> StoredBookmark {
         let path = url.standardizedFileURL.path
         do {
-            let data = try url.bookmarkData(options: [], includingResourceValuesForKeys: Self.includedResourceKeys, relativeTo: nil)
+            let data = try withIOPolicy(.doNotMaterialize) {
+                try url.bookmarkData(options: [], includingResourceValuesForKeys: Self.includedResourceKeys, relativeTo: nil)
+            }
             return StoredBookmark(data: data, path: path)
         } catch {
             return StoredBookmark(path: path)
@@ -79,6 +82,10 @@ public struct SystemBookmarkResolver: BookmarkResolving {
     }
 
     public func resolve(_ bookmark: StoredBookmark, homeDirectory: URL) -> BookmarkResolution {
+        withIOPolicy(.doNotMaterialize) { resolveOnThisMac(bookmark, homeDirectory: homeDirectory) }
+    }
+
+    private func resolveOnThisMac(_ bookmark: StoredBookmark, homeDirectory: URL) -> BookmarkResolution {
         let fallback = URL(fileURLWithPath: bookmark.expandedPath(homeDirectory: homeDirectory))
         var volumeURL: URL?
         var volumeName: String?
@@ -98,7 +105,7 @@ public struct SystemBookmarkResolver: BookmarkResolving {
                     updated = self.bookmark(for: standardized)
                     if updated?.hasBookmarkData == false { updated = StoredBookmark(data: bookmark.data, path: standardized.path) }
                 }
-                return BookmarkResolution(status: .available, url: standardized, updatedBookmark: updated, volumeName: volumeName, remountURL: remountURL, isDirectory: Self.isDirectory(standardized))
+                return BookmarkResolution(status: .available, url: standardized, updatedBookmark: updated, volumeName: volumeName, remountURL: remountURL, isDirectory: Self.presence(of: standardized).isDirectory)
             }
             if let volumeURL, !Self.exists(volumeURL) {
                 return BookmarkResolution(status: .volumeUnavailable, url: fallback, volumeName: volumeName, remountURL: remountURL)
@@ -110,20 +117,36 @@ public struct SystemBookmarkResolver: BookmarkResolving {
             // The bookmark no longer resolves but something exists at the stored path (or the
             // reference had no bookmark data yet): use the path and refresh the bookmark.
             let refreshed = self.bookmark(for: fallback)
-            let updated = bookmark.isHomeRelative && !bookmark.hasBookmarkData ? nil : refreshed
-            return BookmarkResolution(status: .available, url: fallback.standardizedFileURL, updatedBookmark: updated, volumeName: volumeName, remountURL: remountURL, isDirectory: Self.isDirectory(fallback))
+            // No bookmark can be made below a folder that is only in the cloud: the stored one stays.
+            let keepsStored = bookmark.isHomeRelative && !bookmark.hasBookmarkData || !refreshed.hasBookmarkData
+            let updated = keepsStored ? nil : refreshed
+            return BookmarkResolution(status: .available, url: fallback.standardizedFileURL, updatedBookmark: updated, volumeName: volumeName, remountURL: remountURL, isDirectory: Self.presence(of: fallback).isDirectory)
         }
         return BookmarkResolution(status: .missing, url: fallback, volumeName: volumeName, remountURL: remountURL)
     }
 
-    static func exists(_ url: URL) -> Bool {
-        var isDirectory: ObjCBool = false
-        return FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory)
+    static func exists(_ url: URL) -> Bool { presence(of: url).exists }
+
+    static func isDirectory(_ url: URL) -> Bool { presence(of: url).isDirectory == true }
+
+    /// Whether an item is there and is a folder (links are followed), asked without downloading
+    /// anything.
+    private static func presence(of url: URL) -> (exists: Bool, isDirectory: Bool?) {
+        withIOPolicy(.doNotMaterialize) {
+            var info = stat()
+            let code = url.withUnsafeFileSystemRepresentation { path -> Int32 in
+                guard let path else { return ENOENT }
+                return stat(path, &info) == 0 ? 0 : errno
+            }
+            return presence(statError: code, mode: info.st_mode)
+        }
     }
 
-    static func isDirectory(_ url: URL) -> Bool {
-        var isDirectory: ObjCBool = false
-        return FileManager.default.fileExists(atPath: url.path, isDirectory: &isDirectory) && isDirectory.boolValue
+    /// The answer of `stat`: `EDEADLK` means that a folder on the way is only in the cloud. The
+    /// item counts as there, so a pin or a restored tab does not vanish (DEV-067).
+    static func presence(statError code: Int32, mode: mode_t) -> (exists: Bool, isDirectory: Bool?) {
+        guard code == 0 else { return (code == EDEADLK, nil) }
+        return (true, mode & S_IFMT == S_IFDIR)
     }
 
     /// Whether a path below `/Volumes/<name>` belongs to a volume that is not mounted.

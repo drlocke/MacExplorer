@@ -1,6 +1,7 @@
 import AppKit
 import ExplorerCore
 import ExplorerDesign
+import ExplorerFileSystem
 import ExplorerModel
 import ExplorerStores
 import Foundation
@@ -69,7 +70,12 @@ final class CustomizeTab: NSObject, PropertiesTabContent {
     let writeAccessNote = FormGridView.note(loc("properties.customize.noWriteAccess"), width: 380)
     private(set) var currentType: FolderType = .generalItems
     private(set) var currentPicture: StoredBookmark?
+    /// The preview of ``currentPicture``; `nil` while the picture is only in the cloud.
+    private var currentPictureImage: NSImage?
+    /// The picture the user chose, with its preview once it is read.
+    private var chosenPicture: (url: URL, image: NSImage?)?
     private var loadTask: Task<Void, Never>?
+    private var chosenPictureTask: Task<Void, Never>?
     private let templateSection: NSStackView
     private let pictureSection: NSStackView
     private var isFolder: Bool { model.kind == .folder }
@@ -143,6 +149,7 @@ final class CustomizeTab: NSObject, PropertiesTabContent {
 
     isolated deinit {
         loadTask?.cancel()
+        chosenPictureTask?.cancel()
     }
 
     private func load() {
@@ -151,9 +158,12 @@ final class CustomizeTab: NSObject, PropertiesTabContent {
         loadTask = Task { [weak self] in
             let type = await CustomizeStore.currentFolderType(of: url, app: app)
             let picture = await CustomizeStore.folderPicture(of: url, app: app)
+            var image: NSImage?
+            if let picture { image = await Self.previewImage(at: URL(filePath: picture.path), policy: .doNotMaterialize) }
             guard let self, !Task.isCancelled else { return }
             self.currentType = type
             self.currentPicture = picture
+            self.currentPictureImage = image
             self.refresh()
             self.context.contentDidLoad()
         }
@@ -161,6 +171,27 @@ final class CustomizeTab: NSObject, PropertiesTabContent {
 
     /// The load in flight (tests).
     var pendingLoad: Task<Void, Never>? { loadTask }
+
+    /// A picture for the preview, read off the main thread; `nil` when it cannot be read.
+    private static func previewImage(at url: URL, policy: DatalessIOPolicy) async -> NSImage? {
+        guard let data = (try? await FileContents.load(url, limit: 100_000_000, policy: policy))?.data else { return nil }
+        return NSImage(data: data)
+    }
+
+    /// The preview of the picture the user chose, `nil` until it is read. The user picked the
+    /// file, so it is downloaded when it is only in the cloud (DEV-067).
+    private func chosenPreview(of url: URL) -> NSImage? {
+        if let chosenPicture, chosenPicture.url == url { return chosenPicture.image }
+        chosenPicture = (url, nil)
+        chosenPictureTask?.cancel()
+        chosenPictureTask = Task { [weak self] in
+            let image = await Self.previewImage(at: url, policy: .materialize)
+            guard let self, !Task.isCancelled else { return }
+            self.chosenPicture = (url, image)
+            self.refresh()
+        }
+        return nil
+    }
 
     func modelDidChange(_ change: PropertiesModel.Change) {
         switch change {
@@ -184,11 +215,11 @@ final class CustomizeTab: NSObject, PropertiesTabContent {
         columnsNote.stringValue = columns.isEmpty ? "" : loc("properties.customize.columns \(columns.joined(separator: ", "))")
         switch model.changes.folderPicture {
         case .set(let url)?:
-            pictureView.image = NSImage(contentsOf: url) // lint:allow the chosen picture's preview is a small local image
+            pictureView.image = chosenPreview(of: url)
         case .remove?:
             pictureView.image = nil
         case nil:
-            pictureView.image = currentPicture.map { NSImage(contentsOf: URL(filePath: $0.path)) } ?? nil // lint:allow preview of the stored picture
+            pictureView.image = currentPictureImage
         }
         let hasPicture = model.changes.folderPicture.map { $0 != .remove } ?? (currentPicture != nil)
         restorePictureButton.isEnabled = hasPicture && model.canApply

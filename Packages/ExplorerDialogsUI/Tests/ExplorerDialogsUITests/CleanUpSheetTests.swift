@@ -18,20 +18,27 @@ nonisolated final class FakeCleanUpFileSystem: CleanUpFileSystem, @unchecked Sen
     private var links: [String: String] = [:]
     private var removed: [URL] = []
     private var largeFileRequests: [(root: URL, minimum: Int64, excluded: [URL])] = []
+    private var policies: Set<DatalessIOPolicy> = []
 
     func setChildren(_ entries: [CleanUpEntry], of folder: URL) { lock.withLock { childrenByPath[CleanUpSafety.canonicalPath(folder)] = entries } }
     func setLargeFiles(_ entries: [CleanUpEntry]) { lock.withLock { large = entries } }
     /// Makes the folder at `path` a symbolic link to `target`.
     func setLink(_ path: String, to target: String) { lock.withLock { links[path] = target } }
     var removedItems: [URL] { lock.withLock { removed } }
+    /// The dataless-file policies of the threads that listed and searched folders.
+    var scanPolicies: Set<DatalessIOPolicy> { lock.withLock { policies } }
     var largeFileSearches: [(root: URL, minimum: Int64, excluded: [URL])] { lock.withLock { largeFileRequests } }
 
     func children(of folder: URL, isCancelled: @Sendable () -> Bool) -> [CleanUpEntry]? {
-        lock.withLock { childrenByPath[CleanUpSafety.canonicalPath(folder)] }
+        lock.withLock {
+            policies.insert(.currentThread)
+            return childrenByPath[CleanUpSafety.canonicalPath(folder)]
+        }
     }
 
     func largeFiles(below root: URL, minimumSize: Int64, excluding: [URL], isCancelled: @Sendable () -> Bool) -> [CleanUpEntry] {
         lock.withLock {
+            policies.insert(.currentThread)
             largeFileRequests.append((root, minimumSize, excluding))
             return large
         }
@@ -258,6 +265,19 @@ struct CleanUpSheetTests {
         #expect(fixture.base.fakes.jobs.deleteRequests.isEmpty)
         #expect(fixture.base.fakes.jobs.intents.isEmpty)
         #expect(fixture.settingsSystem.calls.isEmpty)
+    }
+
+    /// DEV-067: folders that are only in the cloud are not loaded to measure them.
+    @Test func theScanNeverDownloads() async {
+        let fileSystem = FakeCleanUpFileSystem()
+        let home = URL(filePath: "/Users/alex", directoryHint: .isDirectory)
+        let scope = CleanUpScope(volumeRoot: URL(filePath: "/"), volumeName: "Macintosh HD", homeDirectory: home, holdsHome: true,
+                                 trashFolders: [home.appending(path: ".Trash")], appCacheFolders: [])
+        var count = 0
+        for await _ in CleanUpScanner(fileSystem: fileSystem).scan(scope) { count += 1 }
+        #expect(count == scope.categories.count)
+        #expect(!fileSystem.largeFileSearches.isEmpty)
+        #expect(fileSystem.scanPolicies == [.doNotMaterialize])
     }
 
     // MARK: Path rule

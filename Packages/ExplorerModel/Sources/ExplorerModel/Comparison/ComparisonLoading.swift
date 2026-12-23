@@ -49,10 +49,11 @@ nonisolated enum ComparisonLoading {
     /// Larger files are compared byte by byte: aligned lines of such a text help nobody.
     static let textLimit = 10_000_000
 
-    static func files(left: URL, right: URL, options: TextComparisonOptions) async throws -> LoadedFilePair {
-        if isImage(left), isImage(right), let pair = try await images(left: left, right: right) { return pair }
-        async let leftContents = FileContents.load(left, limit: textLimit)
-        async let rightContents = FileContents.load(right, limit: textLimit)
+    /// With the policy `doNotMaterialize` a pair with a cloud-only file fails with `notDownloaded`.
+    static func files(left: URL, right: URL, options: TextComparisonOptions, policy: DatalessIOPolicy) async throws -> LoadedFilePair {
+        if isImage(left), isImage(right), let pair = try await images(left: left, right: right, policy: policy) { return pair }
+        async let leftContents = FileContents.load(left, limit: textLimit, policy: policy)
+        async let rightContents = FileContents.load(right, limit: textLimit, policy: policy)
         let (l, r) = try await (leftContents, rightContents)
         try Task.checkCancellation()
         var pair = LoadedFilePair(content: .loading, left: ComparisonSideInfo(size: l.size, modified: l.modified),
@@ -68,7 +69,7 @@ nonisolated enum ComparisonLoading {
             pair.isEqual = leftData == rightData
             return pair
         }
-        let bytes = try await FileContents.compareBytes(left: left, right: right, policy: .materialize)
+        let bytes = try await FileContents.compareBytes(left: left, right: right, policy: policy)
         pair.content = .bytes(bytes)
         pair.isEqual = bytes.isEqual
         return pair
@@ -105,10 +106,10 @@ nonisolated enum ComparisonLoading {
         return type.conforms(to: .image) && !type.conforms(to: .svg)
     }
 
-    private static func images(left: URL, right: URL) async throws -> LoadedFilePair? {
-        let bytes = try await FileContents.compareBytes(left: left, right: right, rowLimit: 0, policy: .materialize)
-        async let leftInfo = FileContents.load(left, limit: 0)
-        async let rightInfo = FileContents.load(right, limit: 0)
+    private static func images(left: URL, right: URL, policy: DatalessIOPolicy) async throws -> LoadedFilePair? {
+        let bytes = try await FileContents.compareBytes(left: left, right: right, rowLimit: 0, policy: policy)
+        async let leftInfo = FileContents.load(left, limit: 0, policy: policy)
+        async let rightInfo = FileContents.load(right, limit: 0, policy: policy)
         async let leftSize = pixelSize(of: left)
         async let rightSize = pixelSize(of: right)
         guard let leftPixels = await leftSize, let rightPixels = await rightSize else { return nil }

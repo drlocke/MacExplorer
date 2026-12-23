@@ -58,11 +58,12 @@ enum PropertiesIcons {
 public extension PropertiesDataSource {
     /// The spoken description of a picture (A11Y-G122): its embedded accessibility caption, else
     /// the IPTC/XMP description or title, else the Finder comment; `nil` without one. The
-    /// metadata is read on a private queue.
+    /// metadata is read on a private queue; a cloud-only file is not downloaded (DEV-067).
     func imageDescription(of url: URL) async -> String? {
         await withCheckedContinuation { continuation in
             PropertiesImageDescriptions.queue.async {
-                let text = ImageDescription.read(url: url)?.text.trimmingCharacters(in: .whitespacesAndNewlines)
+                let description = withIOPolicy(.doNotMaterialize) { ImageDescription.read(url: url) }
+                let text = description?.text.trimmingCharacters(in: .whitespacesAndNewlines)
                 continuation.resume(returning: text?.isEmpty == false ? text : nil)
             }
         }

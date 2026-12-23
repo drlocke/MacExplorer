@@ -176,6 +176,9 @@ extension FileContents {
                         guard info.st_mode & S_IFMT == S_IFREG else { throw POSIX.error(path: path, code: EINVAL) }
                         var result = ComparedFileContents(size: Int64(info.st_size), modified: POSIX.date(info.st_mtimespec) ?? .distantPast)
                         guard info.st_size <= limit else { return result }
+                        if FileSystemService.refusesContentRead(bsdFlags: info.st_flags, policy: policy) {
+                            throw ExplorerError(.notDownloaded, url: url, itemName: FileNameCodec.displayName(of: url))
+                        }
                         do {
                             result.data = try Data(contentsOf: url)
                         } catch {

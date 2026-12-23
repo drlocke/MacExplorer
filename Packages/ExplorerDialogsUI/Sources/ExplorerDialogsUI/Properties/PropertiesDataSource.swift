@@ -332,9 +332,10 @@ public nonisolated final class LivePropertiesDataSource: PropertiesDataSource {
         self.metadata = metadata ?? MetadataProvider(cacheLimit: 16, parallelism: 1)
     }
 
-    private func run<T: Sendable>(_ work: @escaping @Sendable () -> T) async -> T {
+    /// Runs a blocking read on the private queue. Opening Properties downloads nothing (DEV-067).
+    private func run<T: Sendable>(policy: DatalessIOPolicy = .doNotMaterialize, _ work: @escaping @Sendable () -> T) async -> T {
         await withCheckedContinuation { continuation in
-            queue.async { continuation.resume(returning: work()) }
+            queue.async { continuation.resume(returning: withIOPolicy(policy) { work() }) }
         }
     }
 
@@ -474,7 +475,7 @@ public nonisolated final class LivePropertiesDataSource: PropertiesDataSource {
     public func signatureDetails(of url: URL) async -> CodeSignatureDetails { await security.signatureDetails(of: url) }
 
     public func aliasFacts(of url: URL) async -> AliasFacts {
-        await run {
+        let facts: AliasFacts = await run {
             let resolver = LinkResolver()
             switch resolver.resolveAliasForDisplay(at: url) {
             case .resolved(let target, _):
@@ -485,6 +486,17 @@ public nonisolated final class LivePropertiesDataSource: PropertiesDataSource {
                 return AliasFacts(original: nil, info: info, needsMount: false)
             }
         }
+        // An original below a folder that is only in the cloud is not missing: it cannot be
+        // resolved without loading that folder.
+        guard facts.original == nil, !facts.needsMount, let path = facts.info.targetPath else { return facts }
+        let recorded = URL(filePath: path)
+        do {
+            _ = try await fileSystem.item(at: recorded)
+        } catch {
+            guard (error as? ExplorerError)?.kind == .notDownloaded else { return facts }
+            return AliasFacts(original: recorded, info: facts.info, needsMount: false)
+        }
+        return facts
     }
 
     public func symbolicLinkDestination(of url: URL) async -> String? { try? await fileSystem.destinationOfSymbolicLink(at: url) }
@@ -583,7 +595,8 @@ public nonisolated final class LivePropertiesDataSource: PropertiesDataSource {
     }
 
     public func iconImageData(from url: URL) async -> Data? {
-        await run {
+        // The user chose this image, so it may be downloaded.
+        await run(policy: .materialize) {
             // The chosen image is converted to PNG here, off the main actor (PANE-140).
             guard let source = CGImageSourceCreateWithURL(url as CFURL, nil), CGImageSourceGetCount(source) > 0 else { return nil }
             let index = CGImageSourceGetPrimaryImageIndex(source)

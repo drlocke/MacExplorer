@@ -215,9 +215,9 @@ public final class SecurityAssessment: Sendable {
     }
 
     /// Whether Properties shows the Signature tab (PANE-132): app bundles, Mach-O executables,
-    /// installer packages and disk images.
+    /// installer packages and disk images. Never downloads a cloud-only file (DEV-067).
     public func showsSignatureTab(for url: URL) async -> Bool {
-        await IntegrationSupport.run(on: queue) { Self.isSignableItem(url) }
+        (try? await IntegrationSupport.runWithoutMaterializing(on: queue) { Self.isSignableItem(url) }) ?? false
     }
 
     /// The Signature tab of an item: signer, team and signing identifier, timestamp, flags,

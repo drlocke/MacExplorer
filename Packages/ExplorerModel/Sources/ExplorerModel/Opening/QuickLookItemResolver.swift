@@ -60,10 +60,12 @@ public final class QuickLookItemResolver {
         if fileItem.kind == .alias || fileItem.kind == .symlink {
             // An alias or symbolic link previews its target, a broken one the link file itself
             // (MAC-G002); the title stays the name shown in the view.
-            if let target = fileItem.linkTarget {
-                return QuickLookItem(itemID: fileItem.id, url: app.userFacingURL(target), title: title)
+            let target: URL? = if let known = fileItem.linkTarget {
+                app.userFacingURL(known)
+            } else {
+                await QuickLookItem(itemID: fileItem.id, url: fileItem.url, title: title).resolvingLinks().url
             }
-            return await QuickLookItem(itemID: fileItem.id, url: fileItem.url, title: title).resolvingLinks()
+            return QuickLookItem(itemID: fileItem.id, url: await previewURL(ofTarget: target, title: title), title: title)
         }
         let quickLook = app.services.quickLook
         if fileItem.kind == .archiveEntry || (fileItem.archivePath != nil && !fileItem.isFolderLike) {
@@ -91,6 +93,21 @@ public final class QuickLookItemResolver {
             return QuickLookItem(itemID: fileItem.id, url: placeholder, title: title)
         }
         return QuickLookItem(itemID: fileItem.id, url: fileItem.url, title: title)
+    }
+
+    /// What previews the target of a link: its thumbnail while it is only in the cloud and Quick
+    /// Look may not download (`view.quickLook.downloadCloudFiles`), like for the file itself.
+    private func previewURL(ofTarget target: URL?, title: String) async -> URL? {
+        guard let target, !app.settings[AppSettings.Keys.viewQuickLookDownloadCloudFiles] else { return target }
+        let isCloudOnly: Bool
+        do {
+            isCloudOnly = isDataless(try await app.services.fileSystem.item(at: target))
+        } catch {
+            // Below a folder that is only in the cloud.
+            isCloudOnly = (error as? ExplorerError)?.kind == .notDownloaded
+        }
+        guard isCloudOnly else { return target }
+        return await app.services.quickLook.thumbnailFile(for: target, title: title)
     }
 
     /// Whether the file's preview is blocked (MAC-G010).

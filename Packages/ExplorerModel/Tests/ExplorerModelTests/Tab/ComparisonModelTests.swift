@@ -118,6 +118,30 @@ import Testing
         #expect(model.copyPlan(to: .right).items.map(\.action) == [.replaceOlder])
     }
 
+    // MARK: Files that are only in the cloud (DEV-067)
+
+    @Test func onlyAComparisonTheUserOpensMayDownloadFiles() async throws {
+        try makeProject()
+        let fixture = try await ModelFixture.make()
+        let request = folders.inner("Texts/offer.md")
+        let (tab, opened) = try await open(fixture, request)
+        #expect(opened.usedPolicy == .materialize)
+
+        // A tab of a restored session.
+        let window = try #require(tab.window)
+        let restoredTab = window.openTab(at: .comparison(request), origin: .restoration)
+        let restored = try #require(restoredTab.comparison)
+        restored.activate()
+        await restored.waitUntilComplete()
+        #expect(restored.usedPolicy == .doNotMaterialize)
+        #expect(restored.text != nil, "files on this Mac are compared as always")
+
+        // Try Again and ⌘R.
+        restored.refresh()
+        await restored.waitUntilComplete()
+        #expect(restored.usedPolicy == .materialize)
+    }
+
     @Test func textOptionsApplyWithoutReading() async throws {
         try directory.createFile("a.txt", contents: "Hello  World\r\n")
         try directory.createFile("b.txt", contents: "hello world\n")

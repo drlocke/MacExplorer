@@ -81,6 +81,10 @@ public final class ComparisonModel {
     @ObservationIgnored private var needsRefresh = false
     @ObservationIgnored private var indexByPath: [String: Int] = [:]
     @ObservationIgnored private var userToggledFolders = false
+    /// The user opened the comparison (not a restored session): its first start may download.
+    @ObservationIgnored private var isOpenedByUser = false
+    /// Whether the last start could download cloud-only files (DEV-067).
+    @ObservationIgnored private(set) var usedPolicy = DatalessIOPolicy.doNotMaterialize
     @ObservationIgnored private var usedOptions = TextComparisonOptions()
     @ObservationIgnored private var usedHiddenItems = true
 
@@ -107,13 +111,18 @@ public final class ComparisonModel {
     public func info(_ side: ComparisonSide) -> ComparisonSideInfo? { side == .left ? leftInfo : rightInfo }
 
     /// The page is shown: starts the comparison, or repeats it when something changed meanwhile.
+    /// Only a comparison that the user opened downloads cloud-only files; a restored or repeated
+    /// one says that a file is only in the cloud, and Try Again or ⌘R downloads it (DEV-067).
     public func activate() {
         guard !hasStarted || needsRefresh else { return }
-        start()
+        start(policy: isOpenedByUser && !hasStarted ? .materialize : .doNotMaterialize)
     }
 
-    /// Compares again (⌘R). The shown result stays until the new one is there.
-    public func refresh() { start() }
+    /// Compares again (⌘R, Try Again). The shown result stays until the new one is there.
+    public func refresh() { start(policy: .materialize) }
+
+    /// The user opened this comparison, or went back to it.
+    func openedByUser() { isOpenedByUser = true }
 
     /// Stops the content comparison and keeps the result by size and date (⎋, ⌘.).
     public func cancel() {
@@ -138,13 +147,14 @@ public final class ComparisonModel {
     /// Returns when the running work is complete (tests).
     public func waitUntilComplete() async { await task?.value }
 
-    private func start() {
+    private func start(policy: DatalessIOPolicy = .doNotMaterialize) {
         generation += 1
         let generation = generation
         task?.cancel()
         hasStarted = true
         needsRefresh = false
         wasCancelled = false
+        usedPolicy = policy
         usedOptions = Self.textOptions(app.settings)
         usedHiddenItems = app.settings.ui.comparisonIncludesHiddenItems
         progress = .reading
@@ -166,7 +176,7 @@ public final class ComparisonModel {
             if leftIsFolder {
                 try await runFolders(left: left, right: right, generation: generation)
             } else {
-                let pair = try await ComparisonLoading.files(left: left, right: right, options: usedOptions)
+                let pair = try await ComparisonLoading.files(left: left, right: right, options: usedOptions, policy: usedPolicy)
                 guard generation == self.generation else { return }
                 leftInfo = pair.left
                 rightInfo = pair.right

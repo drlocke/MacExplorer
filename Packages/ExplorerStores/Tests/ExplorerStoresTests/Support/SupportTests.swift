@@ -44,6 +44,26 @@ struct BookmarkResolverTests {
         #expect(resolver.bookmark(for: fixture.url("not-there")).hasBookmarkData == false)
     }
 
+    /// DEV-067: below a folder that is only in the cloud `stat` fails with `EDEADLK`; the item
+    /// counts as there, so its pin or restored tab does not vanish.
+    @Test func itemsBelowACloudOnlyFolderAreNotMissing() throws {
+        let hidden = SystemBookmarkResolver.presence(statError: EDEADLK, mode: 0)
+        #expect(hidden.exists)
+        #expect(hidden.isDirectory == nil)
+        #expect(!SystemBookmarkResolver.presence(statError: ENOENT, mode: 0).exists)
+
+        let fixture = try StoreFixture()
+        let folder = try fixture.folder("Folder")
+        let file = try fixture.file("file.txt")
+        #expect(SystemBookmarkResolver.exists(folder) && SystemBookmarkResolver.isDirectory(folder))
+        #expect(SystemBookmarkResolver.exists(file) && !SystemBookmarkResolver.isDirectory(file))
+        let missing = fixture.url("not-there")
+        #expect(!SystemBookmarkResolver.exists(missing) && !SystemBookmarkResolver.isDirectory(missing))
+        let link = fixture.url("link")
+        try FileManager.default.createSymbolicLink(at: link, withDestinationURL: folder)
+        #expect(SystemBookmarkResolver.isDirectory(link), "links are followed")
+    }
+
     @Test func homeRelativePathsExpandAgainstTheInjectedHome() throws {
         let fixture = try StoreFixture()
         let resolution = resolver.resolve(.path("~/Documents"), homeDirectory: fixture.home)

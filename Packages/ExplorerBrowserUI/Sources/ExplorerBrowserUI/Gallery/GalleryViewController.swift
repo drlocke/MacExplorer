@@ -1198,9 +1198,11 @@ final class GalleryViewController: NSViewController, BrowserLayout, ItemSurface 
 
     /// Reads the description of a picture whose thumbnail is shown: the embedded accessibility
     /// caption, then the IPTC/XMP description or title, then the Finder comment. Metadata only,
-    /// once per item, on a private queue.
+    /// once per item, on a private queue. A picture that is only in the cloud is not downloaded for
+    /// it (DEV-067).
     func requestImageDescription(of item: FileItem) {
-        guard !Self.isVideo(item), describedItems.insert(item.id).inserted else { return }
+        guard !Self.isVideo(item), item.cloudStatus != .cloudOnly, !item.flags.contains(.dataless),
+              describedItems.insert(item.id).inserted else { return }
         let url = item.url
         let id = item.id
         Task { [weak self] in
@@ -1215,7 +1217,8 @@ final class GalleryViewController: NSViewController, BrowserLayout, ItemSurface 
     nonisolated static func readImageDescription(_ url: URL) async -> String? {
         await withCheckedContinuation { continuation in
             descriptionQueue.async {
-                let text = ImageDescription.read(url: url)?.text.trimmingCharacters(in: .whitespacesAndNewlines)
+                let description = withIOPolicy(.doNotMaterialize) { ImageDescription.read(url: url) }
+                let text = description?.text.trimmingCharacters(in: .whitespacesAndNewlines)
                 continuation.resume(returning: text?.isEmpty == false ? text : nil)
             }
         }

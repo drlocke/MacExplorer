@@ -169,7 +169,9 @@ final class AliasTab: NSObject, PropertiesTabContent, NSTextFieldDelegate {
     private func reload() {
         guard let entry = model.entry else { return }
         let kind = entry.kind
-        let notFound = loc("properties.alias.notFound")
+        // A link file that is only in the cloud was not read; it is not broken (DEV-067).
+        let isCloudOnly = entry.item?.flags.contains(.dataless) == true
+        let notFound = isCloudOnly ? ExplorerError(.notDownloaded).message : loc("properties.alias.notFound")
         form.setHidden(true, row: "url")
         form.setHidden(true, row: "target")
         form.setHidden(false, row: "original")

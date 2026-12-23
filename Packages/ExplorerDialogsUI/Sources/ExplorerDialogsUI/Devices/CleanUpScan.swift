@@ -385,7 +385,8 @@ public nonisolated final class CleanUpScanner: Sendable {
     }
 
     /// The categories of `scope` in sheet order, each as soon as it is computed; the stream
-    /// ends after the last one or when the consumer stops listening (the scan stops too).
+    /// ends after the last one or when the consumer stops listening (the scan stops too). Folders
+    /// that are only in the cloud are not loaded for it (DEV-067).
     public func scan(_ scope: CleanUpScope) -> AsyncStream<CleanUpCategory> {
         let (stream, continuation) = AsyncStream.makeStream(of: CleanUpCategory.self)
         let cancelled = CancellationFlag()
@@ -393,10 +394,12 @@ public nonisolated final class CleanUpScanner: Sendable {
         let fileSystem = fileSystem
         let thumbnails = thumbnailBytes
         queue.async {
-            for id in scope.categories {
-                if cancelled.isCancelled { break }
-                continuation.yield(Self.category(id, in: scope, fileSystem: fileSystem, thumbnailBytes: thumbnails,
-                                                 isCancelled: { cancelled.isCancelled }))
+            withIOPolicy(.doNotMaterialize) {
+                for id in scope.categories {
+                    if cancelled.isCancelled { break }
+                    continuation.yield(Self.category(id, in: scope, fileSystem: fileSystem, thumbnailBytes: thumbnails,
+                                                     isCancelled: { cancelled.isCancelled }))
+                }
             }
             continuation.finish()
         }

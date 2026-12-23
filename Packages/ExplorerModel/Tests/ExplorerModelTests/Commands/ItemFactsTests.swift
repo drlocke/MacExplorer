@@ -129,6 +129,11 @@ import UniformTypeIdentifiers
         let userApps = app(fixture.home + "/Applications/Tool.app")
         #expect(await facts(fixture, [userApps]).contains(.inApplicationsFolder), "~/Applications counts too")
 
+        // An app that is only in the cloud is not downloaded to look at its executable (DEV-067).
+        var cloudOnly = app("/Applications/Cloud/Pages.app")
+        cloudOnly.flags.insert(.dataless)
+        #expect(!(await menu(fixture, .application, [cloudOnly])).contains(.toolsOpenUsingRosetta))
+
         // Intel Macs never offer Rosetta.
         fixture.app.itemFacts.isAppleSilicon = false
         #expect(!(await menu(fixture, .application, [installed])).contains(.toolsOpenUsingRosetta))

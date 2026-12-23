@@ -491,12 +491,15 @@ public final class NameIndex: Sendable {
         }
     }
 
-    /// Indexes a moved-in folder synchronously (small subtrees; runs on `queue`).
+    /// Indexes a moved-in folder synchronously (small subtrees; runs on `queue`). Folders that are
+    /// only in the cloud are not loaded, like in the crawl (DEV-067).
     func indexSubtree(_ url: URL, location: String, database: SQLiteDatabase) throws {
-        guard let enumerator = FileManager.default.enumerator(at: url, includingPropertiesForKeys: FileManagerDirectoryEnumerator.resourceKeys, options: []) else { return }
-        for case let child as URL in enumerator {
-            guard let item = FileManagerDirectoryEnumerator.makeItem(child) else { continue }
-            try Self.upsert(Self.row(for: item, location: location), into: database)
+        try withIOPolicy(.doNotMaterialize) {
+            guard let enumerator = FileManager.default.enumerator(at: url, includingPropertiesForKeys: FileManagerDirectoryEnumerator.resourceKeys, options: []) else { return }
+            for case let child as URL in enumerator {
+                guard let item = FileManagerDirectoryEnumerator.makeItem(child) else { continue }
+                try Self.upsert(Self.row(for: item, location: location), into: database)
+            }
         }
     }
 

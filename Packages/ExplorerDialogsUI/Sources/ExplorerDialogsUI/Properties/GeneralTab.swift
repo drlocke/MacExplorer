@@ -535,7 +535,9 @@ final class GeneralTab: NSObject, PropertiesTabContent, NSTextFieldDelegate {
         let appearance = iconView.effectiveAppearance
         let dataSource = context.dataSource
         // A picture's thumbnail carries the picture's own description (A11Y-G122).
-        let describedURL = entry.contentType?.conforms(to: .image) == true && entry.exists ? entry.url : nil
+        // Not downloaded for it while it is only in the cloud (DEV-067).
+        let isDescribed = entry.contentType?.conforms(to: .image) == true && entry.item?.flags.contains(.dataless) == false
+        let describedURL = isDescribed ? entry.url : nil
         let name = entry.displayName
         iconTask = Task { [weak self] in
             let image = await PropertiesIcons.icon(for: entry, pointSize: PropertiesIcons.headerSize, appearance: appearance, environment: environment)
