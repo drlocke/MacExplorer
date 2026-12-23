@@ -48,7 +48,7 @@
         <h1>MacExplorer</h1>
         <p class="tagline">The Windows File Explorer, rebuilt as a native Mac app.</p>
         <p class="lead">Cut and paste files with the keyboard, an address bar that always shows where you are,
-          tabs, eight view layouts and a preview pane, with the look and feel of macOS.</p>
+          tabs, two folders side by side, eight view layouts and a preview pane, with the look and feel of macOS.</p>
         <div class="buttons">
           <a class="button button-primary" href="https://github.com/drlocke/MacExplorer/releases/latest">Download on GitHub</a>
           <a class="button button-secondary" href="https://github.com/drlocke/MacExplorer">View on GitHub</a>
@@ -102,7 +102,66 @@
 
     <section id="features" aria-labelledby="features-title">
       <div class="container">
-        <h2 id="features-title">Features</h2>
+        <h2 id="features-title">More than copy and paste</h2>
+        <p class="section-intro">Tools for the bigger jobs: sorting folders, switching between projects, and finding out
+          what has changed and what uses the space.</p>
+        <article class="showcase">
+          <div class="showcase-text">
+            <h3>Two folders in one tab</h3>
+            <p>Show a second folder beside the first and sort files from one into the other. <strong>Copy&nbsp;→</strong> and
+              <strong>Move&nbsp;→</strong> send the selection to the other side, or you drag it across.</p>
+            <p>Each side has its own path, history, selection and status line. <kbd>⌥⇧⌘S</kbd> switches the second folder on
+              and off.</p>
+          </div>
+          <picture>
+            <source srcset="assets/two-folders-dark.png" media="(prefers-color-scheme: dark)" width="1400" height="785">
+            <img src="assets/two-folders-light.png" width="1400" height="785" loading="lazy" alt="One tab with two folders side by side: Downloads on the left with a selected invoice, the Invoices folder on the right, and the Copy and Move buttons in the command bar">
+          </picture>
+        </article>
+        <article class="showcase">
+          <div class="showcase-text">
+            <h3>Workspaces</h3>
+            <p>Taxes, a 3D print, a website: save all tabs of a window under a name, with their folders and views. One click
+              in the navigation pane brings them back, or <kbd>⌥⇧⌘1</kbd> to <kbd>⌥⇧⌘9</kbd>.</p>
+            <p>Browse on as you like. A workspace changes only when you update it yourself.</p>
+          </div>
+          <picture>
+            <source srcset="assets/workspaces-dark.png" media="(prefers-color-scheme: dark)" width="1400" height="785">
+            <img src="assets/workspaces-light.png" width="1400" height="785" loading="lazy" alt="The navigation pane with three saved workspaces, Taxes 2026, 3D Printing and Website, and the open tabs of the first one">
+          </picture>
+        </article>
+        <article class="showcase">
+          <div class="showcase-text">
+            <h3>Compare folders and files</h3>
+            <p>See what is different, newer or missing on each side of two folders. Open a pair of files to compare texts line
+              by line, images side by side or overlaid, and everything else byte by byte.</p>
+            <p>Then copy the differences to the left or to the right. Before a file is replaced, a list shows what will
+              happen, and Undo brings replaced files back.</p>
+          </div>
+          <picture>
+            <source srcset="assets/comparison-dark.png" media="(prefers-color-scheme: dark)" width="1400" height="878">
+            <img src="assets/comparison-light.png" width="1400" height="878" loading="lazy" alt="Two versions of a folder compared as trees side by side, with symbols between them for different, newer and missing files">
+          </picture>
+        </article>
+        <article class="showcase">
+          <div class="showcase-text">
+            <h3>See what uses the space</h3>
+            <p>Analyze a drive or a folder: a ring chart and a list with the largest folder first show where the space went.
+              The same page lists the largest files and finds duplicates with identical contents.</p>
+            <p>The analysis runs only when you start it. Duplicates you remove go to the Trash, and one file of every group
+              always stays.</p>
+          </div>
+          <picture>
+            <source srcset="assets/disk-space-dark.png" media="(prefers-color-scheme: dark)" width="1400" height="878">
+            <img src="assets/disk-space-light.png" width="1400" height="878" loading="lazy" alt="The disk space analysis of a home folder, with a ring chart next to a list of folders sorted by size">
+          </picture>
+        </article>
+      </div>
+    </section>
+
+    <section id="all-features" class="alt" aria-labelledby="all-features-title">
+      <div class="container">
+        <h2 id="all-features-title">Features at a glance</h2>
         <p class="section-intro">Built from a feature-by-feature specification of File Explorer. Windows features
           that cannot exist on the Mac are documented together with their closest Mac alternative.</p>
         <ul class="grid">
@@ -124,17 +183,23 @@
           <li class="card">
             <h3>All eight layouts</h3>
             <p>Extra large, Large, Medium and Small icons, List, Details, Tiles and Content, with grouping,
-              column filters and per-folder view settings.</p>
+              column filters, columns that fill the window and per-folder view settings.</p>
           </li>
           <li class="card">
             <h3>Preview pane</h3>
             <p>Images, PDF, audio, video, source code with syntax highlighting, Markdown, CSV, JSON, fonts,
-              3D models, archives and everything Quick Look can show.</p>
+              archives and everything Quick Look can show.</p>
+          </li>
+          <li class="card">
+            <h3>3D models</h3>
+            <p>3MF and STL files show the model as their thumbnail. In the preview pane you rotate, move and zoom
+              it, and see its size in millimeters.</p>
           </li>
           <li class="card">
             <h3>Powerful search</h3>
-            <p>The Windows search syntax, such as <code>kind:document size:&gt;10MB</code>, powered by
-              Spotlight and a crawler for drives Spotlight does not index.</p>
+            <p>The Windows search syntax, such as <code>kind:document size:&gt;10MB</code>. Results appear while
+              the search is still running, with Spotlight or, where Spotlight does not answer, a search of its
+              own.</p>
           </li>
           <li class="card">
             <h3>Home, Gallery, This Mac</h3>
@@ -155,7 +220,7 @@
       </div>
     </section>
 
-    <section id="screenshots" class="alt" aria-labelledby="screenshots-title">
+    <section id="screenshots" aria-labelledby="screenshots-title">
       <div class="container">
         <h2 id="screenshots-title">Screenshots</h2>
         <p class="section-intro">Light and Dark Mode, following your system settings.</p>
@@ -176,11 +241,19 @@
             <img src="assets/this-mac-dark.png" width="1400" height="878" loading="lazy" alt="The This Mac page in Dark Mode, showing the standard folders and the Macintosh HD drive with its free space">
             <figcaption>This Mac in Dark Mode</figcaption>
           </figure>
+          <figure>
+            <img src="assets/comparison-text-light.png" width="1400" height="878" loading="lazy" alt="Two versions of a text file side by side with aligned lines and highlighted changes">
+            <figcaption>Two versions of a text, with the changes highlighted</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/duplicates-light.png" width="1400" height="878" loading="lazy" alt="The Duplicates page with groups of identical files; one file of each group is kept and the others are checked">
+            <figcaption>Duplicates: one file of every group stays</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section id="install" aria-labelledby="install-title">
+    <section id="install" class="alt" aria-labelledby="install-title">
       <div class="container">
         <h2 id="install-title">Install</h2>
         <div class="columns">
@@ -239,7 +312,7 @@ make install        # builds and installs to /Applications</code></pre>
       </div>
     </section>
 
-    <section id="open-source" class="alt" aria-labelledby="open-source-title">
+    <section id="open-source" aria-labelledby="open-source-title">
       <div class="container">
         <h2 id="open-source-title">Free and open source</h2>
         <p class="section-intro">MacExplorer is free software under the GNU General Public License v3.0. The source code,

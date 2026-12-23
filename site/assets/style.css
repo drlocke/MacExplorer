@@ -322,6 +322,7 @@ section.support {
 }
 
 .hero-shot img,
+.showcase img,
 .shots img {
   border-radius: 12px;
   border: 1px solid var(--border);
@@ -349,6 +350,57 @@ section h2 {
   color: var(--text-muted);
   max-width: 44rem;
   margin: 0 0 2rem;
+}
+
+/* Features with a picture: text and picture side by side, every other row mirrored */
+
+.showcase {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.showcase + .showcase {
+  margin-top: 3.5rem;
+}
+
+.showcase:nth-of-type(even) {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+.showcase:nth-of-type(even) .showcase-text {
+  order: 1;
+}
+
+.showcase h3 {
+  font-size: 1.4rem;
+  line-height: 1.25;
+  margin: 0 0 0.5rem;
+}
+
+.showcase p {
+  color: var(--text-muted);
+  margin: 0 0 0.75rem;
+}
+
+.showcase p strong {
+  color: var(--text);
+}
+
+.showcase p:last-child {
+  margin-bottom: 0;
+}
+
+kbd {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.9em;
+  padding: 0.05em 0.4em;
+  white-space: nowrap;
 }
 
 .grid {
@@ -471,6 +523,10 @@ section h2 {
     font-size: 0.9rem;
   }
 
+  .brand {
+    flex-shrink: 0;
+  }
+
   .hero {
     padding-top: 2.5rem;
   }
@@ -485,7 +541,17 @@ section h2 {
   }
 
   .shots,
-  .columns {
-    grid-template-columns: 1fr;
+  .columns,
+  .showcase,
+  .showcase:nth-of-type(even) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .showcase {
+    gap: 1.25rem;
+  }
+
+  .showcase:nth-of-type(even) .showcase-text {
+    order: 0;
   }
 }

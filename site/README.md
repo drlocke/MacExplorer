@@ -27,6 +27,9 @@ One-time setup in the repository: **Settings ▸ Pages ▸ Build and deployment 
   open <http://localhost:8000/>. (The 404 page's absolute paths only resolve on the published site.)
 - Keep the English and German pages in step. Keep links relative (except in `404.html`) so the site
   works under the `/MacExplorer/` path.
+- The strongest features have a row with a picture in `#features` (`.showcase`: text and picture side
+  by side, every other row mirrored); everything else is a card in `#all-features`. The grid fills
+  itself, so a new feature is one more `<li class="card">` in both languages.
 - To refresh a screenshot, downscale it from `docs/images/` to 1400 px wide, for example
   `sips -Z 1400 docs/images/home-light.png --out site/assets/home-light.png`, and keep the page small.
 - Every image needs a meaningful `alt` text (an empty one only for decorative images).
