@@ -16,7 +16,8 @@ import Foundation
 ///
 /// Encrypted entries ask for the password through the recovery flow (see
 /// ``ArchivePasswordStore``); encrypted 7z and RAR archives fail with "encrypted with a method
-/// MacExplorer can't open". Cancel removes partially written files. Undo moves the extracted
+/// MacExplorer can't open". An archive that is only in the cloud is downloaded first (DEV-067).
+/// Cancel removes partially written files. Undo moves the extracted
 /// items to the Trash and puts replaced items back.
 public struct ExtractJob: OperationJob {
     /// Where the entries go.
@@ -54,6 +55,7 @@ public struct ExtractJob: OperationJob {
     private let reader: any ArchiveReading
     private let passwords: ArchivePasswordStore
     private let trash: any ReplacedItemTrash
+    private let ubiquity: (any UbiquityInfoProviding)?
     private let capacity: @Sendable (URL) -> Int64?
     private let now: @Sendable () -> Date
 
@@ -68,6 +70,7 @@ public struct ExtractJob: OperationJob {
         reader: any ArchiveReading,
         passwords: ArchivePasswordStore,
         trash: any ReplacedItemTrash,
+        ubiquity: (any UbiquityInfoProviding)? = nil,
         capacity: @escaping @Sendable (URL) -> Int64? = ExtractJob.availableCapacity,
         now: @escaping @Sendable () -> Date = Date.init
     ) {
@@ -81,6 +84,7 @@ public struct ExtractJob: OperationJob {
         self.reader = reader
         self.passwords = passwords
         self.trash = trash
+        self.ubiquity = ubiquity
         self.capacity = capacity
         self.now = now
     }
@@ -199,6 +203,7 @@ public struct ExtractJob: OperationJob {
 
     // Accessors for the session.
     var sessionReader: any ArchiveReading { reader }
+    var sessionUbiquity: (any UbiquityInfoProviding)? { ubiquity }
     var sessionPasswords: ArchivePasswordStore { passwords }
     var sessionTrash: any ReplacedItemTrash { trash }
     var sessionNow: @Sendable () -> Date { now }

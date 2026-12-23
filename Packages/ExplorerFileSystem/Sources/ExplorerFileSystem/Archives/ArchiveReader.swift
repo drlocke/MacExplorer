@@ -235,11 +235,17 @@ public final class ArchiveReader: ArchiveReading, Sendable {
         let path = Location.normalizedPath(POSIX.path(archive))
         guard let format = Self.format(of: archive) else { throw ExplorerError(.archiveError(.unsupportedFormat), url: archive) }
         let encoding = nameEncoding(for: archive)
-        let key = try await scheduler.run(.archives, for: archive) { () throws -> String in
+        let (key, isCloudOnly) = try await scheduler.run(.archives, for: archive) { () throws -> (String, Bool) in
             guard POSIX.exists(path) else { throw ExplorerError.posix(ENOENT, url: archive) }
-            return ArchiveIdentity.key(for: archive) + "|" + encoding.rawValue
+            let flags = try POSIX.stat(path).st_flags
+            return (ArchiveIdentity.key(for: archive) + "|" + encoding.rawValue, FileSystemService.refusesContentRead(bsdFlags: flags, policy: .doNotMaterialize))
         }
         if let cached = cache.withLock({ $0[key] }) { return cached }
+        // bsdtar and zstd are child processes, which do not inherit the thread's dataless policy:
+        // they would download the archive (DEV-067). Who opens or extracts one downloads it first.
+        if isCloudOnly {
+            throw ExplorerError(.notDownloaded, url: archive, itemName: FileNameCodec.display(archive.lastPathComponent))
+        }
         let listing: CachedListing
         switch format {
         case .zip:

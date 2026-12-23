@@ -334,7 +334,7 @@ public nonisolated struct LiveJobFactory: OperationJobBuilding {
         case .extract(let archive, let destination, let entries, let innerFolder, let shows):
             return ExtractJob(archive: archive, destination: destination, entries: entries, innerFolder: innerFolder,
                               showsExtractedFilesWhenComplete: shows, namingStyle: naming, reader: archiveReader, passwords: passwords,
-                              trash: replacedItemTrash)
+                              trash: replacedItemTrash, ubiquity: services.ubiquity)
         case .writeProperties(let targets, let changes):
             return PropertyWriteJob(targets: targets, changes: changes)
         case .setAttributes(let targets, let changes, let scope):

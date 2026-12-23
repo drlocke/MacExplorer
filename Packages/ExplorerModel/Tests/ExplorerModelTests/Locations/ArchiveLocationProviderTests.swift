@@ -52,6 +52,28 @@ struct ArchiveLocationProviderTests {
         #expect(fixture.fakes.archiveListing.listingCount == 1, "the parsed tree is cached per archive version")
     }
 
+    // MARK: Archives that are only in the cloud (DEV-067)
+
+    @Test func aCloudOnlyArchiveIsNotListedByItself() async throws {
+        let (fixture, archive) = try await fixture()
+        fixture.fileSystem.addFile(archive.modelPath, size: 4_096, flags: .dataless)
+        await #expect(throws: ExplorerError.self) { _ = try await fixture.app.archiveTrees.tree(of: archive) }
+        #expect(fixture.fakes.archiveListing.listingCount == 0)
+        #expect(fixture.fakes.cloud.requestedDownloads.isEmpty)
+    }
+
+    @Test func openingACloudOnlyArchiveDownloadsItFirst() async throws {
+        let (fixture, archive) = try await fixture()
+        let window = try await fixture.openWindow(at: "Documents")
+        let tab = try #require(window.activeTab)
+        let fileSystem = fixture.fileSystem
+        let item = fileSystem.addFile(archive.modelPath, size: 4_096, flags: .dataless)
+        fixture.fakes.cloud.onDownloadRequest = { url in fileSystem.addFile(url.path(percentEncoded: false), size: 4_096) }
+        await fixture.app.openIntents.open([item], in: tab)
+        #expect(fixture.fakes.cloud.requestedDownloads.map(\.modelPath) == [archive.modelPath])
+        try await fixture.waitForItems(of: tab) { $0.map(\.name) == ["readme.txt", "stored.bin", "sub"] }
+    }
+
     @Test func macMetadataIsHiddenUnlessTheSettingIsOff() async throws {
         let (fixture, archive) = try await fixture()
         let tab = try await fixture.open(.archive(archiveURL: archive, innerPath: ""))

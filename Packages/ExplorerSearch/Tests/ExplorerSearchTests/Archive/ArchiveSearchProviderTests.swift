@@ -97,6 +97,17 @@ struct ArchiveSearchProviderTests {
         #expect(LocalizationOverride.withLanguage("de") { summary.skippedArchivesMessage } == "Einige Archive konnten nicht durchsucht werden.")
     }
 
+    @Test func cloudOnlyArchivesAreSkippedAndSaySo() async {
+        let archive = directory.url("cloud.zip")
+        let provider = ArchiveSearchProvider(listing: FakeArchiveListing(contentsByPath: [:], error: ExplorerError(.notDownloaded, url: archive)))
+        guard case .skipped(let skipped) = await provider.search(archive, matcher: matcher("x"), showsHiddenItems: false) else {
+            Issue.record("the archive was searched")
+            return
+        }
+        #expect(skipped == SkippedArchive(url: archive, reason: .cloudOnly))
+        #expect(LocalizationOverride.withLanguage("en") { skipped.reason.localizedDescription } == "The item is stored only in the cloud.")
+    }
+
     @Test func impliedFoldersAndAppleDoubleEntries() {
         let archive = URL(fileURLWithPath: "/x/a.zip")
         let contents = ArchiveContents(archiveURL: archive, format: .zip, entries: [

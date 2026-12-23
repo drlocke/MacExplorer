@@ -23,11 +23,11 @@ struct ExtractJobTests {
         func job(
             _ archive: URL, destination: ExtractJob.Destination, reader: any ArchiveReading = ZipTestArchiveReader(),
             entries: [String]? = nil, innerFolder: String = "", expansionConfirmed: Bool = false,
-            capacity: Int64? = 1 << 40, style: NameGenerator.Style = .windows
+            ubiquity: (any UbiquityInfoProviding)? = nil, capacity: Int64? = 1 << 40, style: NameGenerator.Style = .windows
         ) -> ExtractJob {
             ExtractJob(archive: archive, destination: destination, entries: entries, innerFolder: innerFolder,
                        expansionConfirmed: expansionConfirmed, namingStyle: style, reader: reader, passwords: passwords,
-                       trash: FolderReplacedItemTrash(folder: trash.url), capacity: { _ in capacity })
+                       trash: FolderReplacedItemTrash(folder: trash.url), ubiquity: ubiquity, capacity: { _ in capacity })
         }
 
         /// A ZIP of `tree` made by ditto (the Finder-compatible oracle).
@@ -60,6 +60,29 @@ struct ExtractJobTests {
         #expect(ExtractJob.defaultDestination(for: parent.appending(component: "Name.tar.gz")).path == "/tmp/parent/Name")
         #expect(ExtractJob.defaultDestination(for: parent.appending(component: "photos.tar.bz2")).path == "/tmp/parent/photos")
         #expect(ExtractJob.defaultDestination(for: parent.appending(component: "a.b.7z")).path == "/tmp/parent/a.b")
+    }
+
+    // MARK: Archives that are only in the cloud (DEV-067)
+
+    @Test func aCloudOnlyArchiveIsDownloadedBeforeItIsListed() async throws {
+        let fixture = try Fixture()
+        let archive = try fixture.zip(["a.txt": "a"])
+        let destination = ExtractJob.defaultDestination(for: archive)
+        let ubiquity = FakeUbiquity()
+        ubiquity.set(UbiquityInfo(isUbiquitous: true, isDataless: true, providerName: "OneDrive"), for: archive)
+        let outcome = try await fixture.job(archive, destination: .folder(destination), ubiquity: ubiquity).run(in: WriterTestContext())
+        #expect(outcome.failures.isEmpty && !outcome.wasCancelled)
+        #expect(ubiquity.downloaded == [archive.standardizedFileURL.path])
+        #expect(try files(in: destination) == ["a.txt"])
+    }
+
+    @Test func anArchiveOnThisMacIsNotDownloaded() async throws {
+        let fixture = try Fixture()
+        let archive = try fixture.zip(["a.txt": "a"])
+        let ubiquity = FakeUbiquity()
+        _ = try await fixture.job(archive, destination: .folder(ExtractJob.defaultDestination(for: archive)), ubiquity: ubiquity)
+            .run(in: WriterTestContext())
+        #expect(ubiquity.downloaded.isEmpty)
     }
 
     @Test func extractAllReproducesAThousandEntriesByteForByte() async throws {

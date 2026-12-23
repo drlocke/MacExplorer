@@ -101,6 +101,7 @@ final class ExtractSession {
     private func listContents() async throws -> ArchiveContents? {
         while true {
             do {
+                try await downloadArchive()
                 return try await job.sessionReader.contents(of: archive, password: password)
             } catch {
                 let mapped = ArchiveFailureText.error(error, archive: archive, entry: nil)
@@ -115,6 +116,19 @@ final class ExtractSession {
                 }
             }
         }
+    }
+
+    /// Downloads an archive that is only in the cloud: the user asked for its contents, and
+    /// listing an archive never downloads it (DEV-067).
+    private func downloadArchive() async throws {
+        guard let ubiquity = job.sessionUbiquity else { return }
+        let archive = archive
+        let context = context
+        let info = try await io.run { ubiquity.info(for: archive) }
+        guard info.isDataless else { return }
+        context.setStatusDetail(.downloading(itemCount: 1, providerName: info.providerName ?? loc("ops.provider.defaultName")))
+        defer { context.setStatusDetail(nil) }
+        try await io.run { try ubiquity.download(archive) { context.isCancellationRequested } }
     }
 
     /// Asks after a failure; a wrong password makes the next attempt read the password store.

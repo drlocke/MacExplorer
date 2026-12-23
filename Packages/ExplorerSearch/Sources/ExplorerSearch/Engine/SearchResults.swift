@@ -92,6 +92,8 @@ public enum SkippedArchiveReason: String, Sendable, Hashable, Codable, CaseItera
     case suspiciousCompressionRatio
     /// The archive could not be listed (corrupt, unsupported format).
     case unreadable
+    /// The archive is only in the cloud; a search never downloads it (DEV-067).
+    case cloudOnly
 }
 
 /// An archive the archive search skipped.
@@ -253,6 +255,7 @@ extension SkippedArchiveReason {
         case .tooManyEntries: loc("search.ui.skipped.reason.tooManyEntries")
         case .suspiciousCompressionRatio: loc("search.ui.skipped.reason.compressionRatio")
         case .unreadable: loc("search.ui.skipped.reason.unreadableArchive")
+        case .cloudOnly: ExplorerError(.notDownloaded).message
         }
     }
 }

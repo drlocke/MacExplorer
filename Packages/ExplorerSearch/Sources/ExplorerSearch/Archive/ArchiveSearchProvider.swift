@@ -10,8 +10,9 @@ import UniformTypeIdentifiers
 /// archive-entry items: the archive's URL, the entry path in `archivePath`, `extra[.folder]` =
 /// "archive.zip/sub" (the Folder column, SRCH-023). Archives with encrypted entry names, more
 /// than 100,000 entries or a declared uncompressed/compressed ratio above 1,000 (the DEV-090
-/// zip-bomb threshold) are skipped and reported. Content search inside archives is not
-/// offered (P2).
+/// zip-bomb threshold) are skipped and reported, and so are archives that are only in the cloud:
+/// the listing refuses them instead of downloading them (DEV-067). Content search inside archives
+/// is not offered (P2).
 public struct ArchiveSearchProvider: Sendable {
     /// The safety limits (SRCH-017).
     public struct Limits: Sendable, Hashable {
@@ -65,6 +66,7 @@ public struct ArchiveSearchProvider: Sendable {
             let explorerError = ExplorerError(error, url: archive)
             if case .archiveError(.encryptionUnsupported) = explorerError.kind { return .skipped(SkippedArchive(url: archive, reason: .encrypted)) }
             if case .archiveError(.wrongPassword) = explorerError.kind { return .skipped(SkippedArchive(url: archive, reason: .encrypted)) }
+            if explorerError.kind == .notDownloaded { return .skipped(SkippedArchive(url: archive, reason: .cloudOnly)) }
             return .skipped(SkippedArchive(url: archive, reason: .unreadable))
         }
         if let reason = skipReason(for: contents) { return .skipped(SkippedArchive(url: archive, reason: reason)) }

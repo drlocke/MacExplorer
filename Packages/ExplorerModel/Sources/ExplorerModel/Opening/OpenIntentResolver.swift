@@ -255,18 +255,23 @@ public final class OpenIntentResolver {
         let window = tab?.window ?? app.keyWindow
         switch intent {
         case .navigate(let location, let selecting):
+            let origin = tab?.location
+            // The user may have gone somewhere else while a cloud-only archive was downloaded.
+            guard await archiveIsReady(at: location, window: window), tab?.location == origin else { return }
             if let tab {
                 await tab.navigate(to: location, selecting: selecting)
             } else {
                 await app.openWindow(at: location, selecting: selecting)
             }
         case .newTab(let location, let activate, let selecting):
+            guard await archiveIsReady(at: location, window: window) else { return }
             if let window {
                 window.openTab(at: location, activate: activate, selecting: selecting)
             } else {
                 await app.openWindow(at: location, selecting: selecting)
             }
         case .newWindow(let location, let selecting):
+            guard await archiveIsReady(at: location, window: window) else { return }
             await app.openWindow(at: location, selecting: selecting)
         case .openFiles(let urls):
             await openFiles(urls, window: window)
@@ -628,13 +633,32 @@ public final class OpenIntentResolver {
         await openFiles(arrived, window: window)
     }
 
-    /// Waits until a file exists (bounded by ``downloadTimeout``).
-    private func waitForContent(of url: URL) async -> Bool {
+    /// Downloads an archive that is only in the cloud before it opens as a folder: its entries
+    /// are listed from its content, and listings never download (DEV-067). `false` when it did not
+    /// arrive (the user was told); other locations are always ready.
+    private func archiveIsReady(at location: Location, window: WindowModel?) async -> Bool {
+        guard case .archive(let archive, _) = location, let cloud = app.services.cloud,
+              let item = try? await app.services.fileSystem.item(at: archive), item.flags.contains(.dataless) else { return true }
+        do {
+            try await cloud.requestDownload(of: archive)
+        } catch {
+            app.feedback.report(error.message, category: .feedback, kind: .error, windowID: window?.id, beep: true)
+            return false
+        }
+        if await waitForContent(of: archive, isDownloaded: true) { return true }
+        let error = ExplorerError(.notDownloaded, url: archive, itemName: item.displayName)
+        app.feedback.report(error.message, category: .feedback, kind: .error, windowID: window?.id, beep: true)
+        return false
+    }
+
+    /// Waits until a file exists, with `isDownloaded` until its content is on this Mac too
+    /// (bounded by ``downloadTimeout``).
+    private func waitForContent(of url: URL, isDownloaded: Bool = false) async -> Bool {
         let fileSystem = app.services.fileSystem
         let clock = ContinuousClock()
         let deadline = clock.now.advanced(by: Self.downloadTimeout)
         while clock.now < deadline {
-            if (try? await fileSystem.item(at: url)) != nil { return true }
+            if let item = try? await fileSystem.item(at: url), !isDownloaded || !item.flags.contains(.dataless) { return true }
             do { try await Task.sleep(for: .milliseconds(250)) } catch { return false }
         }
         return false

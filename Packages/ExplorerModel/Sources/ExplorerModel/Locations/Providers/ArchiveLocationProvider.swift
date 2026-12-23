@@ -30,7 +30,9 @@ public final class ArchiveTreeCache {
     /// Whether archives can be browsed at all.
     public var isAvailable: Bool { listing != nil }
 
-    /// The tree of an archive (listed when the archive changed since the last listing).
+    /// The tree of an archive (listed when the archive changed since the last listing). An archive
+    /// that is only in the cloud is not listed, which would download it (DEV-067): navigation-pane
+    /// probes and restored tabs ask too. Opening one downloads it first (`OpenIntentResolver`).
     public func tree(of archive: URL) async throws -> ArchiveTree {
         guard let listing else { throw ExplorerError(.unsupported, url: archive) }
         let key = archive.modelPath
@@ -42,6 +44,7 @@ public final class ArchiveTreeCache {
             return entry.tree
         }
         if let running = inFlight[key] { return try await running.value }
+        if stat.flags.contains(.dataless) { throw ExplorerError(.notDownloaded, url: archive, itemName: stat.displayName) }
         let task = Task { () async throws -> ArchiveTree in
             let contents = try await listing.contents(of: archive, password: nil)
             return ArchiveTree(contents: contents)
