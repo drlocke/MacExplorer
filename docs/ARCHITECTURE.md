@@ -384,6 +384,19 @@ flowchart LR
   date the user saw in the preview; a file that changed since goes to the conflict dialog.
 - ExplorerBrowserUI shows a comparison as a layout family of its own (`BrowserLayoutFamily.comparison`).
 
+## Finding commands and folders
+
+- `CommandFinderCatalog` (ExplorerCore) derives the commands from `MenuLayout` and `CommandCatalog`, so
+  a new menu item appears in Find Command or Folder… without further work. `keywordKeys` adds words
+  from Windows and Finder. `CommandFinderMatcher` and `CommandFinderRanking` are pure functions.
+- `CommandFinder` (ExplorerModel) holds the entries all windows share, `CommandFinderModel` one use of
+  the panel. The model keeps the `CommandContext` of the moment before the panel became key; commands
+  run through `CommandDispatcher` with it.
+- `CommandFinderPanelController` (ExplorerChromeUI) is a child panel of the browser window. Folders,
+  tabs and files come back as payloads of `go.findCommandOrFolder`, typed paths go through
+  `go.goToFolder`, settings through `DialogPresenting.showSettings(_:)`. The app connects the lists of
+  the menus that are filled when they open (`CommandFinder.menuItems`).
+
 ## Persistence
 
 | Data | Location | Owner |
@@ -396,6 +409,7 @@ flowchart LR
 | Session (windows, tabs, history heads) | `session.json` | `SessionStore` |
 | Workspaces (saved sets of tabs) | `workspaces.json` | `WorkspaceStore` |
 | Address and search history | `address-history.json`, `search-history.json` | ExplorerStores |
+| Entries used in Find Command or Folder… | `command-usage.json` | `CommandUsageStore` |
 | Trash ledger | `trash-ledger.json` | ExplorerOperations `TrashLedger` |
 | Operation journals | `Operations/` | ExplorerOperations |
 | New item templates, Send To entries | `Templates/`, `SendTo/` | ExplorerOperations, ExplorerCommands |

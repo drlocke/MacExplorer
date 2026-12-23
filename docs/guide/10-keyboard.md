@@ -11,6 +11,7 @@ Everything in MacExplorer works with the keyboard. This chapter explains the Mac
 - [Mac keys for Windows users](#mac-keys-for-windows-users)
 - [The two presets: Windows and Finder-compatible](#the-two-presets-windows-and-finder-compatible)
 - [The most used shortcuts](#the-most-used-shortcuts)
+- [Find a command or folder](#find-a-command-or-folder)
 - [Working without the mouse](#working-without-the-mouse)
 - [Type-to-select](#type-to-select)
 - [Customizing shortcuts](#customizing-shortcuts)
@@ -93,6 +94,7 @@ These work in the Windows preset; the menus always show the keys of your current
 | Address bar | ⌘L | Alt+D, Ctrl+L |
 | Address history | F4 | F4 |
 | Search | ⌘F or F3 | Ctrl+F, F3 |
+| Find a command, folder or setting | ⌥⌘P | none |
 | Refresh | ⌘R or F5 | F5 |
 | New window, new tab, close tab | ⌘N, ⌘T, ⌘W | Ctrl+N, Ctrl+T, Ctrl+W |
 | Next, previous tab | ⌃⇥, ⌃⇧⇥ (also ⇧⌘], ⇧⌘[) | Ctrl+Tab, Ctrl+Shift+Tab |
@@ -109,6 +111,40 @@ These work in the Windows preset; the menus always show the keys of your current
 | MacExplorer Help | F1 (⇧⌘/, shown as ⌘?, opens the Help menu with its search field) | F1 |
 
 Shortcuts with ⇧⌘3, ⇧⌘4 and ⇧⌘5 stay the macOS screenshot keys; that is why the views use ⌃⇧ and digits. The full list, grouped like the menus, is in [Keyboard Shortcuts](../KEYBOARD_SHORTCUTS.md).
+
+## Find a command or folder
+
+**Go ▸ Find Command or Folder…** (⌥⌘P) is one search field for everything MacExplorer can do or open. It works like Spotlight, but only for MacExplorer: type a few letters, press ↩, done. You don't need to know the menu or the shortcut. Other apps call this a *command palette*.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../images/command-finder-dark.png">
+  <img src="../images/command-finder-light.png" alt="The Find Command or Folder panel over a window: the typed text new, below it the matching commands with their menu and shortcut, and a line at the bottom that names the keys">
+</picture>
+
+| You type | You get |
+|---|---|
+| `rename`, `ren`, `nf` | Commands: the start of a word or the first letters of the words are enough (`nf` finds New Folder) |
+| `downloads` | The folder; ↩ opens it here, ⌘↩ in a new tab |
+| `dark` | The setting, or the place in macOS where it is |
+| the name of a tab, workspace, drive, tag, favorite or saved search | That tab, workspace, drive … |
+| `~/Doc`, `C:\`, `\\server\share`, `smb://…` | The same folders and completions as in the address bar |
+
+- **Both languages and Windows words work.** "Eigenschaften" finds Properties, "Recycle Bin" finds the Trash. Upper and lower case and accents don't matter, and a small slip is forgiven.
+- **Commands act on what you selected before you opened the panel.** A command that doesn't fit is dimmed, and the line at the bottom says why. Commands that ask before they do something still ask.
+- **The shortcut is shown on the right**, so you can learn the ones you use often.
+- **The empty field** offers what you used last and what fits your selection.
+- **The last entry, Search for "…"**, searches the current folder for the text. The panel itself never searches your disk.
+
+| Key | What it does |
+|---|---|
+| ↑, ↓, Page Up, Page Down | Move the mark |
+| ⌘↑, ⌘↓ | First and last entry |
+| ↩ | Run or open |
+| ⌘↩ | Open a folder in a new tab |
+| ⇥, or → at the end of the text | Put the path of the marked folder into the field and go on typing |
+| ⎋, a click outside, or ⌥⌘P again | Close; the keyboard is back where it was |
+
+MacExplorer remembers on this Mac which entries you used, never what you typed. Turn off **Settings ▸ Privacy ▸ Save search history** to stop that; **Clear MacExplorer History…** removes it.
 
 ## Working without the mouse
 

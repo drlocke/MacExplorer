@@ -40,7 +40,7 @@ This guide is for two kinds of readers:
 | Chapter | What you learn |
 |---|---|
 | [9. Settings](guide/09-settings.md) | Every tab of the Settings window (the Folder Options of MacExplorer), resetting, exporting and importing settings. |
-| [10. Keyboard](guide/10-keyboard.md) | Working without the mouse, the Windows and Finder-compatible keyboard presets, changing shortcuts, type-to-select. |
+| [10. Keyboard](guide/10-keyboard.md) | Finding any command, folder or setting by typing (⌥⌘P), working without the mouse, the Windows and Finder-compatible keyboard presets, changing shortcuts, type-to-select. |
 | [11. MacExplorer, macOS and Finder](guide/11-mac-and-finder.md) | Using MacExplorer instead of Finder: what moves to MacExplorer when it is the default file manager, what stays with Finder, how to go back. Then the Windows concepts and habits and their Mac equivalents. |
 | [12. Accessibility](guide/12-accessibility.md) | VoiceOver, keyboard-only use, Full Keyboard Access, Voice Control, text size, contrast, reduced motion and known limitations. |
 | [13. Automation](guide/13-automation.md) | AppleScript, `macexplorer://` links, the Services menu, Shortcuts actions and the `mxopen` command. |
@@ -62,6 +62,7 @@ This guide is for two kinds of readers:
 | Install MacExplorer and set it up | [Getting started](guide/01-getting-started.md) |
 | Cut, copy and paste files | [Cut, copy and paste](guide/05-files-and-folders.md#cut-copy-and-paste) |
 | Type a path or jump to a folder | [Navigating](guide/02-navigation.md) |
+| Find a command, folder or setting without knowing the menu | [Find a command or folder](guide/10-keyboard.md#find-a-command-or-folder) |
 | Work with several folders side by side | [Tabs and windows](guide/03-tabs-and-windows.md) |
 | See file extensions or hidden files | [Views](guide/04-views.md) |
 | See what is different in two folders or files | [Compare folders and files](guide/05-files-and-folders.md#compare-folders-and-files) |

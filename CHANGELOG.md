@@ -9,6 +9,10 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- **Find Command or Folder…** (⌥⌘P, Go menu) is one search field for everything MacExplorer can do or
+  open. Type a few letters of a command, folder, open tab, workspace, saved search or setting and press
+  Return. German, English and Windows names work, commands act on your selection, and the shortcut of
+  each command is shown next to it.
 - The columns of Details view fill the empty space next to the last column and follow the window
   when it is resized. By default the Name column takes all of it; *Settings ▸ View ▸ Details view*
   chooses the columns and their weights, or turns this off. Columns only get wider, never narrower
