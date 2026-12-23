@@ -307,6 +307,19 @@
   ]
  },
  {
+  "id": "automatic-rules",
+  "title": "Automatic rules",
+  "page": "files",
+  "anchor": "automatic-rules",
+  "keywords": [
+   "rules",
+   "automatic",
+   "sort downloads",
+   "watch folder",
+   "tidy up"
+  ]
+ },
+ {
   "id": "automation",
   "title": "Using MacExplorer with Alfred, Raycast, Keyboard Maestro and other tools",
   "page": "automation",

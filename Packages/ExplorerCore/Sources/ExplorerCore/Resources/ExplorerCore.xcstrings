@@ -11091,6 +11091,24 @@
         }
       }
     },
+    "command.tools.automaticRules.title": {
+      "comment": "Menu commands of the automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatische Regeln"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Automatic Rules"
+          }
+        }
+      }
+    },
     "command.tools.changeLibraryIcon.title": {
       "extractionState": "manual",
       "localizations": {
@@ -11155,6 +11173,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Create FAQ"
+          }
+        }
+      }
+    },
+    "command.tools.createRuleForFolder.title": {
+      "comment": "Menu commands of the automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Regel für diesen Ordner erstellen …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create Rule for This Folder…"
           }
         }
       }
@@ -26631,6 +26667,3696 @@
           "stringUnit": {
             "state": "translated",
             "value": "Year"
+          }
+        }
+      }
+    },
+    "rules.action.addTags": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "add tags"
+          }
+        }
+      }
+    },
+    "rules.action.compress": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in ZIP-Datei komprimieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "compress to a ZIP file"
+          }
+        }
+      }
+    },
+    "rules.action.copy": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kopieren nach"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "copy to"
+          }
+        }
+      }
+    },
+    "rules.action.createAlias": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alias erstellen in"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "create an alias in"
+          }
+        }
+      }
+    },
+    "rules.action.extract": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archiv extrahieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "extract the archive"
+          }
+        }
+      }
+    },
+    "rules.action.move": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "verschieben nach"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "move to"
+          }
+        }
+      }
+    },
+    "rules.action.moveToTrash": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in den Papierkorb legen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "move to the Trash"
+          }
+        }
+      }
+    },
+    "rules.action.notify": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilung anzeigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show a notification"
+          }
+        }
+      }
+    },
+    "rules.action.openWith": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "öffnen mit"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open with"
+          }
+        }
+      }
+    },
+    "rules.action.removeTags": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags entfernen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "remove tags"
+          }
+        }
+      }
+    },
+    "rules.action.rename": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "umbenennen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rename"
+          }
+        }
+      }
+    },
+    "rules.action.runAppleScript": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AppleScript ausführen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "run an AppleScript"
+          }
+        }
+      }
+    },
+    "rules.action.runShellScript": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shell-Skript ausführen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "run a shell script"
+          }
+        }
+      }
+    },
+    "rules.action.runShortcut": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurzbefehl ausführen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "run a shortcut"
+          }
+        }
+      }
+    },
+    "rules.action.sortIntoSubfolder": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in Unterordner sortieren nach"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sort into subfolders by"
+          }
+        }
+      }
+    },
+    "rules.activity.skipped": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nichts geändert: Der Name war schon vergeben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing changed: the name was already taken"
+          }
+        }
+      }
+    },
+    "rules.activity.undone": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rückgängig gemacht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undone"
+          }
+        }
+      }
+    },
+    "rules.age.day": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tag"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "day"
+          }
+        }
+      }
+    },
+    "rules.age.days": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tage"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "days"
+          }
+        }
+      }
+    },
+    "rules.age.hour": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stunde"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hour"
+          }
+        }
+      }
+    },
+    "rules.age.hours": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stunden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "hours"
+          }
+        }
+      }
+    },
+    "rules.age.month": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "month"
+          }
+        }
+      }
+    },
+    "rules.age.months": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monate"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "months"
+          }
+        }
+      }
+    },
+    "rules.age.week": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Woche"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "week"
+          }
+        }
+      }
+    },
+    "rules.age.weeks": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wochen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "weeks"
+          }
+        }
+      }
+    },
+    "rules.age.year": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jahr"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "year"
+          }
+        }
+      }
+    },
+    "rules.age.years": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jahre"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "years"
+          }
+        }
+      }
+    },
+    "rules.comparison.beginsWith": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "beginnt mit"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "begins with"
+          }
+        }
+      }
+    },
+    "rules.comparison.contains": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "enthält"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "contains"
+          }
+        }
+      }
+    },
+    "rules.comparison.doesNotContain": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "enthält nicht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "does not contain"
+          }
+        }
+      }
+    },
+    "rules.comparison.doesNotMatch": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "findet nicht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "does not find"
+          }
+        }
+      }
+    },
+    "rules.comparison.endsWith": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "endet mit"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ends with"
+          }
+        }
+      }
+    },
+    "rules.comparison.hasNotTag": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "enthalten nicht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "do not include"
+          }
+        }
+      }
+    },
+    "rules.comparison.hasTag": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "enthalten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "include"
+          }
+        }
+      }
+    },
+    "rules.comparison.is": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ist"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "is"
+          }
+        }
+      }
+    },
+    "rules.comparison.isAfter": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "liegt nach dem"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "is after"
+          }
+        }
+      }
+    },
+    "rules.comparison.isBefore": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "liegt vor dem"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "is before"
+          }
+        }
+      }
+    },
+    "rules.comparison.isLargerThan": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ist größer als"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "is larger than"
+          }
+        }
+      }
+    },
+    "rules.comparison.isNot": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ist nicht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "is not"
+          }
+        }
+      }
+    },
+    "rules.comparison.isNotSet": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "fehlen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "are not set"
+          }
+        }
+      }
+    },
+    "rules.comparison.isOlderThan": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ist älter als"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "is older than"
+          }
+        }
+      }
+    },
+    "rules.comparison.isOn": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ist am"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "is on"
+          }
+        }
+      }
+    },
+    "rules.comparison.isSet": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sind vorhanden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "are set"
+          }
+        }
+      }
+    },
+    "rules.comparison.isSmallerThan": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ist kleiner als"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "is smaller than"
+          }
+        }
+      }
+    },
+    "rules.comparison.isWithinLast": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ist neuer als"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "is newer than"
+          }
+        }
+      }
+    },
+    "rules.comparison.matches": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "entspricht dem Muster"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "matches the pattern"
+          }
+        }
+      }
+    },
+    "rules.comparison.matchesSearch": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "findet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "finds"
+          }
+        }
+      }
+    },
+    "rules.conflict.keepBoth": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "beide behalten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "keep both"
+          }
+        }
+      }
+    },
+    "rules.conflict.replace": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ersetzen, das alte Objekt kommt in den Papierkorb"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "replace, the old item goes to the Trash"
+          }
+        }
+      }
+    },
+    "rules.conflict.skip": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objekt überspringen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "skip the item"
+          }
+        }
+      }
+    },
+    "rules.issue.actionAfterTrash": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach „in den Papierkorb legen“ kann nichts mehr folgen. Setze diese Aktion ans Ende."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing can follow “move to the Trash”. Move that action to the end."
+          }
+        }
+      }
+    },
+    "rules.issue.folderNotOnDrive": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle einen Ordner auf einem Laufwerk, das du verbindest, zum Beispiel einem USB-Stick."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose a folder on a drive that you connect, for example a USB stick."
+          }
+        }
+      }
+    },
+    "rules.issue.homeWithSubfolders": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dein Benutzerordner enthält auch die Library. Schalte die Unterordner aus oder wähle einen anderen Ordner."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your home folder also contains the Library. Turn off subfolders or choose another folder."
+          }
+        }
+      }
+    },
+    "rules.issue.incompleteAction": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vervollständige die markierte Aktion."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill in the marked action."
+          }
+        }
+      }
+    },
+    "rules.issue.incompleteCondition": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vervollständige die markierte Bedingung."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fill in the marked condition."
+          }
+        }
+      }
+    },
+    "rules.issue.noActions": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge hinzu, was die Regel tun soll."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add what the rule should do."
+          }
+        }
+      }
+    },
+    "rules.issue.noFolder": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle den Ordner, den die Regel überwacht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose the folder the rule watches."
+          }
+        }
+      }
+    },
+    "rules.issue.protectedFolder": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diesen Ordner braucht macOS. Wähle einen Ordner mit deinen eigenen Dateien."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS needs this folder. Choose a folder with your own files."
+          }
+        }
+      }
+    },
+    "rules.issue.protectedTarget": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Den Zielordner braucht macOS. Wähle einen eigenen Ordner."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS needs the target folder. Choose a folder of your own."
+          }
+        }
+      }
+    },
+    "rules.issue.unsupportedPart": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Regel verwendet etwas, das nur eine neuere Version von MacExplorer kennt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This rule uses something only a newer version of MacExplorer knows."
+          }
+        }
+      }
+    },
+    "rules.kind.application": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "App"
+          }
+        }
+      }
+    },
+    "rules.kind.archive": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archiv"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archive"
+          }
+        }
+      }
+    },
+    "rules.kind.audio": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio"
+          }
+        }
+      }
+    },
+    "rules.kind.diskImage": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disk image"
+          }
+        }
+      }
+    },
+    "rules.kind.document": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokument"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Document"
+          }
+        }
+      }
+    },
+    "rules.kind.folder": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder"
+          }
+        }
+      }
+    },
+    "rules.kind.font": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schrift"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Font"
+          }
+        }
+      }
+    },
+    "rules.kind.image": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bild"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image"
+          }
+        }
+      }
+    },
+    "rules.kind.model3D": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D-Modell"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D model"
+          }
+        }
+      }
+    },
+    "rules.kind.pdf": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDF"
+          }
+        }
+      }
+    },
+    "rules.kind.screenshot": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildschirmfoto"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshot"
+          }
+        }
+      }
+    },
+    "rules.kind.video": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Video"
+          }
+        }
+      }
+    },
+    "rules.kindFolder.application": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Apps"
+          }
+        }
+      }
+    },
+    "rules.kindFolder.archive": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archive"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archives"
+          }
+        }
+      }
+    },
+    "rules.kindFolder.audio": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Audio"
+          }
+        }
+      }
+    },
+    "rules.kindFolder.diskImage": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disk Images"
+          }
+        }
+      }
+    },
+    "rules.kindFolder.document": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dokumente"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Documents"
+          }
+        }
+      }
+    },
+    "rules.kindFolder.folder": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordner"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folders"
+          }
+        }
+      }
+    },
+    "rules.kindFolder.font": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schriften"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fonts"
+          }
+        }
+      }
+    },
+    "rules.kindFolder.image": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bilder"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Images"
+          }
+        }
+      }
+    },
+    "rules.kindFolder.model3D": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D-Modelle"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D Models"
+          }
+        }
+      }
+    },
+    "rules.kindFolder.other": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
+          }
+        }
+      }
+    },
+    "rules.kindFolder.pdf": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDFs"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDFs"
+          }
+        }
+      }
+    },
+    "rules.kindFolder.screenshot": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildschirmfotos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshots"
+          }
+        }
+      }
+    },
+    "rules.kindFolder.video": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videos"
+          }
+        }
+      }
+    },
+    "rules.mode.all": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "alles davon zutrifft"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "all of these are true"
+          }
+        }
+      }
+    },
+    "rules.mode.any": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mindestens eines davon zutrifft"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "at least one of these is true"
+          }
+        }
+      }
+    },
+    "rules.mode.none": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nichts davon zutrifft"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "none of these is true"
+          }
+        }
+      }
+    },
+    "rules.name.fromFolder %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Objekte aus %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Items from %@"
+          }
+        }
+      }
+    },
+    "rules.name.new": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Regel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New rule"
+          }
+        }
+      }
+    },
+    "rules.name.whatFromFolder %@ %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ aus %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ from %2$@"
+          }
+        }
+      }
+    },
+    "rules.pause.sameItem %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angehalten: „%@“ kam immer wieder zurück. Wahrscheinlich bewegt eine andere Regel oder ein Programm es zurück."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused: “%@” came back again and again. Another rule or program probably moves it back."
+          }
+        }
+      }
+    },
+    "rules.pause.tooManyItems %lld": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angehalten: mehr als %lld Objekte in zehn Minuten. Prüfe die Bedingungen und schalte die Regel dann wieder ein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Paused: more than %lld items in ten minutes. Check the conditions, then turn the rule on again."
+          }
+        }
+      }
+    },
+    "rules.placeholder.date": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Datum"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date"
+          }
+        }
+      }
+    },
+    "rules.placeholder.day": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tag"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Day"
+          }
+        }
+      }
+    },
+    "rules.placeholder.extension": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erweiterung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension"
+          }
+        }
+      }
+    },
+    "rules.placeholder.firstLetter": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anfangsbuchstabe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "First letter"
+          }
+        }
+      }
+    },
+    "rules.placeholder.kind": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Art"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kind"
+          }
+        }
+      }
+    },
+    "rules.placeholder.month": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Month"
+          }
+        }
+      }
+    },
+    "rules.placeholder.name": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "rules.placeholder.none": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Andere"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Other"
+          }
+        }
+      }
+    },
+    "rules.placeholder.none.extension": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Erweiterung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No extension"
+          }
+        }
+      }
+    },
+    "rules.placeholder.none.source": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Website"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No website"
+          }
+        }
+      }
+    },
+    "rules.placeholder.none.tag": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Tag"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No tag"
+          }
+        }
+      }
+    },
+    "rules.placeholder.source": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Website"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Website"
+          }
+        }
+      }
+    },
+    "rules.placeholder.tag": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tag-Name"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tag name"
+          }
+        }
+      }
+    },
+    "rules.placeholder.year": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jahr"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Year"
+          }
+        }
+      }
+    },
+    "rules.preset.extension": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erweiterung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "extension"
+          }
+        }
+      }
+    },
+    "rules.preset.kind": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Art"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "kind"
+          }
+        }
+      }
+    },
+    "rules.preset.month": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "month"
+          }
+        }
+      }
+    },
+    "rules.preset.source": {
+      "comment": "Automatic rules: the subfolders a rule sorts items into, for example “sort by month”.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Herkunftswebsite"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "source website"
+          }
+        }
+      }
+    },
+    "rules.preset.year": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jahr"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "year"
+          }
+        }
+      }
+    },
+    "rules.preset.yearAndMonth": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jahr und Monat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "year and month"
+          }
+        }
+      }
+    },
+    "rules.quoted %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@”"
+          }
+        }
+      }
+    },
+    "rules.rename.addAfter": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text dahinter einfügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "add text after"
+          }
+        }
+      }
+    },
+    "rules.rename.addBefore": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text davor einfügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "add text before"
+          }
+        }
+      }
+    },
+    "rules.rename.lowercase": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in Kleinbuchstaben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "to lower case"
+          }
+        }
+      }
+    },
+    "rules.rename.pattern": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nach einem Muster"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "with a pattern"
+          }
+        }
+      }
+    },
+    "rules.rename.replaceText": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text ersetzen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "replace text"
+          }
+        }
+      }
+    },
+    "rules.rename.uppercase": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in Großbuchstaben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "to upper case"
+          }
+        }
+      }
+    },
+    "rules.schedule.day": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jeden Tag"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "every day"
+          }
+        }
+      }
+    },
+    "rules.schedule.everyDay %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeden Tag um %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every day at %@"
+          }
+        }
+      }
+    },
+    "rules.schedule.everyHour %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jede Stunde, %@ Minuten nach"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every hour, %@ minutes past"
+          }
+        }
+      }
+    },
+    "rules.schedule.everyWeek %@ %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jeden %1$@ um %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every %1$@ at %2$@"
+          }
+        }
+      }
+    },
+    "rules.schedule.hour": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jede Stunde"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "every hour"
+          }
+        }
+      }
+    },
+    "rules.schedule.week": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "jede Woche"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "every week"
+          }
+        }
+      }
+    },
+    "rules.step.addTags %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags hinzufügen: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add tags: %@"
+          }
+        }
+      }
+    },
+    "rules.step.compress %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In ZIP-Datei in „%@“ komprimieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compress to a ZIP file in “%@”"
+          }
+        }
+      }
+    },
+    "rules.step.copy %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach „%@“ kopieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy to “%@”"
+          }
+        }
+      }
+    },
+    "rules.step.createAlias %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alias in „%@“ erstellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Create an alias in “%@”"
+          }
+        }
+      }
+    },
+    "rules.step.extract %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach „%@“ extrahieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extract to “%@”"
+          }
+        }
+      }
+    },
+    "rules.step.move %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach „%@“ verschieben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move to “%@”"
+          }
+        }
+      }
+    },
+    "rules.step.moveToTrash": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In den Papierkorb legen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move to the Trash"
+          }
+        }
+      }
+    },
+    "rules.step.notify %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ anzeigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show “%@”"
+          }
+        }
+      }
+    },
+    "rules.step.open %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit %@ öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open with %@"
+          }
+        }
+      }
+    },
+    "rules.step.removeTags %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags entfernen: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove tags: %@"
+          }
+        }
+      }
+    },
+    "rules.step.rename %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In „%@“ umbenennen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename to “%@”"
+          }
+        }
+      }
+    },
+    "rules.step.runAppleScript": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AppleScript ausführen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run the AppleScript"
+          }
+        }
+      }
+    },
+    "rules.step.runShellScript": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shell-Skript ausführen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run the shell script"
+          }
+        }
+      }
+    },
+    "rules.step.runShortcut %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurzbefehl „%@“ ausführen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Run the shortcut “%@”"
+          }
+        }
+      }
+    },
+    "rules.subject.contents": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Textinhalt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Text inside"
+          }
+        }
+      }
+    },
+    "rules.subject.dateAdded": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hinzugefügt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date added"
+          }
+        }
+      }
+    },
+    "rules.subject.dateCreated": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erstelldatum"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date created"
+          }
+        }
+      }
+    },
+    "rules.subject.dateLastOpened": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zuletzt geöffnet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last opened"
+          }
+        }
+      }
+    },
+    "rules.subject.dateModified": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Änderungsdatum"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Date modified"
+          }
+        }
+      }
+    },
+    "rules.subject.fileExtension": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erweiterung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extension"
+          }
+        }
+      }
+    },
+    "rules.subject.folderPath": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ordnerpfad"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Folder path"
+          }
+        }
+      }
+    },
+    "rules.subject.kind": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Art"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kind"
+          }
+        }
+      }
+    },
+    "rules.subject.name": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Name"
+          }
+        }
+      }
+    },
+    "rules.subject.search": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Suche"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search"
+          }
+        }
+      }
+    },
+    "rules.subject.size": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Größe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Size"
+          }
+        }
+      }
+    },
+    "rules.subject.tags": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags"
+          }
+        }
+      }
+    },
+    "rules.subject.whereFrom": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download-Adresse"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download address"
+          }
+        }
+      }
+    },
+    "rules.summary.addTags %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags %@ hinzufügen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "add tags %@"
+          }
+        }
+      }
+    },
+    "rules.summary.and %@ %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ und %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ and %2$@"
+          }
+        }
+      }
+    },
+    "rules.summary.compress": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "komprimieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "compress"
+          }
+        }
+      }
+    },
+    "rules.summary.copy %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nach %@ kopieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "copy to %@"
+          }
+        }
+      }
+    },
+    "rules.summary.createAlias %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alias in %@ erstellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "create an alias in %@"
+          }
+        }
+      }
+    },
+    "rules.summary.driveConnected %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Laufwerk verbunden, in %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drive connected, in %@"
+          }
+        }
+      }
+    },
+    "rules.summary.extract": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "extrahieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "extract"
+          }
+        }
+      }
+    },
+    "rules.summary.itemAdded %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neu in %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New in %@"
+          }
+        }
+      }
+    },
+    "rules.summary.itemChanged %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Geändert in %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Changed in %@"
+          }
+        }
+      }
+    },
+    "rules.summary.manual %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur mit „Jetzt ausführen“, in %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only with Run Now, in %@"
+          }
+        }
+      }
+    },
+    "rules.summary.move %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nach %@ verschieben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "move to %@"
+          }
+        }
+      }
+    },
+    "rules.summary.moveToTrash": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in den Papierkorb legen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "move to the Trash"
+          }
+        }
+      }
+    },
+    "rules.summary.noFolder": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch kein Ordner"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No folder yet"
+          }
+        }
+      }
+    },
+    "rules.summary.none %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nichts von: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "none of: %@"
+          }
+        }
+      }
+    },
+    "rules.summary.notify": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilung anzeigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "show a notification"
+          }
+        }
+      }
+    },
+    "rules.summary.open %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "mit %@ öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open with %@"
+          }
+        }
+      }
+    },
+    "rules.summary.or %@ %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ oder %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ or %2$@"
+          }
+        }
+      }
+    },
+    "rules.summary.removeTags %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags %@ entfernen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "remove tags %@"
+          }
+        }
+      }
+    },
+    "rules.summary.rename": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "umbenennen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "rename"
+          }
+        }
+      }
+    },
+    "rules.summary.runAppleScript": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "AppleScript ausführen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "run an AppleScript"
+          }
+        }
+      }
+    },
+    "rules.summary.runShellScript": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Shell-Skript ausführen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "run a shell script"
+          }
+        }
+      }
+    },
+    "rules.summary.runShortcut %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kurzbefehl %@ ausführen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "run the shortcut %@"
+          }
+        }
+      }
+    },
+    "rules.summary.schedule %@ %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ in %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ in %2$@"
+          }
+        }
+      }
+    },
+    "rules.summary.sort %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in %@ einsortieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sort into %@"
+          }
+        }
+      }
+    },
+    "rules.summary.sortBy %@": {
+      "comment": "Automatic rules: the subfolders a rule sorts items into, for example “sort by month”.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "nach %@ sortieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sort by %@"
+          }
+        }
+      }
+    },
+    "rules.summary.then %@ %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@: %2$@"
+          }
+        }
+      }
+    },
+    "rules.summary.unsupported": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unbekannte Aktion"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "unknown action"
+          }
+        }
+      }
+    },
+    "rules.summary.when %@ %@": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@, %2$@"
+          }
+        }
+      }
+    },
+    "rules.template.archiveOldDownloads.details": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legt jeden Tag Dateien, die du 90 Tage nicht geöffnet hast, in einen Archivordner."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every day, puts files you have not opened for 90 days into an archive folder."
+          }
+        }
+      }
+    },
+    "rules.template.archiveOldDownloads.folder": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archiv"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archive"
+          }
+        }
+      }
+    },
+    "rules.template.archiveOldDownloads.title": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alte Downloads archivieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archive old downloads"
+          }
+        }
+      }
+    },
+    "rules.template.cleanUpInstallers.details": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Legt jede Woche Images, die älter als zwei Wochen sind, in den Papierkorb."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Every week, moves disk images older than two weeks to the Trash."
+          }
+        }
+      }
+    },
+    "rules.template.cleanUpInstallers.title": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Installationsdateien aufräumen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clean up installers"
+          }
+        }
+      }
+    },
+    "rules.template.empty.details": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Baue deine eigene von Grund auf."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Build your own from scratch."
+          }
+        }
+      }
+    },
+    "rules.template.empty.title": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Leere Regel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Empty rule"
+          }
+        }
+      }
+    },
+    "rules.template.screenshotsByMonth.details": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschiebt neue Bildschirmfotos vom Schreibtisch in einen Ordner pro Monat."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moves new screenshots from the desktop into one folder per month."
+          }
+        }
+      }
+    },
+    "rules.template.screenshotsByMonth.title": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildschirmfotos nach Monat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshots by month"
+          }
+        }
+      }
+    },
+    "rules.template.sortPDFs.details": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verschiebt neue PDFs aus Downloads in Dokumente."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Moves new PDFs from Downloads to Documents."
+          }
+        }
+      }
+    },
+    "rules.template.sortPDFs.title": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "PDFs einsortieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort PDFs"
+          }
+        }
+      }
+    },
+    "rules.template.tidyModels.details": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gibt neuen 3MF-, STL- und anderen Modellen einen Tag und sortiert sie nach Monat."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tags new 3MF, STL and other models and sorts them by month."
+          }
+        }
+      }
+    },
+    "rules.template.tidyModels.tag": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D-Druck"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D print"
+          }
+        }
+      }
+    },
+    "rules.template.tidyModels.title": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D-Modelle aufräumen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tidy up 3D models"
+          }
+        }
+      }
+    },
+    "rules.template.unpackArchives.details": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extrahiert neue Archive und legt das Archiv in den Papierkorb."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extracts new archives and moves the archive to the Trash."
+          }
+        }
+      }
+    },
+    "rules.template.unpackArchives.title": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Archive extrahieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extract archives"
+          }
+        }
+      }
+    },
+    "rules.trigger.driveConnected": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "das Laufwerk verbunden wird"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "the drive is connected"
+          }
+        }
+      }
+    },
+    "rules.trigger.itemAdded": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ein Objekt erscheint"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "an item appears"
+          }
+        }
+      }
+    },
+    "rules.trigger.itemChanged": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sich ein Objekt ändert"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "an item changes"
+          }
+        }
+      }
+    },
+    "rules.trigger.manual": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ich auf „Jetzt ausführen“ klicke"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "I click “Run Now”"
+          }
+        }
+      }
+    },
+    "rules.trigger.schedule": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "es Zeit ist"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "it is time"
+          }
+        }
+      }
+    },
+    "rules.unit.gigabytes": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GB"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "GB"
+          }
+        }
+      }
+    },
+    "rules.unit.kilobytes": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KB"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "KB"
+          }
+        }
+      }
+    },
+    "rules.unit.megabytes": {
+      "comment": "Automatic rules (RULE-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MB"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MB"
           }
         }
       }

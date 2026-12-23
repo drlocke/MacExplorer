@@ -283,7 +283,7 @@ public final class FileOperationsWindowController: NSWindowController, Operation
 
     private func scheduleAutomaticShow() {
         let scheduler = environment.scheduler
-        for job in model.center.activeJobs where !scheduledJobs.contains(job.id) {
+        for job in model.center.activeJobs where !scheduledJobs.contains(job.id) && !job.origin.isAutomatic {
             scheduledJobs.insert(job.id)
             let delay = max(0, job.submittedAt + Self.showDelay - scheduler.now)
             let id = job.id
@@ -297,7 +297,7 @@ public final class FileOperationsWindowController: NSWindowController, Operation
 
     private func showAutomatically(for id: UUID) {
         showWork[id] = nil
-        guard let job = model.center.job(id), !job.isFinished, !hiddenByUser.contains(id), !isShown else { return }
+        guard let job = model.center.job(id), !job.isFinished, !job.origin.isAutomatic, !hiddenByUser.contains(id), !isShown else { return }
         automaticShowCount += 1
         resize()
         // Never takes keyboard focus from the browser window (A11Y-G012).

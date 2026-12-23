@@ -139,7 +139,7 @@ extension ContextMenuLayout {
             sendTo, .command(.fileCreateAlias), includeInLibrary, copyPathAs,
             .separator,
             giveAccess, .command(.fileRestorePreviousVersions), .command(.fileCustomizeFolder),
-            .command(.driveNewDiskImageFromFolder), .command(.toolsFolderActionsSetup),
+            .command(.driveNewDiskImageFromFolder), .command(.toolsFolderActionsSetup), .command(.toolsCreateRuleForFolder),
             .separator,
             .command(.fileShowInFinder),
         ])
@@ -290,6 +290,7 @@ extension ContextMenuLayout {
             .separator,
             .submenu(.fileMoreOptionsMenu, [
                 .command(.filePinToQuickAccess), giveAccess, .command(.addressCopyAddress), .command(.toolsFolderActionsSetup),
+                .command(.toolsCreateRuleForFolder),
                 .separator,
                 .command(.fileShowInFinder),
             ]),

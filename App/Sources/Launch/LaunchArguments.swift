@@ -139,6 +139,9 @@ nonisolated struct LaunchArguments: Hashable, Sendable {
         case comparison
         /// A text of those folders compared line by line (CMP-006).
         case comparisonText = "comparison-text"
+        /// The Automatic Rules window with sample rules, reviewed as the windows `rules.editor`,
+        /// `rules.gallery` and `rules.activity` (RULE-001).
+        case automaticRules = "automatic-rules"
     }
 
     /// What `--snapshot` renders.

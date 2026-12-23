@@ -37,12 +37,14 @@ public nonisolated enum ContextHelp {
     public static let rename = "rename"
     /// Choose Details and the View Options panel (existing topic).
     public static let views = "views"
+    /// The Automatic Rules window (RULE-001).
+    public static let automaticRules = "automatic-rules"
 
     /// Every anchor a "?" button can open (the help must provide each of them).
     public static var allAnchors: [String] {
         var anchors = SettingsTab.allCases.map(anchor(for:))
         for tab in PropertiesTabID.allCases where !anchors.contains(anchor(for: tab)) { anchors.append(anchor(for: tab)) }
-        return anchors + [fileOperations, rename, views]
+        return anchors + [fileOperations, rename, views, automaticRules]
     }
 
     /// The payload of `help.macExplorerHelp` for an anchor.

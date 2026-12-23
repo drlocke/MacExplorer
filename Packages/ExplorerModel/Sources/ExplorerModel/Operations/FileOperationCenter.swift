@@ -297,6 +297,16 @@ public final class FileOperationCenter {
         return await completion(of: id)
     }
 
+    /// Runs a job of an automatic rule (RULE-006, RULE-007): it asks nothing, makes no sound and no
+    /// announcement, and leaves the list when it ended. The outcome carries the undo record for
+    /// the activity list.
+    func performAutomatically(_ job: any OperationJob, conflicts: RuleConflictPolicy, destination: URL?) async -> OperationOutcome? {
+        let id = await submit(job: UnattendedJob(job, conflicts: conflicts), origin: .automaticRule, destination: destination)
+        let state = await completion(of: id)
+        jobs.removeAll { $0.id == id }
+        return state?.outcome
+    }
+
     /// Waits until a job ended.
     public func completion(of id: UUID) async -> OperationJobState? {
         if let job = job(id), job.isFinished { return job }
@@ -434,20 +444,23 @@ public final class FileOperationCenter {
         }
         guard let state = job(id) else { return }
         refreshPartialCopyBadges(state, outcome: outcome)
+        let isAutomatic = outcome?.isAutomatic ?? false
         if let outcome {
-            registerUndo(outcome, state: state)
             updateSearchResults(outcome)
-            selectResults(outcome, state: state)
-            playSounds(outcome, kind: progress.kind)
-            followCloudUploads(outcome, state: state)
+            if !isAutomatic {
+                registerUndo(outcome, state: state)
+                selectResults(outcome, state: state)
+                playSounds(outcome, kind: progress.kind)
+                followCloudUploads(outcome, state: state)
+            }
             refreshCapacities(outcome, state: state)
             app.storage.operationFinished(outcome, destination: state.destinationFolder, kind: progress.kind)
             for tab in app.allTabs { tab.comparisons.operationFinished(outcome) }
-            announcer.finished(state, outcome: outcome)
+            if isAutomatic { announcer.forget(id) } else { announcer.finished(state, outcome: outcome) }
         } else if let failure {
             announcer.failed(state, failure: failure)
         }
-        postNotificationIfNeeded(state)
+        if !isAutomatic { postNotificationIfNeeded(state) }
         for waiter in completionWaiters.removeValue(forKey: id) ?? [] { waiter.resume(returning: state) }
     }
 

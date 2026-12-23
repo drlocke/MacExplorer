@@ -177,6 +177,9 @@ public struct OperationOutcome: Hashable, Sendable {
     public var notes: [OperationNote]
     /// The items should not be selected or revealed afterwards (drop boxes, NAV-G025).
     public var suppressesSelection: Bool
+    /// An automatic rule ran the job (RULE-007): no sound, announcement or notification, and the
+    /// undo record belongs to the activity list of the rules instead of Edit ▸ Undo.
+    public var isAutomatic = false
 
     public init(
         createdItems: [URL] = [],

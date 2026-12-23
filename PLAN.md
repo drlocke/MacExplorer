@@ -490,7 +490,7 @@ Decisions taken while consolidating the research and the catalogs. They override
 
 ## 6. Feature specification
 
-The complete Windows File Explorer inventory (1 579 research IDs, see `docs/research/`) is specified in ten areas; an eleventh area specifies comparing, which Windows does not have. Each area has a detailed specification file in `docs/plan/features/` with, for every feature: priority (P0 core / P1 standard / P2 extended), feasibility on macOS (full / partial / n/a with the Mac alternative), owner package and component, exact behaviour, Mac implementation and notes. Features whose topic belongs to another area are listed as cross-references. The tables below are the index; the Definition of Done of every ID is in `CHECK.md`.
+The complete Windows File Explorer inventory (1 579 research IDs, see `docs/research/`) is specified in ten areas; an eleventh area specifies comparing and a twelfth one automatic rules, which Windows does not have. Each area has a detailed specification file in `docs/plan/features/` with, for every feature: priority (P0 core / P1 standard / P2 extended), feasibility on macOS (full / partial / n/a with the Mac alternative), owner package and component, exact behaviour, Mac implementation and notes. Features whose topic belongs to another area are listed as cross-references. The tables below are the index; the Definition of Done of every ID is in `CHECK.md`.
 
 ### 6.1 Navigation, address bar and history
 
@@ -2178,6 +2178,25 @@ Detailed specification: [`docs/plan/features/11-compare.md`](docs/plan/features/
 | CMP-011 | Ways to start a comparison | P1 | full | ExplorerCommands |
 | CMP-012 | Differences and copying by keyboard | P1 | full | ExplorerCommands |
 | CMP-013 | Comparisons with VoiceOver | P1 | full | ExplorerBrowserUI |
+
+### 6.12 Automatic rules
+
+Detailed specification: [`docs/plan/features/12-rules.md`](docs/plan/features/12-rules.md) · acceptance: `CHECK.md` §12
+
+| ID | Feature | Priority | Feasibility | Owner |
+|---|---|---|---|---|
+| RULE-001 | Automatic Rules window with the list of rules | P1 | full | ExplorerDialogsUI |
+| RULE-002 | What starts a rule | P1 | full | ExplorerModel |
+| RULE-003 | A rule as a sentence, with templates | P1 | full | ExplorerDialogsUI |
+| RULE-004 | Conditions | P1 | full | ExplorerCore |
+| RULE-005 | Actions | P1 | full | ExplorerModel |
+| RULE-006 | Taken names and no permanent deletion | P1 | full | ExplorerOperations |
+| RULE-007 | Live preview, activity list and Undo | P1 | full | ExplorerModel |
+| RULE-008 | New rules are off, existing items only on request | P1 | full | ExplorerModel |
+| RULE-009 | Protection against loops | P1 | full | ExplorerCore |
+| RULE-010 | Complete files, missing folders and running | P1 | full | ExplorerModel |
+| RULE-011 | Export and import | P2 | full | ExplorerModel |
+| RULE-012 | Rules by keyboard and with VoiceOver | P1 | full | ExplorerDialogsUI |
 
 
 ## 7. Finder replacement integration

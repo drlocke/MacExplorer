@@ -51,6 +51,7 @@ public enum DialogCall {
     case chooseFolders(FolderPickerRequest)
     case chooseNetworkDrivesToDisconnect(DisconnectNetworkDrivesRequest)
     case showClipboard
+    case showAutomaticRules(folder: URL?)
     case askArchivePassword(ArchivePasswordRequest)
     case confirmComparisonCopy(ComparisonCopyRequest)
 
@@ -97,6 +98,7 @@ public enum DialogCall {
         case .chooseFolders: "chooseFolders"
         case .chooseNetworkDrivesToDisconnect: "chooseNetworkDrivesToDisconnect"
         case .showClipboard: "showClipboard"
+        case .showAutomaticRules: "showAutomaticRules"
         case .askArchivePassword: "askArchivePassword"
         case .confirmComparisonCopy: "confirmComparisonCopy"
         }
@@ -250,6 +252,7 @@ public final class RecordingDialogPresenter: DialogPresenting {
     }
 
     public func showClipboard() { calls.append(.showClipboard) }
+    public func showAutomaticRules(newRuleFor folder: URL?) { calls.append(.showAutomaticRules(folder: folder)) }
 
     public func confirmExtensionChange(_ request: ExtensionChangeRequest, anchor: DialogAnchor) async -> ExtensionChangeChoice {
         calls.append(.confirmExtensionChange(request))

@@ -76,6 +76,9 @@ public final class AppModel {
     /// The disk space analyses and duplicate searches (DEV-206 … DEV-209).
     public var storage: StorageCenter { storageStorage }
     @ObservationIgnored private var storageStorage: StorageCenter!
+    /// The automatic rules (RULE-001). They run only after ``RulesCenter/start()``.
+    public var rules: RulesCenter { rulesStorage }
+    @ObservationIgnored private var rulesStorage: RulesCenter!
     /// The providers of the virtual locations (registered with ``locationProviders``).
     @ObservationIgnored public private(set) var virtualProviders = VirtualLocationProviders()
     /// Model-to-model events (``addObserver(_:)``).
@@ -318,6 +321,7 @@ public final class AppModel {
         storageDevices = DevicesModel(app: self, browser: services.locations.devices)
         storageGallery = GalleryModel(app: self)
         storageStorage = StorageCenter(app: self)
+        rulesStorage = RulesCenter(app: self)
         folderProvider.dependencies.volumeLookup = { [weak self] url in self?.volumes.volume(containing: url) }
         searchProvider.settings = { [weak self] in self?.settings ?? AppSettings() }
         locationProviders.register(folderProvider, priority: 0)
@@ -1512,6 +1516,7 @@ public final class AppModel {
         memoryMonitor.stop()
         nameIndex?.stop()
         sessionSave.cancel()
+        rules.stop()
         operations.stopFollowingEngine()
         for token in cloudWatchTokens { token.cancel() }
         cloudWatchTokens.removeAll()

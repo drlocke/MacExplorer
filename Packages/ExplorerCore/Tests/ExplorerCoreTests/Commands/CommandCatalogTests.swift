@@ -13,7 +13,7 @@ struct CommandCatalogTests {
         for id in ids {
             #expect(CommandCatalog.isWellFormed(id), "\(id) does not match the category pattern")
         }
-        #expect(ids.count == 519)
+        #expect(ids.count == 521)
     }
 
     @Test func everyGeneratedConstantHasADescriptorOrIsAnAlias() throws {
@@ -113,7 +113,7 @@ struct CommandCatalogTests {
         // TAB-084 four actions and a toggle, TAB-085 and TAB-086 seventeen actions, a toggle, a
         // dynamic list and a submenu, DEV-206 Analyze Disk Space, CMP-001 to CMP-012 eight actions,
         // four toggles, a dynamic list and two submenus.
-        #expect(kinds[.action] == 350)
+        #expect(kinds[.action] == 352)
         #expect(kinds[.toggle] == 91)
         #expect(kinds[.dynamicList] == 44)
         #expect(kinds[.submenu] == 34)

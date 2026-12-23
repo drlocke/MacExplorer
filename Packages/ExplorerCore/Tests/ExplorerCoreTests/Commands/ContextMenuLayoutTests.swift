@@ -110,7 +110,7 @@ struct ContextMenuLayoutTests {
         #expect(MenuText.render(withFiles).contains("edit.cut edit.copy edit.paste file.rename"))
         #expect(MenuText.topLevelItem(.editPaste, in: withFiles)?.title == .variant(.pasteIntoFolder))
         let more = try #require(MenuText.item(.fileMoreOptionsMenu, in: withFiles))
-        #expect(MenuText.render(more.children) == "share.sendToMenu file.createAlias file.includeInLibrary edit.copyPathAsMenu | share.giveAccessMenu file.restorePreviousVersions file.customizeFolder drive.newDiskImageFromFolder tools.folderActionsSetup | file.showInFinder")
+        #expect(MenuText.render(more.children) == "share.sendToMenu file.createAlias file.includeInLibrary edit.copyPathAsMenu | share.giveAccessMenu file.restorePreviousVersions file.customizeFolder drive.newDiskImageFromFolder tools.folderActionsSetup tools.createRuleForFolder | file.showInFinder")
         #expect(text(.folder, facts: [.partialCopy]).hasPrefix("file.open file.openInNewTab file.openInNewWindow file.resumeCopy |"))
     }
 
@@ -142,7 +142,7 @@ struct ContextMenuLayoutTests {
         let layout = try #require(MenuText.item(.viewLayoutMenu, in: resolved(.folderBackground)))
         #expect(MenuText.render(layout.children) == "view.layoutExtraLargeIcons view.layoutLargeIcons view.layoutMediumIcons view.layoutSmallIcons view.layoutList view.layoutDetails view.layoutTiles view.layoutContent | view.compact")
         let more = try #require(MenuText.item(.fileMoreOptionsMenu, in: resolved(.folderBackground)))
-        #expect(MenuText.render(more.children) == "file.pinToQuickAccess share.giveAccessMenu address.copyAddress tools.folderActionsSetup | file.showInFinder")
+        #expect(MenuText.render(more.children) == "file.pinToQuickAccess share.giveAccessMenu address.copyAddress tools.folderActionsSetup tools.createRuleForFolder | file.showInFinder")
         let sortChildren = MenuLayout.filtered(MenuLayout.children(of: .sortMenu) ?? [], in: MenuLayout.Context())
         #expect(MenuText.item(.sortMenu, in: resolved(.folderBackground))?.children == sortChildren)
     }

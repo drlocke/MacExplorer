@@ -19523,6 +19523,2538 @@
         }
       }
     },
+    "rules.action.add" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktion hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add an action"
+          }
+        }
+      }
+    },
+    "rules.action.label %lld" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktion %lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Action %lld"
+          }
+        }
+      }
+    },
+    "rules.action.order" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reihenfolge ändern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change the order"
+          }
+        }
+      }
+    },
+    "rules.action.remove" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Aktion entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove this action"
+          }
+        }
+      }
+    },
+    "rules.action.unsupported" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Aktion braucht eine neuere Version von MacExplorer. Sie bleibt unverändert erhalten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This action needs a newer version of MacExplorer. It is kept as it is."
+          }
+        }
+      }
+    },
+    "rules.activity.clear" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liste leeren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Clear List"
+          }
+        }
+      }
+    },
+    "rules.activity.clearHelp" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leert die Liste. Danach lässt sich hier nichts mehr rückgängig machen; deine Dateien bleiben, wie sie sind."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Empties the list. Nothing can be undone from here afterwards; your files stay as they are."
+          }
+        }
+      }
+    },
+    "rules.activity.empty" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nichts passiert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing Happened Yet"
+          }
+        }
+      }
+    },
+    "rules.activity.emptyInfo" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier erscheint alles, was deine Regeln tun, und hier kannst du es rückgängig machen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Everything your rules do appears here, and you can undo it here."
+          }
+        }
+      }
+    },
+    "rules.activity.show" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Ordner zeigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show in Folder"
+          }
+        }
+      }
+    },
+    "rules.activity.title" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktivität"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activity"
+          }
+        }
+      }
+    },
+    "rules.activity.undo" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rückgängig"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Undo"
+          }
+        }
+      }
+    },
+    "rules.activity.undoItem %@" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ rückgängig machen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Undo for “%@”"
+          }
+        }
+      }
+    },
+    "rules.announce.added %@" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regel „%@“ hinzugefügt. Sie ist ausgeschaltet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rule “%@” added. It is off."
+          }
+        }
+      }
+    },
+    "rules.announce.applied" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Änderungen angewendet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changes applied"
+          }
+        }
+      }
+    },
+    "rules.announce.on %@" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regel „%@“ ist eingeschaltet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rule “%@” is on"
+          }
+        }
+      }
+    },
+    "rules.announce.position %lld %lld" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position %1$lld von %2$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position %1$lld of %2$lld"
+          }
+        }
+      }
+    },
+    "rules.announce.undone %@" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ rückgängig gemacht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Undone for “%@”"
+          }
+        }
+      }
+    },
+    "rules.app.choose" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App auswählen …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose App…"
+          }
+        }
+      }
+    },
+    "rules.button.apply" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Änderungen anwenden"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply Changes"
+          }
+        }
+      }
+    },
+    "rules.button.cancel" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abbrechen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cancel"
+          }
+        }
+      }
+    },
+    "rules.button.choose" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auswählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose"
+          }
+        }
+      }
+    },
+    "rules.button.delete" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regel löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete Rule"
+          }
+        }
+      }
+    },
+    "rules.button.deleteRule" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ausgewählte Regel löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete the selected rule"
+          }
+        }
+      }
+    },
+    "rules.button.discard" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwerfen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Discard"
+          }
+        }
+      }
+    },
+    "rules.button.import" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import"
+          }
+        }
+      }
+    },
+    "rules.button.more" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mehr"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "More"
+          }
+        }
+      }
+    },
+    "rules.button.new" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neue Regel"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Rule"
+          }
+        }
+      }
+    },
+    "rules.button.ok" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "rules.button.run" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt ausführen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Run Now"
+          }
+        }
+      }
+    },
+    "rules.button.turnOn" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einschalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn On"
+          }
+        }
+      }
+    },
+    "rules.close.info" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Regel ist eingeschaltet und arbeitet noch so wie vor deinen Änderungen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The rule is on and still works the way it was before your changes."
+          }
+        }
+      }
+    },
+    "rules.close.infoIncomplete" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den Änderungen fehlt noch etwas, deshalb können sie noch nicht angewendet werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Something is still missing in the changes, so they cannot be applied yet."
+          }
+        }
+      }
+    },
+    "rules.close.message %@" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Änderungen an „%@“ anwenden?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply the changes to “%@”?"
+          }
+        }
+      }
+    },
+    "rules.close.messageSeveral" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Änderungen an deinen Regeln anwenden?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apply the changes to your rules?"
+          }
+        }
+      }
+    },
+    "rules.condition.add" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bedingung hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a condition"
+          }
+        }
+      }
+    },
+    "rules.condition.remove" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Bedingung entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove this condition"
+          }
+        }
+      }
+    },
+    "rules.condition.unsupported" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Bedingung braucht eine neuere Version von MacExplorer. Sie bleibt unverändert erhalten."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This condition needs a newer version of MacExplorer. It is kept as it is."
+          }
+        }
+      }
+    },
+    "rules.delete.info" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Dateien bleiben, wie sie sind. Was die Regel getan hat, bleibt in der Aktivitätsliste."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your files stay as they are. What the rule did remains in the activity list."
+          }
+        }
+      }
+    },
+    "rules.delete.message %@" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regel „%@“ löschen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete the rule “%@”?"
+          }
+        }
+      }
+    },
+    "rules.draft.info" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Änderungen gelten noch nicht. Bis du sie anwendest, arbeitet die Regel wie bisher."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These changes are not active yet. The rule goes on as before until you apply them."
+          }
+        }
+      }
+    },
+    "rules.editor.action" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was passieren soll"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What to do"
+          }
+        }
+      }
+    },
+    "rules.editor.comparison" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vergleich"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comparison"
+          }
+        }
+      }
+    },
+    "rules.editor.folder" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner der Regel"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folder of the rule"
+          }
+        }
+      }
+    },
+    "rules.editor.interval" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie oft"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How often"
+          }
+        }
+      }
+    },
+    "rules.editor.message" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nachricht"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message"
+          }
+        }
+      }
+    },
+    "rules.editor.mode" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie viele Bedingungen zutreffen müssen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How many conditions must be true"
+          }
+        }
+      }
+    },
+    "rules.editor.name" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name der Regel"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name of the rule"
+          }
+        }
+      }
+    },
+    "rules.editor.newName" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Name"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New name"
+          }
+        }
+      }
+    },
+    "rules.editor.off" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Off"
+          }
+        }
+      }
+    },
+    "rules.editor.on" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "On"
+          }
+        }
+      }
+    },
+    "rules.editor.renameStyle" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie umbenannt wird"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "How to rename"
+          }
+        }
+      }
+    },
+    "rules.editor.subfolder" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Namen der Unterordner"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Names of the subfolders"
+          }
+        }
+      }
+    },
+    "rules.editor.subfolders" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "und seinen Unterordnern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "and its subfolders"
+          }
+        }
+      }
+    },
+    "rules.editor.subject" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigenschaft"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Property"
+          }
+        }
+      }
+    },
+    "rules.editor.targetFolder" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zielordner"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Target folder"
+          }
+        }
+      }
+    },
+    "rules.editor.time" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uhrzeit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time"
+          }
+        }
+      }
+    },
+    "rules.editor.trigger" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was die Regel startet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What starts the rule"
+          }
+        }
+      }
+    },
+    "rules.editor.unit" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einheit"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unit"
+          }
+        }
+      }
+    },
+    "rules.editor.value" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Value"
+          }
+        }
+      }
+    },
+    "rules.editor.weekday" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wochentag"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weekday"
+          }
+        }
+      }
+    },
+    "rules.folder.choose" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner auswählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a folder"
+          }
+        }
+      }
+    },
+    "rules.folder.other" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anderer Ordner …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Other Folder…"
+          }
+        }
+      }
+    },
+    "rules.folder.same" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "demselben Ordner"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "the same folder"
+          }
+        }
+      }
+    },
+    "rules.gallery.subtitle" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle ein Beispiel und passe es an, oder beginne leer. Eine neue Regel tut nichts, bis du sie einschaltest."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick an example and adjust it, or start empty. A new rule does nothing until you turn it on."
+          }
+        }
+      }
+    },
+    "rules.gallery.subtitleFolder %@" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle ein Beispiel für den Ordner „%@“ und passe es an. Eine neue Regel tut nichts, bis du sie einschaltest."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pick an example for the folder “%@” and adjust it. A new rule does nothing until you turn it on."
+          }
+        }
+      }
+    },
+    "rules.gallery.title" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Was soll MacExplorer für dich erledigen?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What should MacExplorer do for you?"
+          }
+        }
+      }
+    },
+    "rules.group.add" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gruppe von Bedingungen hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add a group of conditions"
+          }
+        }
+      }
+    },
+    "rules.group.remove" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gruppe entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Group"
+          }
+        }
+      }
+    },
+    "rules.import.failed" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Datei enthält keine automatischen Regeln."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This file contains no automatic rules."
+          }
+        }
+      }
+    },
+    "rules.import.failedInfo" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle eine Datei, die aus diesem Fenster exportiert wurde."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a file that was exported from this window."
+          }
+        }
+      }
+    },
+    "rules.list.draft" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Änderungen noch nicht angewendet"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Changes not applied yet"
+          }
+        }
+      }
+    },
+    "rules.list.empty" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch keine Regeln. Wähle rechts ein Beispiel."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No rules yet. Pick an example on the right."
+          }
+        }
+      }
+    },
+    "rules.list.incomplete" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier fehlt noch etwas"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Something is still missing"
+          }
+        }
+      }
+    },
+    "rules.list.title" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regeln"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rules"
+          }
+        }
+      }
+    },
+    "rules.menu.delete" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löschen …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete…"
+          }
+        }
+      }
+    },
+    "rules.menu.duplicate" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplizieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Duplicate"
+          }
+        }
+      }
+    },
+    "rules.menu.export" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exportieren …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export…"
+          }
+        }
+      }
+    },
+    "rules.menu.exportAll" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Regeln exportieren …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Export All Rules…"
+          }
+        }
+      }
+    },
+    "rules.menu.import" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regeln importieren …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import Rules…"
+          }
+        }
+      }
+    },
+    "rules.menu.moveDown" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach unten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move Down"
+          }
+        }
+      }
+    },
+    "rules.menu.moveUp" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach oben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move Up"
+          }
+        }
+      }
+    },
+    "rules.menu.runNow" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jetzt ausführen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Run Now"
+          }
+        }
+      }
+    },
+    "rules.pattern.insert" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einfügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Insert"
+          }
+        }
+      }
+    },
+    "rules.preset.custom" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "eigenen Namen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "own names"
+          }
+        }
+      }
+    },
+    "rules.preview.loading" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Ordner wird gelesen …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Looking at the folder…"
+          }
+        }
+      }
+    },
+    "rules.preview.match %lld %lld" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Moment treffen %1$lld von %2$lld Objekten zu"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$lld of %2$lld items match right now"
+          }
+        }
+      }
+    },
+    "rules.preview.more %lld" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "und %lld weiteres"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "und %lld weitere"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "and %lld more"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "and %lld more"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rules.preview.note" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Vorschau ändert nichts. Eine Regel bearbeitet nur Objekte, die nach dem Einschalten dazukommen, außer du wählst es anders."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The preview changes nothing. A rule handles only items that appear after you turn it on, unless you choose otherwise."
+          }
+        }
+      }
+    },
+    "rules.preview.noteManual" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Vorschau ändert nichts. Diese Regel arbeitet nur, wenn du auf „Jetzt ausführen“ klickst, und zwar mit allem, was dann zutrifft."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The preview changes nothing. This rule works only when you click “Run Now”, on everything that matches then."
+          }
+        }
+      }
+    },
+    "rules.preview.refresh" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorschau aktualisieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Update the preview"
+          }
+        }
+      }
+    },
+    "rules.preview.renamed %@" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "der Name ist vergeben, daraus wird „%@“"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "the name is taken, so it becomes “%@”"
+          }
+        }
+      }
+    },
+    "rules.preview.replaces" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "das vorhandene Objekt kommt in den Papierkorb"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "the existing item goes to the Trash"
+          }
+        }
+      }
+    },
+    "rules.preview.skipped" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "wird übersprungen, der Name ist vergeben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "skipped, the name is taken"
+          }
+        }
+      }
+    },
+    "rules.preview.title" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vorschau"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Preview"
+          }
+        }
+      }
+    },
+    "rules.prompt.extension" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pdf, docx"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "pdf, docx"
+          }
+        }
+      }
+    },
+    "rules.prompt.find" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "gesuchter Text"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "text to find"
+          }
+        }
+      }
+    },
+    "rules.prompt.folderPath" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teil des Pfads"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "part of the path"
+          }
+        }
+      }
+    },
+    "rules.prompt.pattern" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechnung*2026*"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "invoice*2026*"
+          }
+        }
+      }
+    },
+    "rules.prompt.replacement" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "neuer Text"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "new text"
+          }
+        }
+      }
+    },
+    "rules.prompt.search" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "width:>1920 AND author:Anna"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "width:>1920 AND author:Anna"
+          }
+        }
+      }
+    },
+    "rules.prompt.text" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Text"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "text"
+          }
+        }
+      }
+    },
+    "rules.prompt.whereFrom" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "beispiel.de"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "example.com"
+          }
+        }
+      }
+    },
+    "rules.run.done %lld" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Objekt bearbeitet"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Objekte bearbeitet"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld item handled"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld items handled"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rules.run.message %lld" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Regel jetzt auf %lld Objekt anwenden?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Regel jetzt auf %lld Objekte anwenden?"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Run the rule on %lld item now?"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Run the rule on %lld items now?"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rules.run.nothing" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Moment trifft im Ordner nichts zu."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing in the folder matches right now."
+          }
+        }
+      }
+    },
+    "rules.runNow.help" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bearbeitet einmal alles im Ordner, was im Moment zutrifft"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Handles everything in the folder that matches right now, once"
+          }
+        }
+      }
+    },
+    "rules.script.appleHelp" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beginne mit „on run argv“; der Pfad des Objekts ist „item 1 of argv“. Ein Skript darf alles, was du darfst, und wird nicht rückgängig gemacht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Start with “on run argv”; the path of the item is “item 1 of argv”. A script has the same rights as you and is not undone."
+          }
+        }
+      }
+    },
+    "rules.script.shellHelp" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Pfad des Objekts ist \"$1\" (mit den Anführungszeichen). Ein Skript darf alles, was du darfst, und wird nicht rückgängig gemacht."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The path of the item is \"$1\" (with the quotation marks). A script has the same rights as you and is not undone."
+          }
+        }
+      }
+    },
+    "rules.shortcut.choose" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurzbefehl auswählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a shortcut"
+          }
+        }
+      }
+    },
+    "rules.shortcut.none" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In der App „Kurzbefehle“ gibt es keine Kurzbefehle"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "There are no shortcuts in the Shortcuts app"
+          }
+        }
+      }
+    },
+    "rules.switch %@" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ ein- oder ausschalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn “%@” on or off"
+          }
+        }
+      }
+    },
+    "rules.tags.choose" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tag auswählen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose a tag"
+          }
+        }
+      }
+    },
+    "rules.tags.new" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "neuer Tag"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "new tag"
+          }
+        }
+      }
+    },
+    "rules.tags.remove %@" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tag „%@“ entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove the tag “%@”"
+          }
+        }
+      }
+    },
+    "rules.turnOn.existing %lld" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Auch auf das %lld vorhandene Objekt anwenden"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Auch auf die %lld vorhandenen Objekte anwenden"
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Also apply to the %lld existing item"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Also apply to the %lld existing items"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rules.turnOn.existingLater" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auch auf die vorhandenen Objekte anwenden, sobald sie zutreffen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Also apply to the items that are already there, once they match"
+          }
+        }
+      }
+    },
+    "rules.turnOn.incomplete" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Diese Regel ist noch nicht vollständig."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This rule is not complete yet."
+          }
+        }
+      }
+    },
+    "rules.turnOn.info %lld" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Objekt im Ordner trifft schon jetzt zu. Normalerweise bearbeitet die Regel nur Objekte, die ab jetzt dazukommen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Objekte im Ordner treffen schon jetzt zu. Normalerweise bearbeitet die Regel nur Objekte, die ab jetzt dazukommen."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld item in the folder matches already. Normally the rule handles only items that appear from now on."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld items in the folder match already. Normally the rule handles only items that appear from now on."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rules.turnOn.infoLater" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Moment trifft im Ordner nichts zu. Normalerweise bearbeitet die Regel nur Objekte, die ab jetzt dazukommen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nothing in the folder matches right now. Normally the rule handles only items that appear from now on."
+          }
+        }
+      }
+    },
+    "rules.turnOn.message %@" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ einschalten?"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Turn on “%@”?"
+          }
+        }
+      }
+    },
+    "rules.undo.failed %@" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ konnte nicht rückgängig gemacht werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” could not be undone."
+          }
+        }
+      }
+    },
+    "rules.window.runningNote" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regeln arbeiten nur, solange MacExplorer geöffnet ist. Was in der Zwischenzeit dazukommt, wird beim nächsten Öffnen bearbeitet."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rules work only while MacExplorer is open. What appears in the meantime is handled the next time you open it."
+          }
+        }
+      }
+    },
+    "rules.window.title" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatische Regeln"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatic Rules"
+          }
+        }
+      }
+    },
+    "rules.word.and" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "und"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "and"
+          }
+        }
+      }
+    },
+    "rules.word.at" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "um"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "at"
+          }
+        }
+      }
+    },
+    "rules.word.atMinute" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "zur Minute"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "at minute"
+          }
+        }
+      }
+    },
+    "rules.word.everyItem" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das gilt für jedes Objekt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This applies to every item."
+          }
+        }
+      }
+    },
+    "rules.word.in" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "in"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "in"
+          }
+        }
+      }
+    },
+    "rules.word.inFolder" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "im Ordner"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "in the folder"
+          }
+        }
+      }
+    },
+    "rules.word.nameTaken" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn der Name schon vergeben ist:"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If the name is already taken:"
+          }
+        }
+      }
+    },
+    "rules.word.then" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "dann"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "then"
+          }
+        }
+      }
+    },
+    "rules.word.when" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When"
+          }
+        }
+      }
+    },
+    "rules.word.with" : {
+      "comment" : "Automatic Rules window (RULE-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "durch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "with"
+          }
+        }
+      }
+    },
     "saveSearch.addToQuickAccess" : {
       "extractionState" : "manual",
       "localizations" : {

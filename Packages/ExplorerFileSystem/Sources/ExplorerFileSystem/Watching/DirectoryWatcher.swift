@@ -107,6 +107,39 @@ public enum DirectoryWatcher {
         }
     }
 
+    /// Signals that something in a folder changed, without saying what (RULE-002): in its direct
+    /// children, or anywhere below it. Several changes become one signal while the consumer is
+    /// busy. Network volumes without notifications are signalled every `pollInterval`, because
+    /// comparing a whole folder tree would cost more than looking at it again.
+    public static func changeSignals(in directory: URL, includesSubfolders: Bool, pollInterval: Duration = .seconds(60),
+                                     clock: any SleepingClock = ContinuousSleepingClock()) -> AsyncStream<Void> {
+        let (stream, continuation) = AsyncStream.makeStream(of: Void.self, bufferingPolicy: .bufferingNewest(1))
+        let path = Location.normalizedPath(POSIX.path(directory))
+        guard includesSubfolders else {
+            let task = Task.detached(priority: .utility) {
+                for await _ in watch(directory, options: DirectoryWatcherOptions(pollInterval: pollInterval), clock: clock) { continuation.yield() }
+                continuation.finish()
+            }
+            continuation.onTermination = { _ in task.cancel() }
+            return stream
+        }
+        guard resolvedMechanism(.automatic, path: path) == .fileSystemEvents else {
+            let task = Task.detached(priority: .utility) {
+                while (try? await clock.sleep(for: pollInterval)) != nil { continuation.yield() }
+                continuation.finish()
+            }
+            continuation.onTermination = { _ in task.cancel() }
+            return stream
+        }
+        let eventStream = FileSystemEventStream(paths: [PathMapper(logicalRoot: path).realRoot], latency: 0.5, flags: kFSEventStreamCreateFlagNoDefer,
+                                                queue: FileSystemEventStream.makeQueue(label: "de.macexplorer.fs.watcher.tree")) { _ in
+            continuation.yield()
+        }
+        continuation.onTermination = { _ in eventStream.stop() }
+        if !eventStream.start() { Log.fs.error("Could not start FSEvents for \(path, privacy: .private)") }
+        return stream
+    }
+
     // MARK: FSEvents
 
     static func fileSystemEventStream(path: String, options: DirectoryWatcherOptions) -> AsyncStream<DirectoryChangeSet> {

@@ -116,6 +116,9 @@ public struct AppServices {
     public var storageAnalyzer = StorageAnalyzer()
     /// Finds files with the same contents on request (DEV-208).
     public var duplicateFinder = DuplicateFinder()
+    /// Change signals, shortcuts and scripts of the automatic rules (RULE-002, RULE-005). The
+    /// default does nothing; only the live services watch and run.
+    public var rules: any RuleServicing = InactiveRuleServices()
 
     /// Services from explicit instances (tests and the composition root).
     public init(
@@ -280,6 +283,8 @@ public struct AppServices {
         services.temporaryNames = operationServices.temporaryNames
         // DEV-125: per-file Git columns (the app shares the service with the status bar).
         services.git = LiveGitStatus(service: GitStatusService(processRunner: processRunner))
+        // RULE-002, RULE-005: nothing is watched or run before a rule is on.
+        services.rules = LiveRuleServices()
         return services
     }
 }

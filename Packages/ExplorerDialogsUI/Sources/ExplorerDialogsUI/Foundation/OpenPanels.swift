@@ -11,6 +11,8 @@ public enum OpenPanelPurpose: Hashable, Sendable {
     case application
     /// Any item (Select New Original…, PANE-154).
     case anyItem
+    /// A file with exported automatic rules (RULE-011).
+    case rulesFile
 }
 
 /// Shows the system open panel as a sheet. The dialogs never create `NSOpenPanel` themselves,
@@ -45,6 +47,10 @@ public final class SystemOpenPanels: OpenPanelPresenting {
         case .anyItem:
             panel.canChooseDirectories = true
             panel.canChooseFiles = true
+        case .rulesFile:
+            panel.canChooseDirectories = false
+            panel.canChooseFiles = true
+            panel.allowedContentTypes = [.json]
         }
         if let prompt { panel.prompt = prompt }
         let response: NSApplication.ModalResponse

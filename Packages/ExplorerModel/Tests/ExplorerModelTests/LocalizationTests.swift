@@ -13,13 +13,13 @@ nonisolated struct LocalizationTests {
     /// Keys with integer placeholders that are not counts (positions).
     static let nonCountKeys: Set<String> = [
         "accessibility.tab.moved %lld %lld", "comparison.difference.position %lld %lld", "comparison.progress.contents %lld %lld",
-        "comparison.result.bytes.first %lld",
+        "comparison.result.bytes.first %lld", "rules.status.tooManyItems %lld",
     ]
 
     /// The key prefixes this package owns.
     static let prefixes = [
         "accessibility.", "clipboard.", "comparison.", "dialog.", "drop.", "dropBox.", "gallery.", "home.", "link.", "loading.", "location.", "metadata.",
-        "navigation.", "navigationPane.", "open.", "operation.", "paste.", "quickLook.", "redo.", "rename.", "search.", "selection.",
+        "navigation.", "navigationPane.", "open.", "operation.", "paste.", "quickLook.", "redo.", "rename.", "rules.", "search.", "selection.",
         "shortcuts.", "status.", "storage.", "tab.", "trash.", "tree.", "undo.", "volumePolicy.",
     ]
 

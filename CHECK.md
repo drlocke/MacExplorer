@@ -8078,3 +8078,71 @@ Unless stated otherwise, every criterion is checked in English and German (`-App
 ### CMP-013 · Comparisons with VoiceOver (P1)
 - [x] A pair and a text line are read as one sentence with their state.
 - [x] Verified by: ExplorerBrowserUITests/ComparisonViewTests.
+
+## 12. Automatic rules
+
+### RULE-001 · Automatic Rules window with the list of rules (P1)
+- [ ] The command opens one window; without rules it shows the templates.
+- [ ] Rules are added, duplicated, deleted after a question and moved; a restart keeps them and their order.
+- [ ] A rule that cannot be read does not take the others along; unknown parts of a newer version are kept and keep the rule off.
+- [ ] Verified by: ExplorerDialogsUITests/RulesWindowTests, ExplorerStoresTests/RulesStoreTests, ExplorerCoreTests/RuleModelTests, ExplorerCommandsTests/RuleCommandsTests.
+
+### RULE-002 · What starts a rule (P1)
+- [ ] A new item in the folder starts the rule; changes in subfolders only when they are included.
+- [ ] A schedule runs when its time has come, without a watcher, and catches up a missed time once.
+- [ ] Run Now works for a rule that is off.
+- [ ] Verified by: ExplorerModelTests/RulesCenterTests, ExplorerFileSystemTests/DirectoryWatcherTests, ExplorerCoreTests/RuleModelTests.
+
+### RULE-003 · A rule as a sentence, with templates (P1)
+- [ ] Every template except the empty one is complete and uses the folder of Create Rule for This Folder….
+- [ ] A rule that is off is saved with each change; a rule that is on changes only with Apply Changes.
+- [ ] Every page lays out at the smallest window size in English and German.
+- [ ] Verified by: ExplorerDialogsUITests/RulesWindowTests, ExplorerCoreTests/RuleModelTests, ExplorerCommandsTests/RuleCommandsTests, AppTests/AutomaticRulesE2ETests.
+
+### RULE-004 · Conditions (P1)
+- [ ] Kind, size, dates and ages, names without extension, several extensions and search text match like the search.
+- [ ] All, any and none combine; no condition means every item; an unfinished condition matches nothing.
+- [ ] Verified by: ExplorerCoreTests/RuleModelTests.
+
+### RULE-005 · Actions (P1)
+- [ ] Actions run in order, each on the result of the one before; the rest does not run after a failure.
+- [ ] A script gets the path of the item as an argument; shortcuts and scripts have a time limit.
+- [ ] Placeholders never lead out of the target folder.
+- [ ] Verified by: ExplorerModelTests/RulesCenterTests, ExplorerCoreTests/RuleModelTests, ExplorerSystemTests/QuickActionServiceTests.
+
+### RULE-006 · Taken names and no permanent deletion (P1)
+- [ ] Keep both, skip and replace do what they say without a question; a replaced item is in the Trash.
+- [ ] A failure is part of the outcome.
+- [ ] Verified by: ExplorerOperationsTests/UnattendedJobTests, ExplorerModelTests/RulesCenterTests.
+
+### RULE-007 · Live preview, activity list and Undo (P1)
+- [ ] The preview lists the matching items and the name an item would get, and changes nothing.
+- [ ] Undo brings the item back, and the rule leaves it alone afterwards; the Undo of the app is not touched.
+- [ ] Clearing the activity keeps the rules.
+- [ ] Verified by: ExplorerModelTests/RulesCenterTests, ExplorerStoresTests/RulesStoreTests, AppTests/AutomaticRulesE2ETests.
+
+### RULE-008 · New rules are off, existing items only on request (P1)
+- [ ] New, duplicated and imported rules are off.
+- [ ] Existing items stay unless the user includes them.
+- [ ] System folders, the Library and Trash folders are refused; cloud folders inside the Library are not.
+- [ ] Verified by: ExplorerModelTests/RulesCenterTests, ExplorerCoreTests/RuleModelTests, AppTests/AutomaticRulesE2ETests.
+
+### RULE-009 · Protection against loops (P1)
+- [ ] Two rules that push an item back and forth stop after one round.
+- [ ] A rule that acts far too often pauses itself with a reason.
+- [ ] The memory of handled items has a limit.
+- [ ] Verified by: ExplorerModelTests/RulesCenterTests, ExplorerCoreTests/RuleModelTests.
+
+### RULE-010 · Complete files, missing folders and running (P1)
+- [ ] Unfinished downloads are left out; a new item waits until it stops changing.
+- [ ] A missing folder pauses the rule, and it goes on when the folder is back.
+- [ ] Nothing is watched before the start or without a rule that is on; tests and snapshots never start the rules.
+- [ ] Verified by: ExplorerModelTests/RulesCenterTests, ExplorerCoreTests/RuleModelTests, AppTests/AutomaticRulesE2ETests.
+
+### RULE-011 · Export and import (P2)
+- [ ] Rules survive the way into a file and back and are off afterwards; a file without rules is explained.
+- [ ] Verified by: ExplorerModelTests/RulesCenterTests, ExplorerDialogsUITests/RulesWindowTests.
+
+### RULE-012 · Rules by keyboard and with VoiceOver (P1)
+- [ ] Every control has a label; new, duplicate, delete, move and apply have keys.
+- [ ] Verified by: ExplorerDialogsUITests/RulesWindowTests, manual: go through the window with the keyboard and with VoiceOver.

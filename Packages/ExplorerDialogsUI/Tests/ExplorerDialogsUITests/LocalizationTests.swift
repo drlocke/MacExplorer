@@ -17,13 +17,14 @@ struct LocalizationTests {
                            "clipboard.", "cloudConflicts.", "commandBar.", "comparisonCopy.", "confirm.", "connect.", "createArchive.", "defaultApps.", "diagnostics.",
                            "dialog.", "disconnect.", "diskImagePassword.", "extract.", "folderPicker.", "formatSheet.", "goToFolder.",
                            "importPictures.", "item.", "manageCollection.", "moreInfo.", "navigation.", "networkLocation.", "newAlias.",
-                           "newDiskImage.", "newFromTemplate.", "onboarding.", "ops.", "personalData.", "properties.", "saveSearch.", "setting.",
+                           "newDiskImage.", "newFromTemplate.", "onboarding.", "ops.", "personalData.", "properties.", "rules.", "saveSearch.", "setting.",
                            "settings.", "summary.", "viewOptions.", "volumePassword."]
     /// Keys whose German text uses „Ihr“ in the third person ("their files"), quoted from the
     /// specification.
     static let thirdPersonKeys: Set<String> = ["manageCollection.explanation"]
     /// Integer placeholders that are not counts.
-    static let nonCountKeys: Set<String> = ["accessibility.fileOperations.percent %lld", "comparisonCopy.summary.newAndReplaced %lld %lld"]
+    static let nonCountKeys: Set<String> = ["accessibility.fileOperations.percent %lld", "comparisonCopy.summary.newAndReplaced %lld %lld",
+                                             "rules.action.label %lld", "rules.announce.position %lld %lld", "rules.preview.match %lld %lld"]
 
     @Test func resourceBundleIsAvailable() {
         #expect(ExplorerDialogsUIResources.bundle.bundleURL.pathExtension == "bundle")

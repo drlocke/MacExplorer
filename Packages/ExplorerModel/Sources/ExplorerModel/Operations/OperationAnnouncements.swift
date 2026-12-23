@@ -180,7 +180,7 @@ public final class OperationAnnouncements {
     func jobSubmitted(_ id: UUID) {
         guard startWork[id] == nil else { return }
         startWork[id] = app.scheduler.schedule(after: Self.startDelay) { [weak self] in
-            guard let self, let state = self.app.operations.job(id), !state.isFinished else { return }
+            guard let self, let state = self.app.operations.job(id), !state.isFinished, !state.origin.isAutomatic else { return }
             self.startWork[id] = nil
             let names = self.names(of: state)
             let count = state.progress.totalItems ?? state.itemCount
@@ -193,7 +193,7 @@ public final class OperationAnnouncements {
         guard app.settings[AppSettings.Keys.accessibilityAnnounceProgress], let percent = progress.percentComplete else { return }
         let milestone = percent / 25 * 25
         guard milestone > 0, 100 > milestone, milestone > (lastMilestone[progress.id] ?? 0),
-              let state = app.operations.job(progress.id) else { return }
+              let state = app.operations.job(progress.id), !state.origin.isAutomatic else { return }
         lastMilestone[progress.id] = milestone
         let names = names(of: state)
         app.announcements.announce(Announcement(
@@ -201,6 +201,12 @@ public final class OperationAnnouncements {
             text: Self.progressText(verb: Verb(progress.kind), destination: names.destination, source: names.source, percent: milestone),
             priority: .low
         ))
+    }
+
+    /// A job of an automatic rule ended: nothing is announced (RULE-007).
+    func forget(_ id: UUID) {
+        startWork.removeValue(forKey: id)?.cancel()
+        lastMilestone[id] = nil
     }
 
     func finished(_ state: OperationJobState, outcome: OperationOutcome) {
