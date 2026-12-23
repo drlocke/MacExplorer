@@ -674,6 +674,8 @@ public extension CommandID {
     static let navShowNetwork = CommandID("nav.showNetwork")
     /// Show Tags
     static let navShowTags = CommandID("nav.showTags")
+    /// Show Servers
+    static let navShowServers = CommandID("nav.showServers")
     /// Show Workspaces
     static let navShowWorkspaces = CommandID("nav.showWorkspaces")
     /// Show Trash
@@ -868,6 +870,44 @@ public extension CommandID {
     static let networkReconnectAtLogin = CommandID("network.reconnectAtLogin")
     /// Network Settings…
     static let networkSettings = CommandID("network.settings")
+    /// Servers
+    static let serverMenu = CommandID("server.menu")
+    /// Show All Servers
+    static let serverShowAll = CommandID("server.showAll")
+    /// New Server…
+    static let serverNew = CommandID("server.new")
+    /// New Server Group…
+    static let serverNewGroup = CommandID("server.newGroup")
+    /// Add to Servers…
+    static let serverAdd = CommandID("server.add")
+    /// Import from SSH Configuration…
+    static let serverImportSSH = CommandID("server.importSSH")
+    /// Connect
+    static let serverOpen = CommandID("server.open")
+    /// Connect Using
+    static let serverConnect = CommandID("server.connect")
+    /// Connect in New Tab
+    static let serverOpenInNewTab = CommandID("server.openInNewTab")
+    /// Check Again
+    static let serverCheckAgain = CommandID("server.checkAgain")
+    /// Disconnect
+    static let serverDisconnect = CommandID("server.disconnect")
+    /// Copy Address
+    static let serverCopyAddress = CommandID("server.copyAddress")
+    /// Edit Server…
+    static let serverEdit = CommandID("server.edit")
+    /// Duplicate Server
+    static let serverDuplicate = CommandID("server.duplicate")
+    /// Rename
+    static let serverRename = CommandID("server.rename")
+    /// Use as Default
+    static let serverMakeDefault = CommandID("server.makeDefault")
+    /// Move Up
+    static let serverMoveUp = CommandID("server.moveUp")
+    /// Move Down
+    static let serverMoveDown = CommandID("server.moveDown")
+    /// Remove…
+    static let serverRemove = CommandID("server.remove")
     /// Empty Trash…
     static let trashEmpty = CommandID("trash.empty")
     /// Empty Trash on This Volume… / Empty Trash on “%@”…

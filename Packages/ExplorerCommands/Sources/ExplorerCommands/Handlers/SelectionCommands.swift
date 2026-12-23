@@ -11,6 +11,8 @@ final class SelectionCommands: CommandHandler {
     func state(for command: CommandID, in context: CommandContext) -> CommandState {
         guard let tab = context.tab else { return .disabled }
         if let comparison = tab.comparison { return comparisonState(for: command, comparison) }
+        // The commands of servers act on one at a time (SRV-004).
+        if case .servers = tab.location, command != .selectNone { return .disabled }
         let count = tab.contents.counts.visible
         switch command {
         case .selectAll:

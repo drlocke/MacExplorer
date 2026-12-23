@@ -609,13 +609,81 @@ public nonisolated struct ConnectToServerResult: Hashable, Sendable {
     public var usesOtherCredentials: Bool
     /// The drive letter chosen in the Windows-style option, if any.
     public var driveLetter: String?
+    /// "Keep in the server list" (SRV-009).
+    public var keepsAsServer: Bool
 
     /// A result.
-    public init(url: URL, reconnectsAtLogin: Bool, usesOtherCredentials: Bool, driveLetter: String? = nil) {
+    public init(url: URL, reconnectsAtLogin: Bool, usesOtherCredentials: Bool, driveLetter: String? = nil, keepsAsServer: Bool = false) {
         self.url = url
         self.reconnectsAtLogin = reconnectsAtLogin
         self.usesOtherCredentials = usesOtherCredentials
         self.driveLetter = driveLetter
+        self.keepsAsServer = keepsAsServer
+    }
+}
+
+/// The sheet for a server (SRV-006).
+public nonisolated struct ServerEditorRequest: Hashable, Sendable {
+    /// The server to edit; for a new one the values to start with.
+    public var server: ServerEntry
+    /// Whether the server is new.
+    public var isNew: Bool
+    /// The names of the groups.
+    public var groups: [String]
+    /// The name of the server's group, empty without one.
+    public var groupName: String
+
+    /// A request.
+    public init(server: ServerEntry, isNew: Bool, groups: [String] = [], groupName: String = "") {
+        self.server = server
+        self.isNew = isNew
+        self.groups = groups
+        self.groupName = groupName
+    }
+}
+
+/// The saved server.
+public nonisolated struct ServerEditorResult: Hashable, Sendable {
+    /// The server; its ``ServerEntry/groupID`` is the one of the request.
+    public var server: ServerEntry
+    /// The group chosen or typed, empty for none. A new name makes a new group.
+    public var groupName: String
+
+    /// A result.
+    public init(server: ServerEntry, groupName: String = "") {
+        self.server = server
+        self.groupName = groupName
+    }
+}
+
+/// The checklist of the SSH import (SRV-009).
+public nonisolated struct SSHImportRequest: Hashable, Sendable {
+    /// The hosts of `~/.ssh/config`.
+    public var hosts: [SSHConfigHost]
+    /// The names whose servers exist already; they start unchecked.
+    public var existing: Set<String>
+    /// The names of the groups.
+    public var groups: [String]
+
+    /// A request.
+    public init(hosts: [SSHConfigHost], existing: Set<String> = [], groups: [String] = []) {
+        self.hosts = hosts
+        self.existing = existing
+        self.groups = groups
+    }
+}
+
+/// The hosts to import.
+public nonisolated struct SSHImportResult: Hashable, Sendable {
+    /// The checked hosts.
+    public var hosts: [SSHConfigHost]
+    /// The group for them, empty for none.
+    public var groupName: String
+
+    /// A result.
+    public init(hosts: [SSHConfigHost], groupName: String = "") {
+        self.hosts = hosts
+        self.groupName = groupName
     }
 }
 
@@ -1061,6 +1129,12 @@ public protocol DialogPresenting: AnyObject {
     /// Default: `false`, so a presenter without the sheet never copies unseen.
     func confirmComparisonCopy(_ request: ComparisonCopyRequest, anchor: DialogAnchor) async -> Bool
 
+    /// The sheet for a new server or an existing one (SRV-006); `nil` = cancelled. Default: `nil`.
+    func editServer(_ request: ServerEditorRequest, anchor: DialogAnchor) async -> ServerEditorResult?
+    /// The checklist of the hosts found in the SSH configuration (SRV-009); `nil` = cancelled.
+    /// Default: `nil`.
+    func chooseSSHHosts(_ request: SSHImportRequest, anchor: DialogAnchor) async -> SSHImportResult?
+
     /// Every setting Find Command or Folder… can jump to, in the order of the Settings window
     /// (PAL-005). Default: none.
     func settingsDestinations() -> [SettingsDestination]
@@ -1186,6 +1260,10 @@ public extension DialogPresenting {
     }
 
     func askArchivePassword(_ request: ArchivePasswordRequest, anchor: DialogAnchor) async -> ArchivePasswordAnswer? { nil }
+
+    func editServer(_ request: ServerEditorRequest, anchor: DialogAnchor) async -> ServerEditorResult? { nil }
+
+    func chooseSSHHosts(_ request: SSHImportRequest, anchor: DialogAnchor) async -> SSHImportResult? { nil }
 
     func confirmComparisonCopy(_ request: ComparisonCopyRequest, anchor: DialogAnchor) async -> Bool { false }
 

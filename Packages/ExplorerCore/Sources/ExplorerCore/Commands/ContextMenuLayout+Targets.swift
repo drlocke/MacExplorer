@@ -59,6 +59,10 @@ extension ContextMenuLayout {
         case .navigationTag: navigationTagMenu
         case .navigationWorkspace: navigationWorkspaceMenu
         case .navigationWorkspacesHeader: [.command(.workspaceSaveTabs), .separator, .command(.navShowWorkspaces), .separator, .command(.navSettings)]
+        case .server: serverMenu
+        case .serverGroup: serverGroupMenu
+        case .serverWay: serverWayMenu
+        case .serversHeader: serversHeaderMenu
         case .navigationTrash: openFolder + [.separator, .command(.filePinToQuickAccess), .separator, .command(.trashEmpty), .separator, .command(.trashSettings), .separator, .command(.navShowTrash)]
         case .navigationBackground: navigationBackgroundMenu
         case .breadcrumbSegment: breadcrumbSegmentMenu
@@ -466,6 +470,7 @@ extension ContextMenuLayout {
         openFolder + [
             .separator,
             .command(.filePinToQuickAccess),
+            .command(.serverAdd),
             .command(.networkReconnectAtLogin),
             .command(.networkForgetPassword, when: .has(.passwordSaved)),
             .separator,
@@ -489,6 +494,7 @@ extension ContextMenuLayout {
             .command(.networkConnectSSH, when: .has(.offersSSH)),
             .command(.networkOpenDeviceWebpage, when: .has(.offersWebpage)),
             .separator,
+            .command(.serverAdd),
             .command(.filePinToQuickAccess),
             .command(.networkCopyServerAddress),
             .separator,
@@ -751,12 +757,62 @@ extension ContextMenuLayout {
         ]
     }
 
+    // MARK: §5.30 Servers
+
+    static var serverMenu: [Element] {
+        [
+            .command(.serverOpen, isDefault: true), .dynamicSubmenu(.serverConnect, .serverWays), .command(.serverOpenInNewTab),
+            .separator,
+            .command(.serverCheckAgain), .command(.serverDisconnect),
+            .separator,
+            .command(.serverEdit), .command(.serverRename), .command(.serverDuplicate), .command(.serverCopyAddress),
+            .separator,
+            .command(.serverMoveUp), .command(.serverMoveDown),
+            .separator,
+            .command(.serverRemove),
+        ]
+    }
+
+    static var serverGroupMenu: [Element] {
+        [
+            .command(.serverOpen, title: .variant(.alternate), isDefault: true), .command(.serverOpenInNewTab, title: .variant(.alternate)),
+            .separator,
+            .command(.serverNew), .command(.serverCheckAgain),
+            .separator,
+            .command(.serverRename), .command(.serverMoveUp), .command(.serverMoveDown),
+            .separator,
+            .command(.serverRemove),
+        ]
+    }
+
+    static var serverWayMenu: [Element] {
+        [
+            .command(.serverOpen, isDefault: true), .command(.serverOpenInNewTab),
+            .separator,
+            .command(.serverMakeDefault), .command(.serverCheckAgain), .command(.serverDisconnect),
+            .separator,
+            .command(.serverEdit), .command(.serverCopyAddress),
+        ]
+    }
+
+    static var serversHeaderMenu: [Element] {
+        [
+            .command(.serverShowAll), .command(.serverCheckAgain),
+            .separator,
+            .command(.serverNew), .command(.serverNewGroup), .command(.serverImportSSH),
+            .separator,
+            .command(.navShowServers),
+            .separator,
+            .command(.navSettings),
+        ]
+    }
+
     static var navigationBackgroundMenu: [Element] {
         [
             .command(.navShowLibraries), .command(.navShowAllFolders), .command(.navExpandToOpenFolder),
             .separator,
             .command(.navShowHome), .command(.navShowGallery), .command(.navShowThisMac), .command(.navShowNetwork),
-            .command(.navShowWorkspaces), .command(.navShowTags), .command(.navShowTrash),
+            .command(.navShowServers), .command(.navShowWorkspaces), .command(.navShowTags), .command(.navShowTrash),
             .separator,
             .command(.navResetDefaultPins), .command(.navImportFinderFavorites),
             .separator,

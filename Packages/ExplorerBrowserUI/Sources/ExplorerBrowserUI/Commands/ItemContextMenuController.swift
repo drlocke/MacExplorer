@@ -149,9 +149,11 @@ final class ItemContextMenuController {
         show(target: target, source: source, sections: ContextMenuDynamicSections(), invocation: invocation, in: view)
     }
 
-    /// A menu of a target kind without items (section headers, page areas).
-    func presentKind(_ kind: ContextMenuLayout.TargetKind, invocation: ContextMenuPresenter.Invocation, in view: NSView) {
-        let commandContext = context.app.dispatcher.contextMenuContext(tab: tab, targetKind: kind, modifiers: CommandModifiers(Self.flags(of: invocation)))
+    /// A menu of a target kind without items (section headers, page areas), or of an entry that
+    /// is no item of the tab.
+    func presentKind(_ kind: ContextMenuLayout.TargetKind, clickedItem: FileItem? = nil, invocation: ContextMenuPresenter.Invocation, in view: NSView) {
+        let commandContext = context.app.dispatcher.contextMenuContext(tab: tab, targetKind: kind, clickedItem: clickedItem,
+                                                                          modifiers: CommandModifiers(Self.flags(of: invocation)))
         guard let target = commandContext.contextMenuTarget else { return }
         let source = DispatcherCommandSource(app: context.app, context: commandContext)
         show(target: target, source: source, sections: sections(for: target, context: commandContext), invocation: invocation, in: view)

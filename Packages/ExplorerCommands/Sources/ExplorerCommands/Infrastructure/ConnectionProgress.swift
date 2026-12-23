@@ -14,11 +14,11 @@ enum ConnectionProgress {
         return host
     }
 
-    /// Mounts `url` and returns its mount point; throws the mounter's error, `cancelled` when
+    /// Mounts `url` and returns its mount point and the folder it names; throws the mounter's error, `cancelled` when
     /// the user pressed Cancel.
     static func mount(_ url: URL, usingDifferentCredentials: Bool = false, mounter: any NetworkMounting, environment: CommandEnvironment,
-                      anchor: DialogAnchor) async throws -> URL {
-        let work = Task { try await mounter.mount(url, usingDifferentCredentials: usingDifferentCredentials) }
+                      anchor: DialogAnchor) async throws -> MountedAddress {
+        let work = Task { try await mounter.connect(to: url, usingDifferentCredentials: usingDifferentCredentials) }
         let request = ProgressSheetRequest(message: NetworkMounter.connectingText(server: serverName(of: url)))
         let sheet = environment.panels?.showProgress(request, anchor: anchor) { work.cancel() }
         defer { sheet?.close() }

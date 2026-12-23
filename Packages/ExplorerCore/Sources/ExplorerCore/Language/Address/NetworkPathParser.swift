@@ -44,6 +44,9 @@ public enum NetworkPathParser {
             self.innerPath = innerPath
         }
 
+        /// The share or export and the path below it, in order.
+        var pathParts: [String] { (share.map { [$0] } ?? []) + innerPath.split(separator: "/").map(String.init) }
+
         /// Whether the address is a WebDAV location (`http`/`https`).
         public var isWebDAV: Bool { scheme == "http" || scheme == "https" }
 
@@ -75,6 +78,18 @@ public enum NetworkPathParser {
             return NetworkPathParser.makeURL(scheme: scheme, user: user, host: host, port: port, components: components,
                                              trailingSlash: components.isEmpty && !usesShares)
         }
+
+        /// Whether the system mounts exactly the folder the address names: a WebDAV collection
+        /// (`https://cloud/remote.php/dav/files/me` has no usable server root) and an NFS export
+        /// (`nfs://nas/volume1/media`). SMB and AFP mount the share, FTP the server root.
+        public var mountsNamedFolder: Bool { isWebDAV || scheme == "nfs" }
+
+        /// The URL a complete address is connected with: ``fullURL`` where the system mounts the
+        /// named folder itself, else ``mountURL``.
+        public var connectionURL: URL? { mountsNamedFolder && !isHostOnly ? fullURL : mountURL }
+
+        /// The path below the mount point of ``connectionURL`` that the address names.
+        public var pathBelowConnection: String { mountsNamedFolder ? "" : innerPath }
 
         /// The UNC form (`\\host\share\p`, `\\host@SSL@443\DavWWWRoot\p`), where one exists.
         public var uncPath: String? {
@@ -216,7 +231,8 @@ public enum NetworkPathParser {
         if let user, !user.isEmpty {
             text += (user.addingPercentEncoding(withAllowedCharacters: .urlUserAllowed) ?? user) + "@"
         }
-        text += host.addingPercentEncoding(withAllowedCharacters: hostAllowed) ?? host
+        let hostPart = host.contains(":") && !host.hasPrefix("[") ? "[" + host + "]" : host
+        text += hostPart.addingPercentEncoding(withAllowedCharacters: hostAllowed) ?? hostPart
         if let port { text += ":\(port)" }
         for component in components {
             text += "/" + (component.addingPercentEncoding(withAllowedCharacters: pathAllowed) ?? component)
@@ -242,31 +258,28 @@ public enum NetworkPathParser {
     }
 
     /// The local folder of `address` when its share is already mounted (NAV-049): mount point +
-    /// inner path. Scheme family, host and share compare case-insensitively; the user and the
-    /// port are ignored.
+    /// inner path. Scheme family, host and share compare case-insensitively; the user is ignored,
+    /// and the port unless both name one.
     public static func mountedURL(for address: Address, mounts: [MountedShare]) -> URL? {
+        mountedFolder(for: address, mounts: mounts)?.folder
+    }
+
+    /// The mounted share that contains `address`, with the local folder the address names.
+    public static func mountedFolder(for address: Address, mounts: [MountedShare]) -> (mount: MountedShare, folder: URL)? {
         for mount in mounts {
             guard case .address(let mounted)? = parse(mount.remountURL.absoluteString) else { continue }
             guard mounted.scheme == address.scheme, mounted.host.caseInsensitiveCompare(address.host) == .orderedSame else { continue }
-            if address.usesShares {
-                guard let share = address.share, let mountedShare = mounted.share,
-                      share.caseInsensitiveCompare(mountedShare) == .orderedSame else { continue }
-                var url = mount.mountPoint
-                for part in address.innerPath.split(separator: "/") {
-                    url.append(component: String(part))
-                }
-                return url
-            } else {
-                let mountedParts = mounted.innerPath.split(separator: "/").map { $0.lowercased() }
-                let parts = address.innerPath.split(separator: "/").map(String.init)
-                guard parts.count >= mountedParts.count,
-                      zip(parts, mountedParts).allSatisfy({ $0.lowercased() == $1 }) else { continue }
-                var url = mount.mountPoint
-                for part in parts.dropFirst(mountedParts.count) {
-                    url.append(component: part)
-                }
-                return url
+            if let port = address.port, let mountedPort = mounted.port, port != mountedPort { continue }
+            // A host-only address names no folder.
+            guard !address.isHostOnly else { continue }
+            let mountedParts = mounted.pathParts.map { $0.lowercased() }
+            let parts = address.pathParts
+            guard !mounted.isHostOnly, parts.count >= mountedParts.count, zip(parts, mountedParts).allSatisfy({ $0.lowercased() == $1 }) else { continue }
+            var url = mount.mountPoint
+            for part in parts.dropFirst(mountedParts.count) {
+                url.append(component: part)
             }
+            return (mount, url)
         }
         return nil
     }

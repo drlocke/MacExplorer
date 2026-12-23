@@ -43,6 +43,8 @@ public indirect enum Location: Hashable, Codable, Sendable {
     case storage(StorageView)
     /// Two folders or two files next to each other with their differences (CMP-001).
     case comparison(ComparisonRequest)
+    /// The servers of a group with their ways in, or every server (`nil`) (SRV-004).
+    case servers(group: UUID?)
 
     /// The file system folder behind the location, if it is a real folder.
     public var folderURL: URL? {

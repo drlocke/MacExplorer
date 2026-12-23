@@ -73,7 +73,7 @@ public enum PropertyCatalog {
     public static func scope(for location: Location, context: LocationContext = LocationContext()) -> PropertyScope {
         var scope: PropertyScope
         switch location {
-        case .folder, .gallery, .special, .device, .comparison: scope = .fileItems
+        case .folder, .gallery, .special, .device, .comparison, .servers: scope = .fileItems
         case .home: scope = [.fileItems, .home]
         case .thisMac: scope = .volumes
         case .network, .networkHost: scope = .network

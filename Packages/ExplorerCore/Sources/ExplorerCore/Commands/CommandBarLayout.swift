@@ -181,7 +181,7 @@ public enum CommandBarLayout {
     public enum ContextualGroup: String, CaseIterable, Hashable, Sendable {
         /// The location groups (This Mac … Library), then the selection groups (Images, Disk images,
         /// Ejectable volumes).
-        case twoFolders, comparison, thisMac, network, trash, gallery, search, archive, library, images, diskImages, ejectableVolumes
+        case twoFolders, comparison, thisMac, network, servers, trash, gallery, search, archive, library, images, diskImages, ejectableVolumes
 
         /// True for the groups that depend on the location.
         public var isLocationGroup: Bool {
@@ -240,6 +240,9 @@ public enum CommandBarLayout {
             add(.comparison, .compareNextDifference)
             add(.comparison, .compareSwapSides)
             add(.comparison, .compareOptionsMenu)
+        case .servers:
+            add(.servers, .serverNew)
+            add(.servers, .serverCheckAgain)
         case .library:
             add(.library, .toolsManageLibrary)
             add(.library, .toolsSetSaveLocation)

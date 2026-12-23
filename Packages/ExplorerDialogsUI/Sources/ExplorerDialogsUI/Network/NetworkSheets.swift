@@ -75,6 +75,8 @@ public final class ConnectToServerModel {
     public var usesOtherCredentials = false
     /// The optional label (Windows' drive letter: "Z:").
     public var label = ""
+    /// "Keep in the server list" (SRV-009).
+    public var keepsAsServer = false
 
     /// A model for `request`.
     public init(request: ConnectToServerRequest) {
@@ -102,7 +104,7 @@ public final class ConnectToServerModel {
         guard let url = ServerAddress.url(from: address) else { return nil }
         let trimmedLabel = label.trimmingCharacters(in: .whitespacesAndNewlines)
         return ConnectToServerResult(url: url, reconnectsAtLogin: reconnectsAtLogin, usesOtherCredentials: usesOtherCredentials,
-                                     driveLetter: trimmedLabel.isEmpty ? nil : trimmedLabel)
+                                     driveLetter: trimmedLabel.isEmpty ? nil : trimmedLabel, keepsAsServer: keepsAsServer)
     }
 }
 
@@ -118,7 +120,7 @@ public enum ConnectToServerOutcome: Hashable, Sendable {
 
 /// The Connect to Server sheet (also Map Network Drive…): the Folder combo box with favorites and
 /// recent servers, [Browse…] (the discovered servers), [+] (add to favorites), the examples,
-/// Reconnect at login, Connect using different credentials, the optional label, the "Connect to
+/// Reconnect at login, Connect using different credentials, Keep in the server list, the optional label, the "Connect to
 /// a Web site…" link, [Cancel] [Connect].
 public final class ConnectToServerSheet: NSObject, NSComboBoxDelegate, NSTextFieldDelegate {
     /// Refusals and announcements (A11Y-G020, A11Y-G121; set by the dialog owner).
@@ -137,6 +139,8 @@ public final class ConnectToServerSheet: NSObject, NSComboBoxDelegate, NSTextFie
     public let reconnectBox: NSButton
     /// Connect using different credentials.
     public let credentialsBox: NSButton
+    /// Keep in the server list (SRV-009).
+    public let serverBox: NSButton
     /// The label.
     public let labelField: NSTextField
     /// The "Connect to a Web site…" link.
@@ -180,6 +184,8 @@ public final class ConnectToServerSheet: NSObject, NSComboBoxDelegate, NSTextFie
         reconnectBox = makeCheckbox(loc("connect.reconnect"), identifier: "connect.reconnect", target: nil, action: nil)
         credentialsBox = makeCheckbox(loc("connect.credentials"), identifier: "connect.credentials", target: nil, action: nil,
                                       help: loc("connect.credentials.help"))
+        serverBox = makeCheckbox(loc("connect.keepsAsServer"), identifier: "connect.keepsAsServer", target: nil, action: nil,
+                                 help: loc("connect.keepsAsServer.help"))
         labelField = SheetBuilder.textField("", policy: .name(.apfs), width: 120, identifier: "connect.label", label: loc("connect.label").trimmingColon,
                                             placeholder: loc("connect.labelPlaceholder"))
         webSiteLink = NSButton(title: loc("connect.webSiteLink"), target: nil, action: nil)
@@ -204,6 +210,7 @@ public final class ConnectToServerSheet: NSObject, NSComboBoxDelegate, NSTextFie
         form.addValueOnlyRow("examples", value: FormGridView.note(loc("connect.examples"), width: 340))
         form.addValueOnlyRow("reconnect", value: reconnectBox)
         form.addValueOnlyRow("credentials", value: credentialsBox)
+        form.addValueOnlyRow("keepsAsServer", value: serverBox)
         form.addRow("label", label: loc("connect.label"), value: labelField)
         form.addValueOnlyRow("webSite", value: webSiteLink)
         let heading = FormGridView.heading(loc("connect.title"))
@@ -217,7 +224,7 @@ public final class ConnectToServerSheet: NSObject, NSComboBoxDelegate, NSTextFie
         addressBox.delegate = self
         reconnectBox.state = model.reconnectsAtLogin ? .on : .off
         credentialsBox.state = model.usesOtherCredentials ? .on : .off
-        for box in [reconnectBox, credentialsBox] {
+        for box in [reconnectBox, credentialsBox, serverBox] {
             box.target = self
             box.action = #selector(boxChanged(_:))
         }
@@ -307,6 +314,7 @@ public final class ConnectToServerSheet: NSObject, NSComboBoxDelegate, NSTextFie
     @objc private func boxChanged(_ sender: NSButton) {
         model.reconnectsAtLogin = reconnectBox.state == .on
         model.usesOtherCredentials = credentialsBox.state == .on
+        model.keepsAsServer = serverBox.state == .on
     }
 
     @objc private func browseChosen(_ sender: NSPopUpButton) {
@@ -679,6 +687,28 @@ public final class NetworkDialogs {
         currentConnectSheet = sheet
         environment.announce(sheet.window.title, .medium)
         return await sheet.run(host: host, placement: placement)
+    }
+
+    /// The server editor shown last (tests).
+    public private(set) var currentServerSheet: ServerEditorSheet?
+    /// The SSH import shown last (tests).
+    public private(set) var currentImportSheet: SSHImportSheet?
+
+    /// `DialogPresenting.editServer(_:anchor:)` (SRV-006).
+    public func editServer(_ request: ServerEditorRequest, anchor: DialogAnchor) async -> ServerEditorResult? {
+        let sheet = ServerEditorSheet(model: ServerEditorModel(request: request))
+        sheet.feedback = DialogFeedback(environment: environment)
+        currentServerSheet = sheet
+        environment.announce(sheet.window.title, .medium)
+        return await sheet.run(host: host, placement: resolve(anchor))
+    }
+
+    /// `DialogPresenting.chooseSSHHosts(_:anchor:)` (SRV-009).
+    public func chooseSSHHosts(_ request: SSHImportRequest, anchor: DialogAnchor) async -> SSHImportResult? {
+        let sheet = SSHImportSheet(request: request)
+        currentImportSheet = sheet
+        environment.announce(sheet.window.title, .medium)
+        return await sheet.run(host: host, placement: resolve(anchor))
     }
 
     /// `DialogPresenting.addNetworkLocation(anchor:)`.

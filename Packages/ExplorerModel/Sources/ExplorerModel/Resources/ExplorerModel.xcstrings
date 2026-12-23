@@ -4681,6 +4681,24 @@
         }
       }
     },
+    "navigationPane.section.servers" : {
+      "comment" : "Navigation pane: the section of the servers (SRV-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Servers"
+          }
+        }
+      }
+    },
     "navigationPane.section.tags" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -6089,6 +6107,132 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "servers.undo.addGroup" : {
+      "comment" : "Edit ▸ Undo: changes of the server list (SRV-010).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anlegen der Servergruppe"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Server Group"
+          }
+        }
+      }
+    },
+    "servers.undo.addServer" : {
+      "comment" : "Edit ▸ Undo: changes of the server list (SRV-010).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinzufügen des Servers"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Server"
+          }
+        }
+      }
+    },
+    "servers.undo.editServer" : {
+      "comment" : "Edit ▸ Undo: changes of the server list (SRV-010).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bearbeiten des Servers"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Server"
+          }
+        }
+      }
+    },
+    "servers.undo.import" : {
+      "comment" : "Edit ▸ Undo: changes of the server list (SRV-010).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importieren der Server"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import Servers"
+          }
+        }
+      }
+    },
+    "servers.undo.move" : {
+      "comment" : "Edit ▸ Undo: changes of the server list (SRV-010).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschieben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move"
+          }
+        }
+      }
+    },
+    "servers.undo.remove" : {
+      "comment" : "Edit ▸ Undo: changes of the server list (SRV-010).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove"
+          }
+        }
+      }
+    },
+    "servers.undo.rename" : {
+      "comment" : "Edit ▸ Undo: changes of the server list (SRV-010).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Umbenennen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rename"
           }
         }
       }

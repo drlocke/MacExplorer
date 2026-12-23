@@ -20,4 +20,4 @@
 
 ---
 
-Previous: [Automatic rules](automatic-rules.md) · [All areas](../FEATURES.md)
+Previous: [Automatic rules](automatic-rules.md) · Next: [Servers](servers.md) · [All areas](../FEATURES.md)

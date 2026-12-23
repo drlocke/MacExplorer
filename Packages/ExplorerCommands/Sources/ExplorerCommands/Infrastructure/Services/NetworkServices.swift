@@ -21,7 +21,7 @@ public nonisolated protocol NetworkServicing: Sendable {
     /// Opens Screen Sharing sessions (DEVICES-G2).
     func shareScreen(_ urls: [URL], app: AppSettings.ScreenSharingApp) async throws(RemoteAccessFailure)
     /// Opens a Remote Desktop session with the installed client (DEVICES-G3).
-    func remoteDesktop(host: String, user: String?) async throws(RemoteAccessFailure)
+    func remoteDesktop(host: String, port: UInt16?, user: String?) async throws(RemoteAccessFailure)
     /// Opens a remote-access address (`ssh://`, `vnc://`, `rdp://`) with its handler (DEVICES-G5).
     func openRemoteAddress(_ url: URL, screenSharingApp: AppSettings.ScreenSharingApp) async throws(RemoteAccessFailure)
 }
@@ -85,8 +85,8 @@ public nonisolated final class LiveNetworkServices: NetworkServicing {
         try await remote.shareScreen(urls, app: app)
     }
 
-    public func remoteDesktop(host: String, user: String?) async throws(RemoteAccessFailure) {
-        _ = try await remote.remoteDesktop(host: host, user: user)
+    public func remoteDesktop(host: String, port: UInt16?, user: String?) async throws(RemoteAccessFailure) {
+        _ = try await remote.remoteDesktop(host: host, port: port, user: user)
     }
 
     public func openRemoteAddress(_ url: URL, screenSharingApp: AppSettings.ScreenSharingApp) async throws(RemoteAccessFailure) {

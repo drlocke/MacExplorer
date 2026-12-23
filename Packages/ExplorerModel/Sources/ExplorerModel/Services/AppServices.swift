@@ -119,6 +119,8 @@ public struct AppServices {
     /// Change signals, shortcuts and scripts of the automatic rules (RULE-002, RULE-005). The
     /// default does nothing; only the live services watch and run.
     public var rules: any RuleServicing = InactiveRuleServices()
+    /// The reachability check and the SSH configuration of the server list (SRV-008, SRV-009).
+    public var servers = ServerServices()
 
     /// Frees the local copies of cloud files (DEV-210 … DEV-212); `nil` = never.
     public var cloudSpace: (any CloudSpaceServicing)?
@@ -290,6 +292,8 @@ public struct AppServices {
         services.rules = LiveRuleServices()
         // DEV-210: nothing is freed before a cloud's setting, a rule or the user asks for it.
         services.cloudSpace = LiveCloudSpace(status: cloudService)
+        // SRV-008, SRV-009: both work only when the user opens a server or the import.
+        services.servers = ServerServices(checker: ServerProber(), sshConfig: SSHConfigReader(homeDirectory: home))
         return services
     }
 }

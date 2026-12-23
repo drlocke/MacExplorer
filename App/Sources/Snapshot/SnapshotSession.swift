@@ -513,7 +513,26 @@ final class SnapshotSession {
             await showCommandFinder(typing: "new", controller: controller, environment: environment)
         case .automaticRules:
             await prepareRules(environment: environment)
+        case .servers:
+            await showServers(in: window, environment: environment)
         }
+    }
+
+    /// Adds the sample servers, shows their overview with the answers of the checks, and opens one
+    /// server in the navigation pane.
+    private static func showServers(in window: WindowModel, environment: AppEnvironment) async {
+        guard let tab = window.activeTab else { return }
+        let servers = environment.app.servers
+        servers.update(.importServers) { $0 = SnapshotFixture.servers() }
+        _ = await tab.navigate(to: .servers(group: nil))
+        for server in servers.list.servers { _ = await servers.finishedStatus(of: server) }
+        let tree = window.navigationTree
+        tree.serversChanged()
+        if let nas = servers.list.servers.first(where: { $0.address == "nas.local" }) {
+            if let node = tree.nodeID(of: .server(nas.id)) { tree.expand(node) }
+            tab.selection.select(ServerItems.item(for: nas).id)
+        }
+        try? await Task.sleep(for: .milliseconds(800))
     }
 
     /// Opens Find Command or Folder… with a text; the picture includes the panel.

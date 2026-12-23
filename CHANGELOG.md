@@ -9,6 +9,12 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- **Servers** in the navigation pane keep your servers in groups, with every way into them. Files over
+  SMB, WebDAV, NFS and FTP open in MacExplorer; Terminal, Remote Desktop and Screen Sharing open their
+  app. A group shows all its servers with their status and a button for each way in. Paste a link to
+  fill in a new server, add computers from the Network page, or import hosts from your SSH
+  configuration. MacExplorer checks whether a server answers only when you open it, and never stores a
+  password.
 - **Find Command or Folder…** (⌥⌘P, Go menu) is one search field for everything MacExplorer can do or
   open. Type a few letters of a command, folder, open tab, workspace, saved search or setting and press
   Return. German, English and Windows names work, commands act on your selection, and the shortcut of
@@ -81,6 +87,9 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   by searches inside archives, by Clean Up, or by looking for a Git repository.
 - Free Up Space leaves **Always Keep on This Device** on when the cloud refuses to free the item.
 - A file that changed both here and in the cloud shows **Conflict** instead of **Sync error**.
+- A new network location with a web (WebDAV) or FTP address opens in MacExplorer when "Open this
+  network location" is on; it opened in the browser. WebDAV and NFS addresses with a folder, such as
+  `https://cloud.example.com/remote.php/dav/files/me`, connect to that folder.
 
 ## [1.0.4] - 2026-12-19
 

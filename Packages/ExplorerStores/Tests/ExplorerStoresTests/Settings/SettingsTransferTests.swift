@@ -137,6 +137,22 @@ struct SettingsTransferTests {
         #expect(merged.unresolvedPins.first?.target.bookmark?.path == gone.path)
     }
 
+    /// SRV-010: the server list moves with the settings, without passwords.
+    @Test func serversRoundTrip() async throws {
+        let source = try StoreFixture()
+        let exporter = await openSet(source)
+        let group = ServerGroup(name: "Office")
+        let nas = ServerEntry(name: "NAS", address: "nas.local", system: .nas, groupID: group.id, ways: [ServerWay(kind: .smb, userName: "alex", path: "media")])
+        exporter.servers.update { $0 = ServerList(groups: [group], servers: [nas]) }
+        let data = try await exporter.transfer(appVersion: "1.0").export(sections: [.servers])
+        #expect(try SettingsTransfer.preview(of: data).counts[.servers] == 1)
+        let target = try StoreFixture()
+        let importer = await openSet(target)
+        let result = try await importer.transfer(appVersion: "1.0").importDocument(data, sections: [.servers], mode: .merge)
+        #expect(result.importedSections == [.servers])
+        #expect(importer.servers.list == exporter.servers.list)
+    }
+
     @Test func importedCustomActionsAwaitApproval() async throws {
         let fixture = try StoreFixture()
         let exporter = await openSet(fixture)
@@ -199,7 +215,7 @@ struct SettingsTransferTests {
         try await stores.transfer(appVersion: "1.0").export(sections: [.settings], to: url)
         #expect(SettingsTransfer.decode(try Data(contentsOf: url)) != nil)
         #expect(SettingsTransfer.typeIdentifier == "de.macexplorer.MacExplorer.settings")
-        #expect(LocalizationOverride.withLanguage("de") { SettingsTransfer.Section.allCases.map(\.title) } == ["Einstellungen", "Tastaturkurzbefehle", "Angeheftete Schnellzugriffsordner", "Tags", "Eigene Aktionen", "Netzwerkfavoriten", "Gespeicherte Suchen"])
+        #expect(LocalizationOverride.withLanguage("de") { SettingsTransfer.Section.allCases.map(\.title) } == ["Einstellungen", "Tastaturkurzbefehle", "Angeheftete Schnellzugriffsordner", "Tags", "Eigene Aktionen", "Netzwerkfavoriten", "Server", "Gespeicherte Suchen"])
     }
 }
 
@@ -400,6 +416,6 @@ struct StoreSetTests {
         #expect(fixture.storeFileExists(StoreFileName.tags))
         #expect(fixture.storeFileExists(StoreFileName.session))
         // Every store with a file, the search connectors (SRCH-094) included.
-        #expect(stores.persistentStores.count == 20)
+        #expect(stores.persistentStores.count == 21)
     }
 }

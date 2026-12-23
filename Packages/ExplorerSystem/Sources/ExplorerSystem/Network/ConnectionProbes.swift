@@ -12,6 +12,8 @@ public enum TCPProbeResult: String, Sendable, Hashable {
     case timedOut
     /// Local Network access is denied (DEV-201).
     case policyDenied
+    /// The name could not be looked up within the timeout.
+    case nameNotFound
 }
 
 /// Opens a TCP connection and closes it at once. Production: ``NWConnectionProber``; tests
@@ -41,6 +43,7 @@ public struct NWConnectionProber: TCPProbing {
                 case .waiting(let error):
                     if Self.isPolicyDenied(error, isLocal: isLocal) { gate.finish(.policyDenied) }
                     else if case .posix(let code) = error, code == .ECONNREFUSED { gate.finish(.closed) }
+                    else if case .dns = error { gate.setTimeoutResult(.nameNotFound) } else { gate.setTimeoutResult(.timedOut) }
                 case .failed(let error):
                     gate.finish(Self.isPolicyDenied(error, isLocal: isLocal) ? .policyDenied : .closed)
                 default:
@@ -48,7 +51,7 @@ public struct NWConnectionProber: TCPProbing {
                 }
             }
             connection.start(queue: queue)
-            queue.asyncAfter(deadline: .now() + DeviceSupport.seconds(timeout)) { gate.finish(.timedOut) }
+            queue.asyncAfter(deadline: .now() + DeviceSupport.seconds(timeout)) { gate.finishAfterTimeout() }
         }
     }
 
@@ -63,9 +66,10 @@ public struct NWConnectionProber: TCPProbing {
 
 /// Resumes a probe once and cancels its connection.
 private final class ProbeGate: @unchecked Sendable {
-    // @unchecked: `done` is guarded by `lock`; the connection is thread-safe.
+    // @unchecked: `done` and `timeoutResult` are guarded by `lock`; the connection is thread-safe.
     private let lock = NSLock()
     private var done = false
+    private var timeoutResult = TCPProbeResult.timedOut
     private let connection: NWConnection
     private let continuation: CheckedContinuation<TCPProbeResult, Never>
 
@@ -73,6 +77,11 @@ private final class ProbeGate: @unchecked Sendable {
         self.connection = connection
         self.continuation = continuation
     }
+
+    /// What the timeout means: a name that is still looked up differs from a silent server.
+    func setTimeoutResult(_ result: TCPProbeResult) { lock.withLock { timeoutResult = result } }
+
+    func finishAfterTimeout() { finish(lock.withLock { timeoutResult }) }
 
     func finish(_ result: TCPProbeResult) {
         let first = lock.withLock { () -> Bool in
@@ -150,7 +159,7 @@ public actor RemoteDesktopProber {
                 policyDenied = false
                 privacy.report(.granted(.connectionProbe))
             }
-        case .closed, .timedOut: capability = .notCapable
+        case .closed, .timedOut, .nameNotFound: capability = .notCapable
         case .policyDenied:
             policyDenied = true
             privacy.report(.denied(.connectionProbe))
@@ -230,7 +239,7 @@ public struct ServerReachabilityCheck: Sendable {
         switch result {
         case .open: loc("network.diagnose.reachable \(host)")
         case .closed: loc("network.diagnose.refused \(host)")
-        case .timedOut: loc("network.diagnose.noAnswer \(host)")
+        case .timedOut, .nameNotFound: loc("network.diagnose.noAnswer \(host)")
         case .policyDenied: loc("network.diagnose.localNetworkDenied")
         }
     }

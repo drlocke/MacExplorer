@@ -17,7 +17,8 @@ extension Location {
         case .allTags: loc("location.allTags.title")
         case .special(let id): Self.specialFolderName(id)
         case .library(let id): Self.wellKnownLibraryName(id)
-        case .folder, .networkHost, .search, .archive, .tag, .device, .storage, .comparison: nil
+        case .servers(group: nil): loc("location.servers.title")
+        case .folder, .networkHost, .search, .archive, .tag, .device, .storage, .comparison, .servers: nil
         }
     }
 
@@ -57,6 +58,7 @@ extension Location {
         case .device: "camera"
         case .storage: "chart.pie"
         case .comparison: "square.split.2x1"
+        case .servers: "server.rack"
         case .folder, .archive, .special: nil
         }
     }

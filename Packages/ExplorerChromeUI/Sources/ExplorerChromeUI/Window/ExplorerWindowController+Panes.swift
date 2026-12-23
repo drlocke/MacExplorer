@@ -62,6 +62,20 @@ public extension ExplorerWindowController {
         return pane.renamingNodeID == node.id
     }
 
+    /// Starts renaming a server or a group in its row (SRV-002).
+    func beginRenamingServerEntry(_ target: ServerTarget) -> Bool {
+        guard app.settings[AppSettings.Keys.uiNavigationPaneVisible] else { return false }
+        let pane = panes.navigationPane
+        let tree = windowModel.navigationTree
+        tree.serversChanged()
+        guard let id = tree.nodeID(of: target) else { return false }
+        if !tree.isExpanded(NavigationTreeModel.serversHeadingID) { tree.expand(NavigationTreeModel.serversHeadingID) }
+        if let parent = tree.parentID(of: id), !tree.isExpanded(parent) { tree.expand(parent) }
+        guard let node = tree.node(id) else { return false }
+        pane.beginRename(node)
+        return pane.renamingNodeID == node.id
+    }
+
     func renameSelectedNavigationNode() -> Bool {
         let pane = panes.navigationPane
         guard let node = pane.selectedNode else { return false }

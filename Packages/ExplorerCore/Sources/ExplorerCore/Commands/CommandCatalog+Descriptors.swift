@@ -10,7 +10,7 @@ extension CommandCatalog {
     /// Every command of Appendix A §2 plus the D-56 additions, in catalog order.
     static func makeDescriptors() -> [CommandDescriptor] {
         var list: [CommandDescriptor] = []
-        list.reserveCapacity(523)
+        list.reserveCapacity(543)
         appendAppCommands(to: &list)
         appendFileCommands(to: &list)
         appendEditCommands(to: &list)
@@ -33,6 +33,7 @@ extension CommandCatalog {
         appendMediaCommands(to: &list)
         appendDriveCommands(to: &list)
         appendNetworkCommands(to: &list)
+        appendServerCommands(to: &list)
         appendTrashCommands(to: &list)
         appendCloudCommands(to: &list)
         appendToolsCommands(to: &list)
@@ -2609,6 +2610,13 @@ extension CommandCatalog {
             titleKeys: [.standard: locKey("command.nav.showWorkspaces.title")]
         ))
         list.append(CommandDescriptor(
+            id: .navShowServers,
+            kind: .toggle,
+            symbolName: "server.rack",
+            featureIDs: ["SRV-001"],
+            titleKeys: [.standard: locKey("command.nav.showServers.title")]
+        ))
+        list.append(CommandDescriptor(
             id: .navShowTrash,
             kind: .toggle,
             symbolName: "trash",
@@ -3331,6 +3339,142 @@ extension CommandCatalog {
             symbolName: "network",
             featureIDs: ["CMD-156", "CMD-276", "PANE-163", "DEV-042", "DEV-201"],
             titleKeys: [.standard: locKey("command.network.settings.title")]
+        ))
+    }
+
+    private static func appendServerCommands(to list: inout [CommandDescriptor]) {
+        list.append(CommandDescriptor(
+            id: .serverMenu,
+            kind: .submenu,
+            symbolName: "server.rack",
+            featureIDs: ["SRV-001"],
+            titleKeys: [.standard: locKey("command.server.menu.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .serverShowAll,
+            kind: .action,
+            symbolName: "list.bullet.rectangle",
+            featureIDs: ["SRV-004"],
+            titleKeys: [.standard: locKey("command.server.showAll.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .serverNew,
+            kind: .action,
+            symbolName: "plus",
+            featureIDs: ["SRV-006"],
+            titleKeys: [.standard: locKey("command.server.new.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .serverNewGroup,
+            kind: .action,
+            symbolName: "folder.badge.plus",
+            featureIDs: ["SRV-002"],
+            titleKeys: [.standard: locKey("command.server.newGroup.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .serverAdd,
+            kind: .action,
+            symbolName: "plus.square.on.square",
+            featureIDs: ["SRV-009"],
+            titleKeys: [.standard: locKey("command.server.add.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .serverImportSSH,
+            kind: .action,
+            symbolName: "square.and.arrow.down",
+            featureIDs: ["SRV-009"],
+            titleKeys: [.standard: locKey("command.server.importSSH.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .serverOpen,
+            kind: .action,
+            symbolName: "arrow.up.forward.app",
+            featureIDs: ["SRV-003"],
+            titleKeys: [.standard: locKey("command.server.open.title"), .alternate: locKey("command.server.open.title.alternate")]
+        ))
+        list.append(CommandDescriptor(
+            id: .serverConnect,
+            kind: .submenu,
+            symbolName: "point.3.connected.trianglepath.dotted",
+            featureIDs: ["SRV-003", "SRV-005"],
+            titleKeys: [.standard: locKey("command.server.connect.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .serverOpenInNewTab,
+            kind: .action,
+            symbolName: "plus.rectangle.on.rectangle",
+            featureIDs: ["SRV-003"],
+            titleKeys: [.standard: locKey("command.server.openInNewTab.title"), .alternate: locKey("command.server.openInNewTab.title.alternate")]
+        ))
+        list.append(CommandDescriptor(
+            id: .serverCheckAgain,
+            kind: .action,
+            symbolName: "arrow.clockwise",
+            featureIDs: ["SRV-008"],
+            titleKeys: [.standard: locKey("command.server.checkAgain.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .serverDisconnect,
+            kind: .action,
+            symbolName: "eject",
+            featureIDs: ["SRV-003"],
+            titleKeys: [.standard: locKey("command.server.disconnect.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .serverCopyAddress,
+            kind: .action,
+            symbolName: "doc.on.doc",
+            featureIDs: ["SRV-003"],
+            titleKeys: [.standard: locKey("command.server.copyAddress.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .serverEdit,
+            kind: .action,
+            symbolName: "pencil",
+            featureIDs: ["SRV-006"],
+            titleKeys: [.standard: locKey("command.server.edit.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .serverDuplicate,
+            kind: .action,
+            symbolName: "plus.square.on.square",
+            featureIDs: ["SRV-006"],
+            titleKeys: [.standard: locKey("command.server.duplicate.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .serverRename,
+            kind: .action,
+            symbolName: "character.cursor.ibeam",
+            featureIDs: ["SRV-002"],
+            titleKeys: [.standard: locKey("command.server.rename.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .serverMakeDefault,
+            kind: .action,
+            symbolName: "star",
+            featureIDs: ["SRV-005"],
+            titleKeys: [.standard: locKey("command.server.makeDefault.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .serverMoveUp,
+            kind: .action,
+            symbolName: "arrow.up",
+            featureIDs: ["SRV-002"],
+            titleKeys: [.standard: locKey("command.server.moveUp.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .serverMoveDown,
+            kind: .action,
+            symbolName: "arrow.down",
+            featureIDs: ["SRV-002"],
+            titleKeys: [.standard: locKey("command.server.moveDown.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .serverRemove,
+            kind: .action,
+            symbolName: "trash",
+            featureIDs: ["SRV-002"],
+            titleKeys: [.standard: locKey("command.server.remove.title")]
         ))
     }
 

@@ -176,7 +176,9 @@ final class GoCommands: CommandHandler {
         let store = app.stores.networkLocations
         let request = ConnectToServerRequest(recentServers: store.recentServers, favoriteServers: store.favoriteServers)
         guard let result = await dialogs.connectToServer(request, anchor: context.dialogAnchor) else { return .cancelled }
-        switch await NetworkCommands.connect(to: result.url, usingDifferentCredentials: result.usesOtherCredentials, in: context, environment: environment) {
+        let connection = await NetworkCommands.connect(to: result.url, usingDifferentCredentials: result.usesOtherCredentials, in: context, environment: environment)
+        if result.keepsAsServer, connection != .cancelled, connection != .failed { app.servers.keep(result.url, windowID: context.window?.id, tabID: context.tab?.id) }
+        switch connection {
         case .cancelled:
             return .cancelled
         case .failed, .openedRemoteAccess:

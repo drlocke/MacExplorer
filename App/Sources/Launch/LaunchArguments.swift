@@ -118,6 +118,10 @@ nonisolated struct LaunchArguments: Hashable, Sendable {
         case fileOperationsError
         /// Free Up Space in a cloud with sample numbers (DEV-212).
         case freeUpCloud
+        /// The editor of a sample server and of a new one, and Connect to Server (SRV-006, SRV-009).
+        case serverEditor
+        /// The checklist of the SSH import with sample hosts (SRV-009).
+        case sshImport
     }
 
     /// A transient state of the window the snapshot renders (A11Y-G135).
@@ -152,6 +156,8 @@ nonisolated struct LaunchArguments: Hashable, Sendable {
         /// The Automatic Rules window with sample rules, reviewed as the windows `rules.editor`,
         /// `rules.gallery` and `rules.activity` (RULE-001).
         case automaticRules = "automatic-rules"
+        /// The overview of all servers and the navigation pane with sample servers (SRV-001, SRV-004).
+        case servers
     }
 
     /// What `--snapshot` renders.

@@ -47,6 +47,22 @@
   ]
  },
  {
+  "id": "servers",
+  "title": "Your servers",
+  "page": "index",
+  "anchor": "servers",
+  "keywords": [
+   "server",
+   "ssh",
+   "remote desktop",
+   "smb",
+   "webdav",
+   "nas",
+   "screen sharing",
+   "reachable"
+  ]
+ },
+ {
   "id": "search-syntax",
   "title": "Search syntax",
   "page": "index",

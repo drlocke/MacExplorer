@@ -11,6 +11,7 @@
 <li><a href="#getting-started">Getting started</a></li>
 <li><a href="#two-folders">Two folders in one tab</a></li>
 <li><a href="#workspaces">Workspaces</a></li>
+<li><a href="#servers">Your servers</a></li>
 <li><a href="files.html">Copying, moving, dragging and renaming</a></li>
 <li><a href="files.html#compare">Comparing folders and files</a></li>
 <li><a href="files.html#disk-space">Disk space and duplicates</a></li>
@@ -38,6 +39,11 @@
 
 <h2 id="workspaces">Workspaces</h2>
 <p>A workspace is a named set of tabs with their folders and views. Open the tabs you want and choose Save Current Tabs under Workspaces in the navigation pane. A click on the workspace, or <kbd data-mx-command="workspace.select1">⌥⇧⌘1</kbd> to <kbd data-mx-command="workspace.select9">⌥⇧⌘9</kbd>, replaces the tabs of the window with the saved ones; <kbd data-mx-command="tab.reopenClosed">⇧⌘T</kbd> brings the previous tabs back. A workspace changes only when you choose Update with Current Tabs in its context menu.</p>
+
+<h2 id="servers">Your servers</h2>
+<p>Servers in the navigation pane keeps your servers in groups, with every way into them. Click the + button to add one: type its address or paste a link such as <code>smb://nas/photos</code>, and MacExplorer suggests the ways in. A click on a server uses the first one; the arrow next to it shows the others. Files open in MacExplorer, Terminal, Remote Desktop and Screen Sharing open their app.</p>
+<p>A click on a group shows its servers with their status and a button for each way in. MacExplorer checks a server only when you open it, when its group is shown, or when you choose Check Again. A way in that does not answer is named; the server itself may still be running.</p>
+<p>MacExplorer never stores passwords: they stay in your keychain, in your SSH keys or in the other app. Go ▸ Servers ▸ Import from SSH Configuration… takes over the hosts you check from <code>~/.ssh/config</code>, which is only read.</p>
 
 <h2 id="search-syntax">Search syntax</h2>
 <p>Type into the search field (<kbd data-mx-command="search.find">⌘F</kbd>) to search the current folder and its subfolders. Words find names and contents; properties narrow the search:</p>

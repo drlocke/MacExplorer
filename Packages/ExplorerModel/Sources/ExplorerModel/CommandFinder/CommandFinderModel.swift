@@ -307,6 +307,10 @@ public final class CommandFinderModel {
             guard let workspace = app.stores.workspaces.workspace(id) else { return .unavailable }
             command = .workspaceOpen
             context.clickedItem = WorkspaceItems.item(for: workspace)
+        case .server(let id):
+            guard let server = app.servers.list.server(id) else { return .unavailable }
+            command = .serverOpen
+            context.clickedItem = ServerItems.item(for: server)
         case .setting(let destination):
             guard let dialogs = app.dialogs else { return .unavailable }
             dialogs.showSettings(destination)

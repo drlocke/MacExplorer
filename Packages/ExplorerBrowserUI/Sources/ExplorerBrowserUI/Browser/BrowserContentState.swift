@@ -129,6 +129,8 @@ enum BrowserContentState: Equatable {
         if tab.location == .home { return .items }
         // A comparison shows its own progress and results (CMP-001).
         if case .comparison = tab.location { return .items }
+        // The overview of servers says itself that there are none (SRV-004).
+        if case .servers = tab.location { return .items }
         if tab.location == .trash, tab.app.trash.needsFullDiskAccess { return trashCard }
         if let state = storageState(of: tab) { return state }
         let contents = tab.contents

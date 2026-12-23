@@ -244,7 +244,7 @@ public struct SearchPlanner: Sendable {
                 plan.subPlans.append(subPlan)
             case .search(let inner):
                 build(scope: inner.scope, recursive: inner.options.includesSubfolders, roots: inner.roots)
-            case .networkHost, .libraries, .allTags, .device, .comparison:
+            case .networkHost, .libraries, .allTags, .device, .comparison, .servers:
                 // The Network page, host share lists, the Libraries root, All Tags and devices
                 // filter their own listing by name (SRCH-001); the engine has nothing to search.
                 return

@@ -245,16 +245,22 @@ import Testing
         fixture.dialogs.addNetworkLocationResult = AddNetworkLocationResult(url: web, name: "Team Files", opensWhenDone: false)
         #expect(await fixture.perform(.networkAddNetworkLocation) == .performed)
         #expect(fixture.fakes.applications.openedAddresses.isEmpty, "not opened unless asked")
-        let other = try #require(URL(string: "https://dav.example.com/other"))
+        #expect(fixture.fakes.mounter.mounted.isEmpty)
+        let other = try #require(URL(string: "https://dav.example.com/other/plans"))
+        fixture.fileSystem.addFolder("/Volumes/plans")
         fixture.dialogs.addNetworkLocationResult = AddNetworkLocationResult(url: other, name: "Team Files 2", opensWhenDone: true)
         #expect(await fixture.perform(.networkAddNetworkLocation) == .performed)
-        #expect(fixture.fakes.applications.openedAddresses == [other], "web addresses open with their default handler")
+        #expect(fixture.fakes.applications.openedAddresses.isEmpty, "a WebDAV address is mounted, not opened in the browser")
+        #expect(fixture.fakes.mounter.mounted == [other])
+        try await eventuallyOnMain("the WebDAV folder opens") {
+            window.activeTab?.location.isSameLocation(as: .folder(at: URL(filePath: "/Volumes/plans", directoryHint: .isDirectory))) == true
+        }
         let share = try #require(URL(string: "smb://nas.local/archive"))
         fixture.fileSystem.addFolder("/Volumes/archive")
         fixture.fakes.mounter.setMountPoint(URL(filePath: "/Volumes/archive", directoryHint: .isDirectory), for: share)
         fixture.dialogs.addNetworkLocationResult = AddNetworkLocationResult(url: share, name: "Archive", opensWhenDone: true)
         #expect(await fixture.perform(.networkAddNetworkLocation) == .performed)
-        #expect(fixture.fakes.mounter.mounted == [share])
+        #expect(fixture.fakes.mounter.mounted == [other, share])
         try await eventuallyOnMain("the share opens") {
             window.activeTab?.location.isSameLocation(as: .folder(at: URL(filePath: "/Volumes/archive", directoryHint: .isDirectory))) == true
         }

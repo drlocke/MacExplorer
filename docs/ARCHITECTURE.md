@@ -26,6 +26,7 @@ and, above all, the code. Where this document and the code disagree, the code is
 - [Disk space and duplicates](#disk-space-and-duplicates)
 - [Finding commands and folders](#finding-commands-and-folders)
 - [Automatic rules](#automatic-rules)
+- [Servers](#servers)
 - [Persistence](#persistence)
 - [Localization](#localization)
 - [System integration](#system-integration)
@@ -228,7 +229,7 @@ flowchart TB
   location, its `NavigationHistory`, view settings, search state and rename state.
 - Every `Location` case (`folder`, `home`, `thisMac`, `network`, `networkHost`, `trash`,
   `libraries`, `library`, `gallery`, `search`, `archive`, `tag`, `allTags`, `special`, `device`,
-  `storage`, `comparison`) has a `LocationProvider`. A `DirectoryModel` owns the provider's session
+  `storage`, `comparison`, `servers`) has a `LocationProvider`. A `DirectoryModel` owns the provider's session
   and the item table of one location; tabs, windows and panes that show the same location share it through the
   `DirectoryModelRegistry`. Each tab keeps only its own projection (`FolderContents`) and
   selection.
@@ -437,6 +438,21 @@ flowchart LR
   `RuleRateGuard` pauses a rule that acts far too often.
 - The window is in ExplorerDialogsUI (`RulesWindowController`, `RulesWindowModel`).
 
+## Servers
+
+- `ServerList` (ExplorerCore) is a value: groups, servers and their ways in. Every change returns a
+  `ServerListChange`, which Undo reverses without touching other entries. Kinds, systems and fields this
+  version does not know are kept when the list is saved. `ServerValidation` and `ServerAddressParser`
+  decide what may become a host, user, port or path.
+- `ServerCenter` (ExplorerModel) owns the list of the app and the results of the checks. The navigation
+  pane, the overview (`ServersLocationProvider`, `ServersPageController`), the menus and the command
+  finder read from it.
+- `ServerProber` (ExplorerSystem) opens a TCP connection to the port of a way in and closes it again. It
+  runs only for a server that is opened, an overview that is shown, or *Check Again*.
+- `ServerCommands` (ExplorerCommands) connects through `NetworkCommands.connect` and
+  `RemoteAccessLauncher`, the same code as *Connect to Server…*, and uses the result of the check only to
+  explain a failure.
+
 ## Persistence
 
 | Data | Location | Owner |
@@ -449,6 +465,7 @@ flowchart LR
 | Session (windows, tabs, history heads) | `session.json` | `SessionStore` |
 | Workspaces (saved sets of tabs) | `workspaces.json` | `WorkspaceStore` |
 | Cloud files whose space is still to be freed | `cloud-space.json` | `CloudSpaceStore` |
+| Servers and server groups (no passwords) | `servers.json` | `ServerListStore` |
 | Automatic rules; activity list and handled items | `rules.json`; `rule-history.json` | `RulesStore` |
 | Address and search history | `address-history.json`, `search-history.json` | ExplorerStores |
 | Entries used in Find Command or Folder… | `command-usage.json` | `CommandUsageStore` |

@@ -4,7 +4,7 @@ import Foundation
 
 /// A section of the navigation pane (PANE-002 headings style).
 public nonisolated enum NavigationSection: String, Hashable, Sendable, CaseIterable {
-    case cloud, workspaces, quickAccess, locations, tags
+    case cloud, workspaces, quickAccess, servers, locations, tags
 
     /// "Cloud", "Quick access", "Locations", "Tags" / „Cloud“, „Schnellzugriff“, „Orte“, „Tags“.
     public var title: String {
@@ -12,6 +12,7 @@ public nonisolated enum NavigationSection: String, Hashable, Sendable, CaseItera
         case .cloud: loc("navigationPane.section.cloud")
         case .workspaces: loc("navigationPane.section.workspaces")
         case .quickAccess: loc("navigationPane.section.quickAccess")
+        case .servers: loc("navigationPane.section.servers")
         case .locations: loc("navigationPane.section.locations")
         case .tags: loc("navigationPane.section.tags")
         }
@@ -64,6 +65,14 @@ public nonisolated enum NavigationNodeKind: Hashable, Sendable {
     case workspace
     /// "Save Current Tabs" at the end of the workspaces.
     case saveWorkspace
+    /// A group of servers; a click shows its overview (SRV-001).
+    case serverGroup
+    /// A server; a click connects over its default way in.
+    case server
+    /// One way into a server.
+    case serverWay
+    /// "New Server…" while the list is empty.
+    case newServer
     /// Trash.
     case trash
     /// A folder below a root.
@@ -163,6 +172,10 @@ public nonisolated struct NavigationNode: Hashable, Sendable, Identifiable {
     public var pinID: UUID?
     /// The workspace of a workspace row.
     public var workspaceID: UUID?
+    /// The entry of a server, group or way row.
+    public var serverTarget: ServerTarget?
+    /// What the last check found out about a server, `nil` before the first one (SRV-008).
+    public var reachability: ServerReachability?
     /// Where drops go.
     public var dropDestination: NavigationDropDestination = .refuse
     /// What the commands may do.

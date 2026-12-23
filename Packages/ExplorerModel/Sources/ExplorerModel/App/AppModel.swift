@@ -82,6 +82,9 @@ public final class AppModel {
     /// Frees the space of uploaded cloud files (DEV-210), only after ``CloudSpaceCenter/start()``.
     public var cloudSpace: CloudSpaceCenter { cloudSpaceStorage }
     @ObservationIgnored private var cloudSpaceStorage: CloudSpaceCenter!
+    /// The servers and their status (SRV-001).
+    public var servers: ServerCenter { serversStorage }
+    @ObservationIgnored private var serversStorage: ServerCenter!
     /// The providers of the virtual locations (registered with ``locationProviders``).
     @ObservationIgnored public private(set) var virtualProviders = VirtualLocationProviders()
     /// Model-to-model events (``addObserver(_:)``).
@@ -330,6 +333,7 @@ public final class AppModel {
         storageStorage = StorageCenter(app: self)
         rulesStorage = RulesCenter(app: self)
         cloudSpaceStorage = CloudSpaceCenter(app: self)
+        serversStorage = ServerCenter(app: self)
         folderProvider.dependencies.volumeLookup = { [weak self] url in self?.volumes.volume(containing: url) }
         searchProvider.settings = { [weak self] in self?.settings ?? AppSettings() }
         locationProviders.register(folderProvider, priority: 0)
@@ -378,6 +382,7 @@ public final class AppModel {
         providers.special = SpecialFolderLocationProvider(folders: folderProvider, specialFolders: specialFolders)
         providers.device = DeviceLocationProvider(devices: devices, scheduler: scheduler)
         providers.storage = StorageLocationProvider(app: self, folders: folderProvider)
+        providers.servers = ServersLocationProvider(servers: servers, scheduler: scheduler)
         for provider in providers.all { locationProviders.register(provider, priority: 10) }
         locationProviders.register(ComparisonLocationProvider(), priority: 10)
         virtualProviders = providers
@@ -626,6 +631,7 @@ public final class AppModel {
         context.folderDisplayNames = folderDisplayNames
         context.libraryNames = Dictionary(stores.libraries.libraries.map { ($0.id.rawValue, $0.displayName) }, uniquingKeysWith: { first, _ in first })
         context.deviceNames = devices.deviceNames
+        context.serverGroupNames = Dictionary(stores.servers.list.groups.map { ($0.id, $0.name) }, uniquingKeysWith: { first, _ in first })
         return context
     }
 
@@ -1549,6 +1555,7 @@ public final class AppModel {
         sessionSave.cancel()
         rules.stop()
         cloudSpace.stop()
+        servers.stop()
         operations.stopFollowingEngine()
         for token in cloudWatchTokens { token.cancel() }
         cloudWatchTokens.removeAll()

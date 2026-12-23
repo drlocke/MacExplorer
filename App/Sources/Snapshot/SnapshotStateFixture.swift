@@ -1,6 +1,7 @@
 #if !DISTRIBUTION
 import AppKit
 import Darwin
+import ExplorerCore
 import Foundation
 
 /// The sample files only one of the states of `--snapshot-state` needs. They are created when the
@@ -39,6 +40,29 @@ extension SnapshotFixture {
         for folder in [downloads, invoices] { try date(folder, daysBack: 0) }
         return invoices
     }
+
+    /// The servers of the state ``LaunchArguments/SnapshotState/servers``: two groups and a server
+    /// without one. ``SnapshotServerChecker`` answers for them.
+    static func servers() -> ServerList {
+        // lint:allow sample names a user types, not texts of the app
+        let office = ServerGroup(name: "Office"), web = ServerGroup(name: "Web")
+        func server(_ name: String, _ address: String, _ system: ServerSystem, _ group: ServerGroup?, _ ways: [ServerWay]) -> ServerEntry {
+            ServerEntry(name: name, address: address, system: system, groupID: group?.id, ways: ways)
+        }
+        return ServerList(groups: [office, web], servers: [
+            server("Office PC", "office-pc.local", .windows, office, [ServerWay(kind: .remoteDesktop), ServerWay(kind: .smb, path: "Projects")]),
+            server("NAS", "nas.local", .nas, office, [ServerWay(kind: .smb, path: "Media"), ServerWay(kind: .webDAV), ServerWay(kind: .ssh, userName: "admin", port: 2222)]),
+            server("Website", "web.example.com", .linux, web, [ServerWay(kind: .ssh, userName: "deploy"), ServerWay(kind: .ftp, path: "htdocs")]),
+            server("Backup", "backup.example.com", .linux, web, [ServerWay(kind: .ssh)]),
+            server("Mac mini", "mac-mini.local", .mac, nil, [ServerWay(kind: .screenSharing), ServerWay(kind: .smb), ServerWay(kind: .ssh)]),
+        ])
+    }
+
+    /// The hosts of the SSH import dialog.
+    static let sshHosts = [
+        SSHConfigHost(alias: "web1", hostName: "web1.example.com", user: "deploy"), SSHConfigHost(alias: "db", hostName: "10.0.8.12", user: "admin", port: 2222),
+        SSHConfigHost(alias: "raspberry", hostName: "raspberry.local", user: "pi"),
+    ]
 
     /// The large files of the disk space states below the home folder and their sizes in megabytes.
     /// Files with the same size have the same contents, so they are duplicates of each other.

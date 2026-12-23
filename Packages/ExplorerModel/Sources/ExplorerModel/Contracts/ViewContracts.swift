@@ -160,6 +160,9 @@ public protocol ChromeControlling: AnyObject {
     /// Starts renaming a workspace in its row of the navigation pane (TAB-086). Returns whether
     /// a rename started (not while the pane or the section is hidden).
     func beginRenamingWorkspace(_ id: UUID) -> Bool
+    /// Starts renaming a server or a group in its row of the navigation pane (SRV-002). Returns
+    /// whether a rename started.
+    func beginRenamingServerEntry(_ target: ServerTarget) -> Bool
     /// Find Command or Folder… (`go.findCommandOrFolder`, PAL-001): shows the search panel over the
     /// window with `text` in its field, or closes it when it is shown already.
     func toggleCommandFinder(text: String)
@@ -177,6 +180,8 @@ public extension ChromeControlling {
     func renameSelectedNavigationNode() -> Bool { false }
 
     func beginRenamingWorkspace(_ id: UUID) -> Bool { false }
+
+    func beginRenamingServerEntry(_ target: ServerTarget) -> Bool { false }
 
     func toggleCommandFinder(text: String) {}
 }

@@ -57,6 +57,19 @@ extension AppServices {
     }
 }
 
+// MARK: - Snapshot servers
+
+/// The answers of the sample servers (``SnapshotFixture/servers``); no connection is opened.
+nonisolated struct SnapshotServerChecker: ServerChecking {
+    func status(of way: ServerWay, host: String, ignoringCache: Bool) async -> ServerWayStatus {
+        switch host {
+        case "backup.example.com": .noAnswer
+        case "office-pc.local" where way.kind == .smb: .refused
+        default: way.sshAlias == nil ? .answers : .notCheckable
+        }
+    }
+}
+
 // MARK: - Snapshot volumes
 
 /// The volumes of the snapshot mode: the startup volume is rooted at the fixture's root, so the

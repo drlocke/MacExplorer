@@ -331,9 +331,9 @@ nonisolated final class RecordingNetworkServices: NetworkServicing, FolderSharin
         }
     }
 
-    func remoteDesktop(host: String, user: String?) async throws(RemoteAccessFailure) {
+    func remoteDesktop(host: String, port: UInt16?, user: String?) async throws(RemoteAccessFailure) {
         let failure: RemoteAccessFailure? = state.update { state in
-            state.calls.append("rdp:\(host)")
+            state.calls.append("rdp:\(host)" + (port.map { ":\($0)" } ?? "") + (user.map { " as \($0)" } ?? ""))
             return state.remoteFailure
         }
         if let failure { throw failure }

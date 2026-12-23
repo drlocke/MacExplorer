@@ -5318,6 +5318,42 @@
         }
       }
     },
+    "connect.keepsAsServer" : {
+      "comment" : "Connect to Server (SRV-009).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In der Serverliste behalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keep in the server list"
+          }
+        }
+      }
+    },
+    "connect.keepsAsServer.help" : {
+      "comment" : "Connect to Server (SRV-009).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fügt den Server im Navigationsbereich unter „Server“ hinzu, sodass beim nächsten Mal ein Klick genügt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adds the server to Servers in the navigation pane, so one click connects next time."
+          }
+        }
+      }
+    },
     "connect.label" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -22779,6 +22815,474 @@
         }
       }
     },
+    "serverEditor.add" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add"
+          }
+        }
+      }
+    },
+    "serverEditor.addWay" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zugang hinzufügen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Add Way In"
+          }
+        }
+      }
+    },
+    "serverEditor.address" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse:"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Address:"
+          }
+        }
+      }
+    },
+    "serverEditor.address.placeholder" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nas.local, 192.168.1.20 oder ein Link wie smb://nas/fotos"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "nas.local, 192.168.1.20 or a link such as smb://nas/photos"
+          }
+        }
+      }
+    },
+    "serverEditor.default" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standard"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Default"
+          }
+        }
+      }
+    },
+    "serverEditor.default.help" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Klick auf den Server nutzt diesen Zugang."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A click on the server uses this way in."
+          }
+        }
+      }
+    },
+    "serverEditor.group" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gruppe:"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Group:"
+          }
+        }
+      }
+    },
+    "serverEditor.group.placeholder" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine Gruppe, oder gib eine neue ein"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No group, or type a new one"
+          }
+        }
+      }
+    },
+    "serverEditor.moveDown" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach unten bewegen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move Down"
+          }
+        }
+      }
+    },
+    "serverEditor.moveUp" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nach oben bewegen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Move Up"
+          }
+        }
+      }
+    },
+    "serverEditor.name" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name:"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name:"
+          }
+        }
+      }
+    },
+    "serverEditor.name.placeholder" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie die Adresse"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Same as the address"
+          }
+        }
+      }
+    },
+    "serverEditor.optional" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Optional"
+          }
+        }
+      }
+    },
+    "serverEditor.passwords" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MacExplorer speichert keine Passwörter. Sie bleiben im Schlüsselbund, in deinen SSH-Schlüsseln oder in der anderen App."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MacExplorer never stores passwords. They stay in your keychain, in your SSH keys or in the other app."
+          }
+        }
+      }
+    },
+    "serverEditor.path" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ordner"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Folder"
+          }
+        }
+      }
+    },
+    "serverEditor.port" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Port"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Port"
+          }
+        }
+      }
+    },
+    "serverEditor.removeWay" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zugang entfernen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Remove Way In"
+          }
+        }
+      }
+    },
+    "serverEditor.save" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sichern"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Save"
+          }
+        }
+      }
+    },
+    "serverEditor.secure" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verschlüsselte Verbindung (https)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encrypted connection (https)"
+          }
+        }
+      }
+    },
+    "serverEditor.sshAlias %@" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verwendet „%@“ aus deiner SSH-Konfiguration, mit Benutzer, Port und Schlüsseln von dort."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Uses “%@” from your SSH configuration, with the user, port and keys set there."
+          }
+        }
+      }
+    },
+    "serverEditor.system" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System:"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "System:"
+          }
+        }
+      }
+    },
+    "serverEditor.title.edit" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server bearbeiten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Edit Server"
+          }
+        }
+      }
+    },
+    "serverEditor.title.new" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neuer Server"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "New Server"
+          }
+        }
+      }
+    },
+    "serverEditor.user" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benutzer"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "User"
+          }
+        }
+      }
+    },
+    "serverEditor.wayPosition %@ %lld %lld" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, Position %2$lld von %3$lld"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, position %2$lld of %3$lld"
+          }
+        }
+      }
+    },
+    "serverEditor.ways" : {
+      "comment" : "Editor of a server (SRV-006).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zugänge:"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ways in:"
+          }
+        }
+      }
+    },
     "setting.accessibility.announceFolderChanges.label" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -27588,6 +28092,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zuletzt verwendete Tags anzeigen"
+          }
+        }
+      }
+    },
+    "setting.navigation.pane.showServers.label" : {
+      "comment" : "Settings ▸ Navigation pane (SRV-001).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Server anzeigen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show servers"
           }
         }
       }
@@ -35219,6 +35741,114 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Gib eine Webadresse ein, die mit https:// beginnt und %@ an der Stelle der Suchbegriffe enthält."
+          }
+        }
+      }
+    },
+    "sshImport.all" : {
+      "comment" : "Import from SSH Configuration (SRV-009).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alle Hosts"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All Hosts"
+          }
+        }
+      }
+    },
+    "sshImport.exists" : {
+      "comment" : "Import from SSH Configuration (SRV-009).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bereits in der Liste"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Already in the list"
+          }
+        }
+      }
+    },
+    "sshImport.import" : {
+      "comment" : "Import from SSH Configuration (SRV-009).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import"
+          }
+        }
+      }
+    },
+    "sshImport.intro" : {
+      "comment" : "Import from SSH Configuration (SRV-009).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle die Hosts aus, die zu deinen Servern kommen. MacExplorer liest die Datei nur, und Terminal nutzt weiter ihre Einstellungen und Schlüssel."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choose the hosts to add to your servers. MacExplorer only reads the file, and Terminal keeps using its settings and keys."
+          }
+        }
+      }
+    },
+    "sshImport.port %@ %@" : {
+      "comment" : "Import from SSH Configuration (SRV-009).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, Port %2$@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@, port %2$@"
+          }
+        }
+      }
+    },
+    "sshImport.title" : {
+      "comment" : "Import from SSH Configuration (SRV-009).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus SSH-Konfiguration importieren"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Import from SSH Configuration"
           }
         }
       }

@@ -13,7 +13,7 @@ struct CommandCatalogTests {
         for id in ids {
             #expect(CommandCatalog.isWellFormed(id), "\(id) does not match the category pattern")
         }
-        #expect(ids.count == 523)
+        #expect(ids.count == 543)
     }
 
     @Test func everyGeneratedConstantHasADescriptorOrIsAnAlias() throws {
@@ -113,11 +113,12 @@ struct CommandCatalogTests {
         // TAB-084 four actions and a toggle, TAB-085 and TAB-086 seventeen actions, a toggle, a
         // dynamic list and a submenu, DEV-206 Analyze Disk Space, CMP-001 to CMP-012 eight actions,
         // four toggles, a dynamic list and two submenus, PAL-001 Find Command or
-        // Folder…, RULE-001 and RULE-003 two actions.
-        #expect(kinds[.action] == 353)
-        #expect(kinds[.toggle] == 91)
+        // Folder…, RULE-001 and RULE-003 two actions, SRV-001 to SRV-009 seventeen actions, a toggle
+        // and two submenus.
+        #expect(kinds[.action] == 370)
+        #expect(kinds[.toggle] == 92)
         #expect(kinds[.dynamicList] == 44)
-        #expect(kinds[.submenu] == 34)
+        #expect(kinds[.submenu] == 36)
     }
 
     @Test func radioGroupsMatchTheAppendix() {

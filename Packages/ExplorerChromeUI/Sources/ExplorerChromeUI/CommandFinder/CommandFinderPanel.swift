@@ -412,6 +412,7 @@ final class CommandFinderPanelController: NSObject {
     private static func verb(for kind: CommandFinderEntry.Kind) -> String {
         switch kind {
         case .command: loc("commandFinder.key.run")
+        case .server: loc("commandFinder.key.connect")
         case .folder, .favorite, .savedSearch, .workspace, .address: loc("commandFinder.key.open")
         case .tab, .setting: loc("commandFinder.key.show")
         case .search: loc("commandFinder.key.search")
@@ -520,6 +521,7 @@ final class CommandFinderPanelController: NSObject {
         case .favorite: loc("commandFinder.kind.favorite")
         case .tab: loc("commandFinder.kind.tab")
         case .workspace: loc("commandFinder.kind.workspace")
+        case .server: loc("commandFinder.kind.server")
         case .savedSearch: loc("commandFinder.kind.savedSearch")
         case .setting: loc("commandFinder.kind.setting")
         case .address, .search: ""

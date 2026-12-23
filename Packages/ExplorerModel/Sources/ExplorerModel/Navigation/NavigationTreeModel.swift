@@ -91,6 +91,8 @@ public final class NavigationTreeModel {
         tokens = [
             .observing(stores.quickAccess.changes()) { [weak self] _ in self?.refreshPins() },
             .observing(stores.workspaces.changes(), skipsFirst: true) { [weak self] _ in self?.workspacesChanged() },
+            app.servers.addObserver { [weak self] in self?.setNeedsRebuild() },
+            .observing(stores.servers.changes(), skipsFirst: true) { [weak self] _ in self?.setNeedsRebuild() },
             .observing(stores.libraries.changes(), skipsFirst: true) { [weak self] _ in self?.setNeedsRebuild() },
             .observing(stores.tags.changes(), skipsFirst: true) { [weak self] _ in self?.setNeedsRebuild() },
             .observing(stores.recentItems.changes(), skipsFirst: true) { [weak self] _ in self?.refreshFrequentFolders() },
@@ -269,24 +271,25 @@ public final class NavigationTreeModel {
         let trash = settings[AppSettings.Keys.navigationPaneShowTrash] ? [trashNode()] : []
 
         let workspaces = settings[AppSettings.Keys.navigationPaneShowWorkspaces] ? [headingNode(.workspaces, members: workspaceRows())] : []
+        let servers = settings[AppSettings.Keys.navigationPaneShowServers] ? [headingNode(.servers, members: serverRows())] : []
         // The position of the pins in `groups` while they are root rows.
         let pinGroup = 2
 
         var groups: [[NavigationNode]]
         if showAllFolders {
             // Home, Gallery and the pins stay on top; everything else lives under Desktop (PANE-013).
-            groups = [top, workspaces, pins, [desktopRootNode()]]
+            groups = [top, workspaces, pins, servers, [desktopRootNode()]]
         } else if headings {
             var rows = top
             if !cloud.isEmpty { rows.append(headingNode(.cloud, members: cloud)) }
             rows += workspaces
-            for (section, members) in [(NavigationSection.quickAccess, pins), (.locations, locations + trash)] where !members.isEmpty {
-                rows.append(headingNode(section, members: members))
-            }
+            if !pins.isEmpty { rows.append(headingNode(.quickAccess, members: pins)) }
+            rows += servers
+            if !(locations + trash).isEmpty { rows.append(headingNode(.locations, members: locations + trash)) }
             if showsTags { rows.append(headingNode(.tags, members: tagRows(parentID: "heading:tags"))) }
             groups = [rows]
         } else {
-            groups = [top + cloud, workspaces, pins, locations, (showsTags ? [tagsNode()] : []) + trash]
+            groups = [top + cloud, workspaces, pins, servers, locations, (showsTags ? [tagsNode()] : []) + trash]
         }
         // Separators only between non-empty groups: hidden roots never leave two adjacent
         // separators or one at the top or bottom (PANE-017).
@@ -354,6 +357,94 @@ public final class NavigationTreeModel {
                                    item: VirtualItems.item(id: VirtualItems.id("node", "saveWorkspace"), target: nil, name: title, symbolName: "plus"),
                                    symbolName: "plus", isExpandable: false))
         return rows
+    }
+
+    // MARK: Servers (SRV-001)
+
+    /// The row of the servers' heading; both section styles show it.
+    public nonisolated static let serversHeadingID = "heading:" + NavigationSection.servers.rawValue
+
+    /// The row of a server or group as it is listed now.
+    public func nodeID(of target: ServerTarget) -> String? {
+        let list = app.servers.list
+        func id(ofServer id: UUID) -> String? {
+            list.server(id).map { server in
+                (list.groupID(of: server).map { Self.serversHeadingID + "/group:" + $0.uuidString } ?? Self.serversHeadingID) + "/server:" + id.uuidString
+            }
+        }
+        return switch target {
+        case .group(let group): list.group(group).map { _ in Self.serversHeadingID + "/group:" + group.uuidString }
+        case .server(let server): id(ofServer: server)
+        case .way(let way, let server): id(ofServer: server).map { $0 + "/way:" + way.uuidString }
+        }
+    }
+
+    /// Lists the servers again at once (a new row is about to be renamed).
+    public func serversChanged() {
+        rebuildRoots()
+        guard nodes[Self.serversHeadingID] != nil else { return }
+        for id in [Self.serversHeadingID] + children(of: Self.serversHeadingID).map(\.id) { send(.children(parentID: id, renamed: [])) }
+    }
+
+    /// The groups with their servers, then the servers without a group; "New Server…" while there
+    /// are none. The groups are folded as the store says, in every window alike.
+    private func serverRows() -> [NavigationNode] {
+        let list = app.servers.list
+        guard !list.isEmpty else {
+            let title = CommandCatalog.title(of: .serverNew)
+            return [NavigationNode(id: Self.serversHeadingID + "/new", kind: .newServer, title: title,
+                                   item: VirtualItems.item(id: VirtualItems.id("node", "newServer"), target: nil, name: title, symbolName: "plus"),
+                                   symbolName: "plus", isExpandable: false)]
+        }
+        let groups = list.groups.map { group in
+            let id = Self.serversHeadingID + "/group:" + group.id.uuidString
+            let members = list.servers(in: group.id).map { serverNode($0, parentID: id) }
+            var node = NavigationNode(id: id, kind: .serverGroup, title: group.name, item: ServerItems.item(for: group), symbolName: "folder",
+                                      location: .servers(group: group.id), isExpandable: !members.isEmpty)
+            node.serverTarget = .group(group.id)
+            node.capabilities.canRename = true
+            setChildren(of: id, to: members)
+            if group.isCollapsed || members.isEmpty { expandedIDs.remove(id) } else { expandedIDs.insert(id) }
+            return node
+        }
+        return groups + list.servers(in: nil).map { serverNode($0, parentID: Self.serversHeadingID) }
+    }
+
+    private func serverNode(_ server: ServerEntry, parentID: String) -> NavigationNode {
+        let id = parentID + "/server:" + server.id.uuidString
+        let ways = server.usableWays
+        let status = app.servers.status(of: server)
+        var node = NavigationNode(id: id, kind: .server, title: server.name, item: ServerItems.item(for: server), symbolName: server.system.symbolName,
+                                  isExpandable: ways.count > 1)
+        node.serverTarget = .server(server.id)
+        node.capabilities.canRename = true
+        node.dropDestination = app.servers.dropFolder(of: .server(server.id)).map { .folder($0) } ?? .refuse
+        node.status = app.servers.mountedVolumes(of: server).isEmpty ? nil : .connected
+        var lines = [server.address]
+        if !status.ways.isEmpty {
+            node.reachability = status.reachability(of: server)
+            let text = [status.title(of: server), status.detail(of: server)].compactMap { $0 }.joined(separator: ". ")
+            lines.append(text)
+            node.accessibilityLabel = server.name + ", " + text // lint:allow VoiceOver label: the name, then its state
+        }
+        node.toolTip = lines.joined(separator: "\n")
+        setChildren(of: id, to: ways.count > 1 ? ways.map { wayNode($0, of: server, parentID: id) } : [])
+        if ways.count < 2 { expandedIDs.remove(id) }
+        return node
+    }
+
+    private func wayNode(_ way: ServerWay, of server: ServerEntry, parentID: String) -> NavigationNode {
+        let title = server.title(of: way)
+        var node = NavigationNode(id: parentID + "/way:" + way.id.uuidString, kind: .serverWay, title: title, item: ServerItems.item(for: way, of: server),
+                                  symbolName: way.kind.symbolName, isExpandable: false)
+        node.serverTarget = .way(way.id, server: server.id)
+        let folder = app.servers.mountedFolder(of: way, in: server)
+        node.dropDestination = folder.map { .folder($0) } ?? .refuse
+        node.status = folder == nil ? nil : .connected
+        let status = app.servers.status(of: server).text(of: way, in: server)
+        node.toolTip = status ?? way.kind.detailedTitle
+        if let status { node.accessibilityLabel = title + ", " + status } // lint:allow VoiceOver label: the name, then its state
+        return node
     }
 
     private func separatorNode(_ index: Int) -> NavigationNode {
@@ -878,6 +969,7 @@ public final class NavigationTreeModel {
         guard let node = nodes[id], node.isExpandable || node.kind == .network || treeKeys[id] != nil else { return }
         expandedIDs.insert(id)
         collapsedHeadings.remove(id)
+        if case .group(let group)? = node.serverTarget { app.servers.setCollapsed(false, group: group) }
         if let key = treeKeys[id] {
             tree.expand(key, loadsCloudOnly: byUser)
         }
@@ -898,6 +990,7 @@ public final class NavigationTreeModel {
     public func collapse(_ id: String) {
         guard expandedIDs.remove(id) != nil else { return }
         if case .heading? = nodes[id]?.kind { collapsedHeadings.insert(id) }
+        if case .group(let group)? = nodes[id]?.serverTarget { app.servers.setCollapsed(true, group: group) }
         if let key = treeKeys[id] { tree.collapse(key) }
         if nodes[id]?.kind == .network, !expandedIDs.contains(where: { nodes[$0]?.kind == .network }) {
             networkToken?.cancel()
@@ -1089,6 +1182,10 @@ public final class NavigationTreeModel {
             guard nodes[RootID.network] != nil else { return nil }
             await expandAndWait(RootID.network)
             return children(of: RootID.network).first { $0.location?.identityKey == location.identityKey }?.id
+        case .servers(let group):
+            guard let group, let id = nodeID(of: .group(group)), nodes[id] != nil else { return nil }
+            if !expandedIDs.contains(Self.serversHeadingID) { expand(Self.serversHeadingID) }
+            return id
         case .device(let id, _):
             return nodes["device:" + id.rawValue] != nil ? "device:" + id.rawValue : nil
         case .search, .special:

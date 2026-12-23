@@ -96,7 +96,7 @@ public enum SearchURLCodec {
             if tag.color != .none { items.append(("color", String(tag.color.rawValue))) }
             if !request.query.isEmpty { items.append(("q", request.query)) }
         case .special(let id): items.append(("special", id.rawValue))
-        case .libraries, .allTags, .networkHost, .search, .device, .storage, .comparison:
+        case .libraries, .allTags, .networkHost, .search, .device, .storage, .comparison, .servers:
             return nil
         }
         if !request.options.includesSubfolders { items.append(("recursive", "0")) }

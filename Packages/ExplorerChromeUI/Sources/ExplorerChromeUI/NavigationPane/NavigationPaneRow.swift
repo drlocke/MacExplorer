@@ -56,8 +56,12 @@ enum NavigationNodeFacts {
         case .separator, .systemSettings: return nil
         case .heading(.tags): return .navigationTagsHeader
         case .heading(.workspaces), .saveWorkspace: return .navigationWorkspacesHeader
+        case .heading(.servers), .newServer: return .serversHeader
         case .heading: return .navigationBackground
         case .workspace: return .navigationWorkspace
+        case .server: return .server
+        case .serverGroup: return .serverGroup
+        case .serverWay: return .serverWay
         case .home, .quickAccessGroup: return .navigationHome
         case .gallery: return .navigationGallery
         case .cloudRoot: return .navigationCloudRoot

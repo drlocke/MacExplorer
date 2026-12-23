@@ -51,6 +51,8 @@ public enum StoreFileName {
     public static let session = "session.json"
     /// `WorkspaceStore` (TAB-085).
     public static let workspaces = "workspaces.json"
+    /// `ServerListStore`: the servers and their groups (SRV-001).
+    public static let servers = "servers.json"
     /// `RulesStore`: the automatic rules (RULE-001).
     public static let rules = "rules.json"
     /// `RulesStore`: what the rules did and handled (RULE-007, RULE-009).

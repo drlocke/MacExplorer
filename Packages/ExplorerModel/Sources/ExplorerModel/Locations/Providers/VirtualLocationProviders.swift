@@ -29,13 +29,15 @@ public struct VirtualLocationProviders {
     public var device: DeviceLocationProvider?
     /// `Location.storage`.
     public var storage: StorageLocationProvider?
+    /// `Location.servers`.
+    public var servers: ServersLocationProvider?
 
     /// No providers.
     public init() {}
 
     /// Every provider that is set.
     public var all: [any LocationProvider] {
-        let list: [(any LocationProvider)?] = [home, thisMac, network, networkHost, trash, library, gallery, archive, tag, special, device, storage]
+        let list: [(any LocationProvider)?] = [home, thisMac, network, networkHost, trash, library, gallery, archive, tag, special, device, storage, servers]
         return list.compactMap { $0 }
     }
 }

@@ -36,6 +36,8 @@ public struct BreadcrumbSegment: Hashable, Sendable, Identifiable {
         case storage
         /// Two compared folders or files, and the items inside them.
         case comparison
+        /// A group of servers.
+        case serverGroup
     }
 
     /// Stable within one model: the segment's position and location identity.
@@ -64,7 +66,7 @@ public struct BreadcrumbSegment: Hashable, Sendable, Identifiable {
         case .volume, .folder, .cloudRoot, .networkShare: true
         case .virtualRoot: location == .trash
         case .specialFolder: location == .special(.applications)
-        case .networkHost, .archive, .archiveFolder, .device, .deviceFolder, .library, .tag, .searchResults, .storage, .comparison: false
+        case .networkHost, .archive, .archiveFolder, .device, .deviceFolder, .library, .tag, .searchResults, .storage, .comparison, .serverGroup: false
         }
     }
 
@@ -94,6 +96,8 @@ public struct BreadcrumbModel: Hashable, Sendable {
         public var folderDisplayNames: [String: String]
         /// Names of user-created libraries by `LibraryID` raw value.
         public var libraryNames: [String: String]
+        /// The names of the groups of servers (SRV-004).
+        public var serverGroupNames: [UUID: String] = [:]
         /// Names of cameras and phones by `DeviceID` raw value.
         public var deviceNames: [String: String]
         /// The `macexplorer://search?…` URI of a search (NAV-050). The default is
@@ -151,6 +155,11 @@ public struct BreadcrumbModel: Hashable, Sendable {
 
         /// The display name of a device.
         public func deviceName(_ id: DeviceID) -> String { deviceNames[id.rawValue] ?? id.rawValue }
+
+        /// The name of a group of servers, "Servers" for all of them.
+        public func serversTitle(_ group: UUID?) -> String {
+            group.flatMap { serverGroupNames[$0] } ?? loc("location.servers.title")
+        }
 
         /// The display name of a library.
         public func libraryName(_ id: LibraryID) -> String {
@@ -303,6 +312,8 @@ public struct BreadcrumbModel: Hashable, Sendable {
             return make(context.displayName(ofFolder: view.folderPath), .folder, path: view.folderPath)
         case .comparison(let request):
             return make(request.innerPath.isEmpty ? loc("breadcrumb.comparison.title \(request.title)") : request.title, .comparison)
+        case .servers(let group):
+            return make(context.serversTitle(group), group == nil ? .virtualRoot : .serverGroup)
         }
     }
 
@@ -350,6 +361,9 @@ public struct BreadcrumbModel: Hashable, Sendable {
             return context.presentedPath(view.folderPath)
         case .comparison(let request):
             return BreadcrumbModel(location: .comparison(request), context: context).displayPath
+        case .servers(let group):
+            let all = context.serversTitle(nil)
+            return group == nil ? all : all + "/" + context.serversTitle(group)
         }
     }
 

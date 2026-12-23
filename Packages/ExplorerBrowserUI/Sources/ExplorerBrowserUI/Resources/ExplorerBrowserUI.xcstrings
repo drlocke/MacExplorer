@@ -2719,6 +2719,132 @@
         }
       }
     },
+    "servers.page.connect %@ %@": {
+      "comment": "Overview of servers (SRV-004).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit %1$@ verbinden: %2$@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect to %1$@: %2$@"
+          }
+        }
+      }
+    },
+    "servers.page.empty": {
+      "comment": "Overview of servers (SRV-004).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch keine Server"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No servers yet"
+          }
+        }
+      }
+    },
+    "servers.page.empty.message": {
+      "comment": "Overview of servers (SRV-004).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge die Computer und Netzlaufwerke hinzu, mit denen du arbeitest. Ein Klick öffnet ihre Dateien hier oder startet Terminal, Remotedesktop und Bildschirmfreigabe."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add the computers and network drives you work with. A click opens their files here, or Terminal, Remote Desktop and Screen Sharing."
+          }
+        }
+      }
+    },
+    "servers.page.emptyGroup": {
+      "comment": "Overview of servers (SRV-004).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diese Gruppe enthält keine Server"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This group has no servers"
+          }
+        }
+      }
+    },
+    "servers.page.label": {
+      "comment": "Overview of servers (SRV-004).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servers"
+          }
+        }
+      }
+    },
+    "servers.page.moreWays": {
+      "comment": "Overview of servers (SRV-004).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Zugänge"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All Ways In"
+          }
+        }
+      }
+    },
+    "servers.page.withoutGroup": {
+      "comment": "Overview of servers (SRV-004).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Gruppe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Without Group"
+          }
+        }
+      }
+    },
     "state.access.anotherUser.title": {
       "comment": "Title of the content area of a folder that belongs to another user and cannot be opened (DEV-162, another user's home folder); its buttons are Open as Administrator (Read-Only) and Get Access Permanently….",
       "extractionState": "manual",

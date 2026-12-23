@@ -14,6 +14,7 @@ storage, phones and cameras, archives, the Trash, libraries and tags.
 - [This Mac](#this-mac)
 - [Drives and volumes](#drives-and-volumes)
 - [Network](#network)
+- [Your servers](#your-servers)
 - [iCloud Drive and other cloud storage](#icloud-drive-and-other-cloud-storage)
 - [Phones and cameras](#phones-and-cameras)
 - [Archives as folders](#archives-as-folders)
@@ -29,6 +30,7 @@ storage, phones and cameras, archives, the Trash, libraries and tags.
 | This Mac | — | Go ▸ This Mac |
 | Network | ⇧⌘K | Go ▸ Network |
 | Connect to a server or share | ⌘K | Go ▸ Connect to Server… |
+| Your servers | — | Go ▸ Servers ▸ Show All Servers |
 | iCloud Drive | ⇧⌘I | Go ▸ iCloud Drive (other providers: Go ▸ Cloud Storage ▸) |
 | Trash | ⇧⌘B | Go ▸ Trash |
 | Applications, Utilities | ⇧⌘A, ⇧⌘U | Go ▸ Applications, Go ▸ Utilities |
@@ -304,6 +306,77 @@ deletes the entry.
   automatically.
 - Not available on the Mac: Offline Files and Sync Center, HomeGroup. To share your own folders, see
   [Share and AirDrop](05-files-and-folders.md#share-and-airdrop).
+
+## Your servers
+
+Keep the servers you use in one list, with every way into them. Files open inside MacExplorer; Terminal,
+Remote Desktop and Screen Sharing open the app for the job with the right address and user.
+
+### Add a server
+
+Click **+** next to **Servers** in the navigation pane, or choose **Go ▸ Servers ▸ New Server…**:
+
+1. Type the **Address**, for example `nas.local` or `192.168.1.20`. You can also paste a link such as
+   `smb://nas/photos`, `\\server\share`, `ssh://admin@web1:2222` or `rdp://office-pc`; MacExplorer puts
+   the parts into the right fields.
+2. Give it a **Name**, or leave it empty to use the address.
+3. Choose the **System**. MacExplorer suggests the ways in that fit it.
+4. Optionally choose a **Group** or type a new one.
+5. Check the **Ways in**: user, port and shared folder are optional. The first way in is the default; the
+   arrows change the order, **Add Way In** adds another one.
+
+| Way in | Opens |
+|---|---|
+| Files (SMB, WebDAV, NFS, FTP) | The folder in MacExplorer. FTP is read-only |
+| Terminal (SSH) | Terminal |
+| Remote Desktop | The Windows App |
+| Screen Sharing | Screen Sharing |
+
+MacExplorer never stores passwords. They stay in your keychain, in your SSH keys or in the other app. A
+password inside a pasted link is dropped.
+
+### Connect
+
+| Do this | Result |
+|---|---|
+| Click a server | Connects with its first way in |
+| Click the arrow of a server, then a way in | Connects with that one |
+| Click a group | Shows its servers with their status and a button for every way in |
+| **Go ▸ Servers ▸ Show All Servers** | Shows all servers in one list |
+| ⌥⌘P, then the name of the server | Finds and connects to it |
+| Drop files on a server | Copies them to its folder; the server has to be connected |
+| Right-click a server | **Connect Using ▸**, **Edit Server…**, **Copy Address**, **Disconnect** and more |
+
+Drag servers and groups to put them in order or to move a server into another group. **Remove…** only
+takes the entry off the list; nothing changes on the server. When you remove a group, MacExplorer asks
+whether its servers stay in the list without a group or go too. **Edit ▸ Undo** brings everything back.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../images/servers-dark.png">
+  <img src="../images/servers-light.png" alt="The overview of all servers in two groups, each with its status and buttons for files, Terminal, Remote Desktop and Screen Sharing; the navigation pane shows the same servers">
+</picture>
+
+### Is the server there?
+
+MacExplorer checks a server when you open it, when you open a group, and when you choose **Check Again**.
+It never checks in the background.
+
+| Status | Means |
+|---|---|
+| Reachable | At least one way in answers. The line below names the ones that don't |
+| Doesn't answer | The computer is there, but none of its ways in answers |
+| Not reachable | No answer: the computer may be off, asleep or in another network |
+| Unknown | Not checked yet, or it can't be checked, for example because macOS does not allow access to the local network |
+
+*Reachable* does not mean that your password is right. Connecting never waits for the check.
+
+### Take over servers you already have
+
+- **Network page and connected shares:** right-click a computer or a share and choose **Add to
+  Servers…**.
+- **Connect to Server…** (⌘K): turn on **Keep in the server list**.
+- **SSH:** **Go ▸ Servers ▸ Import from SSH Configuration…** lists the hosts of `~/.ssh/config`. Check
+  the ones you want. The file is only read, and Terminal keeps using its settings and keys.
 
 ## iCloud Drive and other cloud storage
 

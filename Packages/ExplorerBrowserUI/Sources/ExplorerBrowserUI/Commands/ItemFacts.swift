@@ -65,6 +65,7 @@ enum ItemFacts {
         guard let first = items.first else { return backgroundKind(for: location) }
         guard items.count == 1 else { return .multipleItems }
         let item = first
+        if let target = ServerItems.target(of: item) { return target.menuKind }
         if let special = specialPageKind(of: item, in: location, homeRole: homeRole) { return special }
         switch item.kind {
         case .volume:
@@ -132,6 +133,7 @@ enum ItemFacts {
         case .home?: .homeBackground
         case .thisMac?: .thisMacBackground
         case .network?, .networkHost?: .networkBackground
+        case .servers(group: let group)?: group == nil ? .serversHeader : .serverGroup
         default: .folderBackground
         }
     }

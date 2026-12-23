@@ -8230,3 +8230,69 @@ Unless stated otherwise, every criterion is checked in English and German (`-App
 - [x] `⌘⌫` and other shortcuts of the browser window do not pass through.
 - [x] Each row reads as one sentence.
 - [x] Verified by: ExplorerChromeUITests/CommandFinderPanelTests.
+
+## 14. Servers
+
+### SRV-001 · Servers in the navigation pane (P1)
+- [ ] Groups, servers and ways in show in the user's order; without servers the section offers New Server….
+- [ ] A click connects or opens the overview and the selection stays on the open folder; the arrow keys never connect.
+- [ ] Folding a group is kept; the section can be hidden.
+- [ ] Files drop only on a server or way in that is mounted; a drag never mounts anything.
+- [ ] Verified by: ExplorerModelTests/ServerCenterTests, ExplorerModelTests/NavigationTreeModelTests, ExplorerChromeUITests/NavigationPaneServersTests.
+
+### SRV-002 · Order, groups, names and removing (P1)
+- [ ] Servers move within and between groups and groups among themselves, by dragging and by command.
+- [ ] A new group is renamed in the pane; empty names change nothing.
+- [ ] Removing asks, removes only the entry and leaves the overview of a removed group.
+- [ ] Removing a group with servers offers to keep the servers without a group or to remove them too; ⌘Z brings back either.
+- [ ] Verified by: ExplorerCoreTests/ServerListTests, ExplorerModelTests/ServerCenterTests, ExplorerCommandsTests/ServerCommandsTests, ExplorerChromeUITests/NavigationPaneServersTests.
+
+### SRV-003 · Connecting (P1)
+- [ ] Files mount and open in the tab; SMB without a share shows the shares of the computer.
+- [ ] Terminal, Remote Desktop and Screen Sharing get address, user and port; an entry of `~/.ssh/config` is passed by its name.
+- [ ] Host and user names that could be options or add lines never reach another app.
+- [ ] Find Command or Folder… finds servers and connects.
+- [ ] Verified by: ExplorerCommandsTests/ServerCommandsTests, ExplorerSystemTests/RemoteAccessLauncherTests, ExplorerModelTests/ServerCenterTests.
+
+### SRV-004 · Overview of a group and of all servers (P1)
+- [ ] The rows show name, address, status and a button per way in; all servers stand below their groups.
+- [ ] Buttons, `↩`, double-click and the context menu connect over the right way in.
+- [ ] Narrow windows keep every way in reachable and the status spoken.
+- [ ] The file commands, sorting and Select All are off.
+- [ ] Verified by: ExplorerBrowserUITests/ServersPageTests, ExplorerModelTests/ServerCenterTests, ExplorerCommandsTests/ServerCommandsTests.
+
+### SRV-005 · Ways in (P1)
+- [ ] Every kind has its usual port, address and app; the first one is the default.
+- [ ] Kinds, systems and fields of a newer version survive reading, editing and writing.
+- [ ] Verified by: ExplorerCoreTests/ServerListTests, ExplorerDialogsUITests/ServerEditorModelTests.
+
+### SRV-006 · Editor for a server (P1)
+- [ ] The system proposes the ways in until they are changed.
+- [ ] Problems show below their field and keep the sheet open.
+- [ ] There is no password field.
+- [ ] Verified by: ExplorerDialogsUITests/ServerEditorModelTests, ExplorerDialogsUITests/ServerSheetsTests.
+
+### SRV-007 · Addresses fill in the fields (P1)
+- [ ] Links, UNC paths, `user@host`, ports and IPv6 are taken apart.
+- [ ] A password in an address is never kept.
+- [ ] Verified by: ExplorerCoreTests/ServerAddressParserTests, ExplorerDialogsUITests/ServerEditorModelTests.
+
+### SRV-008 · Whether a server answers (P1)
+- [ ] A check runs on opening, on showing an overview and on Check Again, never by itself.
+- [ ] A closed port, no answer, an unknown name and denied Local Network access read differently.
+- [ ] Entries of `~/.ssh/config` are never checked and show Unknown.
+- [ ] Connecting does not wait; a failure names the likely reason.
+- [ ] (manual) With Local Network access turned off the overview says so.
+- [ ] Verified by: ExplorerCoreTests/ServerStatusTests, ExplorerSystemTests/ServerProberTests, ExplorerModelTests/ServerCenterTests, ExplorerBrowserUITests/ServersPageTests, ExplorerCommandsTests/ServerCommandsTests.
+
+### SRV-009 · Taking over servers (P1)
+- [ ] A computer and a mounted share open the editor with address, system and ways in.
+- [ ] Connect to Server… keeps an address only when asked, and once.
+- [ ] The import lists hosts, not patterns, follows includes without going in circles, and never changes the file.
+- [ ] Verified by: ExplorerCommandsTests/ServerCommandsTests, ExplorerCoreTests/SSHConfigParserTests, ExplorerDialogsUITests/ServerSheetsTests.
+
+### SRV-010 · Undo, saving and transfer (P1)
+- [ ] Every change can be undone and redone without touching other entries.
+- [ ] The list survives a restart; an unreadable entry does not take the others along.
+- [ ] Export and import carry the list; merging keeps existing entries.
+- [ ] Verified by: ExplorerStoresTests/ServerListStoreTests, ExplorerStoresTests/SettingsTransferTests, ExplorerModelTests/ServerCenterTests, ExplorerCoreTests/ServerListTests.

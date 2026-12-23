@@ -44,6 +44,18 @@ struct NetworkPathParserTests {
         #expect(address.fullURL?.absoluteString == full, "\(input)")
     }
 
+    @Test(arguments: [
+        ("smb://host/share/sub", "smb://host/share", "sub"),
+        ("nfs://nas/volume1/media", "nfs://nas/volume1/media", ""),
+        ("https://cloud/dav/files", "https://cloud/dav/files", ""),
+        ("https://cloud", "https://cloud/", ""),
+        ("ftp://ftp.example.com/pub", "ftp://ftp.example.com/", "pub"),
+    ])
+    func connectionURLs(_ input: String, _ url: String, _ below: String) {
+        #expect(address(input)?.connectionURL?.absoluteString == url)
+        #expect(address(input)?.pathBelowConnection == below)
+    }
+
     @Test func hostOnlyAddresses() {
         for input in ["\\\\server", "\\\\192.168.1.10", "smb://server", "smb://server/"] {
             let parsed = address(input)
@@ -109,6 +121,12 @@ struct NetworkPathParserTests {
         #expect(P.mountedURL(for: address("smb://host/other")!, mounts: mounts) == nil)
         #expect(P.mountedURL(for: address("https://dav.example.com/files/a")!, mounts: mounts)?.path(percentEncoded: false) == "/Volumes/dav/a")
         #expect(P.mountedURL(for: address("https://dav.example.com/elsewhere")!, mounts: mounts) == nil)
+        let export = [P.MountedShare(mountPoint: URL(fileURLWithPath: "/Volumes/media", isDirectory: true), remountURL: URL(string: "nfs://nas/volume1/media")!)]
+        #expect(P.mountedURL(for: address("nfs://nas/volume1/media/Films")!, mounts: export)?.path(percentEncoded: false) == "/Volumes/media/Films")
+        #expect(P.mountedURL(for: address("nfs://nas/volume1/other")!, mounts: export) == nil)
+        let forwarded = [P.MountedShare(mountPoint: URL(fileURLWithPath: "/Volumes/a", isDirectory: true), remountURL: URL(string: "smb://localhost:4450/a")!)]
+        #expect(P.mountedURL(for: address("smb://localhost:4451/a")!, mounts: forwarded) == nil, "another port is another server")
+        #expect(P.mountedURL(for: address("smb://localhost/a")!, mounts: forwarded) != nil)
         let file = URL(fileURLWithPath: "/Volumes/share/Projects/a b.txt")
         #expect(P.networkPath(for: file, mounts: mounts, style: .url) == "smb://Host/Share/Projects/a b.txt")
         #expect(P.networkPath(for: file, mounts: mounts, style: .unc) == "\\\\Host\\Share\\Projects\\a b.txt")

@@ -365,6 +365,16 @@ public final class DialogCoordinator: DialogPresenting {
         await network.connectToServer(request, anchor: anchor)
     }
 
+    /// The editor of a server (SRV-006).
+    public func editServer(_ request: ServerEditorRequest, anchor: DialogAnchor) async -> ServerEditorResult? {
+        await network.editServer(request, anchor: anchor)
+    }
+
+    /// Import from SSH Configuration… (SRV-009).
+    public func chooseSSHHosts(_ request: SSHImportRequest, anchor: DialogAnchor) async -> SSHImportResult? {
+        await network.chooseSSHHosts(request, anchor: anchor)
+    }
+
     public func addNetworkLocation(anchor: DialogAnchor) async -> AddNetworkLocationResult? {
         await network.addNetworkLocation(anchor: anchor)
     }

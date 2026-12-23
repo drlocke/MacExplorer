@@ -15,6 +15,8 @@ public struct CommandFinderEntry: Identifiable, Hashable, Sendable {
         case tab
         /// A workspace.
         case workspace
+        /// A server; choosing it connects with its default way in.
+        case server
         /// A saved search.
         case savedSearch
         /// A setting.
@@ -35,7 +37,7 @@ public struct CommandFinderEntry: Identifiable, Hashable, Sendable {
             case .setting: 5
             case .address: 9
             case .search: 1
-            case .favorite, .tab, .workspace, .savedSearch: 4
+            case .favorite, .tab, .workspace, .server, .savedSearch: 4
             }
         }
     }
@@ -191,6 +193,7 @@ public struct CommandFinderSection: Identifiable, Hashable, Sendable {
             case .favorite: loc("commandFinder.section.favorites")
             case .tab: loc("commandFinder.section.tabs")
             case .workspace: loc("commandFinder.section.workspaces")
+            case .server: loc("commandFinder.section.servers")
             case .savedSearch: loc("commandFinder.section.savedSearches")
             case .setting: loc("commandFinder.section.settings")
             case .address: loc("commandFinder.section.address")
