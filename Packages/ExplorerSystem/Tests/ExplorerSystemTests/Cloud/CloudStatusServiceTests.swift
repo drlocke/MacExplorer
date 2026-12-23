@@ -116,6 +116,15 @@ struct CloudStatusServiceTests {
         #expect(await harness.service.state(of: Self.file)?.availability == .cloudOnly)
     }
 
+    @Test func aRefusedItemStaysPinned() async {
+        let harness = Harness()
+        harness.access.pin(Self.file)
+        harness.access.failEvict(Self.file, with: NSError(domain: "NSFileProviderErrorDomain", code: -2007))
+        let result = await LocalizationOverride.withLanguage("en") { await harness.service.freeUpSpace([Self.file]) }
+        #expect(result.failures[Self.file]?.underlyingDescription == "“Plan.docx” can’t be made online-only because it hasn’t finished uploading.")
+        #expect(harness.access.pinnedPaths == [Self.file.path], "the user's choice to keep the file is not lost")
+    }
+
     @Test func itemsThatHaveNotFinishedUploadingReportTheReasonWhileOthersContinue() async {
         let harness = Harness()
         harness.access.failEvict(Self.file, with: CocoaError(.fileWriteUnknown))

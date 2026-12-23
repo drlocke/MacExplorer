@@ -206,21 +206,24 @@ public final class CloudStatusService: Sendable {
 
     /// Makes the items online-only (`cloud.freeUpSpace`): removes a pin first, then evicts.
     /// Items that cannot be evicted (not uploaded yet, open) fail with
-    /// ``notUploadedMessage(_:)``; the others continue.
+    /// ``notUploadedMessage(_:)`` and keep their pin; the others continue.
     public func freeUpSpace(_ urls: [URL]) async -> CloudActionResult {
         let access = access
         return await queue.perform {
             var result = CloudActionResult()
             for url in urls {
+                let wasPinned = access.hasPinAttribute(at: url)
                 do {
-                    if access.hasPinAttribute(at: url) { try access.setPinned(false, at: url) }
+                    if wasPinned { try access.setPinned(false, at: url) }
                     try access.evict(url)
                     result.processed.append(url)
                 } catch {
+                    if wasPinned, !access.hasPinAttribute(at: url) { try? access.setPinned(true, at: url) }
                     var mapped = ExplorerError(error, url: url)
                     let nsError = error as NSError
                     if nsError.domain == NSCocoaErrorDomain && nsError.code == NSFileWriteUnknownError
-                        || mapped.kind == .writeFailed || mapped.kind == .fileInUse {
+                        || mapped.kind == .writeFailed || mapped.kind == .fileInUse
+                        || mapped.kind == .cloudProvider(code: -2_007) /* NSFileProviderErrorUnsyncedEdits */ {
                         mapped.underlyingDescription = Self.notUploadedMessage(url.lastPathComponent)
                     }
                     result.failures[url] = mapped
