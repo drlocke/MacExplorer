@@ -181,7 +181,7 @@ public enum CommandBarLayout {
     public enum ContextualGroup: String, CaseIterable, Hashable, Sendable {
         /// The location groups (This Mac … Library), then the selection groups (Images, Disk images,
         /// Ejectable volumes).
-        case twoFolders, thisMac, network, trash, gallery, search, archive, library, images, diskImages, ejectableVolumes
+        case twoFolders, comparison, thisMac, network, trash, gallery, search, archive, library, images, diskImages, ejectableVolumes
 
         /// True for the groups that depend on the location.
         public var isLocationGroup: Bool {
@@ -233,6 +233,13 @@ public enum CommandBarLayout {
             add(.search, .searchOptionsMenu)
             add(.search, .searchSave)
             add(.search, .searchClose)
+        case .comparison:
+            add(.comparison, .compareCopyToLeft)
+            add(.comparison, .compareCopyToRight)
+            add(.comparison, .comparePreviousDifference)
+            add(.comparison, .compareNextDifference)
+            add(.comparison, .compareSwapSides)
+            add(.comparison, .compareOptionsMenu)
         case .library:
             add(.library, .toolsManageLibrary)
             add(.library, .toolsSetSaveLocation)
@@ -361,13 +368,21 @@ public enum CommandBarLayout {
         case .alwaysShowLabels: return .iconAndLabel
         case .automatic:
             // The arrows say where the items go, so these labels stay as long as any; ⇄ needs none.
-            if command == .viewSwapSides { return .iconOnly }
-            if transfersToOtherSide.contains(command) { return collapseStage >= 3 ? .iconOnly : .iconAndLabel }
+            if command == .viewSwapSides || comparisonSymbols.contains(command) { return .iconOnly }
+            if transfersToOtherSide.contains(command) || comparisonLabels.contains(command) { return collapseStage >= 3 ? .iconOnly : .iconAndLabel }
             if isContextual { return collapseStage >= 1 ? .iconOnly : .iconAndLabel }
             if command == .viewDetailsPane || command == .viewTwoFolders { return collapseStage >= 3 ? .iconOnly : .iconAndLabel }
             return collapseStage >= 2 ? .iconOnly : .iconAndLabel
         }
     }
+
+    /// The arrows of a comparison that say everything without a label; the one beside ↑ has the
+    /// label of both, and the position ("Difference 1 of 3") in a file (CMP-012).
+    static let comparisonSymbols: Set<CommandID> = [.comparePreviousDifference, .compareSwapSides]
+
+    /// The buttons of a comparison whose labels stay as long as any: both copies look alike as
+    /// icons, and the third counts the differences (CMP-008, CMP-012).
+    static let comparisonLabels: Set<CommandID> = [.compareCopyToLeft, .compareCopyToRight, .compareNextDifference]
 
     /// Copy and Move to Other Side (TAB-084).
     public static let transfersToOtherSide: Set<CommandID> = [.editCopyToOtherSide, .editMoveToOtherSide]

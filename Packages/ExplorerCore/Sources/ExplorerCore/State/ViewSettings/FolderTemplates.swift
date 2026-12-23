@@ -121,7 +121,7 @@ public enum FolderTemplates {
     public static func templateID(for location: Location) -> TemplateID? {
         switch location {
         case .folder, .library, .special: nil
-        case .home, .gallery: nil
+        case .home, .gallery, .comparison: nil
         case .thisMac: .thisMac
         case .network: .network
         case .networkHost: .networkHost

@@ -123,6 +123,7 @@ public final class DynamicCommandMenus {
     public static let supportedSources: Set<MenuLayout.DynamicSource> = Set<MenuLayout.DynamicSource>([
         .history, .recentFolders, .frequentFolders, .pinnedFolders, .cloudProviders, .tags, .sortColumns, .groupColumns, .columns,
         .destinations, .extractDestinations, .templates, .openWithApps, .recentSearches, .kindFilters, .folderTypes, .workspaceSymbols,
+        .comparisonTabs,
     ]).union(areaSources)
 
     /// The entries of a dynamic source; `parent` is the command that holds the list (it decides
@@ -146,6 +147,7 @@ public final class DynamicCommandMenus {
         case .kindFilters: kindFilterEntries(in: context)
         case .folderTypes: folderTypeEntries(in: context)
         case .workspaceSymbols: workspaceSymbolEntries(in: context)
+        case .comparisonTabs: comparisonTabEntries(in: context)
         default: await areaEntries(for: source, parent: parent, in: context)
         }
     }

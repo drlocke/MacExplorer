@@ -11,11 +11,14 @@ nonisolated struct LocalizationTests {
     static var catalogExists: Bool { FileManager.default.fileExists(atPath: catalogURL.path) }
 
     /// Keys with integer placeholders that are not counts (positions).
-    static let nonCountKeys: Set<String> = ["accessibility.tab.moved %lld %lld"]
+    static let nonCountKeys: Set<String> = [
+        "accessibility.tab.moved %lld %lld", "comparison.difference.position %lld %lld", "comparison.progress.contents %lld %lld",
+        "comparison.result.bytes.first %lld",
+    ]
 
     /// The key prefixes this package owns.
     static let prefixes = [
-        "accessibility.", "clipboard.", "dialog.", "drop.", "dropBox.", "gallery.", "home.", "link.", "loading.", "location.", "metadata.",
+        "accessibility.", "clipboard.", "comparison.", "dialog.", "drop.", "dropBox.", "gallery.", "home.", "link.", "loading.", "location.", "metadata.",
         "navigation.", "navigationPane.", "open.", "operation.", "paste.", "quickLook.", "redo.", "rename.", "search.", "selection.",
         "shortcuts.", "status.", "storage.", "tab.", "trash.", "tree.", "undo.", "volumePolicy.",
     ]

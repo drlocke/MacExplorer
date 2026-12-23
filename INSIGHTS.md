@@ -1142,3 +1142,21 @@ platform integration. Newest entries at the top of each section.
 - Snapshots (`WindowSnapshot`, `cacheDisplay`) leave a `RealityView` blank. To look at a scene, render
   its root entity with `RealityRenderer` into a texture. Snapshots also wait only 600 ms, so
   thumbnails of large models can be missing in them.
+
+## Findings (comparing)
+
+- `NSMenuItem` does not retain its target, and a subclass of it cannot be main-actor isolated. A small
+  target object that is also the item's `representedObject` keeps closures alive (`ComparisonMenuAction`).
+- Filled symbols such as `checkmark.circle.fill` drawn with one colour in a layer render as solid dots;
+  use the outlined variants where a view draws symbols itself.
+- A column measured with one sample size ("888.8 MB") cuts off others: "888 bytes" is wider in English
+  and German. Measure every unit that can appear.
+- A new `Location` case has to be added to every exhaustive switch over locations in Model, Search,
+  ChromeUI and BrowserUI; the default layout of a location is chosen in `IconGridViewController`.
+- `CALayer.render(in:)` leaves the table of a sheet empty; render sheets through AppKit
+  (`drawsThroughAppKit`).
+- Chords with arrow keys and no `⌃` are text-editing keys (Appendix A §1.3 rule 9): bind them with
+  `scope: .browser`, or the menu takes them away from text fields. `KeyBindingRulesTests` checks it.
+- An `ObservationTracker` only follows what its closure reads through observable properties. A view
+  that stores the shown model in a plain property needs one tracker that first reads the current
+  model from the tab and then updates; a second tracker keeps watching the old model.

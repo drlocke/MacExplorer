@@ -273,6 +273,10 @@ extension AppSettingsAccessorTests {
         "ui.batchRename.lastRules",
         "ui.onboarding.completedSteps",
         "ui.dismissedTips",
+        "ui.comparison.ignoresWhitespace",
+        "ui.comparison.ignoresCase",
+        "ui.comparison.ignoresLineEndings",
+        "ui.comparison.includesHiddenItems",
     ]
 
     /// Reads each accessor and returns its value in JSON form, keyed by setting key.
@@ -547,6 +551,10 @@ extension AppSettingsAccessorTests {
         result["ui.batchRename.lastRules"] = settings.ui.batchRenameLastRules.settingValue
         result["ui.onboarding.completedSteps"] = settings.ui.onboardingCompletedSteps.settingValue
         result["ui.dismissedTips"] = settings.ui.dismissedTips.settingValue
+        result["ui.comparison.ignoresWhitespace"] = settings.ui.comparisonIgnoresWhitespace.settingValue
+        result["ui.comparison.ignoresCase"] = settings.ui.comparisonIgnoresCase.settingValue
+        result["ui.comparison.ignoresLineEndings"] = settings.ui.comparisonIgnoresLineEndings.settingValue
+        result["ui.comparison.includesHiddenItems"] = settings.ui.comparisonIncludesHiddenItems.settingValue
         return result
     }
 }

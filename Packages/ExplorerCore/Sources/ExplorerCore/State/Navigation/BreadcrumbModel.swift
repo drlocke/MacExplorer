@@ -34,6 +34,8 @@ public struct BreadcrumbSegment: Hashable, Sendable, Identifiable {
         case searchResults
         /// The first crumb of a disk space analysis; the analysed folder follows (DEV-206).
         case storage
+        /// Two compared folders or files, and the items inside them.
+        case comparison
     }
 
     /// Stable within one model: the segment's position and location identity.
@@ -62,7 +64,7 @@ public struct BreadcrumbSegment: Hashable, Sendable, Identifiable {
         case .volume, .folder, .cloudRoot, .networkShare: true
         case .virtualRoot: location == .trash
         case .specialFolder: location == .special(.applications)
-        case .networkHost, .archive, .archiveFolder, .device, .deviceFolder, .library, .tag, .searchResults, .storage: false
+        case .networkHost, .archive, .archiveFolder, .device, .deviceFolder, .library, .tag, .searchResults, .storage, .comparison: false
         }
     }
 
@@ -204,6 +206,8 @@ public struct BreadcrumbModel: Hashable, Sendable {
             title = Location.searchTitle(query: request.query, scopeName: scopeTitle)
         } else if case .storage = location {
             title = Location.storageTitle(folderName: built.last?.title ?? "")
+        } else if case .comparison(let request) = location {
+            title = request.title
         } else {
             title = built.last?.title ?? ""
         }
@@ -297,6 +301,8 @@ public struct BreadcrumbModel: Hashable, Sendable {
             return make(Location.specialFolderName(id), .specialFolder)
         case .storage(let view):
             return make(context.displayName(ofFolder: view.folderPath), .folder, path: view.folderPath)
+        case .comparison(let request):
+            return make(request.innerPath.isEmpty ? loc("breadcrumb.comparison.title \(request.title)") : request.title, .comparison)
         }
     }
 
@@ -342,6 +348,8 @@ public struct BreadcrumbModel: Hashable, Sendable {
             return innerPath.isEmpty ? context.deviceName(id) : context.deviceName(id) + "/" + innerPath
         case .storage(let view):
             return context.presentedPath(view.folderPath)
+        case .comparison(let request):
+            return BreadcrumbModel(location: .comparison(request), context: context).displayPath
         }
     }
 

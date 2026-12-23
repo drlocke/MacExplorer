@@ -127,6 +127,8 @@ enum BrowserContentState: Equatable {
         if case .tag = tab.location, let card = tagCoverageCard(tagCoverage, home: tab.app.homeDirectory) { return card }
         // Home draws its own sections and their hints (PANE-040).
         if tab.location == .home { return .items }
+        // A comparison shows its own progress and results (CMP-001).
+        if case .comparison = tab.location { return .items }
         if tab.location == .trash, tab.app.trash.needsFullDiskAccess { return trashCard }
         if let state = storageState(of: tab) { return state }
         let contents = tab.contents

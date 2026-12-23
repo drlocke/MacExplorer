@@ -29,6 +29,12 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   and the largest files. It runs only when you start it. All file commands work on the results.
 - **Duplicates** on the same page finds files with identical contents and suggests which copies can
   go. They move to the Trash with undo, and one file of every group always stays.
+- **Compare** two folders or two files in a tab. Folders are shown side by side with what is
+  different, newer or missing on each side; texts with aligned lines and highlighted changes, images
+  side by side or overlaid, other files byte by byte. **Copy to Left** and **Copy to Right** (⌥⌘←,
+  ⌥⌘→) show first what will be new and what will be replaced, and Undo brings replaced files back.
+  Select two items and choose **Compare**, use **Remember for Comparison** for items in different
+  places, or **Compare with Tab**.
 
 ### Changed
 

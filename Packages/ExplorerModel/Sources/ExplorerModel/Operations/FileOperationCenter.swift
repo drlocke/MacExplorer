@@ -442,6 +442,7 @@ public final class FileOperationCenter {
             followCloudUploads(outcome, state: state)
             refreshCapacities(outcome, state: state)
             app.storage.operationFinished(outcome, destination: state.destinationFolder, kind: progress.kind)
+            for tab in app.allTabs { tab.comparisons.operationFinished(outcome) }
             announcer.finished(state, outcome: outcome)
         } else if let failure {
             announcer.failed(state, failure: failure)

@@ -172,6 +172,8 @@ public enum MenuLayout {
         case tagColors
         /// The symbols of a workspace.
         case workspaceSymbols
+        /// The other tabs with a folder to compare with (CMP-011).
+        case comparisonTabs
         /// The command bar label modes (``CommandBarLayout/LabelMode``).
         case commandBarLabelModes
         /// The folder types (General items, Documents, Pictures, Music, Videos).
@@ -257,6 +259,8 @@ public enum MenuLayout {
         case archive, tagView, allTags, device
         /// A disk space analysis (DEV-206).
         case storage
+        /// Two compared folders or files.
+        case comparison
 
         /// The kind of a location (union folders count as folders).
         public init(_ location: Location) {
@@ -276,6 +280,7 @@ public enum MenuLayout {
             case .allTags: self = .allTags
             case .device: self = .device
             case .storage: self = .storage
+            case .comparison: self = .comparison
             }
         }
     }

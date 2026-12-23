@@ -59,6 +59,7 @@ struct FeatureMatrix {
         "08-devices": "drives-network-and-cloud",
         "09-mac": "mac-integration",
         "10-a11y": "accessibility-and-performance",
+        "11-compare": "comparing",
     ]
 
     /// Entries that describe how MacExplorer is built, tested and measured rather than a feature
@@ -374,7 +375,7 @@ struct FeatureMatrix {
         return "[\(id)](\(Self.pagesFolder)/\(target)\(anchor))"
     }
 
-    private static let bareID = try! NSRegularExpression(pattern: "(?<![\\[\\w#/-])(?:NAV|TABS?|VIEWS?|OPS|PANES?|SRCH|SEARCH|CMD|MENUS|DEV|MAC|A11Y)-[A-Z0-9]+(?:-[A-Z0-9]+)*\\b(?!\\])")
+    private static let bareID = try! NSRegularExpression(pattern: "(?<![\\[\\w#/-])(?:NAV|TABS?|VIEWS?|OPS|PANES?|SRCH|SEARCH|CMD|MENUS|DEV|MAC|A11Y|CMP)-[A-Z0-9]+(?:-[A-Z0-9]+)*\\b(?!\\])")
 
     /// `cell` with the feature IDs in its text (outside code spans) linked to their rows.
     private func linkingIDs(_ cell: String, from page: String?) -> String {
@@ -445,7 +446,7 @@ enum TextCleaner {
     private static let idList = try! NSRegularExpression(pattern: "\\s*\\((?:see |e\\.g\\. )?[A-Z0-9]+(?:-[A-Z0-9]+)+(?:\\s*(?:,|;|/|and|or|…|→)\\s*[A-Z0-9]+(?:-[A-Z0-9]+)+)*\\)")
     private static let idReference = try! NSRegularExpression(pattern: "(?:,\\s*|;\\s*|\\s+)(?:specified by|see) [A-Z0-9]+(?:-[A-Z0-9]+)+|;?\\s*see open issue \\d+")
     /// A feature ID of the specification (not "UTF-8" or "SHA-256").
-    private static let featureID = "(?:NAV|TABS?|VIEWS?|OPS|PANES?|SRCH|SEARCH|CMD|MENUS|DEV|MAC|A11Y)-[A-Z0-9]+(?:-[A-Z0-9]+)*"
+    private static let featureID = "(?:NAV|TABS?|VIEWS?|OPS|PANES?|SRCH|SEARCH|CMD|MENUS|DEV|MAC|A11Y|CMP)-[A-Z0-9]+(?:-[A-Z0-9]+)*"
     /// A sentence that only says which specification entry a rule replaces.
     private static let replacesSentence = try! NSRegularExpression(pattern: "(?:^|(?<=[.;]\\s))[^.;]*\\breplaces \(featureID)[^.;]*[.;]?\\s*")
     /// "the strings of PANE-074", "OPS-065 sheet" and other bare IDs inside a phrase.

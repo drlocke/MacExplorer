@@ -626,8 +626,31 @@ extension MenuLayout {
         ]
     }
 
+    /// Options ▾ of a comparison (CMP-007).
+    static let comparisonOptions: [Element] = [
+        .command(.compareIgnoreWhitespace), .command(.compareIgnoreCase), .command(.compareIgnoreLineEndings),
+        .separator,
+        .command(.compareIncludeHiddenItems),
+    ]
+
     private static var toolsMenu: [Element] {
         [
+            .submenu(.compareMenu, [
+                .command(.compareSelection),
+                .command(.compareRemember),
+                .command(.compareWithRemembered),
+                .dynamicSubmenu(.compareWithTab, .comparisonTabs),
+                .separator,
+                .command(.compareCopyToLeft),
+                .command(.compareCopyToRight),
+                .separator,
+                .command(.comparePreviousDifference),
+                .command(.compareNextDifference),
+                .separator,
+                .command(.compareSwapSides),
+                .submenu(.compareOptionsMenu, comparisonOptions),
+            ]),
+            .separator,
             .command(.networkMapNetworkDrive),
             .command(.networkDisconnectNetworkDrive),
             .command(.networkAddNetworkLocation),

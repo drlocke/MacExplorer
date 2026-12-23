@@ -521,6 +521,18 @@ public final class DialogCoordinator: DialogPresenting {
         return await sheet.run(host: host, placement: placement.placement(for: DialogAnchor(windowID: anchor.windowID)))
     }
 
+    /// The copy preview shown last (tests).
+    private(set) var currentComparisonCopySheet: ComparisonCopySheet?
+
+    /// What copying items of a comparison changes (CMP-008), on the anchor's window; `true` = Copy.
+    public func confirmComparisonCopy(_ request: ComparisonCopyRequest, anchor: DialogAnchor) async -> Bool {
+        let content = ComparisonCopyContent(request, home: app.homeDirectory, formatter: environment.formatter)
+        let sheet = ComparisonCopySheet(content: content)
+        currentComparisonCopySheet = sheet
+        environment.announce(content.title + " " + content.summary, .medium)
+        return await sheet.run(host: host, placement: placement.placement(for: DialogAnchor(windowID: anchor.windowID)))
+    }
+
     /// The password sheet of a volume encryption command (DEV-024) on the anchor's window, for
     /// the app's `CommandPanelPresenting.askVolumePassword`; `nil` = cancelled.
     public func askVolumePassword(_ content: VolumePasswordSheetContent, anchor: DialogAnchor) async -> VolumePasswordSheetAnswer? {

@@ -68,6 +68,8 @@ final class ArrangementCommands: CommandHandler {
     func state(for command: CommandID, in context: CommandContext) -> CommandState {
         if context.location == .gallery, context.tab != nil { return galleryState(for: command, in: context) }
         guard let tab = context.tab, context.location != .gallery else { return .disabled }
+        // The pairs of a comparison keep the order of the folder trees (CMP-002).
+        if tab.comparison != nil { return .disabled }
         let settings = tab.viewSettings
         if let key = Self.sortKeys[command] { return .toggle(settings.sort.first?.key == key) }
         if let key = Self.groupKeys[command] { return .toggle(settings.groupBy == key) }

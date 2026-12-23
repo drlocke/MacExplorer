@@ -13,7 +13,7 @@ public enum CommandCatalog {
         /// Application, file, editing, view, navigation, tab, window, address, search and tag commands.
         case app, file, edit, select, view, sort, group, column, go, tab, window, workspace, address, search, nav, tag
         /// Sharing, archive, media, device, network, Trash, cloud, tool, help and debug commands.
-        case share, archive, image, media, drive, network, trash, cloud, tools, help, debug
+        case share, archive, image, media, drive, network, trash, cloud, tools, compare, help, debug
 
         /// The localized category name (Settings ▸ Keyboard, Customize Command Bar).
         public var title: String { locDynamic(titleKey) }
@@ -45,6 +45,7 @@ public enum CommandCatalog {
             case .trash: locKey("command.category.trash")
             case .cloud: locKey("command.category.cloud")
             case .tools: locKey("command.category.tools")
+            case .compare: locKey("command.category.compare")
             case .help: locKey("command.category.help")
             case .debug: locKey("command.category.debug")
             }
@@ -102,7 +103,7 @@ public enum CommandCatalog {
     }
 
     /// The pattern every Command ID matches (Appendix A §1.8, extended by the `tag` category of D-56).
-    public static let idPattern = "^(app|file|edit|select|view|sort|group|column|go|tab|window|workspace|address|search|nav|tag|share|archive|image|media|drive|network|trash|cloud|tools|help|debug)\\.[a-z][A-Za-z0-9]*$"
+    public static let idPattern = "^(app|file|edit|select|view|sort|group|column|go|tab|window|workspace|address|search|nav|tag|share|archive|image|media|drive|network|trash|cloud|tools|compare|help|debug)\\.[a-z][A-Za-z0-9]*$"
 
     /// True when `id` matches ``idPattern``.
     public static func isWellFormed(_ id: CommandID) -> Bool {

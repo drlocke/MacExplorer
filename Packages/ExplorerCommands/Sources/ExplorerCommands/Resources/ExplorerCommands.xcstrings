@@ -423,6 +423,91 @@
         }
       }
     },
+    "compare.nothingToCopy": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf diese Seite gibt es nichts zu kopieren."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing to copy to this side."
+          }
+        }
+      }
+    },
+    "compare.remembered %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ ist für den Vergleich gemerkt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” is remembered for a comparison."
+          }
+        }
+      }
+    },
+    "compare.sameKind": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergleichen lassen sich zwei Ordner oder zwei Dateien, nicht ein Ordner mit einer Datei."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Two folders or two files can be compared, not a folder with a file."
+          }
+        }
+      }
+    },
+    "compare.selectTwo": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle zwei Ordner oder zwei Dateien aus, um sie zu vergleichen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select two folders or two files to compare them."
+          }
+        }
+      }
+    },
+    "compare.with %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit „%@“ vergleichen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare with “%@”"
+          }
+        }
+      }
+    },
     "debug.modelState.fileName": {
       "extractionState": "manual",
       "localizations": {

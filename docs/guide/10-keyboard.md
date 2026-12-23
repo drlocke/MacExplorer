@@ -99,6 +99,8 @@ These work in the Windows preset; the menus always show the keys of your current
 | Two folders side by side | ⌥⇧⌘S | none |
 | Copy, move to the other side | ⌥⇧⌘K, ⌥⇧⌘M | none |
 | Workspace 1 to 9 | ⌥⇧⌘1 … ⌥⇧⌘9 | none |
+| In a comparison: previous, next difference | ⌥⌘↑, ⌥⌘↓ | none |
+| In a comparison: copy to the left, to the right | ⌥⌘←, ⌥⌘→ | none |
 | Views | ⌃⇧1 … ⌃⇧8 | Ctrl+Shift+1 … 8 |
 | Navigation pane, preview pane, details pane | ⌃⌘S, ⇧⌘P, ⌥⌘I | Alt+P (preview), Alt+Shift+P (details) |
 | Quick Look | Space | none |

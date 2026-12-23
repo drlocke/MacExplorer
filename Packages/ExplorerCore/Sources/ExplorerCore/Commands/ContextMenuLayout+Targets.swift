@@ -104,8 +104,12 @@ extension ContextMenuLayout {
 
     /// [ORGANIZE-FILE].
     static var organizeFile: [Element] {
-        [shareMenu, compressTo, .command(.editCopyAsPath), .command(.fileAddToFavorites)]
+        [shareMenu, compressTo, .command(.editCopyAsPath), .command(.fileAddToFavorites), .separator] + compare
     }
+
+    /// The first and the second step of comparing two items that are not next to each other
+    /// (CMP-011).
+    static var compare: [Element] { [.command(.compareWithRemembered), .command(.compareRemember)] }
 
     /// [TAGS].
     static var tags: [Element] { [MenuLayout.tagRow, .command(.fileEditTags)] }
@@ -236,6 +240,8 @@ extension ContextMenuLayout {
             .separator,
             .command(.filePinToQuickAccess), shareMenu, compressTo, .command(.editCopyAsPath),
             .separator,
+        ] + compare + [
+            .separator,
             .command(.toolsOpenInTerminal),
             .command(.toolsAnalyzeDiskSpace),
             cloudProvider,
@@ -254,6 +260,8 @@ extension ContextMenuLayout {
             .command(.editCut), .command(.editCopy), .command(.fileRename), .command(.fileBatchRename), .command(.fileDuplicate),
             .separator,
             shareMenu, compressTo, .command(.editCopyAsPath), .command(.fileNewFolderWithSelection),
+            .separator,
+            .command(.compareSelection, title: .variant(.alternate)),
             .separator,
             .command(.filePinToQuickAccess, when: .has(.allFolders)),
             .command(.fileAddToFavorites, when: .has(.allFiles)),
@@ -276,6 +284,7 @@ extension ContextMenuLayout {
             .separator,
             .command(.toolsOpenInTerminal),
             .command(.toolsAnalyzeDiskSpace),
+            .dynamicSubmenu(.compareWithTab, .comparisonTabs),
             .separator,
             .dynamicSubmenu(.imageImportFromDevice, .continuityCamera, when: .has(.continuityCameraAvailable)),
             .separator,
@@ -779,7 +788,7 @@ extension ContextMenuLayout {
             .separator,
             .command(.tabMoveToNewWindow), .command(.tabMoveLeft), .command(.tabMoveRight),
             .separator,
-            .command(.addressCopyAddress), .command(.filePinToQuickAccess),
+            .command(.addressCopyAddress), .command(.filePinToQuickAccess), .dynamicSubmenu(.compareWithTab, .comparisonTabs),
             .separator,
             .command(.tabNew), .command(.tabReopenClosed),
         ]

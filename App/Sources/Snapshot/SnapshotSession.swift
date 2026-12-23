@@ -476,6 +476,8 @@ final class SnapshotSession {
             await showDiskSpace(.largestFiles, tab: tab, until: deadline)
         case .duplicates:
             await showDiskSpace(.duplicates, tab: tab, until: deadline)
+        case .comparison, .comparisonText:
+            await showComparison(in: window, innerPath: state == .comparisonText ? "Texts/Offer.md" : "")
         }
     }
 
@@ -499,6 +501,37 @@ final class SnapshotSession {
         let downloads = home.appending(component: "Downloads", directoryHint: .isDirectory) // posix-name: standard folder name of the fixture
         guard let side = window.openSplit(at: .folder(downloads)) else { return }
         await waitUntilLoaded(side)
+    }
+
+    /// Creates two versions of a project beside the tab's folder and compares them in the tab.
+    private static func showComparison(in window: WindowModel, innerPath: String) async {
+        guard let tab = window.activeTab, let folder = tab.folderURL else { return }
+        let roots = ["Project", "Project Backup"].map { folder.appending(component: $0, directoryHint: .isDirectory) } // posix-name: fixture folder names
+        let offer = "# Offer 1001\n\nWebsite with a shop and a blog.\n\nThe price is 4,800 euros.\nDelivery on March 14.\n\nWith kind regards\n"
+        let newOffer = offer.replacingOccurrences(of: "4,800", with: "5,200").replacingOccurrences(of: "\n\nWith", with: "\nPayment within 30 days.\n\nWith")
+        // The left contents, the right contents, and which side is newer (0 = same date).
+        let files: [(path: String, left: String?, right: String?, newer: Double)] = [
+            ("Images/Logo.txt", "logo", "logo", 0), ("Images/Banner.txt", "banner", nil, 0), ("Invoices/Invoice 1001.txt", "Invoice", "Invoice", 0),
+            ("Texts/Offer.md", offer, newOffer, 1), ("Texts/Contact.md", "Contact: alex", "Contact", -1), ("Texts/Imprint.md", "Imprint", "Imprint", 0),
+            ("Notes.txt", nil, "Notes of the first meeting", 0), ("Plan.txt", "Plan A", "Plan B", 0),
+        ]
+        let reference = Date(timeIntervalSinceReferenceDate: 812_000_000)
+        for file in files {
+            for (side, contents) in [file.left, file.right].enumerated() {
+                guard let contents else { continue }
+                let url = roots[side].appending(path: file.path)
+                try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
+                try? Data(contents.utf8).write(to: url)
+                let isNewer = file.newer == (side == 0 ? -1 : 1)
+                try? FileManager.default.setAttributes([.modificationDate: reference.addingTimeInterval(isNewer ? 90_000 : 0)], ofItemAtPath: url.path)
+            }
+        }
+        _ = await tab.navigate(to: .comparison(ComparisonRequest(left: roots[0], right: roots[1], innerPath: innerPath)))
+        guard let comparison = tab.comparison else { return }
+        comparison.activate()
+        await comparison.waitUntilComplete()
+        if innerPath.isEmpty { comparison.select(["Plan.txt"]) } else { comparison.step(forward: true) }
+        try? await Task.sleep(for: .milliseconds(500))
     }
 
     /// Saves three workspaces with the names of the documentation and leaves the first one open.

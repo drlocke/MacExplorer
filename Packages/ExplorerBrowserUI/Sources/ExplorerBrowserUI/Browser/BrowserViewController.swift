@@ -92,6 +92,7 @@ public final class BrowserViewController: NSViewController, BrowserViewControlli
         .content: { IconGridViewController(family: .content) },
         .home: { HomeViewController() },
         .gallery: { GalleryViewController() },
+        .comparison: { ComparisonViewController() },
     ]
 
     /// A controller for a tab (use ``BrowserViewCache/controller(for:environment:)``).
@@ -176,6 +177,7 @@ public final class BrowserViewController: NSViewController, BrowserViewControlli
         switch tab.location {
         case .home where layoutFactories[.home] != nil: .home
         case .gallery where layoutFactories[.gallery] != nil: .gallery
+        case .comparison: .comparison
         default: family(for: tab.viewSettings.layout)
         }
     }

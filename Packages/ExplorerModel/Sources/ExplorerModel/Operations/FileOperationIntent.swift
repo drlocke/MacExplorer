@@ -13,6 +13,10 @@ public nonisolated enum FileOperationIntent: Sendable {
     case duplicate(items: [URL])
     /// A transfer with explicit destination names (rename merges, promises from a staging folder).
     case transfer(mode: TransferJob.Mode, items: [TransferItem])
+    /// Copy items of a comparison to the other side (CMP-008): missing folders are created, and
+    /// the files in `replacements` (by path) are replaced without another question while they
+    /// are still the ones the preview showed.
+    case comparisonCopy(items: [TransferItem], replacements: [String: TransferJob.ApprovedReplacement])
     /// Move to Trash; `confirmed` when the one confirmation was already shown.
     case moveToTrash(items: [URL], confirmed: Bool)
     /// Delete permanently (confirmed by the caller).
@@ -86,6 +90,7 @@ public nonisolated enum FileOperationIntent: Sendable {
         case .copy: .copy
         case .move: .move
         case .duplicate: .duplicate
+        case .comparisonCopy: .copy
         case .transfer(let mode, _): mode == .move ? .move : (mode == .duplicate ? .duplicate : .copy)
         case .moveToTrash: .moveToTrash
         case .deletePermanently: .deletePermanently
@@ -117,7 +122,7 @@ public nonisolated enum FileOperationIntent: Sendable {
     public var destinationFolder: URL? {
         switch self {
         case .copy(_, let destination), .move(_, let destination): destination
-        case .transfer(_, let items): items.first?.destinationFolder
+        case .transfer(_, let items), .comparisonCopy(let items, _): items.first?.destinationFolder
         case .duplicate(let items): items.first?.deletingLastPathComponent()
         case .newFolder(let folder, _), .newFolderWithSelection(_, let folder), .newDocument(let folder, _, _, _), .newItem(_, let folder): folder
         case .createAliases(let targets, let folder, _): folder ?? targets.first?.deletingLastPathComponent()
@@ -138,7 +143,7 @@ public nonisolated enum FileOperationIntent: Sendable {
     public var itemCount: Int {
         switch self {
         case .copy(let sources, _), .move(let sources, _): sources.count
-        case .transfer(_, let items): items.count
+        case .transfer(_, let items), .comparisonCopy(let items, _): items.count
         case .duplicate(let items), .moveToTrash(let items, _), .deletePermanently(let items): items.count
         case .restore(let items, _): items.count
         case .newFolderWithSelection(let items, _): items.count
@@ -264,6 +269,9 @@ public nonisolated struct LiveJobFactory: OperationJobBuilding {
             return TransferJob.duplicate(items, services: services)
         case .transfer(let mode, let items):
             return TransferJob(mode: mode, items: items, services: services)
+        case .comparisonCopy(let items, let replacements):
+            return TransferJob(mode: .copy, items: items, services: services,
+                               options: TransferJob.Options(createsMissingFolders: true, approvedReplacements: replacements))
         case .moveToTrash(let items, let confirmed):
             return MoveToTrashJob(items: items, services: services, confirmation: confirmed ? .alreadyConfirmed : .askInJob)
         case .deletePermanently(let items):

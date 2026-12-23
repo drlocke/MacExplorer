@@ -41,6 +41,8 @@ public indirect enum Location: Hashable, Codable, Sendable {
     case device(DeviceID, innerPath: String)
     /// The disk space analysis of a folder or drive (DEV-206 … DEV-209).
     case storage(StorageView)
+    /// Two folders or two files next to each other with their differences (CMP-001).
+    case comparison(ComparisonRequest)
 
     /// The file system folder behind the location, if it is a real folder.
     public var folderURL: URL? {

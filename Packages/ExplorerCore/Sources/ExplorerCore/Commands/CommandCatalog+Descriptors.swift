@@ -10,7 +10,7 @@ extension CommandCatalog {
     /// Every command of Appendix A §2 plus the D-56 additions, in catalog order.
     static func makeDescriptors() -> [CommandDescriptor] {
         var list: [CommandDescriptor] = []
-        list.reserveCapacity(503)
+        list.reserveCapacity(518)
         appendAppCommands(to: &list)
         appendFileCommands(to: &list)
         appendEditCommands(to: &list)
@@ -36,6 +36,7 @@ extension CommandCatalog {
         appendTrashCommands(to: &list)
         appendCloudCommands(to: &list)
         appendToolsCommands(to: &list)
+        appendCompareCommands(to: &list)
         appendHelpCommands(to: &list)
         appendDebugCommands(to: &list)
         return list
@@ -3452,6 +3453,114 @@ extension CommandCatalog {
             symbolName: "gearshape",
             featureIDs: ["PANE-035", "DEV-072", "DEV-075"],
             titleKeys: [.standard: locKey("command.cloud.iCloudSettings.title")]
+        ))
+    }
+
+    private static func appendCompareCommands(to list: inout [CommandDescriptor]) {
+        list.append(CommandDescriptor(
+            id: .compareMenu,
+            kind: .submenu,
+            symbolName: "square.split.2x1",
+            featureIDs: ["CMP-011"],
+            titleKeys: [.standard: locKey("command.compare.menu.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .compareSelection,
+            kind: .action,
+            symbolName: "square.split.2x1",
+            featureIDs: ["CMP-011"],
+            titleKeys: [.standard: locKey("command.compare.selection.title"), .alternate: locKey("command.compare.selection.title.alternate")]
+        ))
+        list.append(CommandDescriptor(
+            id: .compareWithRemembered,
+            kind: .action,
+            symbolName: "square.split.2x1",
+            featureIDs: ["CMP-011"],
+            titleKeys: [.standard: locKey("command.compare.withRemembered.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .compareRemember,
+            kind: .action,
+            symbolName: "pin.square",
+            featureIDs: ["CMP-011"],
+            titleKeys: [.standard: locKey("command.compare.remember.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .compareWithTab,
+            kind: .dynamicList,
+            symbolName: "rectangle.split.2x1.fill",
+            featureIDs: ["CMP-011"],
+            titleKeys: [.standard: locKey("command.compare.withTab.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .compareCopyToLeft,
+            kind: .action,
+            symbolName: "arrow.left.square",
+            featureIDs: ["CMP-008"],
+            titleKeys: [.standard: locKey("command.compare.copyToLeft.title"), .commandBar: locKey("command.compare.copyToLeft.title.commandBar")]
+        ))
+        list.append(CommandDescriptor(
+            id: .compareCopyToRight,
+            kind: .action,
+            symbolName: "arrow.right.square",
+            featureIDs: ["CMP-008"],
+            titleKeys: [.standard: locKey("command.compare.copyToRight.title"), .commandBar: locKey("command.compare.copyToRight.title.commandBar")]
+        ))
+        list.append(CommandDescriptor(
+            id: .comparePreviousDifference,
+            kind: .action,
+            symbolName: "arrow.up",
+            featureIDs: ["CMP-012"],
+            titleKeys: [.standard: locKey("command.compare.previousDifference.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .compareNextDifference,
+            kind: .action,
+            symbolName: "arrow.down",
+            featureIDs: ["CMP-012"],
+            titleKeys: [.standard: locKey("command.compare.nextDifference.title"), .commandBar: locKey("command.compare.nextDifference.title.commandBar")]
+        ))
+        list.append(CommandDescriptor(
+            id: .compareSwapSides,
+            kind: .action,
+            symbolName: "arrow.left.arrow.right",
+            featureIDs: ["CMP-001"],
+            titleKeys: [.standard: locKey("command.compare.swapSides.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .compareOptionsMenu,
+            kind: .submenu,
+            symbolName: "slider.horizontal.3",
+            featureIDs: ["CMP-007"],
+            titleKeys: [.standard: locKey("command.compare.optionsMenu.title"), .commandBar: locKey("command.compare.optionsMenu.title.commandBar")]
+        ))
+        list.append(CommandDescriptor(
+            id: .compareIgnoreWhitespace,
+            kind: .toggle,
+            symbolName: "space",
+            featureIDs: ["CMP-007"],
+            titleKeys: [.standard: locKey("command.compare.ignoreWhitespace.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .compareIgnoreCase,
+            kind: .toggle,
+            symbolName: "textformat",
+            featureIDs: ["CMP-007"],
+            titleKeys: [.standard: locKey("command.compare.ignoreCase.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .compareIgnoreLineEndings,
+            kind: .toggle,
+            symbolName: "return",
+            featureIDs: ["CMP-007"],
+            titleKeys: [.standard: locKey("command.compare.ignoreLineEndings.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .compareIncludeHiddenItems,
+            kind: .toggle,
+            symbolName: "eye",
+            featureIDs: ["CMP-007"],
+            titleKeys: [.standard: locKey("command.compare.includeHiddenItems.title")]
         ))
     }
 

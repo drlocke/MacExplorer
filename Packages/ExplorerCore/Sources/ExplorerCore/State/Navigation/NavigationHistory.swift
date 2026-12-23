@@ -551,6 +551,8 @@ extension NavigationHistory {
             child = ItemID(url: URL(filePath: "/Applications/Utilities", directoryHint: .isDirectory))
         case .storage(let view):
             child = view.isAtRoot ? nil : ItemID(url: view.folder)
+        case .comparison(let request):
+            child = ItemID(rawValue: "comparison:" + request.innerPath)
         case .special(.applications), .search, .home, .thisMac, .network, .trash, .libraries, .gallery, .allTags:
             child = nil
         }

@@ -97,7 +97,8 @@ Each area has a page with every feature of that area.
 | [Drives, devices, network, cloud, archives, Trash, libraries, special folders and integrations](features/drives-network-and-cloud.md) | 206 | 144 | 52 | 10 |
 | [Mac-specific must-haves of a Finder replacement](features/mac-integration.md) | 52 | 42 | 10 | 0 |
 | [Accessibility, keyboard-only use, performance and robustness](features/accessibility-and-performance.md) | 76 | 69 | 7 | 0 |
-| **All areas** | **1,219** | **998** | **176** | **45** |
+| [Comparing folders and files](features/comparing.md) | 13 | 13 | 0 | 0 |
+| **All areas** | **1,232** | **1,011** | **176** | **45** |
 
 The counts include 22 engineering and quality items (tests, audits, performance budgets), which each page lists in a table of its own. Another 369 entries of the specification only point to a feature that is specified in another place, mostly the Windows 10 ribbon commands; each page lists them in one line at its end, with a link to the feature that covers them.
 

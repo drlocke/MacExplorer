@@ -148,4 +148,4 @@ These entries describe how MacExplorer is built, tested and measured, not a feat
 
 ---
 
-Previous: [Mac-specific must-haves of a Finder replacement](mac-integration.md) · [All areas](../FEATURES.md)
+Previous: [Mac-specific must-haves of a Finder replacement](mac-integration.md) · Next: [Comparing folders and files](comparing.md) · [All areas](../FEATURES.md)

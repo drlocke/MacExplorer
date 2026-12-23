@@ -1682,6 +1682,30 @@ extension AppSettings {
             set { settings[Keys.uiSearchPreviousScope] = newValue }
         }
 
+        /// `ui.comparison.ignoresWhitespace`
+        public var comparisonIgnoresWhitespace: Bool {
+            get { settings[Keys.uiComparisonIgnoresWhitespace] }
+            set { settings[Keys.uiComparisonIgnoresWhitespace] = newValue }
+        }
+
+        /// `ui.comparison.ignoresCase`
+        public var comparisonIgnoresCase: Bool {
+            get { settings[Keys.uiComparisonIgnoresCase] }
+            set { settings[Keys.uiComparisonIgnoresCase] = newValue }
+        }
+
+        /// `ui.comparison.ignoresLineEndings`
+        public var comparisonIgnoresLineEndings: Bool {
+            get { settings[Keys.uiComparisonIgnoresLineEndings] }
+            set { settings[Keys.uiComparisonIgnoresLineEndings] = newValue }
+        }
+
+        /// `ui.comparison.includesHiddenItems`
+        public var comparisonIncludesHiddenItems: Bool {
+            get { settings[Keys.uiComparisonIncludesHiddenItems] }
+            set { settings[Keys.uiComparisonIncludesHiddenItems] = newValue }
+        }
+
         /// `ui.home.expandedSections`
         public var homeExpandedSections: [String: Bool] {
             get { settings[Keys.uiHomeExpandedSections] }

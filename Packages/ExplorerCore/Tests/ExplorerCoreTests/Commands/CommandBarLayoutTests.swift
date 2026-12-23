@@ -121,6 +121,7 @@ struct CommandBarLayoutTests {
         #expect(contextual(.searchResults) == [.searchOptionsMenu, .searchSave, .searchClose])
         #expect(contextual(.tagView) == [.searchOptionsMenu, .searchSave, .searchClose])
         #expect(contextual(.archive) == [.archiveExtractAll])
+        #expect(contextual(.comparison) == [.compareCopyToLeft, .compareCopyToRight, .comparePreviousDifference, .compareNextDifference, .compareSwapSides, .compareOptionsMenu])
         #expect(contextual(.library) == [.toolsManageLibrary, .toolsSetSaveLocation, .toolsOptimizeLibraryFor])
     }
 

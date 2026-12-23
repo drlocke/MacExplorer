@@ -8,7 +8,7 @@ extension KeyBindingPreset {
     /// The complete Windows preset: an entry for every command, `[]` = explicitly unbound.
     static func makeWindowsTable() -> [CommandID: [KeyShortcut]] {
         var table: [CommandID: [KeyShortcut]] = [:]
-        table.reserveCapacity(504)
+        table.reserveCapacity(519)
         table[.appAbout] = []
         table[.appCheckForUpdates] = []
         table[.appSettings] = [KeyShortcut(KeyChord(",", [.command]))]
@@ -501,6 +501,21 @@ extension KeyBindingPreset {
         table[.toolsStorageSettings] = []
         table[.toolsDefaultApps] = []
         table[.toolsClearHistory] = []
+        table[.compareMenu] = []
+        table[.compareSelection] = []
+        table[.compareWithRemembered] = []
+        table[.compareRemember] = []
+        table[.compareWithTab] = []
+        table[.compareCopyToLeft] = [KeyShortcut(KeyChord(.leftArrow, [.option, .command]), scope: .browser)]
+        table[.compareCopyToRight] = [KeyShortcut(KeyChord(.rightArrow, [.option, .command]), scope: .browser)]
+        table[.comparePreviousDifference] = [KeyShortcut(KeyChord(.upArrow, [.option, .command]), scope: .browser)]
+        table[.compareNextDifference] = [KeyShortcut(KeyChord(.downArrow, [.option, .command]), scope: .browser)]
+        table[.compareSwapSides] = []
+        table[.compareOptionsMenu] = []
+        table[.compareIgnoreWhitespace] = []
+        table[.compareIgnoreCase] = []
+        table[.compareIgnoreLineEndings] = []
+        table[.compareIncludeHiddenItems] = []
         table[.helpMacExplorerHelp] = [KeyShortcut(KeyChord("?", [.command])), KeyShortcut(KeyChord(.function(1)))]
         table[.helpKeyboardShortcuts] = []
         table[.helpShortcutDiagnostics] = []

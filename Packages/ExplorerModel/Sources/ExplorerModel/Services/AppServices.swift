@@ -109,6 +109,8 @@ public struct AppServices {
     public var temporaryNames: (any OperationTemporaryNames)?
     /// Other apps' file progress in the visible folders (MAC-G050); `nil` = not observed.
     public var foreignProgress: (any ForeignProgressObserving)?
+    /// Compares two folders (CMP-002); it keeps the contents results of unchanged files.
+    public var folderComparer = FolderComparer()
 
     /// Measures disk space on request (DEV-206).
     public var storageAnalyzer = StorageAnalyzer()

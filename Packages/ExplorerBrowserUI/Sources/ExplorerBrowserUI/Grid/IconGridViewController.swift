@@ -1225,7 +1225,7 @@ extension BrowserLayoutFamily {
         case .details: .details
         case .icons: .largeIcons
         case .list: .list
-        case .tiles, .home: .tiles
+        case .tiles, .home, .comparison: .tiles
         case .content: .content
         case .gallery: .largeIcons
         }

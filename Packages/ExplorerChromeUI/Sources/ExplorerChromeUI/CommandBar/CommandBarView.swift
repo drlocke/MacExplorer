@@ -214,13 +214,16 @@ public final class CommandBarView: NSView {
         let transfers = CommandBarLayout.transfersToOtherSide.contains(command)
         if transfers { button.mirrorsSymbol = contextualTitle == .variant(.commandBarLeading) }
         // VoiceOver reads "Copy to Other Side" instead of the arrow.
-        let spokenTitle = AccessibleControlLabel.removingEllipsis(transfers ? CommandCatalog.title(of: command) : label)
+        // … and "Next Difference" with the position as its value (CMP-012).
+        let speaksTitle = transfers || command == .compareNextDifference
+        let spokenTitle = AccessibleControlLabel.removingEllipsis(speaksTitle ? CommandCatalog.title(of: command) : label)
         let shortcut = commands.shortcutText(for: effectiveCommand, formatter: dependencies.functionKeys)
         var controlLabel = AccessibleControlLabel(label: spokenTitle, inputLabels: [spokenTitle, AccessibleControlLabel.removingEllipsis(CommandCatalog.title(of: command))],
                                                   help: shortcut)
         if command == .viewSeeMore { controlLabel = AccessibleControlLabel(label: spokenTitle, inputLabels: AccessibleControlLabel.seeMore.inputLabels, help: shortcut) }
         button.controlLabel = controlLabel
-        let tooltipTitle = AccessibleControlLabel.removingEllipsis(state.title?.text(for: effectiveCommand) ?? CommandCatalog.title(of: effectiveCommand))
+        let titleOverride = command == .compareNextDifference ? nil : state.title
+        let tooltipTitle = AccessibleControlLabel.removingEllipsis(titleOverride?.text(for: effectiveCommand) ?? CommandCatalog.title(of: effectiveCommand))
         if !state.isEnabled, let reason = state.toolTip {
             button.toolTip = CommandBarLayout.tooltip(title: tooltipTitle, shortcut: shortcut) + "\n" + reason
         } else {
@@ -237,6 +240,7 @@ public final class CommandBarView: NSView {
         case .sortMenu: candidates = MenuLayout.commandIDs(in: CommandBarLayout.sortMenu, includingAlternates: false).filter { $0.rawValue.hasPrefix("sort.by") }
         case .viewFilterMenu:
             return (context.tab?.contents.settings.isFiltered ?? false) ? loc("commandBar.filter.active") : nil
+        case .compareNextDifference: return context.tab?.comparison?.differenceText
         default: return nil
         }
         for candidate in candidates where app.dispatcher.state(of: candidate, in: context).isChecked {

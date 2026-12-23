@@ -171,6 +171,9 @@ public final class AppModel {
     public var burnFolders: BurnFolders { storageBurnFolders }
     @ObservationIgnored private var storageBurnFolders: BurnFolders!
 
+    /// The item of Remember for Comparison (CMP-011); kept until the app quits.
+    public var rememberedForComparison: FileItem?
+
     // MARK: UI contracts (injected by the app)
 
     /// Every dialog (ExplorerDialogsUI).
@@ -364,6 +367,7 @@ public final class AppModel {
         providers.device = DeviceLocationProvider(devices: devices, scheduler: scheduler)
         providers.storage = StorageLocationProvider(app: self, folders: folderProvider)
         for provider in providers.all { locationProviders.register(provider, priority: 10) }
+        locationProviders.register(ComparisonLocationProvider(), priority: 10)
         virtualProviders = providers
         searchProvider.locations = { [weak self] _ in self?.searchLocations() ?? SearchEngine.Locations() }
         let tags = stores.tags
@@ -521,6 +525,9 @@ public final class AppModel {
         // Git columns follow Settings ▸ Integrations ▸ Source control (DEV-123, DEV-125).
         if changedKeys.contains(where: { $0.hasPrefix("integrations.git.") }) {
             for tab in windows.flatMap(\.allTabs) { tab.git.settingsChanged() }
+        }
+        if changedKeys.contains(where: { $0.hasPrefix("ui.comparison.") }) {
+            for tab in windows.flatMap(\.allTabs) { tab.comparisons.settingsChanged() }
         }
         // "Calculate folder sizes" applies to every folder without its own choice (VIEW-029).
         if old[AppSettings.Keys.viewCalculateFolderSizes] != newSettings[AppSettings.Keys.viewCalculateFolderSizes] {

@@ -8013,3 +8013,68 @@ Unless stated otherwise, every criterion is checked in English and German (`-App
 - [ ] R5: 50 tabs open on distinct folders stay within the TABS-G11 watcher and file-descriptor budget (no EMFILE; tabs beyond the budget fall back as TABS-G11 specifies), and a simulated memory-pressure warning shrinks the thumbnail and icon caches below their byte limits (VIEWS-G282, VIEWS-G284). Verified by: ExplorerFileSystemTests/DirectoryWatchHubTests.manyFoldersStayWithinTheDescriptorBudget, ExplorerPreviewTests/ThumbnailServiceTests.memoryPressureTrimsTheCache, ExplorerPreviewTests/IconServiceTests.memoryPressureTrimsTheIconCache.
 - [ ] R6: Injected I/O errors (EACCES, ENOSPC, ENOENT, EIO, timeout) during copy, move, rename, listing and search never crash; each shows a message naming the item and the reason with Try Again / Skip / Skip All / Cancel as applicable, and partial results are reported with exact counts. Verified by: ExplorerOperationsTests/ErrorRecoveryTests, AppTests/ErrorRobustnessE2ETests.
 - [ ] R7: Every error of R6 is also announced at high priority and has a non-colour indicator. Verified by: ExplorerModelTests/OperationAnnouncementEventTests.partialAndFailedResults, AppTests/ErrorRobustnessE2ETests.
+
+## 11. Comparing folders and files
+
+### CMP-001 · Comparison tab for two folders or two files (P1)
+- [x] Two folders or two files open in a comparison tab with title and breadcrumb; Up and Back keep the state of the folder comparison.
+- [x] Swap Sides exchanges the sides; a comparison survives encoding for the session.
+- [x] A missing item and a folder against a file show the reason.
+- [x] Verified by: ExplorerModelTests/ComparisonModelTests, ExplorerCoreTests/ComparisonTreeTests, AppTests/ComparisonE2ETests.
+
+### CMP-002 · Folder comparison: two trees side by side (P1)
+- [x] Both trees are aligned by relative path, exact names first, then without case.
+- [x] Differences are open at the start; links are not followed; hidden items follow the option.
+- [x] Narrow sides drop the date, then the size.
+- [x] Verified by: ExplorerFileSystemTests/FolderComparerTests, ExplorerCoreTests/ComparisonTreeTests, ExplorerBrowserUITests/ComparisonViewTests.
+
+### CMP-003 · States of a pair (P1)
+- [x] Same contents with another date count as the same; dates within 2 seconds count as equal.
+- [x] A pair compared only by size and date is marked until its contents are known.
+- [x] The state colours meet the contrast minimums.
+- [x] Verified by: ExplorerCoreTests/ComparisonTreeTests, ExplorerDesignTests/ThemeContrastTests.
+
+### CMP-004 · Filters with counts (P1)
+- [x] Every chip shows its count; several filters combine; parents of matches stay visible.
+- [x] A selection hidden by a filter is dropped.
+- [x] Verified by: ExplorerModelTests/ComparisonModelTests, ExplorerCoreTests/ComparisonTreeTests, ExplorerBrowserUITests/ComparisonViewTests.
+
+### CMP-005 · Content comparison with progress and cancel (P1)
+- [x] Contents decide for files of the same size; unreadable files and folders are reported, never counted as the same.
+- [x] Stopping ends the reading; a second run reuses the results of unchanged files.
+- [x] Verified by: ExplorerFileSystemTests/FolderComparerTests, ExplorerModelTests/ComparisonModelTests.
+
+### CMP-006 · Text comparison with aligned lines (P1)
+- [x] Lines are aligned, changed parts highlighted, differences grouped and counted.
+- [x] Large unrelated texts finish quickly.
+- [x] Verified by: ExplorerCoreTests/TextComparisonTests, ExplorerBrowserUITests/ComparisonViewTests.
+
+### CMP-007 · Comparison options (P1)
+- [x] The text options apply without reading the files again; each option is a checked menu item and kept in the settings.
+- [x] Verified by: ExplorerCoreTests/TextComparisonTests, ExplorerModelTests/ComparisonModelTests, ExplorerCommandsTests/CompareCommandsTests.
+
+### CMP-008 · Copy to the other side with a preview (P1)
+- [x] The preview names every change before several items are copied or anything is replaced; Cancel changes nothing.
+- [x] Approved files are replaced without another question; a file that changed since is asked about.
+- [x] Undo removes the new files and brings the replaced ones back.
+- [x] Verified by: ExplorerDialogsUITests/ComparisonCopySheetTests, ExplorerCommandsTests/CompareCommandsTests, ExplorerOperationsTests/ApprovedReplacementTests, AppTests/ComparisonE2ETests.
+
+### CMP-009 · Image comparison (P1)
+- [x] Two images are shown as images, side by side or overlaid, with the result of the comparison.
+- [x] Verified by: ExplorerModelTests/ComparisonModelTests, ExplorerBrowserUITests/ComparisonViewTests.
+
+### CMP-010 · Byte comparison of other files (P1)
+- [x] Other files show the result, the first differing place and the number of differing bytes; the rows are limited, the count is not.
+- [x] Verified by: ExplorerFileSystemTests/FolderComparerTests, ExplorerModelTests/ComparisonModelTests, ExplorerBrowserUITests/ComparisonViewTests.
+
+### CMP-011 · Ways to start a comparison (P1)
+- [x] Two selected items, a remembered item and another tab start a comparison; a folder with a file is refused with the reason.
+- [x] Verified by: ExplorerCommandsTests/CompareCommandsTests, AppTests/ComparisonE2ETests.
+
+### CMP-012 · Differences and copying by keyboard (P1)
+- [x] `⌥⌘↓`/`⌥⌘↑` go through the differences and open closed folders; arrow keys and `↩` work in the trees.
+- [x] Verified by: ExplorerModelTests/ComparisonModelTests, ExplorerBrowserUITests/ComparisonViewTests, AppTests/ComparisonE2ETests.
+
+### CMP-013 · Comparisons with VoiceOver (P1)
+- [x] A pair and a text line are read as one sentence with their state.
+- [x] Verified by: ExplorerBrowserUITests/ComparisonViewTests.

@@ -20,6 +20,8 @@ public enum BrowserLayoutFamily: String, Hashable, Sendable, CaseIterable {
     case home
     /// The Gallery (PANE-057): the photo timeline, no view layouts.
     case gallery
+    /// A comparison (CMP-001): two folders or two files, no items of its own.
+    case comparison
 
     /// The family of a layout.
     public init(_ layout: ViewLayout) {

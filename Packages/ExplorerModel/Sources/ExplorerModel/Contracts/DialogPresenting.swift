@@ -1053,6 +1053,27 @@ public protocol DialogPresenting: AnyObject {
     /// the password and "Remember for this session", `nil` = cancelled. Extract and update jobs
     /// ask through ``recover(from:job:anchor:)`` instead. Default: `nil`.
     func askArchivePassword(_ request: ArchivePasswordRequest, anchor: DialogAnchor) async -> ArchivePasswordAnswer?
+
+    /// What copying items of a comparison to the other side changes (CMP-008); `true` = Copy.
+    /// Default: `false`, so a presenter without the sheet never copies unseen.
+    func confirmComparisonCopy(_ request: ComparisonCopyRequest, anchor: DialogAnchor) async -> Bool
+}
+
+/// The preview of a copy between the sides of a comparison (CMP-008).
+public nonisolated struct ComparisonCopyRequest: Hashable, Sendable {
+    /// What is copied and replaced.
+    public var plan: ComparisonCopyPlan
+    /// The compared folder (or file) the items come from.
+    public var source: URL
+    /// The compared folder (or file) they go to.
+    public var target: URL
+
+    /// A request.
+    public init(plan: ComparisonCopyPlan, source: URL, target: URL) {
+        self.plan = plan
+        self.source = source
+        self.target = target
+    }
 }
 
 /// The "Password needed" prompt of an encrypted archive (DEV-085).
@@ -1116,6 +1137,8 @@ public extension DialogPresenting {
     }
 
     func askArchivePassword(_ request: ArchivePasswordRequest, anchor: DialogAnchor) async -> ArchivePasswordAnswer? { nil }
+
+    func confirmComparisonCopy(_ request: ComparisonCopyRequest, anchor: DialogAnchor) async -> Bool { false }
 
     func chooseFolders(_ request: FolderPickerRequest, anchor: DialogAnchor) async -> [URL]? {
         var single = request

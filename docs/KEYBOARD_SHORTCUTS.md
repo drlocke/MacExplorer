@@ -303,6 +303,15 @@ These commands have different default shortcuts in the two presets. Every other 
 | Show Address History | <kbd>F4</kbd>; <kbd>⌥↓</kbd> (Address Field) | Same | F4, Alt+↓ |
 | Connect to Server… | <kbd>⌘K</kbd> | Same | — |
 
+## Tools menu
+
+| Command | Windows preset | Finder-compatible preset | In Windows File Explorer |
+|---|---|---|---|
+| Compare ▸ Copy to Left Side | <kbd>⌥⌘←</kbd> (File List and Navigation Pane) | Same | — |
+| Compare ▸ Copy to Right Side | <kbd>⌥⌘→</kbd> (File List and Navigation Pane) | Same | — |
+| Compare ▸ Previous Difference | <kbd>⌥⌘↑</kbd> (File List and Navigation Pane) | Same | — |
+| Compare ▸ Next Difference | <kbd>⌥⌘↓</kbd> (File List and Navigation Pane) | Same | — |
+
 ## Window menu
 
 | Command | Windows preset | Finder-compatible preset | In Windows File Explorer |
