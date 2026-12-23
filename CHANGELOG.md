@@ -51,7 +51,6 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   turn it on. Rules move, copy, rename, tag, sort into subfolders by date or kind, compress, extract,
   open, notify, and run shortcuts and scripts. Every change is listed under **Activity** with Undo, and
   a rule never deletes anything permanently. Rules work while MacExplorer is open.
-
 - **Free up space in the cloud.** Files you copy, move or save into OneDrive, Google Drive, iCloud Drive
   or another cloud can give back their space on your Mac once they are uploaded: right away, or after 1
   or 7 days without opening (Settings ▸ Files ▸ Cloud, off by default). **Free Up Space in …** in the
