@@ -219,6 +219,21 @@ public indirect enum SearchQuery: Hashable, Sendable {
         return true
     }
 
+    /// The query for an item whose contents cannot be read, because it is only in the cloud
+    /// (RULE-014): it matches only what matches whatever the contents are. So neither "contains"
+    /// nor "does not contain" is true for such an item. `termsMatchContents`: bare terms are also
+    /// searched in contents.
+    public func withoutContents(termsMatchContents: Bool = false, isNegated: Bool = false) -> SearchQuery {
+        switch self {
+        case .all, .nothing: return self
+        case .and(let operands): return .and(operands.map { $0.withoutContents(termsMatchContents: termsMatchContents, isNegated: isNegated) })
+        case .or(let operands): return .or(operands.map { $0.withoutContents(termsMatchContents: termsMatchContents, isNegated: isNegated) })
+        case .not(let operand): return .not(operand.withoutContents(termsMatchContents: termsMatchContents, isNegated: !isNegated))
+        case .term: return termsMatchContents && isNegated ? .all : self
+        case .restriction(let restriction): return restriction.property == .content ? (isNegated ? .all : .nothing) : self
+        }
+    }
+
     /// Whether the query restricts contents (a `content:` restriction anywhere).
     public var restrictsContents: Bool {
         switch self {

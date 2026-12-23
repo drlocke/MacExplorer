@@ -251,7 +251,7 @@ struct RuleActionRow: View {
         case .notify:
             RulePatternField(label: loc("rules.editor.message"), pattern: action.message) { message in update { $0.message = message } }
         case .runShortcut: shortcut
-        case .moveToTrash, .runShellScript, .runAppleScript: EmptyView()
+        case .freeUpSpace, .moveToTrash, .runShellScript, .runAppleScript: EmptyView()
         }
     }
 

@@ -117,6 +117,7 @@ public enum RuleSentence {
         case .extract: return loc("rules.summary.extract")
         case .createAlias: return loc("rules.summary.createAlias \(folder)")
         case .openWith: return loc("rules.summary.open \(applicationName(action.applicationPath))")
+        case .freeUpSpace: return loc("rules.summary.freeUpSpace")
         case .moveToTrash: return loc("rules.summary.moveToTrash")
         case .notify: return loc("rules.summary.notify")
         case .runShortcut: return loc("rules.summary.runShortcut \(action.shortcutName)")

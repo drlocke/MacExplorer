@@ -271,6 +271,8 @@ struct RulePreviewView: View {
         case .skipped: loc("rules.preview.skipped")
         case .replaces: loc("rules.preview.replaces")
         }
+        // An item the rule leaves alone for now gets no steps, or they would sound like a promise.
+        if let obstacle = item.obstacle { return obstacle }
         return (item.plan.steps.map { $0.title(folderName: folderName) } + [conflict].compactMap(\.self)).joined(separator: " · ")
     }
 

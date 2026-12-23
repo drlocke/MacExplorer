@@ -3,7 +3,7 @@ import Foundation
 /// A ready-made rule of the gallery (RULE-003). Its folders are the user's own standard folders,
 /// so most templates only need a look and the switch.
 public enum RuleTemplate: String, Hashable, Sendable, CaseIterable, Identifiable {
-    case sortPDFs, tidyModels, archiveOldDownloads, unpackArchives, screenshotsByMonth, cleanUpInstallers, empty
+    case sortPDFs, tidyModels, archiveOldDownloads, unpackArchives, screenshotsByMonth, cleanUpInstallers, leanCloud, empty
 
     public var id: String { rawValue }
 
@@ -18,13 +18,17 @@ public enum RuleTemplate: String, Hashable, Sendable, CaseIterable, Identifiable
         /// Pictures.
         public var pictures: String
 
+        /// The first cloud folder, empty without one (then the user chooses the folder).
+        public var cloud: String
+
         /// The folders of a home folder.
-        public init(homeDirectory: String) {
+        public init(homeDirectory: String, cloud: String? = nil) {
             let home = Location.normalizedPath(homeDirectory)
             downloads = home + "/Downloads"
             documents = home + "/Documents"
             desktop = home + "/Desktop"
             pictures = home + "/Pictures"
+            self.cloud = cloud.map(Location.normalizedPath) ?? ""
         }
     }
 
@@ -37,6 +41,7 @@ public enum RuleTemplate: String, Hashable, Sendable, CaseIterable, Identifiable
         case .unpackArchives: loc("rules.template.unpackArchives.title")
         case .screenshotsByMonth: loc("rules.template.screenshotsByMonth.title")
         case .cleanUpInstallers: loc("rules.template.cleanUpInstallers.title")
+        case .leanCloud: loc("rules.template.leanCloud.title")
         case .empty: loc("rules.template.empty.title")
         }
     }
@@ -50,6 +55,7 @@ public enum RuleTemplate: String, Hashable, Sendable, CaseIterable, Identifiable
         case .unpackArchives: loc("rules.template.unpackArchives.details")
         case .screenshotsByMonth: loc("rules.template.screenshotsByMonth.details")
         case .cleanUpInstallers: loc("rules.template.cleanUpInstallers.details")
+        case .leanCloud: loc("rules.template.leanCloud.details")
         case .empty: loc("rules.template.empty.details")
         }
     }
@@ -63,6 +69,7 @@ public enum RuleTemplate: String, Hashable, Sendable, CaseIterable, Identifiable
         case .unpackArchives: "shippingbox"
         case .screenshotsByMonth: "camera.viewfinder"
         case .cleanUpInstallers: "externaldrive.badge.minus"
+        case .leanCloud: "icloud"
         case .empty: "square.dashed"
         }
     }
@@ -107,6 +114,15 @@ public enum RuleTemplate: String, Hashable, Sendable, CaseIterable, Identifiable
                     RuleCondition(.kind, .is, kind: .diskImage), RuleCondition(.dateAdded, .isOlderThan, age: 14, ageUnit: .days),
                 ]),
                 actions: [RuleAction(.moveToTrash)]
+            )
+        case .leanCloud:
+            return FileRule(
+                name: title, trigger: RuleTrigger(.schedule, schedule: RuleSchedule(interval: .day, hour: 12)), folderPath: folder ?? folders.cloud,
+                includesSubfolders: true,
+                conditions: RuleConditionGroup(.all, [
+                    RuleCondition(.dateLastOpened, .isOlderThan, age: 30, ageUnit: .days), RuleCondition(.kind, .isNot, kind: .folder),
+                ]),
+                actions: [RuleAction(.freeUpSpace)]
             )
         case .empty:
             return FileRule(folderPath: folder ?? folders.downloads, conditions: RuleConditionGroup(.all, [RuleCondition(.kind, .is, kind: .pdf)]),

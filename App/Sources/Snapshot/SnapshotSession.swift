@@ -630,7 +630,7 @@ final class SnapshotSession {
             try? FileManager.default.setAttributes([.modificationDate: Date(timeIntervalSinceReferenceDate: 812_000_000)], ofItemAtPath: url.path)
         }
         let rules = environment.app.rules
-        let folders = RuleTemplate.Folders(homeDirectory: home.path(percentEncoded: false))
+        let folders = RuleTemplate.Folders(homeDirectory: home.path(percentEncoded: false), cloud: environment.app.cloudRoots.first?.path)
         let models = rules.add(RuleTemplate.tidyModels.makeRule(folders: folders))
         let invoices = rules.add(FileRule(
             name: "Invoices", folderPath: folders.downloads, // lint:allow a sample name a user types, not a text of the app

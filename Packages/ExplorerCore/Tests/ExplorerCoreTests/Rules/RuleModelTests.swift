@@ -154,6 +154,62 @@ import Testing
         }
     }
 
+    // MARK: Cloud files (RULE-013, RULE-014)
+
+    /// A OneDrive at /c, everything else is on this Mac only.
+    private func cloudRoot(_ path: String) -> String? { path == "/c" || path.hasPrefix("/c/") ? "OneDrive" : nil }
+
+    private func cloudOnly(_ path: String) -> FileItem {
+        FileItem(url: URL(filePath: path), kind: .file, size: 10, dateModified: now, flags: [.dataless])
+    }
+
+    @Test func freeingSpaceWorksOnFilesOfThisMac() {
+        let planner = RulePlanner(rule: rule([RuleAction(.freeUpSpace)]))
+        #expect(planner.plan(for: item("/c/a.pdf")).steps == [.freeUpSpace(afterUpload: false)])
+        #expect(planner.plan(for: cloudOnly("/c/a.pdf")).isEmpty, "there is nothing left to free")
+        #expect(planner.plan(for: item("/c/folder", kind: .folder)).isEmpty, "the conditions say nothing about what is in a folder")
+        let moving = RulePlanner(rule: rule([RuleAction(.move, folderPath: "/c/Scans"), RuleAction(.freeUpSpace)]))
+        #expect(moving.plan(for: item("/a/a.pdf")).steps == [.move(folder: "/c/Scans"), .freeUpSpace(afterUpload: true)])
+    }
+
+    @Test(arguments: [
+        (RuleAction(.copy, folderPath: "/c/Other"), true), (RuleAction(.move, folderPath: "/a/Other"), true), (RuleAction(.compress), true),
+        (RuleAction(.move, folderPath: "/c/Other"), false), (RuleAction(.addTags, tags: [FinderTag(name: "Red")]), false), (RuleAction(.moveToTrash), false),
+    ]) func aPlanKnowsWhetherItWouldDownload(_ action: RuleAction, _ downloads: Bool) {
+        let planner = RulePlanner(rule: rule([action]))
+        #expect(planner.plan(for: cloudOnly("/c/a.pdf")).downloadsItem(cloudRoot: cloudRoot) == downloads)
+        #expect(!planner.plan(for: item("/c/a.pdf")).downloadsItem(cloudRoot: cloudRoot), "a file of this Mac is never downloaded")
+    }
+
+    @Test func freeingSpaceNeedsACloudFolder() {
+        let free = RuleAction(.freeUpSpace)
+        #expect(rule([free]).issues(homeDirectory: "/Users/alex") { _ in false } == [.notInCloud(free.id)])
+        #expect(rule([free]).issues(homeDirectory: "/Users/alex") { _ in true }.isEmpty)
+        let moving = rule([RuleAction(.move, folderPath: "/c/Scans"), free])
+        #expect(moving.issues(homeDirectory: "/Users/alex") { cloudRoot($0) != nil }.isEmpty, "the file is in the cloud when its space is freed")
+    }
+
+    @Test func theLeanCloudTemplateLooksAtEveryFileAgain() {
+        let rule = RuleTemplate.leanCloud.makeRule(folders: RuleTemplate.Folders(homeDirectory: "/Users/alex", cloud: "/c/"))
+        #expect(rule.folderPath == "/c")
+        #expect(rule.looksAgain)
+        #expect(rule.includesSubfolders)
+        #expect(RuleTemplate.leanCloud.makeRule(folders: RuleTemplate.Folders(homeDirectory: "/Users/alex")).folderPath.isEmpty, "without a cloud the user chooses")
+        var onArrival = rule
+        onArrival.trigger = RuleTrigger(.itemAdded)
+        #expect(!onArrival.looksAgain)
+    }
+
+    @Test func contentsNobodyCanReadMatchNothing() {
+        let content = SearchQuery.restriction(SearchQuery.Restriction(property: .content, comparison: .contains, value: .text("tax", isPhrase: false)))
+        let term = SearchQuery.term(SearchQuery.Term("tax"))
+        #expect(content.withoutContents() == .nothing)
+        #expect(SearchQuery.not(content).withoutContents() == .not(.all), "“does not contain” is not true for a file nobody read")
+        #expect(SearchQuery.not(.not(content)).withoutContents() == .not(.not(.nothing)))
+        #expect(term.withoutContents() == term)
+        #expect(SearchQuery.not(term).withoutContents(termsMatchContents: true) == .not(.all))
+    }
+
     // MARK: Readiness
 
     @Test func unfinishedDownloadsAreSkipped() {

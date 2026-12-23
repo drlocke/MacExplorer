@@ -5659,6 +5659,42 @@
         }
       }
     },
+    "rules.failure.cloudNoEffect" : {
+      "comment" : "Automatic rules (RULE-013).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Speicherplatz wurde nicht freigegeben: Die Datei ist weiterhin auf diesem Mac"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The space wasn’t freed: the file is still on this Mac"
+          }
+        }
+      }
+    },
+    "rules.failure.cloudRefused %@" : {
+      "comment" : "Automatic rules (RULE-013). %@ is the message of the system.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Cloud-App hat das Freigeben abgelehnt: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The cloud app refused to free up the space: %@"
+          }
+        }
+      }
+    },
     "rules.failure.needsAnswer" : {
       "comment" : "Automatic rules (RULE-007, RULE-010).",
       "extractionState" : "manual",
@@ -5713,6 +5749,42 @@
         }
       }
     },
+    "rules.preview.cloudOnly" : {
+      "comment" : "Rule preview (RULE-014).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur in der Cloud: bleibt unberührt, bis die Datei geladen ist"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only in the cloud: left alone until it is downloaded"
+          }
+        }
+      }
+    },
+    "rules.preview.staysLocal %@" : {
+      "comment" : "Rule preview (RULE-013). %@ is the reason, e.g. “not uploaded yet”.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bleibt vorerst auf diesem Mac: %@"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stays on this Mac for now: %@"
+          }
+        }
+      }
+    },
     "rules.script.appleScript" : {
       "comment" : "Automatic rules (RULE-007, RULE-010).",
       "extractionState" : "manual",
@@ -5745,6 +5817,24 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Shell Script"
+          }
+        }
+      }
+    },
+    "rules.status.cloudRefuses %@" : {
+      "comment" : "Automatic rules (RULE-013). %@ is the cloud.",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ gibt keinen Speicherplatz frei. Klicke auf „Jetzt ausführen“, um es noch einmal zu versuchen."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ doesn’t free up space. Click “Run Now” to try again."
           }
         }
       }

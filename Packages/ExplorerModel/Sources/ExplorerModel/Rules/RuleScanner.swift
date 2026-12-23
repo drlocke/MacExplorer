@@ -55,6 +55,10 @@ nonisolated struct RuleScanner: Sendable {
            (try? await fileSystem.extendedAttribute("com.apple.metadata:" + RuleItemKind.screenCaptureAttribute, of: item.url)) != nil {
             item.extra[PropertyKey(RuleItemKind.screenCaptureAttribute)] = .bool(true)
         }
+        if item.isCloudOnly {
+            // RULE-014: reading the contents would download the file, so nothing is known about them.
+            return cloudOnlyMatcher.hit(for: item, source: .crawler) == nil ? nil : item
+        }
         guard matcher.query.restrictsContents else { return matcher.hit(for: item, source: .crawler) == nil ? nil : item }
         // Reading contents blocks, which the cooperative pool must not do.
         return await withCheckedContinuation { continuation in
@@ -62,6 +66,11 @@ nonisolated struct RuleScanner: Sendable {
                 continuation.resume(returning: matcher.hit(for: item, source: .crawler) == nil ? nil : item)
             }
         }
+    }
+
+    private var cloudOnlyMatcher: SearchMatcher {
+        SearchMatcher(query: matcher.query.withoutContents(termsMatchContents: matcher.matchesContentsForTerms), settings: matcher.settings,
+                      implicitFilter: matcher.implicitFilter)
     }
 
     private static let contentQueue = DispatchQueue(label: "de.macexplorer.model.rules.contents", qos: .utility)
@@ -99,6 +108,9 @@ public nonisolated struct RulePreview: Hashable, Sendable {
         public var plan: RulePlan
         /// What the conflict policy changes about the plan.
         public var conflict: Conflict?
+        /// Why the rule leaves the item alone for now: it is only in the cloud, or its space
+        /// cannot be freed yet (RULE-013, RULE-014).
+        public var obstacle: String?
 
         public var id: String { plan.item.url.modelPath }
     }
@@ -151,6 +163,8 @@ public nonisolated enum RuleStatus: Hashable, Sendable {
     case tooManyItems
     /// The last item could not be handled.
     case failed(String)
+    /// The cloud does not free space (RULE-013).
+    case cloudRefuses(String)
 
     /// The hint; `nil` when everything is fine.
     public var message: String? {
@@ -164,6 +178,7 @@ public nonisolated enum RuleStatus: Hashable, Sendable {
         case .noPermission(let name): loc("rules.status.noPermission \(name)")
         case .tooManyItems: loc("rules.status.tooManyItems \(RuleScanner.itemLimit)")
         case .failed(let name): loc("rules.status.failed \(name)")
+        case .cloudRefuses(let name): loc("rules.status.cloudRefuses \(name)")
         }
     }
 
@@ -171,7 +186,7 @@ public nonisolated enum RuleStatus: Hashable, Sendable {
     public var needsAttention: Bool {
         switch self {
         case .off, .active, .running, .driveMissing: false
-        case .incomplete, .paused, .folderMissing, .noPermission, .tooManyItems, .failed: true
+        case .incomplete, .paused, .folderMissing, .noPermission, .tooManyItems, .failed, .cloudRefuses: true
         }
     }
 }

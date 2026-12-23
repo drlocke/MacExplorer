@@ -8,7 +8,7 @@ import Foundation
 public struct RuleAction: Hashable, Sendable, Identifiable {
     /// The kinds, in menu order.
     public enum Kind: String, Hashable, Codable, Sendable, CaseIterable {
-        case move, copy, sortIntoSubfolder, rename, addTags, removeTags, compress, extract, createAlias, openWith, moveToTrash, notify
+        case move, copy, sortIntoSubfolder, rename, addTags, removeTags, compress, extract, createAlias, openWith, freeUpSpace, moveToTrash, notify
         case runShortcut, runShellScript, runAppleScript
 
         /// The words of the sentence: "move it to", "add the tag" …
@@ -24,6 +24,7 @@ public struct RuleAction: Hashable, Sendable, Identifiable {
             case .extract: loc("rules.action.extract")
             case .createAlias: loc("rules.action.createAlias")
             case .openWith: loc("rules.action.openWith")
+            case .freeUpSpace: loc("rules.action.freeUpSpace")
             case .moveToTrash: loc("rules.action.moveToTrash")
             case .notify: loc("rules.action.notify")
             case .runShortcut: loc("rules.action.runShortcut")
@@ -45,6 +46,7 @@ public struct RuleAction: Hashable, Sendable, Identifiable {
             case .extract: "shippingbox"
             case .createAlias: "arrowshape.turn.up.right"
             case .openWith: "arrow.up.forward.app"
+            case .freeUpSpace: "icloud.slash"
             case .moveToTrash: "trash"
             case .notify: "bell"
             case .runShortcut: "square.2.layers.3d"
@@ -56,7 +58,7 @@ public struct RuleAction: Hashable, Sendable, Identifiable {
         /// The groups of the action menu.
         public static let menuGroups: [[Kind]] = [
             [.move, .copy, .sortIntoSubfolder, .rename], [.addTags, .removeTags], [.compress, .extract, .createAlias],
-            [.openWith, .notify], [.moveToTrash], [.runShortcut, .runShellScript, .runAppleScript],
+            [.openWith, .notify], [.freeUpSpace, .moveToTrash], [.runShortcut, .runShellScript, .runAppleScript],
         ]
 
         /// Whether the action runs something the user wrote or chose outside MacExplorer.
@@ -162,7 +164,7 @@ public struct RuleAction: Hashable, Sendable, Identifiable {
         case .notify: return isBlank(message.text)
         case .runShortcut: return isBlank(shortcutName)
         case .runShellScript, .runAppleScript: return isBlank(script)
-        case .compress, .extract, .moveToTrash: return false
+        case .compress, .extract, .freeUpSpace, .moveToTrash: return false
         }
     }
 }
@@ -216,7 +218,7 @@ extension RuleAction: Codable {
         case .notify: try c.encode(message.text, forKey: RuleCodingKey("message"))
         case .runShortcut: try c.encode(shortcutName, forKey: RuleCodingKey("shortcut"))
         case .runShellScript, .runAppleScript: try c.encode(script, forKey: RuleCodingKey("script"))
-        case .moveToTrash: break
+        case .freeUpSpace, .moveToTrash: break
         }
     }
 }

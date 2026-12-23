@@ -27664,6 +27664,24 @@
         }
       }
     },
+    "rules.action.freeUpSpace": {
+      "comment": "Automatic rules (RULE-013).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicherplatz freigeben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "free up space"
+          }
+        }
+      }
+    },
     "rules.action.move": {
       "comment": "Automatic rules (RULE-001).",
       "extractionState": "manual",
@@ -28596,6 +28614,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose the folder the rule watches."
+          }
+        }
+      }
+    },
+    "rules.issue.notInCloud": {
+      "comment": "Automatic rules (RULE-013).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Speicherplatz freigeben“ geht nur in einem Cloud-Ordner wie iCloud Drive oder OneDrive. Wähle einen Cloud-Ordner."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Free up space” only works in a cloud folder such as iCloud Drive or OneDrive. Choose a cloud folder."
           }
         }
       }
@@ -29932,6 +29968,42 @@
         }
       }
     },
+    "rules.step.freeUpSpace": {
+      "comment": "Automatic rules (RULE-013).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicherplatz freigeben, die Datei bleibt in der Cloud"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free up space, the file stays in the cloud"
+          }
+        }
+      }
+    },
+    "rules.step.freeUpSpaceAfterUpload": {
+      "comment": "Automatic rules (RULE-013).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicherplatz freigeben, sobald die Datei hochgeladen ist"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Free up space once the file is uploaded"
+          }
+        }
+      }
+    },
     "rules.step.move %@": {
       "comment": "Automatic rules (RULE-001).",
       "extractionState": "manual",
@@ -30454,6 +30526,24 @@
         }
       }
     },
+    "rules.summary.freeUpSpace": {
+      "comment": "Automatic rules (RULE-013).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicherplatz freigeben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "free up space"
+          }
+        }
+      }
+    },
     "rules.summary.itemAdded %@": {
       "comment": "Automatic rules (RULE-001).",
       "extractionState": "manual",
@@ -30954,6 +31044,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Empty rule"
+          }
+        }
+      }
+    },
+    "rules.template.leanCloud.details": {
+      "comment": "Automatic rules (RULE-013).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gibt den Speicherplatz von Dateien frei, die du 30 Tage nicht geöffnet hast. Sie bleiben in der Cloud."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Frees the space of files you haven’t opened for 30 days. They stay in the cloud."
+          }
+        }
+      }
+    },
+    "rules.template.leanCloud.title": {
+      "comment": "Automatic rules (RULE-013).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cloud-Ordner schlank halten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep cloud folders lean"
           }
         }
       }

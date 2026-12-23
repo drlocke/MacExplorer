@@ -21,6 +21,10 @@ public enum RuleStep: Hashable, Codable, Sendable {
     case createAlias(folder: String)
     /// Open with the app at the path.
     case open(application: String)
+    /// Free the local copy of a file in a cloud folder; the file stays in the cloud
+    /// (RULE-013). `afterUpload`: it came into the cloud a moment ago, so MacExplorer frees it
+    /// once it is uploaded.
+    case freeUpSpace(afterUpload: Bool)
     /// Move to the Trash.
     case moveToTrash
     /// Show a notification.
@@ -44,12 +48,41 @@ public enum RuleStep: Hashable, Codable, Sendable {
         case .extract(let folder): loc("rules.step.extract \(folderName(folder))")
         case .createAlias(let folder): loc("rules.step.createAlias \(folderName(folder))")
         case .open(let path): loc("rules.step.open \(RuleSentence.applicationName(path))")
+        case .freeUpSpace(let afterUpload): afterUpload ? loc("rules.step.freeUpSpaceAfterUpload") : loc("rules.step.freeUpSpace")
         case .moveToTrash: loc("rules.step.moveToTrash")
         case .notify(let message): loc("rules.step.notify \(message)")
         case .runShortcut(let name): loc("rules.step.runShortcut \(name)")
         case .runShellScript: loc("rules.step.runShellScript")
         case .runAppleScript: loc("rules.step.runAppleScript")
         }
+    }
+}
+
+public extension RuleStep {
+    /// Whether the step reads the file, which would download a file that is only in the cloud
+    /// (RULE-014). `folder` is where the item is; `cloudRoot` finds the cloud a folder is in.
+    ///
+    /// Renaming, tagging, moving within the same cloud and the Trash work on the entry alone.
+    /// Scripts, shortcuts and apps count as reading: MacExplorer cannot know what they do.
+    func readsContents(in folder: String, cloudRoot: (String) -> String?) -> Bool {
+        switch self {
+        case .copy, .compress, .extract, .open, .runShortcut, .runShellScript, .runAppleScript: true
+        case .move(let target): cloudRoot(target) == nil || cloudRoot(target) != cloudRoot(folder)
+        case .rename, .addTags, .removeTags, .createAlias, .freeUpSpace, .moveToTrash, .notify: false
+        }
+    }
+}
+
+public extension RulePlan {
+    /// Whether carrying the plan out would download the item, which is only in the cloud now.
+    func downloadsItem(cloudRoot: (String) -> String?) -> Bool {
+        guard item.isCloudOnly else { return false }
+        var state = RuleItemState(item: item)
+        for step in steps {
+            if step.readsContents(in: state.folderPath, cloudRoot: cloudRoot) { return true }
+            state = state.applying(step)
+        }
+        return false
     }
 }
 
@@ -162,6 +195,11 @@ public struct RulePlanner: Sendable {
         case .extract: return ArchiveFormat(fileName: state.name) == nil || state.item.isFolderLike ? nil : .extract(folder: folder)
         case .createAlias: return .createAlias(folder: folder)
         case .openWith: return .open(application: action.applicationPath)
+        case .freeUpSpace:
+            // An item that is only in the cloud takes no space here. Folders are left alone: the
+            // conditions are about the folder, not about what is in it (RULE-013).
+            if state.item.kind == .folder || (!state.wasMoved && state.item.isCloudOnly) { return nil }
+            return .freeUpSpace(afterUpload: state.wasMoved)
         case .moveToTrash: return .moveToTrash
         case .notify: return .notify(message: action.message.expanded(values(of: state), calendar: calendar, isName: false))
         case .runShortcut: return .runShortcut(name: action.shortcutName)
@@ -277,6 +315,8 @@ public enum RuleIssue: Hashable, Sendable {
     case actionAfterTrash(UUID)
     /// The target folder of an action belongs to macOS.
     case protectedTarget(UUID)
+    /// Free Up Space works only on items in a cloud folder (RULE-013).
+    case notInCloud(UUID)
     /// A condition or action comes from a newer version of MacExplorer.
     case unsupportedPart
 
@@ -292,6 +332,7 @@ public enum RuleIssue: Hashable, Sendable {
         case .incompleteAction: loc("rules.issue.incompleteAction")
         case .actionAfterTrash: loc("rules.issue.actionAfterTrash")
         case .protectedTarget: loc("rules.issue.protectedTarget")
+        case .notInCloud: loc("rules.issue.notInCloud")
         case .unsupportedPart: loc("rules.issue.unsupportedPart")
         }
     }
@@ -299,16 +340,26 @@ public enum RuleIssue: Hashable, Sendable {
     /// The condition or action the issue is about.
     public var partID: UUID? {
         switch self {
-        case .incompleteCondition(let id), .incompleteAction(let id), .actionAfterTrash(let id), .protectedTarget(let id): id
+        case .incompleteCondition(let id), .incompleteAction(let id), .actionAfterTrash(let id), .protectedTarget(let id), .notInCloud(let id): id
         default: nil
         }
     }
 }
 
 public extension FileRule {
+    /// Whether the rule does nothing but free space (RULE-013). It can look at an item again and
+    /// again: an item that is only in the cloud has nothing left to do, and one that was
+    /// downloaded again is worth freeing again.
+    var onlyFreesSpace: Bool { !actions.isEmpty && actions.allSatisfy { $0.kind == .freeUpSpace && !$0.isUnsupported } }
+
+    /// Whether the rule looks at every item on every run, without remembering what it handled:
+    /// a rule that only frees space, by the clock or by hand.
+    var looksAgain: Bool { onlyFreesSpace && (trigger.event == .schedule || trigger.event == .manual) }
+
     /// Everything that keeps the rule from running, in reading order. `homeDirectory` is the
-    /// user's home folder (`nil`: checks that need it are left out).
-    func issues(homeDirectory: String?) -> [RuleIssue] {
+    /// user's home folder and `isInCloud` tells whether a folder is in a cloud (`nil`: checks
+    /// that need them are left out).
+    func issues(homeDirectory: String?, isInCloud: ((String) -> Bool)? = nil) -> [RuleIssue] {
         var issues: [RuleIssue] = []
         if folderPath.isEmpty {
             issues.append(.noFolder)
@@ -324,7 +375,9 @@ public extension FileRule {
         }
         if actions.isEmpty { issues.append(.noActions) }
         var isTrashed = false
+        var currentFolder = folderPath
         for action in actions {
+            if [.move, .sortIntoSubfolder].contains(action.kind), !action.isUnsupported, !action.folderPath.isEmpty { currentFolder = action.folderPath }
             if action.isUnsupported {
                 issues.append(.unsupportedPart)
             } else if isTrashed {
@@ -334,6 +387,8 @@ public extension FileRule {
             } else if [.move, .copy, .sortIntoSubfolder, .createAlias, .compress, .extract].contains(action.kind), !action.folderPath.isEmpty,
                       RuleFolderPolicy.isProtected(action.folderPath, homeDirectory: homeDirectory) {
                 issues.append(.protectedTarget(action.id))
+            } else if action.kind == .freeUpSpace, let isInCloud, !currentFolder.isEmpty, !isInCloud(currentFolder) {
+                issues.append(.notInCloud(action.id))
             }
             if action.kind == .moveToTrash { isTrashed = true }
         }

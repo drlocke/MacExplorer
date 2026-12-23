@@ -1,5 +1,6 @@
 import ExplorerCore
 import ExplorerOperations
+import ExplorerSystem
 import Foundation
 
 /// Runs the actions of a rule on one item (RULE-005, RULE-006): every file change is a job of the
@@ -26,7 +27,7 @@ struct RuleRunner {
         for action in rule.actions {
             guard let step = planner.step(for: action, at: state) else { continue }
             let done = await perform(step, at: state)
-            result.activity.steps.append(RuleActivity.Step(step, done.outcome))
+            result.activity.steps.append(RuleActivity.Step(done.step ?? step, done.outcome))
             result.activity.undo += done.undo
             result.results += done.results
             guard done.outcome == .done else { break }
@@ -53,6 +54,8 @@ struct RuleRunner {
 
     private struct Done {
         var outcome: RuleActivity.Outcome = .done
+        /// What was done, when that is not exactly the planned step.
+        var step: RuleStep?
         /// Where the item is now, when the step moved or renamed it.
         var itemURL: URL?
         var results: [URL] = []
@@ -85,6 +88,7 @@ struct RuleRunner {
             return await external { () async throws(ExplorerError) in
                 try await app.services.applications.open([source], with: URL(filePath: application, directoryHint: .isDirectory))
             }
+        case .freeUpSpace(let afterUpload): return await freeUpSpace(source, afterUpload: afterUpload)
         case .moveToTrash: return await moveToTrash(source)
         case .notify(let message):
             let request = UserNotificationRequest(id: UUID(), title: RuleSentence.title(of: rule), body: message,
@@ -140,6 +144,23 @@ struct RuleRunner {
         // `confirmed: false`: should the drive turn out to have no Trash after all, the job asks,
         // and a rule answers every such question with Cancel.
         return await run(.moveToTrash(items: [url], confirmed: false))
+    }
+
+    /// Frees the local copy of a file in a cloud (RULE-013). A file that is still uploading or
+    /// open is freed later, because most rules look at an item only once.
+    private func freeUpSpace(_ url: URL, afterUpload: Bool) async -> Done {
+        func later() -> Done {
+            app.cloudSpace.freeAfterUpload(url) ? Done(step: .freeUpSpace(afterUpload: true)) : .failed(CloudSpaceObstacle.notInCloud.text)
+        }
+        if afterUpload { return later() }
+        switch await app.cloudSpace.free(url) {
+        case .freed: return Done()
+        case .alreadyCloudOnly: return Done(outcome: .skipped)
+        case .skipped(let obstacle): return obstacle.isTemporary && !rule.looksAgain ? later() : Done(outcome: .skipped)
+        case .refused(let message): return .failed(loc("rules.failure.cloudRefused \(message)"))
+        case .noEffect: return .failed(loc("rules.failure.cloudNoEffect"))
+        case nil: return .failed(loc("rules.status.cloudRefuses \(app.cloudName(of: url.modelPath) ?? "")"))
+        }
     }
 
     private func external(_ body: () async throws(ExplorerError) -> Void) async -> Done {

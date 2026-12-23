@@ -41,6 +41,8 @@ public final class RulesCenter {
     static let missingFolderDelay: TimeInterval = 60
     /// The longest timer of a schedule: a Mac that slept or whose clock changed is noticed then.
     static let longestScheduleDelay: TimeInterval = 900
+    /// The most freed files of one run that get a line in the activity list.
+    static let freedActivityLimit = 100
     /// The most items the preview lists.
     public static let previewLimit = 200
 
@@ -138,13 +140,14 @@ public final class RulesCenter {
         guard rule.isEnabled else { return .off }
         if running == rule.id { return .running }
         if let problem = problems[rule.id] { return problem }
+        if rule.onlyFreesSpace, let app, app.cloudSpace.problem(at: rule.folderPath) != nil { return .cloudRefuses(app.cloudName(of: rule.folderPath) ?? "") }
         if let last = activities.first(where: { $0.ruleID == rule.id }), last.failure != nil, last.undoneAt == nil { return .failed(last.itemName) }
         return .active
     }
 
     /// What keeps a rule from being turned on.
     public func issues(of rule: FileRule) -> [RuleIssue] {
-        rule.issues(homeDirectory: app?.homeDirectory.modelPath)
+        rule.issues(homeDirectory: app?.homeDirectory.modelPath, isInCloud: app.map { app in { app.cloudIdentifier(of: $0) != nil } })
     }
 
     /// The names of the user's shortcuts (the menu of Run a Shortcut).
@@ -392,7 +395,8 @@ public final class RulesCenter {
         var handled = 0
         for item in listing.finished where rule.isTriggered(by: item, baseline: baseline) {
             let key = RuleItemKey(item)
-            guard !history.ledger.hasHandled(key, rule: rule.id, event: rule.trigger.event), runtimes[rule.id]?.rejected.contains(key.version) != true else { continue }
+            guard rule.looksAgain || !history.ledger.hasHandled(key, rule: rule.id, event: rule.trigger.event),
+                  runtimes[rule.id]?.rejected.contains(key.version) != true else { continue }
             let contents = await scanner.contentSignature(of: item)
             guard isCurrent(rule) else { return }
             guard runtimes[rule.id]?.settling.isSettled(item, contents: contents, now: app.scheduler.date) == true else {
@@ -401,10 +405,26 @@ public final class RulesCenter {
             }
             guard let match = await scanner.match(item) else {
                 waiting.insert(key.path)
-                if scanner.matcher.query.restrictsContents { runtimes[rule.id]?.rejected.insert(key.version) }
+                // The contents of a file in the cloud were not read; it gets its turn once it is here.
+                if scanner.matcher.query.restrictsContents, !item.isCloudOnly { runtimes[rule.id]?.rejected.insert(key.version) }
                 continue
             }
             guard isCurrent(rule) else { return }
+            let plan = scanner.planner.plan(for: match)
+            if plan.downloadsItem(cloudRoot: { app.cloudIdentifier(of: $0) }) {
+                // RULE-014: a rule never downloads a file. It is handled when it was downloaded.
+                waiting.insert(key.path)
+                continue
+            }
+            if rule.looksAgain {
+                guard !plan.isEmpty else { continue }
+                running = rule.id
+                let goesOn = await freeSpace(match, with: scanner.planner, activityCount: &handled)
+                running = nil
+                guard isCurrent(rule) else { return }
+                guard goesOn else { break }
+                continue
+            }
             // Existing items the user confirmed are no sign of a rule gone wild.
             let isExisting = rule.includesExistingItems && (item.dateAdded ?? item.dateCreated ?? .distantPast) < (rule.activeSince ?? .distantPast)
             if !isExisting, let pause = runtimes[rule.id]?.rate.record(key, event: rule.trigger.event, at: app.scheduler.date) {
@@ -485,6 +505,23 @@ public final class RulesCenter {
         activities = store.history.activities
     }
 
+    /// Frees the space of one item for a rule that looks again and again (RULE-013). The ledger
+    /// stays out of it, and files that have to stay are no news; what was freed is, up to a limit,
+    /// so that the activity list keeps what can be undone. `false`: the cloud refuses.
+    private func freeSpace(_ item: FileItem, with planner: RulePlanner, activityCount: inout Int) async -> Bool {
+        guard let app else { return false }
+        guard app.cloudSpace.problem(at: item.url.modelPath) == nil else { return false }
+        let result = await RuleRunner(app: app, planner: planner).run(on: item)
+        if result.activity.steps.contains(where: { $0.outcome != .skipped }) {
+            activityCount += 1
+            if activityCount <= Self.freedActivityLimit {
+                store.updateHistory { $0.add([result.activity]) }
+                activities = store.history.activities
+            }
+        }
+        return app.cloudSpace.problem(at: item.url.modelPath) == nil
+    }
+
     /// Writes the results of a rule into the ledger with every rule that had a part in them.
     private func remember(_ results: [URL], rules: Set<UUID>) async {
         guard let app else { return }
@@ -517,7 +554,7 @@ public final class RulesCenter {
             for issue in issues {
                 switch issue {
                 case .noFolder, .protectedFolder, .homeWithSubfolders, .incompleteCondition, .unsupportedPart: return preview
-                case .folderNotOnDrive, .noActions, .incompleteAction, .actionAfterTrash, .protectedTarget: break
+                case .folderNotOnDrive, .noActions, .incompleteAction, .actionAfterTrash, .protectedTarget, .notInCloud: break
                 }
             }
         }
@@ -534,7 +571,7 @@ public final class RulesCenter {
                 preview.matchCount += 1
                 guard preview.items.count < Self.previewLimit else { continue }
                 let conflict = await conflict(of: plan, policy: rule.conflicts, claimed: &claimed, fileSystem: app.services.fileSystem)
-                preview.items.append(RulePreview.Item(plan: plan, conflict: conflict))
+                preview.items.append(RulePreview.Item(plan: plan, conflict: conflict, obstacle: await obstacle(of: plan)))
             }
             if listing.isTruncated { preview.problem = .tooManyItems }
         } catch is CancellationError {
@@ -544,6 +581,14 @@ public final class RulesCenter {
                 ?? .noPermission(RuleSentence.folderName(rule.folderPath))
         }
         return preview
+    }
+
+    /// Why a rule leaves a matching item alone although there is something to do (RULE-013, RULE-014).
+    private func obstacle(of plan: RulePlan) async -> String? {
+        guard let app else { return nil }
+        if plan.downloadsItem(cloudRoot: { app.cloudIdentifier(of: $0) }) { return loc("rules.preview.cloudOnly") }
+        guard plan.steps.contains(.freeUpSpace(afterUpload: false)), let obstacle = await app.services.cloudSpace?.obstacle(for: plan.item.url) else { return nil }
+        return loc("rules.preview.staysLocal \(obstacle.text)")
     }
 
     private func conflict(of plan: RulePlan, policy: RuleConflictPolicy, claimed: inout Set<String>, fileSystem: any FileSystemAccess) async -> RulePreview.Conflict? {
@@ -593,6 +638,8 @@ public final class RulesCenter {
         else { return 0 }
         running = id
         defer { running = nil }
+        // The user asks for it now, so a cloud that refused gets another chance.
+        if rule.onlyFreesSpace, let cloud = app.cloudIdentifier(of: rule.folderPath) { app.cloudSpace.tryAgain(cloud) }
         var settling = RuleSettling()
         var ready: [FileItem] = []
         var unsettled: [FileItem] = []
@@ -613,10 +660,15 @@ public final class RulesCenter {
         for item in ready {
             guard !Task.isCancelled, self.rule(id)?.behavesLike(rule) == true else { break }
             // An earlier item may have taken this one along (a folder with its contents).
-            guard let match = await scanner.match(item), (try? await app.services.fileSystem.item(at: item.url)) != nil,
-                  !scanner.planner.plan(for: match).isEmpty else { continue }
-            await handle(match, with: scanner.planner)
-            count += 1
+            guard let match = await scanner.match(item), (try? await app.services.fileSystem.item(at: item.url)) != nil else { continue }
+            let plan = scanner.planner.plan(for: match)
+            guard !plan.isEmpty, !plan.downloadsItem(cloudRoot: { app.cloudIdentifier(of: $0) }) else { continue }
+            guard rule.looksAgain else {
+                await handle(match, with: scanner.planner)
+                count += 1
+                continue
+            }
+            guard await freeSpace(match, with: scanner.planner, activityCount: &count) else { break }
         }
         return count
     }

@@ -192,7 +192,7 @@ public final class RulesWindowModel {
 
     /// Creates a rule from a template and opens it in the editor.
     public func add(_ template: RuleTemplate) {
-        let folders = RuleTemplate.Folders(homeDirectory: app.homeDirectory.path(percentEncoded: false))
+        let folders = RuleTemplate.Folders(homeDirectory: app.homeDirectory.path(percentEncoded: false), cloud: app.cloudRoots.first?.path)
         let rule = template.makeRule(folders: folders, folder: newRuleFolder.map { Location.normalizedPath($0.path(percentEncoded: false)) })
         select(.rule(center.add(rule)))
         actions.announce(loc("rules.announce.added \(RuleSentence.title(of: rule))"))
