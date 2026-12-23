@@ -3,6 +3,24 @@
 Findings made while building MacExplorer. Read this before changing the build, localization or
 platform integration. Newest entries at the top of each section.
 
+## Reminder: when the project has an Apple Developer membership
+
+**Look closely at FSKit again (owner's request, 2026-12-23).** With a Developer ID or App Store
+signature MacExplorer could bring its own file system for servers (SFTP, FTP with writing, S3 …) that
+macOS mounts like a drive. Today's builds are signed ad hoc, and `project.yml` rules out restricted
+entitlements, because macOS refuses to launch an app that has them without a matching profile.
+
+- `FSGenericURLResource` (macOS 26) opens a URL such as `ssh://`; the extension declares its schemes in
+  `FSSupportedSchemes`. The entitlements are `com.apple.developer.fskit.fsmodule` and
+  `com.apple.developer.fskit.mount`.
+- To check first: whether a *Developer ID* profile may contain them (Apple confirmed only the App Store in
+  the developer forums, thread 860680), how an extension in the sandbox reaches the SSH keys of the
+  user, and the missing byte-range locks and high CPU load other developers report.
+- Look at a File Provider extension at the same time: Mountain Duck 5 uses it for its Integrated mode. It
+  brings offline files, status icons and Spotlight.
+- Whatever talks to the server should stay independent of how its files are shown, so that FSKit or File
+  Provider can replace the way they are shown later.
+
 ## Build and tooling
 
 - **A package with a second library product** (its test-support target) gets one scheme per product,
