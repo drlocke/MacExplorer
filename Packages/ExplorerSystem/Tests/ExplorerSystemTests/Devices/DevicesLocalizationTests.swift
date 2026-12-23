@@ -12,7 +12,7 @@ struct DevicesLocalizationTests {
     static var catalogExists: Bool { FileManager.default.fileExists(atPath: catalogURL.path) }
 
     /// The key prefixes of this work package.
-    static let prefixes = ["autoplay.", "burn.", "capacity.", "cloud.", "device.", "diskImage.", "eject.", "format.", "network.", "provider.",
+    static let prefixes = ["autoplay.", "burn.", "capacity.", "cloud.", "cloudSpace.", "device.", "diskImage.", "eject.", "format.", "network.", "provider.",
                            "remote.", "sharing.", "volume."]
     /// The source folders of this work package.
     static let sourceFolders = ["Volumes", "Network", "Cloud", "Devices", "Displays"]
