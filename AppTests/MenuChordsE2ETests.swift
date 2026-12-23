@@ -1,7 +1,7 @@
 import AppKit
 import ExplorerCommands
 import ExplorerCore
-import ExplorerModel
+@testable import ExplorerModel
 import ExplorerSystem
 import ExplorerTestSupport
 import Foundation
@@ -144,6 +144,15 @@ extension AppE2E {
             #expect(dispatched.map(CommandCatalog.canonicalID(for:)) == [.trashEmpty], "⇧⌘⌫ performs Empty Trash (dispatched \(dispatched))")
             if dispatched.map(CommandCatalog.canonicalID(for:)) == [.trashEmpty] { categories.insert(CommandID.trashEmpty.category) }
             try await fixture.waitForNames([], in: trash)
+
+            // workspace: ⌥⇧⌘1 opens the first saved workspace (last: it replaces the window's tabs).
+            let workspace = try #require(window.saveWorkspace())
+            window.workspaceID = nil
+            try fixture.makeKey(window)
+            let opened = try await pressChord(of: .workspaceSelect1, fixture: fixture, window: window)
+            #expect(opened == .workspaceSelect1, "⌥⇧⌘1 opens the first workspace (dispatched \(opened?.rawValue ?? "nothing"))")
+            try await eventuallyOnMain(timeout: .seconds(5), "the window shows the workspace") { window.workspaceID == workspace.id }
+            if opened == .workspaceSelect1 { categories.insert(CommandID.workspaceSelect1.category) }
 
             let expected = Self.categoriesWithMenuChords(fixture.app)
             #expect(expected.isSubset(of: categories), "every category with a default menu chord is covered; missing: \(expected.subtracting(categories).sorted())")

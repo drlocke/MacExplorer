@@ -499,10 +499,17 @@ public final class TabStripView: NSView {
             // Name, a line break and the full POSIX path (TAB-021); the suffix is never added.
             toolTip = info.baseTitle + "\n" + info.toolTip
         }
+        var help = info.toolTip
+        if tab.split != nil {
+            // Both folders, leading side first (TAB-083).
+            toolTip = tab.sides.map { $0.titleInfo.toolTip.isEmpty ? $0.titleInfo.baseTitle : $0.titleInfo.toolTip }.joined(separator: "\n")
+            help = toolTip
+            tagName = nil
+        }
         var notConnected = false
         if case .notConnected? = tab.placeholder { notConnected = true }
         return TabPresentation(
-            title: title ?? windowModel.displayedTitle(of: tab), toolTip: toolTip, accessibilityHelp: info.toolTip,
+            title: title ?? windowModel.displayedTitle(of: tab), toolTip: toolTip, accessibilityHelp: help,
             truncatesHead: info.truncatesHead, isActive: isActive, isLoading: loadingTabs.contains(tab.id), isNotConnected: notConnected,
             tagName: tagName
         )
@@ -516,13 +523,13 @@ public final class TabStripView: NSView {
     }
 
     private func updateLoadingState(of tab: TabModel) {
-        let navigating = tab.isNavigating
+        let navigating = tab.sides.contains(where: \.isNavigating)
         if navigating {
             guard loadingWork[tab.id] == nil, !loadingTabs.contains(tab.id) else { return }
             loadingWork[tab.id] = app.scheduler.schedule(after: Self.loadingIndicatorDelay) { [weak self, weak tab] in
                 guard let self, let tab else { return }
                 self.loadingWork[tab.id] = nil
-                guard tab.isNavigating else { return }
+                guard tab.sides.contains(where: \.isNavigating) else { return }
                 self.loadingTabs.insert(tab.id)
                 if let view = self.tabViews[tab.id] {
                     var presentation = view.presentation
@@ -550,7 +557,8 @@ public final class TabStripView: NSView {
         // folder's own icon is loaded when the tab starts.
         let loadsOwnIcon = tab.hasStarted && !notConnected
         // The Trash shows `trash.fill` while it holds items (TAB-020, like the tree's node).
-        let symbolOverride = LocationSymbols.symbolOverride(for: location, trashIsEmpty: location == .trash ? dependencies.trashIsEmpty(app) : true)
+        let symbolOverride = tab.split != nil ? SymbolCatalog.symbolName(for: .viewTwoFolders)
+            : LocationSymbols.symbolOverride(for: location, trashIsEmpty: location == .trash ? dependencies.trashIsEmpty(app) : true)
         let key = IconKey(location: location, notConnected: notConnected, loadsOwnIcon: loadsOwnIcon, symbolOverride: symbolOverride, appearance: appearance.name)
         guard iconKeys[tab.id] != key else { return }
         iconKeys[tab.id] = key
@@ -1179,7 +1187,7 @@ extension TabStripView: TabViewDelegate {
         }
         let started = dragController.track(mouseDown: event, on: tab)
         if !started, event.clickCount == 1 {
-            model.browserView?.focusItemList()
+            model.focusedSide.browserView?.focusItemList()
         }
     }
 

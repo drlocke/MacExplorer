@@ -10,7 +10,7 @@ extension CommandCatalog {
     /// Every command of Appendix A §2 plus the D-56 additions, in catalog order.
     static func makeDescriptors() -> [CommandDescriptor] {
         var list: [CommandDescriptor] = []
-        list.reserveCapacity(478)
+        list.reserveCapacity(503)
         appendAppCommands(to: &list)
         appendFileCommands(to: &list)
         appendEditCommands(to: &list)
@@ -22,6 +22,7 @@ extension CommandCatalog {
         appendGoCommands(to: &list)
         appendTabCommands(to: &list)
         appendWindowCommands(to: &list)
+        appendWorkspaceCommands(to: &list)
         appendAddressCommands(to: &list)
         appendSearchCommands(to: &list)
         appendNavCommands(to: &list)
@@ -760,6 +761,20 @@ extension CommandCatalog {
             titleKeys: [.standard: locKey("command.edit.moveToFolder.title")]
         ))
         list.append(CommandDescriptor(
+            id: .editCopyToOtherSide,
+            kind: .action,
+            symbolName: "arrow.right.doc.on.clipboard",
+            featureIDs: ["TAB-084"],
+            titleKeys: [.standard: locKey("command.edit.copyToOtherSide.title"), .commandBar: locKey("command.edit.copyToOtherSide.title.commandBar"), .commandBarLeading: locKey("command.edit.copyToOtherSide.title.commandBarLeading")]
+        ))
+        list.append(CommandDescriptor(
+            id: .editMoveToOtherSide,
+            kind: .action,
+            symbolName: "arrowshape.right",
+            featureIDs: ["TAB-084"],
+            titleKeys: [.standard: locKey("command.edit.moveToOtherSide.title"), .commandBar: locKey("command.edit.moveToOtherSide.title.commandBar"), .commandBarLeading: locKey("command.edit.moveToOtherSide.title.commandBarLeading")]
+        ))
+        list.append(CommandDescriptor(
             id: .editShowClipboard,
             kind: .action,
             symbolName: "clipboard",
@@ -968,6 +983,27 @@ extension CommandCatalog {
             featureIDs: ["CMD-121", "CMD-304", "VIEW-082", "PANE-081", "MAC-G011", "A11Y-G016"],
             titleKeys: [.standard: locKey("command.view.previewPane.title")],
             windowsShortcuts: [WS([.alt], key: .character("P"))]
+        ))
+        list.append(CommandDescriptor(
+            id: .viewTwoFolders,
+            kind: .toggle,
+            symbolName: "rectangle.split.2x1",
+            featureIDs: ["TAB-083"],
+            titleKeys: [.standard: locKey("command.view.twoFolders.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .viewSwapSides,
+            kind: .action,
+            symbolName: "arrow.left.arrow.right",
+            featureIDs: ["TAB-083"],
+            titleKeys: [.standard: locKey("command.view.swapSides.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .viewOtherSide,
+            kind: .action,
+            symbolName: "arrow.left.arrow.right.square",
+            featureIDs: ["TAB-083"],
+            titleKeys: [.standard: locKey("command.view.otherSide.title")]
         ))
         list.append(CommandDescriptor(
             id: .viewNavigationPaneWider,
@@ -2081,6 +2117,142 @@ extension CommandCatalog {
         ))
     }
 
+    private static func appendWorkspaceCommands(to list: inout [CommandDescriptor]) {
+        list.append(CommandDescriptor(
+            id: .workspaceMenu,
+            kind: .submenu,
+            symbolName: "rectangle.stack",
+            featureIDs: ["TAB-085"],
+            titleKeys: [.standard: locKey("command.workspace.menu.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .workspaceSaveTabs,
+            kind: .action,
+            symbolName: "plus.rectangle.on.rectangle",
+            featureIDs: ["TAB-085"],
+            titleKeys: [.standard: locKey("command.workspace.saveTabs.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .workspaceUpdate,
+            kind: .action,
+            symbolName: "arrow.triangle.2.circlepath",
+            featureIDs: ["TAB-086"],
+            titleKeys: [.standard: locKey("command.workspace.update.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .workspaceSelect1,
+            kind: .action,
+            symbolName: "1.square",
+            featureIDs: ["TAB-085"],
+            titleKeys: [.standard: locKey("command.workspace.select1.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .workspaceSelect2,
+            kind: .action,
+            symbolName: "2.square",
+            featureIDs: ["TAB-085"],
+            titleKeys: [.standard: locKey("command.workspace.select2.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .workspaceSelect3,
+            kind: .action,
+            symbolName: "3.square",
+            featureIDs: ["TAB-085"],
+            titleKeys: [.standard: locKey("command.workspace.select3.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .workspaceSelect4,
+            kind: .action,
+            symbolName: "4.square",
+            featureIDs: ["TAB-085"],
+            titleKeys: [.standard: locKey("command.workspace.select4.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .workspaceSelect5,
+            kind: .action,
+            symbolName: "5.square",
+            featureIDs: ["TAB-085"],
+            titleKeys: [.standard: locKey("command.workspace.select5.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .workspaceSelect6,
+            kind: .action,
+            symbolName: "6.square",
+            featureIDs: ["TAB-085"],
+            titleKeys: [.standard: locKey("command.workspace.select6.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .workspaceSelect7,
+            kind: .action,
+            symbolName: "7.square",
+            featureIDs: ["TAB-085"],
+            titleKeys: [.standard: locKey("command.workspace.select7.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .workspaceSelect8,
+            kind: .action,
+            symbolName: "8.square",
+            featureIDs: ["TAB-085"],
+            titleKeys: [.standard: locKey("command.workspace.select8.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .workspaceSelect9,
+            kind: .action,
+            symbolName: "9.square",
+            featureIDs: ["TAB-085"],
+            titleKeys: [.standard: locKey("command.workspace.select9.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .workspaceOpen,
+            kind: .action,
+            symbolName: "rectangle.stack",
+            featureIDs: ["TAB-085"],
+            titleKeys: [.standard: locKey("command.workspace.open.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .workspaceOpenInNewWindow,
+            kind: .action,
+            symbolName: "macwindow.on.rectangle",
+            featureIDs: ["TAB-085"],
+            titleKeys: [.standard: locKey("command.workspace.openInNewWindow.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .workspaceRename,
+            kind: .action,
+            symbolName: "pencil",
+            featureIDs: ["TAB-086"],
+            titleKeys: [.standard: locKey("command.workspace.rename.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .workspaceSymbol,
+            kind: .dynamicList,
+            symbolName: "star.square",
+            featureIDs: ["TAB-086"],
+            titleKeys: [.standard: locKey("command.workspace.symbol.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .workspaceMoveUp,
+            kind: .action,
+            symbolName: "arrow.up",
+            featureIDs: ["TAB-086"],
+            titleKeys: [.standard: locKey("command.workspace.moveUp.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .workspaceMoveDown,
+            kind: .action,
+            symbolName: "arrow.down",
+            featureIDs: ["TAB-086"],
+            titleKeys: [.standard: locKey("command.workspace.moveDown.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .workspaceDelete,
+            kind: .action,
+            symbolName: "trash",
+            featureIDs: ["TAB-086"],
+            titleKeys: [.standard: locKey("command.workspace.delete.title")]
+        ))
+    }
+
     private static func appendAddressCommands(to list: inout [CommandDescriptor]) {
         list.append(CommandDescriptor(
             id: .addressEdit,
@@ -2420,6 +2592,13 @@ extension CommandCatalog {
             symbolName: "tag",
             featureIDs: ["MAC-G020"],
             titleKeys: [.standard: locKey("command.nav.showTags.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .navShowWorkspaces,
+            kind: .toggle,
+            symbolName: "rectangle.stack",
+            featureIDs: ["TAB-085"],
+            titleKeys: [.standard: locKey("command.nav.showWorkspaces.title")]
         ))
         list.append(CommandDescriptor(
             id: .navShowTrash,

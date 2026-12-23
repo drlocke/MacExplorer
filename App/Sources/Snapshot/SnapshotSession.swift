@@ -466,7 +466,32 @@ final class SnapshotSession {
             }
         case .renameInvalid:
             await beginInvalidRename(tab: tab, controller: controller, environment: environment, until: deadline)
+        case .twoFolders:
+            await showSecondFolder(in: window)
+        case .workspaces:
+            await showWorkspaces(in: window, environment: environment)
         }
+    }
+
+    /// Opens Downloads beside the tab's folder.
+    private static func showSecondFolder(in window: WindowModel) async {
+        guard let home = window.activeTab?.folderURL?.deletingLastPathComponent() else { return }
+        let downloads = home.appending(component: "Downloads", directoryHint: .isDirectory) // posix-name: standard folder name of the fixture
+        guard let side = window.openSplit(at: .folder(downloads)) else { return }
+        await waitUntilLoaded(side)
+    }
+
+    /// Saves three workspaces with the names of the documentation and leaves the first one open.
+    private static func showWorkspaces(in window: WindowModel, environment: AppEnvironment) async {
+        await showSecondFolder(in: window)
+        window.openTab(at: .thisMac, activate: false)
+        let store = environment.app.stores.workspaces
+        for (name, symbol) in [("Taxes 2026", "percent"), ("3D Printing", "cube"), ("Website", "globe")] { // lint:allow sample names a user types, not texts of the app
+            store.save(window.captureWorkspace(name: name, symbolName: symbol))
+        }
+        if let first = store.workspaces.first { window.openWorkspace(first) }
+        for side in window.activeStripTab?.sides ?? [] { await waitUntilLoaded(side) }
+        window.navigationTree.workspacesChanged()
     }
 
     /// Renames the selected item (else the first file) inline and types a colon after its

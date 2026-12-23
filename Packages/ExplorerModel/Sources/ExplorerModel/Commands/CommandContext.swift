@@ -221,6 +221,11 @@ public struct CommandContext {
         if app.undo.canUndo { facts.insert(.canUndo) }
         if app.undo.canRedo { facts.insert(.canRedo) }
         if case .search? = tab?.location { facts.insert(.searchResult) }
+        // TAB-083: the command bar offers Copy →, Move → and Swap Sides beside a second folder.
+        if let tab, tab.otherSide != nil {
+            facts.insert(.twoFolders)
+            if !tab.isLeadingSide { facts.insert(.otherSideIsLeading) }
+        }
         // DEV-072: the "…" menu and the cloud root context menu offer iCloud Settings… or
         // Open <Provider> inside cloud folders.
         switch location?.folderURL.flatMap(app.cloudFolderKind(of:)) {

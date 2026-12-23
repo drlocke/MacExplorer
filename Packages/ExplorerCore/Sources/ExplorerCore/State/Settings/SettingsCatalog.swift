@@ -797,6 +797,12 @@ enum SettingsCatalog {
             featureIDs: ["PANE-008", "DEV-009"]
         ),
         SettingDescriptor(
+            key: Keys.navigationPaneShowWorkspaces.name,
+            valueType: .bool,
+            defaultValue: Keys.navigationPaneShowWorkspaces.defaultValue.settingValue,
+            featureIDs: ["TAB-085"]
+        ),
+        SettingDescriptor(
             key: Keys.navigationPaneShowTags.name,
             valueType: .bool,
             defaultValue: Keys.navigationPaneShowTags.defaultValue.settingValue,

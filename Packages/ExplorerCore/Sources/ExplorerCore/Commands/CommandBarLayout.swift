@@ -52,20 +52,20 @@ public enum CommandBarLayout {
 
     /// The default base items in bar order (§6.1, `ui.commandBar.items` default): New ▾ | Cut,
     /// Copy, Paste, Rename, Share, Delete | Sort ▾, View ▾, Filter ▾ (every location, D-14) |
-    /// … ‖ Details.
+    /// … ‖ Two Folders, Details.
     public static let defaultItems: [CommandID] = [
         .fileNewMenu, .editCut, .editCopy, .editPaste, .fileRename, .shareShare, .fileMoveToTrash,
-        .sortMenu, .viewLayoutMenu, .viewFilterMenu, .viewSeeMore, .viewDetailsPane,
+        .sortMenu, .viewLayoutMenu, .viewFilterMenu, .viewSeeMore, .viewTwoFolders, .viewDetailsPane,
     ]
 
     /// The clipboard group (items 2–7): always icon-only, never overflows.
     public static let clipboardGroup: [CommandID] = [.editCut, .editCopy, .editPaste, .fileRename, .shareShare, .fileMoveToTrash]
 
     /// The items right of the flexible space, in this order.
-    public static let trailingItems: [CommandID] = [.viewSeeMore, .viewDetailsPane]
+    public static let trailingItems: [CommandID] = [.viewSeeMore, .viewTwoFolders, .viewDetailsPane]
 
     /// Items that never move into "…".
-    public static let neverOverflow: Set<CommandID> = Set(clipboardGroup + [.fileNewMenu, .viewSeeMore, .viewDetailsPane])
+    public static let neverOverflow: Set<CommandID> = Set(clipboardGroup + [.fileNewMenu, .viewSeeMore, .viewTwoFolders, .viewDetailsPane])
 
     /// Items the user cannot remove ("…" holds the overflow and the entry to the customization sheet).
     public static let requiredItems: Set<CommandID> = [.viewSeeMore]
@@ -104,7 +104,7 @@ public enum CommandBarLayout {
             items.append(id)
         }
         for required in requiredItems.sorted() where !items.contains(required) {
-            if let details = items.firstIndex(of: .viewDetailsPane) {
+            if let details = items.firstIndex(where: { $0 == .viewTwoFolders || $0 == .viewDetailsPane }) {
                 items.insert(required, at: details)
             } else {
                 items.append(required)
@@ -176,16 +176,17 @@ public enum CommandBarLayout {
         public let group: ContextualGroup
     }
 
-    /// The contextual groups in their fixed order: location groups first, then selection groups.
+    /// The contextual groups in their fixed order: the two folders, the location groups, then the
+    /// selection groups.
     public enum ContextualGroup: String, CaseIterable, Hashable, Sendable {
         /// The location groups (This Mac … Library), then the selection groups (Images, Disk images,
         /// Ejectable volumes).
-        case thisMac, network, trash, gallery, search, archive, library, images, diskImages, ejectableVolumes
+        case twoFolders, thisMac, network, trash, gallery, search, archive, library, images, diskImages, ejectableVolumes
 
         /// True for the groups that depend on the location.
         public var isLocationGroup: Bool {
             switch self {
-            case .images, .diskImages, .ejectableVolumes: false
+            case .twoFolders, .images, .diskImages, .ejectableVolumes: false
             default: true
             }
         }
@@ -199,6 +200,13 @@ public enum CommandBarLayout {
             result.append(ContextualItem(command: command, title: title, group: group))
         }
         let facts = context.facts
+        if facts.contains(.twoFolders) {
+            // The arrow points at the folder beside the active one (TAB-084).
+            let label: CommandDescriptor.TitleSelection = .variant(facts.contains(.otherSideIsLeading) ? .commandBarLeading : .commandBar)
+            add(.twoFolders, .editCopyToOtherSide, title: label)
+            add(.twoFolders, .editMoveToOtherSide, title: label)
+            add(.twoFolders, .viewSwapSides)
+        }
         switch context.location {
         case .thisMac:
             add(.thisMac, .networkConnectToServer)
@@ -351,11 +359,17 @@ public enum CommandBarLayout {
         case .iconsOnly: return .iconOnly
         case .alwaysShowLabels: return .iconAndLabel
         case .automatic:
+            // The arrows say where the items go, so these labels stay as long as any; ⇄ needs none.
+            if command == .viewSwapSides { return .iconOnly }
+            if transfersToOtherSide.contains(command) { return collapseStage >= 3 ? .iconOnly : .iconAndLabel }
             if isContextual { return collapseStage >= 1 ? .iconOnly : .iconAndLabel }
-            if command == .viewDetailsPane { return collapseStage >= 3 ? .iconOnly : .iconAndLabel }
+            if command == .viewDetailsPane || command == .viewTwoFolders { return collapseStage >= 3 ? .iconOnly : .iconAndLabel }
             return collapseStage >= 2 ? .iconOnly : .iconAndLabel
         }
     }
+
+    /// Copy and Move to Other Side (TAB-084).
+    public static let transfersToOtherSide: Set<CommandID> = [.editCopyToOtherSide, .editMoveToOtherSide]
 
     /// The order in which items move into "…" once all labels collapsed: the contextual buttons
     /// from right to left, then custom base items from right to left, then Filter, View, Sort.

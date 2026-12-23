@@ -186,7 +186,10 @@ final class SessionRestoreValidator {
     private func apply(_ result: RestoredTab?, original: TabState, to tab: TabModel, starting: Bool) {
         guard let result else {
             // Nothing of the folder exists any more: the tab goes, unless it is the window's last.
-            if let window = tab.window, window.tabs.count > 1, !starting {
+            if let window = tab.window, let other = tab.otherSide {
+                // One of two folders is gone: the tab keeps the other one.
+                window.endSplit(of: tab.stripTab, keeping: other, reason: .system)
+            } else if let window = tab.window, window.tabs.count > 1, !starting {
                 window.closeTab(tab, reason: .system)
             } else if starting {
                 tab.start()

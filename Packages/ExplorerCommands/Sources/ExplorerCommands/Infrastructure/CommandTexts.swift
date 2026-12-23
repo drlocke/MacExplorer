@@ -90,6 +90,52 @@ nonisolated enum CommandTexts {
 
     /// "Nothing to paste" (A11Y-G121).
     static var nothingToPaste: String { loc("clipboard.nothingToPaste") }
+    /// "Select the items to copy first." / "Select the items to move first." (TAB-084).
+    static func selectItemsForOtherSide(moving: Bool) -> String { moving ? loc("otherSide.selectToMove") : loc("otherSide.selectToCopy") }
+    /// "Both sides show the same folder."
+    static var sidesShowSameFolder: String { loc("otherSide.sameFolder") }
+    /// "The other side cannot take files."
+    static var otherSideTakesNoFiles: String { loc("otherSide.noDestination") }
+
+    // MARK: Workspaces (TAB-085, TAB-086)
+
+    /// "Update “Taxes” with Current Tabs".
+    static func updateWorkspace(_ name: String) -> String { loc("workspace.update \(name)") }
+    /// "Workspace “Taxes” updated".
+    static func workspaceUpdated(_ name: String) -> String { loc("workspace.updated \(name)") }
+    /// "Tabs saved as workspace “Taxes”".
+    static func workspaceSaved(_ name: String) -> String { loc("workspace.saved \(name)") }
+    /// "Delete the workspace “Taxes”?"
+    static func deleteWorkspaceQuestion(_ name: String) -> String { loc("workspace.delete.question \(name)") }
+    /// "The folders and files in it are not changed."
+    static var deleteWorkspaceDetail: String { loc("workspace.delete.detail") }
+    /// "Delete".
+    static var deleteWorkspaceButton: String { loc("workspace.delete.button") }
+    /// The names of `Workspace.symbolNames`, in the same order.
+    static var workspaceSymbolTitles: [String] {
+        [
+            loc("workspace.symbol.stack"),
+            loc("workspace.symbol.folder"),
+            loc("workspace.symbol.briefcase"),
+            loc("workspace.symbol.house"),
+            loc("workspace.symbol.document"),
+            loc("workspace.symbol.cube"),
+            loc("workspace.symbol.printer"),
+            loc("workspace.symbol.hammer"),
+            loc("workspace.symbol.brush"),
+            loc("workspace.symbol.photo"),
+            loc("workspace.symbol.film"),
+            loc("workspace.symbol.music"),
+            loc("workspace.symbol.globe"),
+            loc("workspace.symbol.code"),
+            loc("workspace.symbol.percent"),
+            loc("workspace.symbol.graduation"),
+            loc("workspace.symbol.airplane"),
+            loc("workspace.symbol.heart"),
+            loc("workspace.symbol.star"),
+        ]
+    }
+
     /// "Copied to the clipboard".
     static var textCopied: String { loc("clipboard.textCopied") }
     /// "3 lines copied".

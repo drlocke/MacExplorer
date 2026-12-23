@@ -58,6 +58,8 @@ public final class WindowModel: Identifiable {
     public var placements: WindowState.PlacementMemory
     /// The display the window was moved away from (TABS-G5).
     public var displacedFrom: String?
+    /// The workspace shown in this window (TAB-085); it stays set while the user changes tabs.
+    public internal(set) var workspaceID: UUID?
     /// Restore order (0 = frontmost).
     public var zOrder: Int
     /// The displayed tab titles with their suffixes (TABS-G17).
@@ -100,7 +102,7 @@ public final class WindowModel: Identifiable {
     /// inline expansions (critical memory pressure, VIEWS-G284); nothing is created for it.
     func releaseCollapsedTreeNodes() {
         storageNavigationTree?.tree.releaseCollapsedNodes()
-        for tab in tabs { tab.releaseCollapsedExpansionNodes() }
+        for tab in allTabs { tab.releaseCollapsedExpansionNodes() }
     }
 
     /// The window's effective visibility changed (the activity controller): the navigation
@@ -117,6 +119,7 @@ public final class WindowModel: Identifiable {
         searchFieldWidth = state.searchFieldWidth
         placements = state.placements
         displacedFrom = state.displacedFrom
+        workspaceID = state.workspaceID
         zOrder = state.zOrder
         spring = SpringSessionCoordinator(app: app)
         spring.window = self
@@ -132,15 +135,22 @@ public final class WindowModel: Identifiable {
 
     // MARK: Reading
 
-    /// The active tab.
-    public var activeTab: TabModel? { tabs.first { $0.id == activeTabID } ?? tabs.first }
+    /// The active tab of the strip.
+    public var activeStripTab: TabModel? { tabs.first { $0.id == activeTabID } ?? tabs.first }
+    /// The active folder: the active tab, or the active side of a tab with two folders (TAB-083).
+    /// The address bar, the commands and the panes act on it.
+    public var activeTab: TabModel? { activeStripTab?.focusedSide }
     /// The index of the active tab.
     public var activeIndex: Int? { tabs.firstIndex { $0.id == activeTabID } }
-    /// A tab by identity.
-    public func tab(withID id: UUID) -> TabModel? { tabs.first { $0.id == id } }
+    /// A tab, or the second folder of one, by identity.
+    public func tab(withID id: UUID) -> TabModel? {
+        if let tab = tabs.first(where: { $0.id == id }) { return tab }
+        for tab in tabs { if let companion = tab.split?.companion, companion.id == id { return companion } }
+        return nil
+    }
     /// The displayed title of a tab.
     public func displayedTitle(of tab: TabModel) -> DisplayedTabTitle {
-        displayedTitles[tab.id] ?? DisplayedTabTitle(name: tab.titleInfo.baseTitle, suffix: nil)
+        displayedTitles[tab.id] ?? app.titles.title(of: tab)
     }
     /// Whether the tab bar is shown (`general.tabs.alwaysShowTabBar`, or more than one tab).
     public var showsTabBar: Bool { app.settings[AppSettings.Keys.generalTabsAlwaysShowTabBar] || tabs.count > 1 }
@@ -149,7 +159,7 @@ public final class WindowModel: Identifiable {
     public func makeState() -> WindowState {
         WindowState(id: id, placements: placements, tabs: tabs.map { $0.makeState() }, selectedTabID: activeTabID,
                     navigationPaneWidth: navigationPaneWidth, rightPaneWidth: rightPaneWidth, searchFieldWidth: searchFieldWidth,
-                    zOrder: zOrder, displacedFrom: displacedFrom)
+                    zOrder: zOrder, displacedFrom: displacedFrom, workspaceID: workspaceID)
     }
 
     // MARK: Opening tabs
@@ -235,6 +245,7 @@ public final class WindowModel: Identifiable {
     /// states; the copy shares the source's directory model.
     @discardableResult
     public func duplicateTab(_ tab: TabModel) -> TabModel {
+        let tab = tab.stripTab
         let copy = insert(state: tab.duplicatedState(), policy: .after(tab.id), activate: true)
         copy.start()
         return copy
@@ -242,21 +253,27 @@ public final class WindowModel: Identifiable {
 
     // MARK: Selecting
 
-    /// Activates a tab.
+    /// Activates a tab. The second folder of a tab activates its tab and becomes the active
+    /// side; a tab of the strip keeps the side that was active in it.
     public func select(_ tab: TabModel) {
+        if let host = tab.host {
+            select(host)
+            focusSide(tab)
+            return
+        }
         guard tabs.contains(where: { $0 === tab }) else { return }
         let changed = activeTabID != tab.id
         if changed, let anchor = insertionAnchor, anchor.tabID != tab.id { insertionAnchor = nil }
-        activeTab?.isActiveInWindow = false
+        activeStripTab?.isActiveInWindow = false
         activeTabID = tab.id
         tab.isActiveInWindow = true
         if changed {
             app.activity.tabActivated(tab)
-            app.announcements.activeTabs[id] = tab.id
+            app.announcements.activeTabs[id] = tab.focusedSide.id
             refreshTitles()
             chrome?.revealTab(tab.id)
             if let tree = storageNavigationTree {
-                let expansion = tab.navigationPaneExpansion
+                let expansion = tab.focusedSide.navigationPaneExpansion
                 Task { await tree.adoptExpansion(expansion) }
             }
         }
@@ -292,6 +309,7 @@ public final class WindowModel: Identifiable {
     /// Closes a tab for a reason: only a user's close goes onto the reopen stack; the last tab
     /// closes the window with the same reason.
     public func closeTab(_ tab: TabModel, reason: CloseReason) {
+        let tab = tab.stripTab
         guard let index = tabs.firstIndex(where: { $0 === tab }) else { return }
         if tabs.count == 1 {
             app.closeWindow(self, reason: reason)
@@ -304,6 +322,7 @@ public final class WindowModel: Identifiable {
 
     /// Close Other Tabs (TAB-045): one reopen entry for the batch.
     public func closeOtherTabs(except keep: TabModel) {
+        let keep = keep.stripTab
         let indices = tabs.indices.filter { tabs[$0] !== keep }
         guard !indices.isEmpty else { return }
         app.closedItems.push(.tabs(indices.map { tabs[$0].makeState() }, windowID: id, indices: indices))
@@ -313,6 +332,7 @@ public final class WindowModel: Identifiable {
 
     /// Close Tabs to the Right (TAB-046).
     public func closeTabsToRight(of tab: TabModel) {
+        let tab = tab.stripTab
         guard let index = tabs.firstIndex(where: { $0 === tab }) else { return }
         let indices = Array((index + 1)..<tabs.count)
         guard !indices.isEmpty else { return }
@@ -340,6 +360,33 @@ public final class WindowModel: Identifiable {
         app.sessionDidChange()
     }
 
+    /// The kept side of a split takes the place of its tab in the strip.
+    func replaceStripTab(_ old: TabModel, with new: TabModel) {
+        guard let index = tabs.firstIndex(where: { $0 === old }) else { return }
+        tabs[index] = new
+        if activeTabID == old.id { activeTabID = new.id }
+    }
+
+    /// Replaces every tab (a workspace opens); the old ones close.
+    func replaceTabs(with replacements: [TabModel], selecting index: Int) {
+        guard !replacements.isEmpty else { return }
+        let old = tabs
+        activeStripTab?.isActiveInWindow = false
+        insertionAnchor = nil
+        activeTabID = nil
+        tabs = replacements
+        for tab in replacements { tab.window = self }
+        select(replacements[min(max(index, 0), replacements.count - 1)])
+        for tab in old {
+            tab.isActiveInWindow = false
+            tab.closeReason = .user
+            tab.close()
+        }
+        app.activity.recompute()
+        refreshTitles()
+        app.sessionDidChange()
+    }
+
     /// Detaches a tab without closing it (drag to another window, Move Tab to New Window).
     func detach(_ tab: TabModel) {
         guard let index = tabs.firstIndex(where: { $0 === tab }) else { return }
@@ -358,6 +405,7 @@ public final class WindowModel: Identifiable {
 
     /// Moves a tab within the strip (drag, Move Tab Left/Right).
     public func moveTab(_ tab: TabModel, to newIndex: Int) {
+        let tab = tab.stripTab
         guard let index = tabs.firstIndex(where: { $0 === tab }) else { return }
         let target = min(max(newIndex, 0), tabs.count - 1)
         guard target != index else { return }
@@ -370,6 +418,7 @@ public final class WindowModel: Identifiable {
     /// Move Tab to New Window (TAB-043): the same tab object keeps its history (NAV-083).
     @discardableResult
     public func moveTabToNewWindow(_ tab: TabModel) -> WindowModel? {
+        let tab = tab.stripTab
         guard tabs.count > 1 else { return nil }
         detach(tab)
         let window = app.makeWindow(with: [tab])

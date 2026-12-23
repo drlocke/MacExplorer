@@ -170,6 +170,8 @@ public enum MenuLayout {
         case columnFilterBuckets
         /// The tag colours.
         case tagColors
+        /// The symbols of a workspace.
+        case workspaceSymbols
         /// The command bar label modes (``CommandBarLayout/LabelMode``).
         case commandBarLabelModes
         /// The folder types (General items, Documents, Pictures, Music, Videos).
@@ -240,6 +242,9 @@ public enum MenuLayout {
         /// The active folder lies in iCloud Drive, or in another File Provider domain (OneDrive,
         /// Dropbox …): the command bar's "…" menu offers iCloud Settings… or Open <Provider> (DEV-072).
         case inICloudDrive, inCloudProviderDomain
+        /// The active tab shows two folders, and the folder beside the active one is the leading side
+        /// (TAB-083).
+        case twoFolders, otherSideIsLeading
     }
 
     /// The kind of the active location (derived from ``Location``).
@@ -372,6 +377,8 @@ public enum MenuLayout {
         .shareShare, .appGlobalNewWindow, .appGlobalSearch,
         // The buttons of the access-denied page (DEV-162) act on the folder the page shows.
         .fileOpenAsAdministrator, .fileGetAccessPermanently,
+        // The default item of a workspace row; the menu bar opens workspaces by name (TAB-085).
+        .workspaceOpen,
     ]
 
     /// Every command reachable from the menu bar (items, submenu children and alternates, all presets).

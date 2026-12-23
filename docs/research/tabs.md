@@ -619,6 +619,46 @@ Conventions used below:
 - **feasibility:** full (Mac extension)
 - **priority:** P2
 
+#### TAB-083 · Two folders side by side in one tab
+- **id:** TAB-083
+- **name:** Dual-pane tab
+- **windows:** Not available; Windows users put two windows side by side.
+- **shortcut:** ⌥⇧⌘S (switch), ⌥⇧⌘O (other side)
+- **mac:** Two browser views with a divider in one tab; navigation, address bar and panes act on the active side.
+- **design:** See the specification in `docs/plan/features/02-tabs.md`.
+- **feasibility:** full (Mac extension)
+- **priority:** P1
+
+#### TAB-084 · Copy and move to the other side
+- **id:** TAB-084
+- **name:** Transfer between the two folders
+- **windows:** Not available.
+- **shortcut:** ⌥⇧⌘K, ⌥⇧⌘M
+- **mac:** Copy and move the selection of the active side into the folder of the other side.
+- **design:** See the specification in `docs/plan/features/02-tabs.md`.
+- **feasibility:** full (Mac extension)
+- **priority:** P1
+
+#### TAB-085 · Workspaces: saved sets of tabs
+- **id:** TAB-085
+- **name:** Named tab sets
+- **windows:** Not available.
+- **shortcut:** ⌥⇧⌘1 … ⌥⇧⌘9 (⌃⌥ is reserved for VoiceOver)
+- **mac:** A sidebar section with saved sets of tabs, including the views of their folders; choosing one replaces the tabs of the window.
+- **design:** See the specification in `docs/plan/features/02-tabs.md`.
+- **feasibility:** full (Mac extension)
+- **priority:** P1
+
+#### TAB-086 · Manage workspaces
+- **id:** TAB-086
+- **name:** Update, rename, symbol, order, delete
+- **windows:** Not available.
+- **shortcut:** none by default (F2 renames the row)
+- **mac:** Context menu of the sidebar row and Window ▸ Workspaces.
+- **design:** See the specification in `docs/plan/features/02-tabs.md`.
+- **feasibility:** full (Mac extension)
+- **priority:** P1
+
 ---
 
 ### 7. Consolidated shortcut map (this area)

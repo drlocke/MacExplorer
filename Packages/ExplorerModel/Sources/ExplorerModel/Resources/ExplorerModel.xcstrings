@@ -1869,6 +1869,40 @@
         }
       }
     },
+    "accessibility.split.off" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One folder"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Ordner"
+          }
+        }
+      }
+    },
+    "accessibility.split.on" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two folders side by side"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zwei Ordner nebeneinander"
+          }
+        }
+      }
+    },
     "accessibility.tab.closed %@" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -2120,6 +2154,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nach %@ sortiert, absteigend"
+          }
+        }
+      }
+    },
+    "accessibility.workspace.opened %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workspace %@ opened"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arbeitsbereich %@ geöffnet"
           }
         }
       }
@@ -3870,6 +3921,23 @@
         }
       }
     },
+    "navigationPane.section.workspaces" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Workspaces"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arbeitsbereiche"
+          }
+        }
+      }
+    },
     "navigationPane.systemSettings" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -5341,6 +5409,23 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Nicht verbunden"
+          }
+        }
+      }
+    },
+    "tab.title.split %@ %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ | %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ | %2$@"
           }
         }
       }

@@ -151,7 +151,8 @@ public final class TabTitleProvider {
 
     /// The displayed titles of a window's tabs (TABS-G17, off in full-path mode).
     public func displayedTitles(of tabs: [TabModel]) -> [UUID: DisplayedTabTitle] {
-        let inputs = tabs.map { tab in
+        // "Downloads | Documents" names a split tab well enough without a suffix.
+        let inputs = tabs.filter { $0.split == nil }.map { tab in
             TabTitleDisambiguator.Input(id: tab.id, displayName: tab.titleInfo.baseTitle, identity: tab.titleInfo.identity,
                                         ancestorDisplayNames: tab.titleInfo.ancestorNames, kind: tab.titleInfo.kind,
                                         mountPointName: tab.titleInfo.mountPointName, bsdName: tab.titleInfo.bsdName)
@@ -161,8 +162,15 @@ public final class TabTitleProvider {
             fullPathMode: app.settings[AppSettings.Keys.viewFullPathInTitle]
         )
         var result: [UUID: DisplayedTabTitle] = [:]
-        for tab in tabs { result[tab.id] = DisplayedTabTitle(name: tab.titleInfo.baseTitle, suffix: suffixes[tab.id]) }
+        for tab in tabs { result[tab.id] = title(of: tab, suffix: suffixes[tab.id]) }
         return result
+    }
+
+    /// The title of a tab in the strip: its folder, or both folders of a split (TAB-083).
+    func title(of tab: TabModel, suffix: String? = nil) -> DisplayedTabTitle {
+        guard tab.split != nil else { return DisplayedTabTitle(name: tab.titleInfo.baseTitle, suffix: suffix) }
+        let names = tab.sides.map(\.titleInfo.baseTitle)
+        return DisplayedTabTitle(name: loc("tab.title.split \(names[0]) \(names[1])"))
     }
 }
 

@@ -125,6 +125,10 @@ nonisolated struct LaunchArguments: Hashable, Sendable {
         /// The selected item is renamed inline and a colon was typed: the field refuses it and
         /// its balloon explains why (the balloon is reviewed as the window `renameBalloon`).
         case renameInvalid = "rename-invalid"
+        /// The tab shows Downloads as its second folder (TAB-083).
+        case twoFolders = "two-folders"
+        /// Three workspaces, the first one open with a split tab and a second tab (TAB-085).
+        case workspaces
     }
 
     /// What `--snapshot` renders.

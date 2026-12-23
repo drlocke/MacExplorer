@@ -19,10 +19,10 @@ struct CommandBarLayoutTests {
     @Test func defaultLayout() {
         #expect(CommandBarLayout.defaultItems == [
             .fileNewMenu, .editCut, .editCopy, .editPaste, .fileRename, .shareShare, .fileMoveToTrash,
-            .sortMenu, .viewLayoutMenu, .viewFilterMenu, .viewSeeMore, .viewDetailsPane,
+            .sortMenu, .viewLayoutMenu, .viewFilterMenu, .viewSeeMore, .viewTwoFolders, .viewDetailsPane,
         ])
-        #expect(render(CommandBarLayout.arrangement(of: CommandBarLayout.defaultItems, hasContextualGroups: false)) == "file.newMenu | edit.cut edit.copy edit.paste file.rename share.share file.moveToTrash | sort.menu view.layoutMenu view.filterMenu <space> view.seeMore view.detailsPane")
-        #expect(render(CommandBarLayout.arrangement(of: CommandBarLayout.defaultItems, hasContextualGroups: true)) == "file.newMenu | edit.cut edit.copy edit.paste file.rename share.share file.moveToTrash | sort.menu view.layoutMenu view.filterMenu | <contextual> <space> view.seeMore view.detailsPane")
+        #expect(render(CommandBarLayout.arrangement(of: CommandBarLayout.defaultItems, hasContextualGroups: false)) == "file.newMenu | edit.cut edit.copy edit.paste file.rename share.share file.moveToTrash | sort.menu view.layoutMenu view.filterMenu <space> view.seeMore view.twoFolders view.detailsPane")
+        #expect(render(CommandBarLayout.arrangement(of: CommandBarLayout.defaultItems, hasContextualGroups: true)) == "file.newMenu | edit.cut edit.copy edit.paste file.rename share.share file.moveToTrash | sort.menu view.layoutMenu view.filterMenu | <contextual> <space> view.seeMore view.twoFolders view.detailsPane")
         for id in CommandBarLayout.defaultItems { #expect(CommandCatalog.contains(id)) }
         #expect(CommandBarLayout.primaryAction(of: .fileNewMenu) == .fileNewFolder)
         #expect(CommandBarLayout.primaryAction(of: .sortMenu) == nil)
@@ -197,6 +197,9 @@ struct CommandBarLayoutTests {
         #expect(CommandBarLayout.presentation(of: .sortMenu, isContextual: false, mode: .iconsOnly) == .iconOnly)
         #expect(CommandBarLayout.presentation(of: .trashEmpty, isContextual: true, mode: .automatic, collapseStage: 0) == .iconAndLabel)
         #expect(CommandBarLayout.presentation(of: .trashEmpty, isContextual: true, mode: .automatic, collapseStage: 1) == .iconOnly)
+        #expect(CommandBarLayout.presentation(of: .editCopyToOtherSide, isContextual: true, mode: .automatic, collapseStage: 2) == .iconAndLabel)
+        #expect(CommandBarLayout.presentation(of: .editCopyToOtherSide, isContextual: true, mode: .automatic, collapseStage: 3) == .iconOnly)
+        #expect(CommandBarLayout.presentation(of: .viewSwapSides, isContextual: true, mode: .automatic, collapseStage: 0) == .iconOnly)
         #expect(CommandBarLayout.presentation(of: .fileNewMenu, isContextual: false, mode: .automatic, collapseStage: 1) == .iconAndLabel)
         #expect(CommandBarLayout.presentation(of: .fileNewMenu, isContextual: false, mode: .automatic, collapseStage: 2) == .iconOnly)
         #expect(CommandBarLayout.presentation(of: .viewDetailsPane, isContextual: false, mode: .automatic, collapseStage: 2) == .iconAndLabel)

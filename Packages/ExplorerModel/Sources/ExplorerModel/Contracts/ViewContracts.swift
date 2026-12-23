@@ -157,6 +157,9 @@ public protocol ChromeControlling: AnyObject {
     /// F2 while the navigation pane has focus (PANE-025): starts renaming the selected node in
     /// place. Returns whether a rename started.
     func renameSelectedNavigationNode() -> Bool
+    /// Starts renaming a workspace in its row of the navigation pane (TAB-086). Returns whether
+    /// a rename started (not while the pane or the section is hidden).
+    func beginRenamingWorkspace(_ id: UUID) -> Bool
 }
 
 public extension ChromeControlling {
@@ -169,6 +172,8 @@ public extension ChromeControlling {
     func revealInNavigationPane(_ location: Location, expandsTarget: Bool, focuses: Bool) async -> Bool { false }
 
     func renameSelectedNavigationNode() -> Bool { false }
+
+    func beginRenamingWorkspace(_ id: UUID) -> Bool { false }
 }
 
 // MARK: - Preview

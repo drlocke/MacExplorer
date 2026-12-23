@@ -311,7 +311,8 @@ import Testing
         let (_, pane) = try await pane(fixture)
         let pins = pane.pinNodes
         let firstPin = try #require(pins.first)
-        let firstPinRow = try row(pane, firstPin)
+        // A drop between root rows names the position among the root rows.
+        let firstPinRow = try #require(pane.tree.rootNodes.firstIndex { $0.id == firstPin.id })
         let folderInfo = FakeDraggingInfo.files([URL(filePath: folder.path(percentEncoded: false), directoryHint: .isDirectory)], pasteboard: fixture.testPasteboard.pasteboard)
         let plan = pane.dropPlan(for: folderInfo, item: nil, childIndex: firstPinRow + 1)
         guard case .pin(let index, _) = plan else {
@@ -339,7 +340,7 @@ import Testing
         board.writeObjects([writer])
         let info = FakeDraggingInfo(pasteboard: board)
         let lastPin = try #require(pins.last)
-        let lastRow = try row(pane, lastPin)
+        let lastRow = try #require(pane.tree.rootNodes.firstIndex { $0.id == lastPin.id })
         let pinID = try #require(first.pinID)
         #expect(pane.dropPlan(for: info, item: nil, childIndex: lastRow + 1) == .movePin(pinID, index: pins.count - 1))
         #expect(pane.outlineView(pane.outlineView, acceptDrop: info, item: nil, childIndex: lastRow + 1))

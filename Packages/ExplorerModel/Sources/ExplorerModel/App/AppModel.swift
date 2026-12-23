@@ -405,7 +405,7 @@ public final class AppModel {
     /// A camera or phone disconnected: its tabs go to This Mac (like an unmounted volume, NAV-153).
     func deviceDisconnected(_ id: DeviceID) {
         for window in windows {
-            for tab in window.tabs {
+            for tab in window.allTabs {
                 guard case .device(let device, _) = tab.location, device == id else { continue }
                 Task { _ = await tab.replaceLocation(with: .thisMac) }
             }
@@ -486,7 +486,7 @@ public final class AppModel {
         undo.levels = newSettings[AppSettings.Keys.filesUndoLevels]
         viewSettingsService.autoDetect = newSettings[AppSettings.Keys.viewAutoDetectFolderType]
         for window in windows {
-            for tab in window.tabs {
+            for tab in window.allTabs {
                 var arrangement = tab.contents.settings
                 arrangement.showsHiddenItems = newSettings[AppSettings.Keys.viewShowHiddenItems]
                 arrangement.hidesProtectedSystemFiles = newSettings[AppSettings.Keys.viewHideProtectedSystemFiles]
@@ -513,11 +513,11 @@ public final class AppModel {
         }
         // Git columns follow Settings ▸ Integrations ▸ Source control (DEV-123, DEV-125).
         if changedKeys.contains(where: { $0.hasPrefix("integrations.git.") }) {
-            for tab in windows.flatMap(\.tabs) { tab.git.settingsChanged() }
+            for tab in windows.flatMap(\.allTabs) { tab.git.settingsChanged() }
         }
         // "Calculate folder sizes" applies to every folder without its own choice (VIEW-029).
         if old[AppSettings.Keys.viewCalculateFolderSizes] != newSettings[AppSettings.Keys.viewCalculateFolderSizes] {
-            for tab in windows.flatMap(\.tabs) { tab.folderSizes.reconsider() }
+            for tab in windows.flatMap(\.allTabs) { tab.folderSizes.reconsider() }
         }
     }
 
@@ -526,7 +526,7 @@ public final class AppModel {
     /// typing again (SRCH-031). Each shared model runs once.
     private func rerunShownSearches() {
         var rerun = Set<ObjectIdentifier>()
-        for tab in windows.flatMap(\.tabs) {
+        for tab in windows.flatMap(\.allTabs) {
             switch tab.location {
             case .search, .tag: break
             default: continue
@@ -715,7 +715,7 @@ public final class AppModel {
         let root = mountPoint.modelPath
         guard root != "/" else { return }
         for window in windows {
-            for tab in window.tabs {
+            for tab in window.allTabs {
                 guard let path = tab.location.folderPath ?? tab.location.archivePath, path == root || path.hasPrefix(root + "/") else { continue }
                 Task { _ = await tab.replaceLocation(with: .thisMac) }
             }
@@ -783,7 +783,7 @@ public final class AppModel {
             let known = knownRemountURLs.filter { Location.path(path, isInside: $0.key) }.max { $0.key.count < $1.key.count }
             if let known { return known.value }
         }
-        guard let tab = windows.flatMap(\.tabs).first(where: { $0.location.isSameLocation(as: location) }),
+        guard let tab = windows.flatMap(\.allTabs).first(where: { $0.location.isSameLocation(as: location) }),
               let bookmark = tab.history.current.bookmark, let url = location.folderURL else { return nil }
         let resolver = bookmarks
         let home = services.homeDirectory
@@ -818,7 +818,7 @@ public final class AppModel {
     private func syncedHomeFoldersDidChange() {
         let folders = [homeDirectory.appending(component: "Desktop"), homeDirectory.appending(component: "Documents")]
             .map { Location.normalizedPath($0.modelPath) }
-        for tab in windows.flatMap(\.tabs) {
+        for tab in windows.flatMap(\.allTabs) {
             guard let url = tab.location.folderURL, folders.contains(where: { Location.path(url.modelPath, isInside: $0) }) else { continue }
             tab.reloadView()
         }
@@ -872,7 +872,7 @@ public final class AppModel {
 
     private func refreshAllTitles() {
         for window in windows {
-            for tab in window.tabs { tab.updateTitle() }
+            for tab in window.allTabs { tab.updateTitle() }
         }
         storageWindowTitles?.update()
     }
@@ -1018,7 +1018,7 @@ public final class AppModel {
     /// A tab changed the view of its folder: other tabs on the folder re-resolve (VIEW-076).
     func viewSettingsDidChange(_ resolved: ResolvedViewSettings, from source: TabModel) {
         for window in windows {
-            for tab in window.tabs where tab !== source && tab.location.isSameLocation(as: source.location) {
+            for tab in window.allTabs where tab !== source && tab.location.isSameLocation(as: source.location) {
                 tab.reloadView()
             }
         }
@@ -1032,7 +1032,7 @@ public final class AppModel {
             let changes = await git.changes()
             for await root in changes {
                 guard let self else { return }
-                for tab in self.windows.flatMap(\.tabs) { tab.git.repositoryChanged(root: root) }
+                for tab in self.windows.flatMap(\.allTabs) { tab.git.repositoryChanged(root: root) }
             }
         }
     }
@@ -1044,7 +1044,7 @@ public final class AppModel {
                 guard let self else { return }
                 switch change {
                 case .all, .template:
-                    for window in self.windows { for tab in window.tabs { tab.reloadView() } }
+                    for window in self.windows { for tab in window.allTabs { tab.reloadView() } }
                 case .entry:
                     break
                 }
@@ -1055,7 +1055,7 @@ public final class AppModel {
     /// Drops extended values of items that are not visible (memory pressure).
     func trimExtendedValuesToVisibleItems() {
         for model in directoryModels.models {
-            let visible = windows.flatMap(\.tabs).filter { $0.directory === model }.flatMap { $0.browserView?.visibleItemIDs ?? [] }
+            let visible = windows.flatMap(\.allTabs).filter { $0.directory === model }.flatMap { $0.browserView?.visibleItemIDs ?? [] }
             model.trimExtendedValues(keeping: Set(visible))
         }
     }
@@ -1075,7 +1075,7 @@ public final class AppModel {
     }
 
     /// Every tab.
-    public var allTabs: [TabModel] { windows.flatMap(\.tabs) }
+    public var allTabs: [TabModel] { windows.flatMap(\.allTabs) }
 
     /// Opens a window at a location (⌘N; `nil` = the start location or, with
     /// `general.newWindowOpens = currentFolder`, the key window's folder).
@@ -1217,7 +1217,7 @@ public final class AppModel {
         for (index, other) in windows.enumerated() where other.zOrder != index { other.zOrder = index }
         if let tab = window.activeTab {
             announcements.activeTabs[window.id] = tab.id
-            activity.tabActivated(tab)
+            activity.tabActivated(tab.stripTab)
         }
         if notifiesOpening { onWindowOpened?(window) }
         windowTitles.update()
@@ -1235,6 +1235,7 @@ public final class AppModel {
 
     /// Moves a tab into another window (tab strip drag, TAB-018).
     public func move(_ tab: TabModel, to window: WindowModel, at index: Int) {
+        let tab = tab.stripTab
         tab.window?.detach(tab)
         window.insert(tab, policy: .index(index), activate: true)
         closeEmptyWindows()
@@ -1580,15 +1581,28 @@ public final class AppModel {
     @discardableResult
     private func restoreWindows(_ states: [WindowState]) async -> [WindowModel] {
         func shownTab(of state: WindowState) -> TabState? { state.tabs.first { $0.id == state.selectedTabID } ?? state.tabs.first }
-        let resolved = await restoreValidator.resolveShownTabs(states.compactMap(shownTab).filter { SessionRestoreValidator.fileURL(of: $0.location) != nil })
+        let shownFolders = states.compactMap(shownTab).flatMap { [$0, $0.split?.companion].compactMap { $0 } }
+        let resolved = await restoreValidator.resolveShownTabs(shownFolders.filter { SessionRestoreValidator.fileURL(of: $0.location) != nil })
         var opened: [WindowModel] = []
         for state in states {
             var stored = state
-            var notConnected: (volumeName: String?, remountURL: URL?)?
-            if let shown = shownTab(of: state), let result = resolved[shown.id] {
-                if let restored = result, let index = stored.tabs.firstIndex(where: { $0.id == shown.id }) {
-                    stored.tabs[index] = restored.tab
-                    if case .notConnected(let volumeName, let remountURL) = restored.state { notConnected = (volumeName, remountURL) }
+            var notConnected: [UUID: (volumeName: String?, remountURL: URL?)] = [:]
+            /// The folder as restored, `nil` when nothing of it exists any more.
+            func restoredState(of tab: TabState) -> TabState? {
+                guard let result = resolved[tab.id] else { return tab }
+                if case .notConnected(let volumeName, let remountURL)? = result?.state { notConnected[tab.id] = (volumeName, remountURL) }
+                return result?.tab
+            }
+            if let shown = shownTab(of: state), let index = stored.tabs.firstIndex(where: { $0.id == shown.id }) {
+                let companion = shown.split.flatMap { restoredState(of: $0.companion) }
+                if var restored = restoredState(of: shown) {
+                    restored.split = shown.split
+                    if let companion { restored.split?.companion = companion } else { restored.split = nil }
+                    stored.tabs[index] = restored
+                } else if let companion {
+                    // Only the second folder is left: it becomes the tab.
+                    stored.tabs[index] = companion
+                    stored.selectedTabID = companion.id
                 } else {
                     // Nothing of its folder exists any more: the window shows its next tab.
                     stored.tabs.removeAll { $0.id == shown.id }
@@ -1597,12 +1611,12 @@ public final class AppModel {
             }
             guard !stored.tabs.isEmpty else { continue }
             let window = WindowModel(state: stored, app: self)
-            let activeID = window.activeTab?.id
-            if let notConnected, let tab = window.activeTab {
+            let shownIDs = Set(window.activeStripTab?.sides.map(\.id) ?? [])
+            for tab in window.activeStripTab?.sides ?? [] {
                 // Nothing is mounted until the user activates the tab (TAB-070).
-                tab.start(notConnected: notConnected)
+                if let notConnected = notConnected[tab.id] { tab.start(notConnected: notConnected) }
             }
-            restoreValidator.queue(window.tabs.filter { $0.id != activeID })
+            restoreValidator.queue(window.allTabs.filter { !shownIDs.contains($0.id) })
             register(window)
             opened.append(window)
         }
@@ -1617,7 +1631,7 @@ public final class AppModel {
     func updateSpotlightUpdates() {
         guard let control = services.spotlightControl else { return }
         let needsUpdates = windows.contains { window in
-            window.tabs.contains { $0.activityTier == .foreground && $0.location.usesSpotlightQueries }
+            window.allTabs.contains { $0.activityTier == .foreground && $0.location.usesSpotlightQueries }
         }
         if needsUpdates, control.isPaused {
             control.resumeUpdates()

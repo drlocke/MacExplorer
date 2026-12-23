@@ -51,6 +51,17 @@ public extension ExplorerWindowController {
     /// is enabled for it (DEV-016, PANE-031); the commit performs `file.rename` with the typed
     /// name. Returns whether a rename started.
     @discardableResult
+    func beginRenamingWorkspace(_ id: UUID) -> Bool {
+        guard app.settings[AppSettings.Keys.uiNavigationPaneVisible] else { return false }
+        let pane = panes.navigationPane
+        let tree = windowModel.navigationTree
+        tree.workspacesChanged()
+        if !tree.isExpanded(NavigationTreeModel.workspacesHeadingID) { tree.expand(NavigationTreeModel.workspacesHeadingID) }
+        guard let node = tree.node(NavigationTreeModel.nodeID(ofWorkspace: id)) else { return false }
+        pane.beginRename(node)
+        return pane.renamingNodeID == node.id
+    }
+
     func renameSelectedNavigationNode() -> Bool {
         let pane = panes.navigationPane
         guard let node = pane.selectedNode else { return false }

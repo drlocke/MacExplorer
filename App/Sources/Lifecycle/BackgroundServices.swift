@@ -153,7 +153,7 @@ extension AppEnvironment {
             pane.clear()
         }
         var items: Set<ItemID> = []
-        for tab in app.windows.flatMap(\.tabs) {
+        for tab in app.windows.flatMap(\.allTabs) {
             guard let browser = browserEnvironment.viewCache.cachedController(for: tab.id) else { continue }
             browser.quickLook.volumeWillUnmount(mountPoint)
             for item in tab.contents.snapshot.items where Self.isOnVolume(item.url, mountedAt: mountPoint) { items.insert(item.id) }

@@ -166,7 +166,7 @@ final class WindowFactory {
             return self.browserController(for: tab, in: assembly)
         }
         installRotors(of: assembly)
-        assembly.knownTabIDs = Set(assembly.windowModel.tabs.map(\.id))
+        assembly.knownTabIDs = Set(assembly.windowModel.allTabs.map(\.id))
         assembly.tabTracker = ObservationTracker.track { [weak self, weak assembly] in
             guard let self, let assembly else { return }
             self.tabsChanged(in: assembly)
@@ -204,7 +204,7 @@ final class WindowFactory {
     func discardSpare(_ assembly: WindowAssembly) {
         assembly.tabTracker?.invalidate()
         assembly.tabTracker = nil
-        let tabIDs = assembly.knownTabIDs.union(assembly.windowModel.tabs.map(\.id))
+        let tabIDs = assembly.knownTabIDs.union(assembly.windowModel.allTabs.map(\.id))
         assembly.controller.contentProvider = nil
         assembly.controller.setContentViewController(PlaceholderContentViewController())
         assembly.controller.close()
@@ -242,7 +242,7 @@ final class WindowFactory {
         let cache = browserEnvironment.viewCache
         let controller = cache.controller(for: tab, environment: browserEnvironment)
         if controller.parent != nil, controller.parent !== assembly.controller.bodySplitViewController {
-            for other in assemblies.values where other !== assembly && other.controller.currentContentViewController === controller {
+            for other in assemblies.values where other !== assembly && other.controller.showsContent(controller) {
                 other.controller.setContentViewController(PlaceholderContentViewController())
             }
         }
@@ -254,14 +254,12 @@ final class WindowFactory {
     /// shows another tab), moved tabs keep theirs.
     private func tabsChanged(in assembly: WindowAssembly) {
         let windowModel = assembly.windowModel
-        let current = Set(windowModel.tabs.map(\.id))
+        let current = Set(windowModel.allTabs.map(\.id))
         _ = windowModel.activeTabID
         let removed = assembly.knownTabIDs.subtracting(current)
         assembly.knownTabIDs = current
         guard !removed.isEmpty else { return }
-        if let active = windowModel.activeTab {
-            assembly.controller.setContentViewController(browserController(for: active, in: assembly))
-        }
+        assembly.controller.refreshContent()
         releaseViews(of: removed)
     }
 
@@ -270,7 +268,7 @@ final class WindowFactory {
         let cache = browserEnvironment.viewCache
         for id in tabIDs where app.tab(withID: id) == nil {
             if let controller = cache.cachedController(for: id) {
-                for assembly in assemblies.values where assembly.controller.currentContentViewController === controller {
+                for assembly in assemblies.values where assembly.controller.showsContent(controller) {
                     assembly.controller.setContentViewController(PlaceholderContentViewController())
                 }
             }
@@ -291,7 +289,7 @@ final class WindowFactory {
         for hook in windowWillClose { hook(assembly) }
         assembly.tabTracker?.invalidate()
         assembly.tabTracker = nil
-        let tabIDs = assembly.knownTabIDs.union(windowModel.tabs.map(\.id))
+        let tabIDs = assembly.knownTabIDs.union(windowModel.allTabs.map(\.id))
         let recordsPlacement = Self.recordsPlacement(for: windowModel.closeReason)
         DispatchQueue.main.async { [weak self] in
             MainActor.assumeIsolated {

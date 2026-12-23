@@ -129,7 +129,7 @@ struct MenuLayoutTests {
     }
 
     @Test func editMenuAndFindSubmenu() throws {
-        #expect(MenuText.render(MenuLayout.menu(.edit).elements) == "edit.undo edit.redo | edit.cut edit.copy edit.paste edit.pasteAlias edit.pasteAsNewFile edit.pasteAndMatchStyle | edit.copyAsPath edit.copyPathAsMenu edit.copyTo edit.moveTo | select.all select.none select.invert select.toggleFocused | search.menu | edit.showClipboard [editMenuAdditions]")
+        #expect(MenuText.render(MenuLayout.menu(.edit).elements) == "edit.undo edit.redo | edit.cut edit.copy edit.paste edit.pasteAlias edit.pasteAsNewFile edit.pasteAndMatchStyle | edit.copyAsPath edit.copyPathAsMenu edit.copyTo edit.moveTo edit.copyToOtherSide edit.moveToOtherSide | select.all select.none select.invert select.toggleFocused | search.menu | edit.showClipboard [editMenuAdditions]")
         let find = MenuLayout.children(of: .searchMenu) ?? []
         #expect(MenuText.render(find) == "search.find search.findInThisMac search.findInCurrentFolder | search.scopeMenu search.searchAgainIn search.optionsMenu search.advancedMenu search.recentSearches | search.save search.copyLink search.showAllWithColor search.inNewTab search.close")
         #expect(MenuText.render(MenuLayout.children(of: .searchScopeMenu) ?? []) == "search.scopeThisMac search.scopeCurrentFolder search.scopeAllSubfolders search.scopeShared | search.scopeCustom")
@@ -175,7 +175,7 @@ struct MenuLayoutTests {
         } else {
             Issue.record("Tools menu must end with Folder Options…")
         }
-        #expect(MenuText.render(MenuLayout.menu(.window).elements) == "window.minimize window.zoom [windowTiling] window.moveToMainDisplay window.gatherWindows | tab.previous tab.next tab.selectMenu tab.moveLeft tab.moveRight | tab.duplicate tab.reopenClosed tab.closeOthers tab.closeToRight tab.moveToNewWindow tab.mergeAllWindows | window.focusNextArea window.focusPreviousArea window.showContextMenu | window.fileOperations | window.bringAllToFront | window.windowList")
+        #expect(MenuText.render(MenuLayout.menu(.window).elements) == "window.minimize window.zoom [windowTiling] window.moveToMainDisplay window.gatherWindows | tab.previous tab.next tab.selectMenu tab.moveLeft tab.moveRight | tab.duplicate tab.reopenClosed tab.closeOthers tab.closeToRight tab.moveToNewWindow tab.mergeAllWindows | workspace.menu | window.focusNextArea window.focusPreviousArea window.showContextMenu | window.fileOperations | window.bringAllToFront | window.windowList")
         #expect(MenuText.render(MenuLayout.menu(.help).elements) == "[helpSearchField] help.macExplorerHelp help.keyboardShortcuts help.shortcutDiagnostics help.comingFromWindows | help.whatsNew help.setUp help.collectDiagnostics help.uninstall")
         #expect(MenuText.render(MenuLayout.menu(.debug).elements) == "debug.renderSnapshot debug.dumpModelState debug.performanceHUD | debug.resetAllSettings")
         #expect(MenuText.commands(MenuLayout.children(of: .tabSelectMenu) ?? []) == (1...9).map { CommandID("tab.select\($0)") })

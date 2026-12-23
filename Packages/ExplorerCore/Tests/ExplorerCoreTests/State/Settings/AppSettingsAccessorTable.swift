@@ -134,6 +134,7 @@ extension AppSettingsAccessorTests {
         "navigation.pane.showCloudProviders",
         "navigation.pane.showQuickAccess",
         "navigation.pane.removableDrivesAtTopLevel",
+        "navigation.pane.showWorkspaces",
         "navigation.pane.showTags",
         "navigation.pane.showRecentTags",
         "navigation.pane.showTrash",
@@ -407,6 +408,7 @@ extension AppSettingsAccessorTests {
         result["navigation.pane.showCloudProviders"] = settings.navigation.paneShowCloudProviders.settingValue
         result["navigation.pane.showQuickAccess"] = settings.navigation.paneShowQuickAccess.settingValue
         result["navigation.pane.removableDrivesAtTopLevel"] = settings.navigation.paneRemovableDrivesAtTopLevel.settingValue
+        result["navigation.pane.showWorkspaces"] = settings.navigation.paneShowWorkspaces.settingValue
         result["navigation.pane.showTags"] = settings.navigation.paneShowTags.settingValue
         result["navigation.pane.showRecentTags"] = settings.navigation.paneShowRecentTags.settingValue
         result["navigation.pane.showTrash"] = settings.navigation.paneShowTrash.settingValue

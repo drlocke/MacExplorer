@@ -128,6 +128,7 @@ public final class ExplorerWindow: NSWindow {
 
     public override func makeFirstResponder(_ responder: NSResponder?) -> Bool {
         let accepted = super.makeFirstResponder(responder)
+        if accepted, let view = firstResponder as? NSView { onFocusEntered?(view) }
         if accepted, backtabOrigin != nil, firstResponder !== backtabOrigin { forgetTabShortcut() }
         return accepted
     }
@@ -148,8 +149,14 @@ public final class ExplorerWindow: NSWindow {
         return tabInterceptor?(event) ?? false
     }
 
+    /// Called before a mouse button goes down in the window, and after a view took the keyboard
+    /// focus: both make their side of a tab with two folders the active one (TAB-083).
+    var onMouseDown: ((_ locationInWindow: NSPoint) -> Void)?
+    var onFocusEntered: ((NSView) -> Void)?
+
     public override func sendEvent(_ event: NSEvent) {
         if handlesTabKey(event) { return }
+        if [.leftMouseDown, .rightMouseDown, .otherMouseDown].contains(event.type), attachedSheet == nil { onMouseDown?(event.locationInWindow) }
         if event.type == .otherMouseUp, attachedSheet == nil, event.buttonNumber == 3 || event.buttonNumber == 4 {
             onNavigationGesture?(event.buttonNumber == 4)
             return

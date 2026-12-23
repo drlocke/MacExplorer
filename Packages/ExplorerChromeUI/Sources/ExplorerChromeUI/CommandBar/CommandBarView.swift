@@ -169,7 +169,7 @@ public final class CommandBarView: NSView {
 
     static func behavior(of command: CommandID) -> CommandBarButton.Behavior {
         if command == .fileNewMenu { return .split }
-        if command == .viewDetailsPane { return .toggle }
+        if command == .viewDetailsPane || command == .viewTwoFolders { return .toggle }
         if command == .viewSeeMore { return .pullDown }
         return CommandBarLayout.menu(for: command) != nil ? .pullDown : .action
     }
@@ -211,7 +211,10 @@ public final class CommandBarView: NSView {
         if command == .fileMoveToTrash {
             button.setSymbol(context.isInTrash ? SymbolCatalog.symbolName(for: .fileDeletePermanently) : SymbolCatalog.symbolName(for: command))
         }
-        let spokenTitle = AccessibleControlLabel.removingEllipsis(label)
+        let transfers = CommandBarLayout.transfersToOtherSide.contains(command)
+        if transfers { button.mirrorsSymbol = contextualTitle == .variant(.commandBarLeading) }
+        // VoiceOver reads "Copy to Other Side" instead of the arrow.
+        let spokenTitle = AccessibleControlLabel.removingEllipsis(transfers ? CommandCatalog.title(of: command) : label)
         let shortcut = commands.shortcutText(for: effectiveCommand, formatter: dependencies.functionKeys)
         var controlLabel = AccessibleControlLabel(label: spokenTitle, inputLabels: [spokenTitle, AccessibleControlLabel.removingEllipsis(CommandCatalog.title(of: command))],
                                                   help: shortcut)

@@ -97,8 +97,9 @@ public final class TabActivityController {
 
     /// A tab became active (the most recently used order of the view cache).
     public func tabActivated(_ tab: TabModel) {
-        recentTabs.removeAll { $0 == tab.id }
-        recentTabs.insert(tab.id, at: 0)
+        let ids = tab.sides.map(\.id)
+        recentTabs.removeAll { ids.contains($0) }
+        recentTabs.insert(contentsOf: ids, at: 0)
         if recentTabs.count > 64 { recentTabs.removeLast(recentTabs.count - 64) }
         recompute()
     }
@@ -133,7 +134,7 @@ public final class TabActivityController {
     private func warmBackgroundTabIDs() -> Set<UUID> {
         var tabs: [UUID: TabModel] = [:]
         for window in app.windows {
-            for tab in window.tabs { tabs[tab.id] = tab }
+            for tab in window.allTabs { tabs[tab.id] = tab }
         }
         let background = recentTabs.filter { id in tabs[id].map { !$0.isActiveInWindow } ?? false }
         return Set(background.prefix(app.resources.warmTabLimit))
@@ -142,7 +143,7 @@ public final class TabActivityController {
     /// The tabs whose views stay cached (the active tab of every window plus the most recently
     /// used background tabs, VIEWS-G283).
     public var cachedViewTabIDs: Set<UUID> {
-        var ids = Set(app.windows.compactMap(\.activeTab?.id))
+        var ids = Set(app.windows.flatMap { $0.activeStripTab?.sides ?? [] }.map(\.id))
         let background = recentTabs.filter { !ids.contains($0) }
         ids.formUnion(background.prefix(app.resources.backgroundViewLimit))
         return ids
@@ -162,7 +163,7 @@ public final class TabActivityController {
         for window in app.windows {
             let visible = isEffectivelyVisible(window)
             window.effectiveVisibilityChanged(visible)
-            for tab in window.tabs {
+            for tab in window.allTabs {
                 let tier = tier(of: tab, warmBackgroundTabs: warm)
                 tab.setActivity(tier)
                 tab.updateBackgroundWork()
@@ -171,7 +172,7 @@ public final class TabActivityController {
             }
         }
         for window in app.spareWindows {
-            for tab in window.tabs {
+            for tab in window.allTabs {
                 tab.setActivity(tier(of: tab, warmBackgroundTabs: warm))
                 tab.updateBackgroundWork()
                 // A spare window's folder applies changes as they happen, so it is current the
@@ -196,7 +197,7 @@ public final class TabActivityController {
         var inKeyWindow = false
         let warm = warmBackgroundTabIDs()
         for window in app.windows + app.spareWindows {
-            for tab in window.tabs where tab.directory === model {
+            for tab in window.allTabs where tab.directory === model {
                 // A spare window's folder applies changes as they happen, so it is current the
                 // moment it is shown (VIEWS-G221); its tab does no foreground work (sizes,
                 // metadata) and never polls.

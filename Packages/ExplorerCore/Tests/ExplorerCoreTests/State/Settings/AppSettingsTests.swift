@@ -128,7 +128,7 @@ struct AppSettingsTests {
         #expect(settings.navigation.galleryCollection.map(\.path) == ["~/Pictures", "~/Desktop", "~/Downloads"])
         #expect(settings.integrations.editors == ["public.plain-text": "com.apple.TextEdit", "public.image": "com.apple.Preview", "public.movie": "com.apple.QuickTimePlayerX"])
         #expect(settings.advanced.driveLetters == ["C": AppSettings.startupVolumeToken])
-        #expect(settings.ui.commandBarItems == [.fileNewMenu, .editCut, .editCopy, .editPaste, .fileRename, .shareShare, .fileMoveToTrash, .sortMenu, .viewLayoutMenu, .viewFilterMenu, .viewSeeMore, .viewDetailsPane])
+        #expect(settings.ui.commandBarItems == [.fileNewMenu, .editCut, .editCopy, .editPaste, .fileRename, .shareShare, .fileMoveToTrash, .sortMenu, .viewLayoutMenu, .viewFilterMenu, .viewSeeMore, .viewTwoFolders, .viewDetailsPane])
         #expect(settings.ui.homeExpandedSections.values.allSatisfy { $0 })
         #expect(settings.ui.createArchiveLastOptions == .default)
         #expect(settings.ui.createArchiveLastOptions.format == .zip)

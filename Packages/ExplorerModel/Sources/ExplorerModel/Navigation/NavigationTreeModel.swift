@@ -90,6 +90,7 @@ public final class NavigationTreeModel {
         let stores = app.stores
         tokens = [
             .observing(stores.quickAccess.changes()) { [weak self] _ in self?.refreshPins() },
+            .observing(stores.workspaces.changes(), skipsFirst: true) { [weak self] _ in self?.workspacesChanged() },
             .observing(stores.libraries.changes(), skipsFirst: true) { [weak self] _ in self?.setNeedsRebuild() },
             .observing(stores.tags.changes(), skipsFirst: true) { [weak self] _ in self?.setNeedsRebuild() },
             .observing(stores.recentItems.changes(), skipsFirst: true) { [weak self] _ in self?.refreshFrequentFolders() },
@@ -267,19 +268,25 @@ public final class NavigationTreeModel {
         let showsTags = settings[AppSettings.Keys.navigationPaneShowTags]
         let trash = settings[AppSettings.Keys.navigationPaneShowTrash] ? [trashNode()] : []
 
+        let workspaces = settings[AppSettings.Keys.navigationPaneShowWorkspaces] ? [headingNode(.workspaces, members: workspaceRows())] : []
+        // The position of the pins in `groups` while they are root rows.
+        let pinGroup = 2
+
         var groups: [[NavigationNode]]
         if showAllFolders {
             // Home, Gallery and the pins stay on top; everything else lives under Desktop (PANE-013).
-            groups = [top, pins, [desktopRootNode()]]
+            groups = [top, workspaces, pins, [desktopRootNode()]]
         } else if headings {
             var rows = top
-            for (section, members) in [(NavigationSection.cloud, cloud), (.quickAccess, pins), (.locations, locations + trash)] where !members.isEmpty {
+            if !cloud.isEmpty { rows.append(headingNode(.cloud, members: cloud)) }
+            rows += workspaces
+            for (section, members) in [(NavigationSection.quickAccess, pins), (.locations, locations + trash)] where !members.isEmpty {
                 rows.append(headingNode(section, members: members))
             }
             if showsTags { rows.append(headingNode(.tags, members: tagRows(parentID: "heading:tags"))) }
             groups = [rows]
         } else {
-            groups = [top + cloud, pins, locations, (showsTags ? [tagsNode()] : []) + trash]
+            groups = [top + cloud, workspaces, pins, locations, (showsTags ? [tagsNode()] : []) + trash]
         }
         // Separators only between non-empty groups: hidden roots never leave two adjacent
         // separators or one at the top or bottom (PANE-017).
@@ -288,11 +295,13 @@ public final class NavigationTreeModel {
         let pinsAreRoots = !headings && !windows10
         for (index, group) in groups.enumerated() {
             if group.isEmpty {
-                if index == 1, pinsAreRoots { pinStart = rows.isEmpty ? 0 : rows.count + 1 }
+                if index == pinGroup, pinsAreRoots { pinStart = rows.isEmpty ? 0 : rows.count + 1 }
                 continue
             }
-            if !rows.isEmpty { rows.append(separatorNode(rows.filter { $0.kind == .separator }.count + 1)) }
-            if index == 1, pinsAreRoots { pinStart = rows.count }
+            // A heading separates its group by itself.
+            let startsWithHeading = if case .heading? = group.first?.kind { true } else { false }
+            if !rows.isEmpty, !startsWithHeading { rows.append(separatorNode(rows.filter { $0.kind == .separator }.count + 1)) }
+            if index == pinGroup, pinsAreRoots { pinStart = rows.count }
             rows += group
         }
         if headings {
@@ -314,6 +323,37 @@ public final class NavigationTreeModel {
         }
         rootNodes = rows
         send(.roots)
+    }
+
+    /// Lists the workspaces again at once (a new row is about to be renamed).
+    public func workspacesChanged() {
+        rebuildRoots()
+        let heading = Self.workspacesHeadingID
+        if nodes[heading] != nil { send(.children(parentID: heading, renamed: [])) }
+    }
+
+    /// The row of the workspaces' heading; both section styles show it.
+    public nonisolated static let workspacesHeadingID = "heading:" + NavigationSection.workspaces.rawValue
+
+    /// The row of a workspace.
+    public nonisolated static func nodeID(ofWorkspace id: UUID) -> String { workspacesHeadingID + "/" + id.uuidString }
+
+    /// The saved workspaces, then "Save Current Tabs" (TAB-085).
+    private func workspaceRows() -> [NavigationNode] {
+        var rows = app.stores.workspaces.workspaces.map { workspace in
+            var node = NavigationNode(id: Self.nodeID(ofWorkspace: workspace.id), kind: .workspace, title: workspace.name,
+                                      item: WorkspaceItems.item(for: workspace), symbolName: workspace.symbolName, isExpandable: false,
+                                      toolTip: workspace.tabs.map { app.titles.info(for: $0.history.current.location, cachedTitle: nil).baseTitle }
+                                          .joined(separator: ", "))
+            node.workspaceID = workspace.id
+            node.capabilities.canRename = true
+            return node
+        }
+        let title = CommandCatalog.title(of: .workspaceSaveTabs)
+        rows.append(NavigationNode(id: Self.workspacesHeadingID + "/save", kind: .saveWorkspace, title: title,
+                                   item: VirtualItems.item(id: VirtualItems.id("node", "saveWorkspace"), target: nil, name: title, symbolName: "plus"),
+                                   symbolName: "plus", isExpandable: false))
+        return rows
     }
 
     private func separatorNode(_ index: Int) -> NavigationNode {

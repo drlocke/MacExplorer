@@ -57,6 +57,8 @@ extension ContextMenuLayout {
         case .navigationLibrary, .library: libraryMenu
         case .navigationTagsHeader: [.command(.navShowTags), .separator, .command(.navSettings)]
         case .navigationTag: navigationTagMenu
+        case .navigationWorkspace: navigationWorkspaceMenu
+        case .navigationWorkspacesHeader: [.command(.workspaceSaveTabs), .separator, .command(.navShowWorkspaces), .separator, .command(.navSettings)]
         case .navigationTrash: openFolder + [.separator, .command(.filePinToQuickAccess), .separator, .command(.trashEmpty), .separator, .command(.trashSettings), .separator, .command(.navShowTrash)]
         case .navigationBackground: navigationBackgroundMenu
         case .breadcrumbSegment: breadcrumbSegmentMenu
@@ -718,12 +720,26 @@ extension ContextMenuLayout {
         ]
     }
 
+    static var navigationWorkspaceMenu: [Element] {
+        [
+            .command(.workspaceOpen, isDefault: true), .command(.workspaceOpenInNewWindow),
+            .separator,
+            .command(.workspaceUpdate),
+            .separator,
+            .command(.workspaceRename), .dynamicSubmenu(.workspaceSymbol, .workspaceSymbols),
+            .separator,
+            .command(.workspaceMoveUp), .command(.workspaceMoveDown),
+            .separator,
+            .command(.workspaceDelete),
+        ]
+    }
+
     static var navigationBackgroundMenu: [Element] {
         [
             .command(.navShowLibraries), .command(.navShowAllFolders), .command(.navExpandToOpenFolder),
             .separator,
             .command(.navShowHome), .command(.navShowGallery), .command(.navShowThisMac), .command(.navShowNetwork),
-            .command(.navShowTags), .command(.navShowTrash),
+            .command(.navShowWorkspaces), .command(.navShowTags), .command(.navShowTrash),
             .separator,
             .command(.navResetDefaultPins), .command(.navImportFinderFavorites),
             .separator,

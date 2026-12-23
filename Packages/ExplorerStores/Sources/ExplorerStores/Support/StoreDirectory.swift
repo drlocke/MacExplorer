@@ -49,6 +49,8 @@ public enum StoreFileName {
     public static let libraries = "libraries.json"
     /// `SessionStore` (TAB-070).
     public static let session = "session.json"
+    /// `WorkspaceStore` (TAB-085).
+    public static let workspaces = "workspaces.json"
     /// `SearchHistoryStore` (SRCH-084).
     public static let searchHistory = "search-history.json"
     /// `NetworkLocationStore` (DEV-044, DEV-049).

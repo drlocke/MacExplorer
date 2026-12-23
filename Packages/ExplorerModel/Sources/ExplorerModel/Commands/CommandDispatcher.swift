@@ -55,7 +55,7 @@ public final class CommandDispatcher {
         default:
             nil
         }
-        let targetTab = clickedTabID.flatMap(app.tab(withID:)) ?? tab
+        let targetTab = clickedTabID.flatMap(app.tab(withID:))?.focusedSide ?? tab
         return CommandContext(app: app, window: window ?? targetTab?.window, tab: targetKind == .tab ? targetTab : (tab ?? targetTab), surface: .contextMenu,
                               targetKind: targetKind, clickedItem: clickedItem, clickedLocation: clickedLocation, clickedTabID: clickedTabID,
                               items: items, modifiers: modifiers, anchorRect: anchorRect)

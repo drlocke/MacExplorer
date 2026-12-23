@@ -37,6 +37,8 @@ public final class NavigationAnnouncements {
     public nonisolated static func tabMovedText(position: Int, count: Int) -> String { loc("accessibility.tab.moved \(position) \(count)") }
     /// "Tab moved to new window".
     public nonisolated static var tabMovedToNewWindowText: String { loc("accessibility.tab.movedToNewWindow") }
+    /// "Two folders side by side" / "One folder" (TAB-083).
+    public nonisolated static func splitText(isOn: Bool) -> String { isOn ? loc("accessibility.split.on") : loc("accessibility.split.off") }
     /// "Reopened Downloads".
     public nonisolated static func reopenedText(name: String) -> String { loc("accessibility.tab.reopened \(name)") }
     /// "Large Icons view" / „Darstellung: Große Symbole“ (the command title of the layout).
@@ -137,6 +139,16 @@ public final class NavigationAnnouncements {
     /// A tab moved to a new window.
     func tabMovedToNewWindow(_ window: WindowModel) {
         post(Self.tabMovedToNewWindowText, window: window)
+    }
+
+    /// The second folder was switched on or off.
+    func splitChanged(isOn: Bool, in window: WindowModel) {
+        post(Self.splitText(isOn: isOn), window: window)
+    }
+
+    /// A workspace replaced the tabs (TAB-085).
+    func workspaceOpened(_ name: String, in window: WindowModel) {
+        post(loc("accessibility.workspace.opened \(name)"), window: window)
     }
 
     /// A closed tab or window was reopened.

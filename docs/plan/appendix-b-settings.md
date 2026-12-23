@@ -264,6 +264,7 @@ The first six rows are the Windows FO ▸ View ▸ Navigation pane group, in Win
 | `navigation.pane.showCloudProviders` | Bool | true | none | Show iCloud Drive and cloud providers | iCloud Drive und Cloud-Anbieter anzeigen | Navigation › Navigation pane | — | PANE-005, DEV-061 |
 | `navigation.pane.showQuickAccess` | Bool | true | none | Show pinned folders (Quick access) | Angeheftete Ordner anzeigen (Schnellzugriff) | Navigation › Navigation pane | — | PANE-006, PANE-017 |
 | `navigation.pane.removableDrivesAtTopLevel` | Bool | true | none (Windows 11 shows removable drives as roots, verify) | Show removable drives at the top level | Wechseldatenträger auf oberster Ebene anzeigen | Navigation › Navigation pane | — | PANE-008, DEV-009 |
+| `navigation.pane.showWorkspaces` | Bool | true | none | Show workspaces | Arbeitsbereiche anzeigen | Navigation › Navigation pane | navigation pane background menu (`nav.showWorkspaces`) | TAB-085 |
 | `navigation.pane.showTags` | Bool | true | none | Show tags | Tags anzeigen | Navigation › Navigation pane | navigation pane background menu (`nav.showTags`) | MAC-G020 |
 | `navigation.pane.showRecentTags` | Bool | true (Finder default, verify) | none | Show recent tags | Zuletzt verwendete Tags anzeigen | Navigation › Navigation pane | — | MAC-G020 |
 | `navigation.pane.showTrash` | Bool | true. ≠ Win (Recycle Bin only with "Show all folders"): Mac users expect the Trash in the sidebar | none | Show Trash | Papierkorb anzeigen | Navigation › Navigation pane | navigation pane background menu (`nav.showTrash`) | PANE-012, DEV-094 |
@@ -453,6 +454,7 @@ Saved debounced on change and on quit (§4.8), restored per `general.reopenWindo
 | `navigationPaneWidth`, `rightPaneWidth`, `searchFieldWidth` | The window's current widths (visibility is global, B.3.1) | PANE-001, PANE-069, SRCH-001 |
 | `zOrder` | Restore order | TAB-070 |
 | `displacedFrom` | Display UUID the window was moved away from, for "Move windows back" | TABS-G4, TABS-G5 |
+| `workspaceID` | The workspace the window shows, so it stays marked after a relaunch | TAB-085 |
 
 `session.json` also holds `newWindowPlacement[signature][displayUUID]` (the size and position for new windows per display, TABS-G3; TABS-G3's separate `Placement.json` is folded into `session.json`, §4.8) and `closedItems` (the reopen-closed-tab stack, at most 25 entries, TAB-080; cleared by Clear MacExplorer History). The prewarmed spare window is never saved (VIEWS-G221).
 
@@ -468,6 +470,7 @@ Saved debounced on change and on quit (§4.8), restored per `general.reopenWindo
 | `navigationPaneExpansion`, `navigationPaneScroll` | Tree expansion per tab; new tabs inherit the current tab's expansion | PANE-001 |
 | `galleryCollectionFilter` | Selected Collection filter in Gallery | PANE-058 |
 | `cachedTitle`, `cachedIcon` | For instant restore without I/O | TABS-G14 |
+| `split` | The second folder of the tab: its own tab state, the side it is on, which side is active and the share of the leading side | TAB-083 |
 
 View settings are never stored per tab: they come from the per-folder store (B.4, TAB-023).
 

@@ -278,6 +278,8 @@ extension AppSettings {
         public static let navigationPaneShowQuickAccess = SettingKey<Bool>("navigation.pane.showQuickAccess", default: true)
         /// `navigation.pane.removableDrivesAtTopLevel`
         public static let navigationPaneRemovableDrivesAtTopLevel = SettingKey<Bool>("navigation.pane.removableDrivesAtTopLevel", default: true)
+        /// `navigation.pane.showWorkspaces`
+        public static let navigationPaneShowWorkspaces = SettingKey<Bool>("navigation.pane.showWorkspaces", default: true)
         /// `navigation.pane.showTags`
         public static let navigationPaneShowTags = SettingKey<Bool>("navigation.pane.showTags", default: true)
         /// `navigation.pane.showRecentTags`

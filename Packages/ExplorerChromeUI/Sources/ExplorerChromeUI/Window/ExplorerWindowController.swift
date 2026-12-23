@@ -118,7 +118,10 @@ public final class ExplorerWindowController: NSWindowController, NSWindowDelegat
     private(set) var layout: WindowChromeLayout?
     private var focusAreas: [FocusStop: (responder: () -> NSResponder?, isVisible: () -> Bool, focus: (() -> Bool)?)] = [:]
     private var fullScreenTrackingArea: NSTrackingArea?
-    private var shownContentTabID: UUID?
+    /// The folders shown in the content area, leading side first.
+    private var shownContentTabIDs: [UUID] = []
+    /// The two sides of a tab with two folders (TAB-083), built when first needed.
+    private(set) lazy var splitContent = SplitContentViewController(windowModel: windowModel, dependencies: dependencies)
     /// The active tab the key-view loop was last chained for.
     private var keyLoopTabID: UUID?
     private var snapshotView: NSImageView?
@@ -190,6 +193,8 @@ public final class ExplorerWindowController: NSWindowController, NSWindowDelegat
             self?.commands.start(forward ? .goForward : .goBack, surface: .navigationBar)
         }
         window.tabNavigator = { [weak self] forward, responder in self?.moveTabFocus(forward: forward, from: responder) ?? false }
+        window.onMouseDown = { [weak self] point in self?.activateSide(at: point) }
+        window.onFocusEntered = { [weak self] view in self?.activateSide(containing: view) }
         window.tabInterceptor = { [weak self] event in self?.interceptsTab(event) ?? false }
         placement.attach(window)
         buildViews(in: window)
@@ -352,7 +357,7 @@ public final class ExplorerWindowController: NSWindowController, NSWindowDelegat
     /// Places the banner at the top of the content area, centred over the content item.
     func layoutBanner() {
         guard let layout, !bannerView.isHidden || bannerView.content != nil else { return }
-        let contentView = currentContentViewController.view
+        let contentView = activeContentView
         var area = layout.body
         if contentView.superview != nil, !contentView.frame.isEmpty {
             let frame = rootView.convert(contentView.bounds, from: contentView)
@@ -384,10 +389,59 @@ public final class ExplorerWindowController: NSWindowController, NSWindowDelegat
     }
 
     private func updateContentForActiveTab() {
-        guard let contentProvider, let tab = windowModel.activeTab, tab.id != shownContentTabID else { return }
-        guard let controller = contentProvider(tab) else { return }
-        shownContentTabID = tab.id
-        setContentViewController(controller)
+        guard let contentProvider, let tab = windowModel.activeStripTab else { return }
+        let sides = tab.sides
+        guard sides.map(\.id) != shownContentTabIDs else { return }
+        let contents = sides.compactMap { side in contentProvider(side).map { (tab: side, controller: $0) } }
+        guard contents.count == sides.count, let first = contents.first else { return }
+        shownContentTabIDs = sides.map(\.id)
+        if contents.count == 1 {
+            if contentHost.content === splitContent { splitContent.clear() }
+            setContentViewController(first.controller)
+        } else {
+            splitContent.show(contents)
+            setContentViewController(splitContent)
+            updateKeyViewLoop()
+        }
+    }
+
+    /// Shows the active tab's content again (the app calls it after closed tabs left the strip).
+    public func refreshContent() {
+        shownContentTabIDs = []
+        updateContentForActiveTab()
+    }
+
+    /// Whether a browser view controller is on screen in this window, alone or as one side.
+    public func showsContent(_ controller: NSViewController) -> Bool {
+        contentHost.content === controller || (contentHost.content === splitContent && splitContent.shows(controller))
+    }
+
+    // MARK: Two folders (TAB-083)
+
+    /// The views of the content area in reading order: one, or both sides.
+    var contentViews: [NSView] {
+        guard contentHost.content is SplitContentViewController else { return [currentContentViewController.view] }
+        return splitContent.sides.compactMap { $0.controller?.view }
+    }
+
+    /// The view of the active folder.
+    private var activeContentView: NSView {
+        guard contentHost.content is SplitContentViewController else { return currentContentViewController.view }
+        return splitContent.sides.first { $0.tab === windowModel.activeTab }?.contentView ?? currentContentViewController.view
+    }
+
+    /// A press anywhere in a side makes it the active one, before the view under the pointer
+    /// gets the event: commands and menus then act on the folder that was clicked.
+    private func activateSide(at point: NSPoint) {
+        guard contentHost.content is SplitContentViewController else { return }
+        // The divider belongs to neither side; a view above the content (a banner) hides it.
+        guard let hit = rootView.hitTest(rootView.convert(point, from: nil)), let side = splitContent.side(containing: hit) else { return }
+        windowModel.focusSide(side.tab)
+    }
+
+    private func activateSide(containing view: NSView) {
+        guard contentHost.content is SplitContentViewController, let side = splitContent.side(containing: view) else { return }
+        windowModel.focusSide(side.tab)
     }
 
     /// The content view controller shown in the body (the app's browser view controller of the
@@ -579,7 +633,7 @@ public final class ExplorerWindowController: NSWindowController, NSWindowDelegat
         views += areaKeyViews[.commandBar] ?? []
         views += scopeBarKeyViews
         views += areaKeyViews[.navigationPane] ?? []
-        views.append(currentContentViewController.view)
+        views += contentViews
         views += areaKeyViews[.rightPane] ?? []
         views += areaKeyViews[.statusBar] ?? []
         return views
@@ -594,7 +648,7 @@ public final class ExplorerWindowController: NSWindowController, NSWindowDelegat
         for (index, view) in views.enumerated() {
             view.nextKeyView = index + 1 < views.count ? views[index + 1] : first
         }
-        if window.initialFirstResponder == nil { window.initialFirstResponder = currentContentViewController.view }
+        if window.initialFirstResponder == nil { window.initialFirstResponder = contentViews.first }
     }
 
     // MARK: ⇥ order (A11Y-G047, A11Y-G133)
@@ -754,9 +808,18 @@ public final class ExplorerWindowController: NSWindowController, NSWindowDelegat
     /// `nextKeyView` and runs through its descendants (the browser view links its bars' buttons,
     /// the empty state's buttons, the Details column headers and the item list there and hands
     /// the chain back to the next area). Hidden views and disabled controls are left out. A
-    /// content view without such a chain has none: it is one stop.
+    /// content view without such a chain has none: it is one stop. Two folders are two chains, the
+    /// leading side first.
     var contentKeyViews: [NSView] {
-        let content = currentContentViewController.view
+        let contents = contentViews
+        guard contents.count > 1 else { return contents.first.map(keyViews(inContent:)) ?? [] }
+        return contents.flatMap { content in
+            let chain = keyViews(inContent: content)
+            return chain.isEmpty ? [content] : chain
+        }
+    }
+
+    private func keyViews(inContent content: NSView) -> [NSView] {
         var views: [NSView] = []
         var seen: Set<ObjectIdentifier> = [ObjectIdentifier(content)]
         var next = content.nextKeyView

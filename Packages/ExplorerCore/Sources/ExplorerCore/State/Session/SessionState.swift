@@ -24,6 +24,8 @@ public struct TabState: Hashable, Codable, Sendable, Identifiable {
     public var cachedTitle: String?
     /// The icon cached for instant restore.
     public var cachedIcon: String?
+    /// The second folder of a tab that shows two folders side by side (TAB-083); `nil` = one folder.
+    public var split: Split?
 
     /// A tab state; only the history is required.
     public init(
@@ -34,7 +36,8 @@ public struct TabState: Hashable, Codable, Sendable, Identifiable {
         navigationPaneScroll: Double? = nil,
         galleryCollectionFilter: String? = nil,
         cachedTitle: String? = nil,
-        cachedIcon: String? = nil
+        cachedIcon: String? = nil,
+        split: Split? = nil
     ) {
         self.id = id
         self.history = history
@@ -44,6 +47,27 @@ public struct TabState: Hashable, Codable, Sendable, Identifiable {
         self.galleryCollectionFilter = galleryCollectionFilter
         self.cachedTitle = cachedTitle
         self.cachedIcon = cachedIcon
+        self.split = split
+    }
+
+    private enum CodingKeys: String, CodingKey {
+        case id, history, search, navigationPaneExpansion, navigationPaneScroll, galleryCollectionFilter, cachedTitle, cachedIcon, split
+    }
+
+    /// Decodes a tab; a second folder that cannot be read leaves the tab with one folder.
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(
+            id: try c.decode(UUID.self, forKey: .id),
+            history: try c.decode(NavigationHistory.self, forKey: .history),
+            search: try c.decodeIfPresent(SearchRequest.self, forKey: .search),
+            navigationPaneExpansion: try c.decode([String].self, forKey: .navigationPaneExpansion),
+            navigationPaneScroll: try c.decodeIfPresent(Double.self, forKey: .navigationPaneScroll),
+            galleryCollectionFilter: try c.decodeIfPresent(String.self, forKey: .galleryCollectionFilter),
+            cachedTitle: try c.decodeIfPresent(String.self, forKey: .cachedTitle),
+            cachedIcon: try c.decodeIfPresent(String.self, forKey: .cachedIcon),
+            split: (try? c.decodeIfPresent(Split.self, forKey: .split)) ?? nil
+        )
     }
 
     /// A tab showing `location` with a fresh history.
@@ -65,10 +89,11 @@ public struct TabState: Hashable, Codable, Sendable, Identifiable {
     public var columnFilters: [ColumnFilterSelection] { history.current.viewState.columnFilters }
 
     /// A copy for Duplicate Tab (TAB-009): a new identity with the same history, view states,
-    /// search state, filters and navigation-pane expansion.
+    /// search state, filters and navigation-pane expansion; the second folder is copied too.
     public func duplicated(id: UUID = UUID()) -> TabState {
         var copy = self
         copy.id = id
+        if let companion = split?.companion { copy.split?.companion = companion.duplicated() }
         return copy
     }
 
@@ -77,7 +102,70 @@ public struct TabState: Hashable, Codable, Sendable, Identifiable {
     public func preparedForRestore(restoreHistory: Bool) -> TabState {
         var copy = self
         copy.history = restoreHistory ? history.trimmed(maxPerDirection: NavigationHistory.sessionRestoreLimit) : history.currentOnly()
+        if let companion = split?.companion { copy.split?.companion = companion.preparedForRestore(restoreHistory: restoreHistory) }
         return copy
+    }
+}
+
+extension TabState {
+    /// The second folder of a tab that shows two folders side by side (TAB-083).
+    public struct Split: Hashable, Codable, Sendable {
+        /// The narrowest and widest share of the leading side.
+        public static let fractionRange: ClosedRange<Double> = 0.15...0.85
+
+        // One element: a value type cannot contain itself directly.
+        private var companions: [TabState]
+        /// Whether the second folder is on the leading side (after Swap Sides).
+        public var companionIsLeading: Bool
+        /// Whether the second folder is the active side.
+        public var companionIsFocused: Bool
+        /// The width share of the leading side.
+        public var fraction: Double {
+            didSet { fraction = Self.clamped(fraction) }
+        }
+
+        /// The state of the second folder. It never has a second folder of its own.
+        public var companion: TabState {
+            get { companions[0] }
+            set { companions = [Self.single(newValue)] }
+        }
+
+        /// A split with a second folder.
+        public init(companion: TabState, companionIsLeading: Bool = false, companionIsFocused: Bool = false, fraction: Double = 0.5) {
+            companions = [Self.single(companion)]
+            self.companionIsLeading = companionIsLeading
+            self.companionIsFocused = companionIsFocused
+            self.fraction = Self.clamped(fraction)
+        }
+
+        /// A share within ``fractionRange``; an unusable number is one half.
+        public static func clamped(_ fraction: Double) -> Double {
+            fraction.isFinite ? min(max(fraction, fractionRange.lowerBound), fractionRange.upperBound) : 0.5
+        }
+
+        private static func single(_ state: TabState) -> TabState {
+            var copy = state
+            copy.split = nil
+            return copy
+        }
+
+        private enum CodingKeys: String, CodingKey { case companion, companionIsLeading, companionIsFocused, fraction }
+
+        public init(from decoder: any Decoder) throws {
+            let c = try decoder.container(keyedBy: CodingKeys.self)
+            self.init(companion: try c.decode(TabState.self, forKey: .companion),
+                      companionIsLeading: try c.decodeIfPresent(Bool.self, forKey: .companionIsLeading) ?? false,
+                      companionIsFocused: try c.decodeIfPresent(Bool.self, forKey: .companionIsFocused) ?? false,
+                      fraction: try c.decodeIfPresent(Double.self, forKey: .fraction) ?? 0.5)
+        }
+
+        public func encode(to encoder: any Encoder) throws {
+            var c = encoder.container(keyedBy: CodingKeys.self)
+            try c.encode(companion, forKey: .companion)
+            try c.encode(companionIsLeading, forKey: .companionIsLeading)
+            try c.encode(companionIsFocused, forKey: .companionIsFocused)
+            try c.encode(fraction, forKey: .fraction)
+        }
     }
 }
 
@@ -236,6 +324,8 @@ public struct WindowState: Hashable, Codable, Sendable, Identifiable {
     public var zOrder: Int
     /// The display the window was moved away from ("Move windows back", TABS-G5).
     public var displacedFrom: String?
+    /// The workspace the window shows (TAB-085).
+    public var workspaceID: UUID?
 
     /// A window state; only the tabs are required.
     public init(
@@ -247,7 +337,8 @@ public struct WindowState: Hashable, Codable, Sendable, Identifiable {
         rightPaneWidth: Double? = nil,
         searchFieldWidth: Double? = nil,
         zOrder: Int = 0,
-        displacedFrom: String? = nil
+        displacedFrom: String? = nil,
+        workspaceID: UUID? = nil
     ) {
         self.id = id
         self.placements = placements
@@ -258,6 +349,7 @@ public struct WindowState: Hashable, Codable, Sendable, Identifiable {
         self.searchFieldWidth = searchFieldWidth
         self.zOrder = zOrder
         self.displacedFrom = displacedFrom
+        self.workspaceID = workspaceID
     }
 
     /// The index of the active tab (the first tab when the stored ID is unknown).
@@ -270,7 +362,7 @@ public struct WindowState: Hashable, Codable, Sendable, Identifiable {
     public var selectedTab: TabState? { selectedIndex.map { tabs[$0] } }
 
     private enum CodingKeys: String, CodingKey {
-        case id, placements, tabs, selectedTabID, navigationPaneWidth, rightPaneWidth, searchFieldWidth, zOrder, displacedFrom
+        case id, placements, tabs, selectedTabID, navigationPaneWidth, rightPaneWidth, searchFieldWidth, zOrder, displacedFrom, workspaceID
     }
 
     /// Decodes tolerantly: a tab that fails to decode is dropped; a window left without tabs is
@@ -286,7 +378,8 @@ public struct WindowState: Hashable, Codable, Sendable, Identifiable {
             rightPaneWidth: Self.finite(try c.decodeIfPresent(Double.self, forKey: .rightPaneWidth)),
             searchFieldWidth: Self.finite(try c.decodeIfPresent(Double.self, forKey: .searchFieldWidth)),
             zOrder: try c.decodeIfPresent(Int.self, forKey: .zOrder) ?? 0,
-            displacedFrom: try c.decodeIfPresent(String.self, forKey: .displacedFrom)
+            displacedFrom: try c.decodeIfPresent(String.self, forKey: .displacedFrom),
+            workspaceID: try? c.decodeIfPresent(UUID.self, forKey: .workspaceID)
         )
     }
 

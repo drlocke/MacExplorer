@@ -11,7 +11,7 @@ public enum CommandCatalog {
     /// The command categories in the fixed catalog order (the ID prefix). `tag` was added by D-56.
     public enum Category: String, CaseIterable, Hashable, Sendable, Codable {
         /// Application, file, editing, view, navigation, tab, window, address, search and tag commands.
-        case app, file, edit, select, view, sort, group, column, go, tab, window, address, search, nav, tag
+        case app, file, edit, select, view, sort, group, column, go, tab, window, workspace, address, search, nav, tag
         /// Sharing, archive, media, device, network, Trash, cloud, tool, help and debug commands.
         case share, archive, image, media, drive, network, trash, cloud, tools, help, debug
 
@@ -31,6 +31,7 @@ public enum CommandCatalog {
             case .go: locKey("command.category.go")
             case .tab: locKey("command.category.tab")
             case .window: locKey("command.category.window")
+            case .workspace: locKey("command.category.workspace")
             case .address: locKey("command.category.address")
             case .search: locKey("command.category.search")
             case .nav: locKey("command.category.nav")
@@ -101,7 +102,7 @@ public enum CommandCatalog {
     }
 
     /// The pattern every Command ID matches (Appendix A §1.8, extended by the `tag` category of D-56).
-    public static let idPattern = "^(app|file|edit|select|view|sort|group|column|go|tab|window|address|search|nav|tag|share|archive|image|media|drive|network|trash|cloud|tools|help|debug)\\.[a-z][A-Za-z0-9]*$"
+    public static let idPattern = "^(app|file|edit|select|view|sort|group|column|go|tab|window|workspace|address|search|nav|tag|share|archive|image|media|drive|network|trash|cloud|tools|help|debug)\\.[a-z][A-Za-z0-9]*$"
 
     /// True when `id` matches ``idPattern``.
     public static func isWellFormed(_ id: CommandID) -> Bool {

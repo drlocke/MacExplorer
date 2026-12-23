@@ -544,7 +544,8 @@ public final class RecordingBrowserViewController: BrowserViewControlling {
 public final class RecordingChromeController: ChromeControlling {
     /// The calls in order ("focusAddressBar", "focusSearchField", "showHistoryMenu", "moveFocus",
     /// "focus", "revealTab", "showTabContextMenu", "showTabOverflowMenu", "showAddressHistory",
-    /// "showContextMenuForFocusedElement", "revealInNavigationPane", "renameSelectedNavigationNode").
+    /// "showContextMenuForFocusedElement", "revealInNavigationPane", "renameSelectedNavigationNode",
+    /// "beginRenamingWorkspace").
     public private(set) var calls: [String] = []
     /// The address bar focus requests (editing, text).
     public private(set) var addressBarRequests: [(editing: Bool, text: String?)] = []
@@ -560,6 +561,10 @@ public final class RecordingChromeController: ChromeControlling {
     public var navigationPaneRevealsLocations = true
     /// Whether a navigation-pane node can be renamed (``renameSelectedNavigationNode()``).
     public var canRenameSelectedNavigationNode = true
+    /// Whether the navigation pane shows the workspaces (``beginRenamingWorkspace(_:)``).
+    public var showsWorkspaceRows = true
+    /// The workspaces whose rows started a rename.
+    public private(set) var renamedWorkspaces: [UUID] = []
     /// The area that has the focus.
     public var focusedArea: ChromeArea? = .content
     /// The areas F6 cycles through (visible areas).
@@ -624,6 +629,13 @@ public final class RecordingChromeController: ChromeControlling {
     public func renameSelectedNavigationNode() -> Bool {
         calls.append("renameSelectedNavigationNode")
         return canRenameSelectedNavigationNode && focusedArea == .navigationPane
+    }
+
+    public func beginRenamingWorkspace(_ id: UUID) -> Bool {
+        calls.append("beginRenamingWorkspace")
+        guard showsWorkspaceRows else { return false }
+        renamedWorkspaces.append(id)
+        return true
     }
 }
 

@@ -268,8 +268,11 @@ struct ContextMenuLayoutTests {
         #expect(text(.navigationLibrary) == "file.open file.openInNewTab file.openInNewWindow | tools.manageLibrary tools.setSaveLocation tools.optimizeLibraryFor | edit.paste | tools.libraryShowInNavigationPane tools.changeLibraryIcon tools.restoreLibrarySettings | file.rename tools.deleteLibrary | file.properties")
         #expect(text(.library) == text(.navigationLibrary))
         #expect(text(.navigationTagsHeader) == "nav.showTags | nav.settings")
+        #expect(text(.navigationWorkspacesHeader) == "workspace.saveTabs | nav.showWorkspaces | nav.settings")
+        #expect(text(.navigationWorkspace).hasPrefix("workspace.open workspace.openInNewWindow | workspace.update | workspace.rename workspace.symbol"))
+        #expect(text(.navigationWorkspace).hasSuffix("| workspace.moveUp workspace.moveDown | workspace.delete"))
         #expect(text(.navigationTrash) == "file.open file.openInNewTab file.openInNewWindow | file.pinToQuickAccess | trash.empty | trash.settings | nav.showTrash")
-        #expect(text(.navigationBackground) == "nav.showLibraries nav.showAllFolders nav.expandToOpenFolder | nav.showHome nav.showGallery nav.showThisMac nav.showNetwork nav.showTags nav.showTrash | nav.resetDefaultPins nav.importFinderFavorites | nav.settings")
+        #expect(text(.navigationBackground) == "nav.showLibraries nav.showAllFolders nav.expandToOpenFolder | nav.showHome nav.showGallery nav.showThisMac nav.showNetwork nav.showWorkspaces nav.showTags nav.showTrash | nav.resetDefaultPins nav.importFinderFavorites | nav.settings")
     }
 
     /// PANE-029: the folder node.

@@ -39,6 +39,8 @@ public enum ContextMenuLayout {
         case navigationNetworkVolume, navigationNetwork, navigationNetworkHost, navigationLibrariesRoot
         /// Navigation pane nodes: libraries, tags, the Trash and the pane background (§5.19).
         case navigationLibrary, navigationTagsHeader, navigationTag, navigationTrash, navigationBackground
+        /// Navigation pane nodes: a workspace, and the heading of the section (§5.19).
+        case navigationWorkspace, navigationWorkspacesHeader
         /// Window chrome: address bar, tabs and list headers (§5.20–§5.23).
         case breadcrumbSegment, addressField, tab, tabStripBackground, columnHeader, groupHeader
         /// Search results, libraries, tags and Gallery (§5.24–§5.27).

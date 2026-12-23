@@ -519,6 +519,9 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         _ = settings[AppSettings.Keys.navigationPaneIconStyle]
         _ = settings[AppSettings.Keys.navigationPaneAlwaysShowAvailabilityStatus]
         _ = settings[AppSettings.Keys.navigationPaneDisclosureTriangles]
+        // The open workspace is marked, each row shows its effective shortcut (TAB-085).
+        _ = windowModel.workspaceID
+        _ = app.keyBindings.revision
         _ = dependencies.environment.differentiatesWithoutColor
         let textScale = dependencies.textScale?.factor ?? 1
         guard isViewLoaded else { return }
@@ -641,7 +644,7 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
     /// How a row presents its node now (settings, hover, selection, eject state).
     func cellContext(for node: NavigationNode, row index: Int) -> NavigationCellContext {
         let settings = app.settings
-        let isCurrent = node.id == currentNodeID
+        let isCurrent = node.kind == .workspace ? node.workspaceID == windowModel.workspaceID : node.id == currentNodeID
         var capacityText: String?
         if node.kind == .volume, let capacity = app.volumes.volume(containing: node.item.url)?.capacity, capacity.total > 0 {
             capacityText = NavigationNodeFacts.spokenCapacity(free: capacity.free, total: capacity.total, units: settings[AppSettings.Keys.viewSizeUnits],
@@ -661,7 +664,14 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         )
         context.isCut = isCut
         context.isSharedOnNetwork = isShared
+        context.shortcut = workspaceShortcut(of: node)
         return context
+    }
+
+    /// The shortcut that opens a workspace row (⌥⇧⌘1 … 9), `nil` for other rows.
+    private func workspaceShortcut(of node: NavigationNode) -> String? {
+        guard let id = node.workspaceID, let index = app.stores.workspaces.workspaces.firstIndex(where: { $0.id == id }), index < 9 else { return nil }
+        return ChromeCommands(app: app, window: windowModel).shortcutText(for: CommandID("workspace.select\(index + 1)"), formatter: dependencies.functionKeys)
     }
 
     /// Whether a node's folder is cut (pending move, OPS-002): file-system nodes whose item the
@@ -728,7 +738,14 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         if fromPointer {
             keyboardNavigation.cancel()
             navigate(to: node)
+            // A workspace row is a button: the selection stays on the open folder.
+            if Self.isWorkspaceRow(node) { restoreSelection(nil) }
         } else {
+            // The arrows never replace the tabs: ↩ opens a workspace.
+            guard !Self.isWorkspaceRow(node) else {
+                keyboardNavigation.cancel()
+                return
+            }
             // Fast arrowing loads only the last node (PANE-022).
             keyboardNavigation.call { [weak self] in
                 guard let self, self.selectedNode?.id == node.id else { return }
@@ -736,6 +753,9 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
             }
         }
     }
+
+    /// The rows of the workspaces section: they act on the window instead of showing a folder.
+    private static func isWorkspaceRow(_ node: NavigationNode) -> Bool { node.kind == .workspace || node.kind == .saveWorkspace }
 
     /// The next selection change comes from a click (navigates at once).
     func notePointerSelection() {
@@ -825,6 +845,11 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
     /// New Tab), new window (⌥⌘-click, Open in New Window).
     func open(_ node: NavigationNode, gesture: OpenGesture, modifiers: CommandModifiers) {
         guard node.isSelectable else { return }
+        if Self.isWorkspaceRow(node) {
+            let opens: CommandID = gesture == .primary ? .workspaceOpen : .workspaceOpenInNewWindow
+            perform(node.kind == .saveWorkspace ? .workspaceSaveTabs : opens, on: node, surface: .pane)
+            return
+        }
         let app = app
         let tab = windowModel.activeTab
         if let location = node.location {
@@ -882,7 +907,7 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
     /// and pin commands included) goes to ExplorerCommands with the node as payload
     /// (``nodePayloads(for:)``).
     func overlay(for node: NavigationNode) -> ChromeCommandOverlay {
-        let own: Set<CommandID> = [.fileOpen, .fileOpenInNewTab, .fileOpenInNewWindow, .fileRename, .fileNewFolder, .windowShowContextMenu, .navRenameTag,
+        let own: Set<CommandID> = [.fileOpen, .fileOpenInNewTab, .fileOpenInNewWindow, .fileRename, .fileNewFolder, .windowShowContextMenu, .navRenameTag, .workspaceRename,
                                    .fileQuickLook, .fileQuickLookFullScreen]
         return ChromeCommandOverlay(state: { [weak self] command in
             guard let self, own.contains(command) else { return nil }
@@ -905,6 +930,7 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
     private func ownState(of command: CommandID, node: NavigationNode) -> CommandState? {
         switch command {
         case .fileOpen, .fileOpenInNewTab, .fileOpenInNewWindow:
+            if Self.isWorkspaceRow(node) { return CommandState.chromeEnabled(command != .fileOpenInNewTab) }
             return CommandState.chromeEnabled(node.isSelectable && (node.location != nil || !VirtualItems.isVirtual(node.item) || node.kind == .pin))
         case .fileRename:
             // Rename Volume… (DEV-016, PANE-031): the drive commands decide (local, writable,
@@ -912,7 +938,10 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
             // tag row renames the tag.
             if node.kind == .volume { return volumeRenameState(node) }
             if node.kind == .tag { return CommandState.chromeEnabled(canRenameTag(node)) }
+            if node.kind == .workspace { return .enabled }
             return CommandState.chromeEnabled(node.capabilities.canRename && node.folderURL != nil)
+        case .workspaceRename:
+            return node.kind == .workspace ? .enabled : nil
         case .navRenameTag:
             // Without a tag row (the tag view's own menus) ExplorerCommands handles it.
             guard node.kind == .tag else { return nil }
@@ -939,6 +968,9 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         case .fileOpenInNewWindow: open(node, gesture: .openInNewWindow, modifiers: [])
         case .fileRename:
             if node.kind == .tag, !canRenameTag(node) { return false }
+            beginRename(node)
+        case .workspaceRename:
+            guard node.kind == .workspace else { return nil }
             beginRename(node)
         case .navRenameTag:
             guard node.kind == .tag else { return nil }
@@ -1061,6 +1093,8 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         case .navCollapse: collapse(node, moveToParent: true)
         case .navExpandAll where node.isExpandable: expandAll(node)
         case .navCollapseAll: collapseAll(node)
+        case .fileMoveToTrash where node.kind == .workspace, .fileDeletePermanently where node.kind == .workspace:
+            perform(.workspaceDelete, on: node, surface: .keyboard)
         case .fileQuickLook, .fileQuickLookFullScreen:
             // Space on a row without a folder (This Mac, Home, Gallery, Network, Tags, the Trash
             // root) has nothing to preview: the user hears the alert sound and reads why
@@ -1255,6 +1289,11 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
                 return true
             })
         }
+        if node.kind == .workspace {
+            for command in [CommandID.workspaceUpdate, .workspaceRename, .workspaceMoveUp, .workspaceMoveDown, .workspaceDelete] {
+                add(command) { [weak self] in _ = self?.perform(command, on: node, surface: .pane) }
+            }
+        }
         if node.kind == .pin {
             add(.navMovePinUp) { [weak self] in _ = self?.perform(.navMovePinUp, on: node, surface: .pane) }
             add(.navMovePinDown) { [weak self] in _ = self?.perform(.navMovePinDown, on: node, surface: .pane) }
@@ -1352,6 +1391,12 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
             let context = nodeContext(node, surface: .pane, payload: .string(name))
             let dispatcher = app.dispatcher
             Task { _ = await dispatcher.perform(.navRenameTag, in: context) }
+            return
+        }
+        if node.kind == .workspace {
+            let context = nodeContext(node, surface: .pane, payload: .string(name))
+            let dispatcher = app.dispatcher
+            Task { _ = await dispatcher.perform(.workspaceRename, in: context) }
             return
         }
         guard let url = node.folderURL else { return }

@@ -39,7 +39,7 @@ extension AppSettings {
     /// Paste, Rename, Share, Delete, Sort, View, Filter, See more, Details at the trailing edge).
     public static let defaultCommandBarItems: [CommandID] = [
         .fileNewMenu, .editCut, .editCopy, .editPaste, .fileRename, .shareShare, .fileMoveToTrash,
-        .sortMenu, .viewLayoutMenu, .viewFilterMenu, .viewSeeMore, .viewDetailsPane,
+        .sortMenu, .viewLayoutMenu, .viewFilterMenu, .viewSeeMore, .viewTwoFolders, .viewDetailsPane,
     ]
 
     /// `ui.home.expandedSections` default: every section expanded (PANE-040).

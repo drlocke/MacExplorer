@@ -1399,6 +1399,23 @@
         }
       }
     },
+    "navigationPane.workspace.open": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "in diesem Fenster geöffnet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "open in this window"
+          }
+        }
+      }
+    },
     "search.ui.date.calendar": {
       "extractionState": "manual",
       "localizations": {
@@ -2420,6 +2437,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Scroll tab list forward"
+          }
+        }
+      }
+    },
+    "tabs.split.divider": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trennlinie zwischen den beiden Ordnern"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Divider between the two folders"
+          }
+        }
+      }
+    },
+    "tabs.split.side.left %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Linke Seite: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Left side: %@"
+          }
+        }
+      }
+    },
+    "tabs.split.side.right %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rechte Seite: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Right side: %@"
           }
         }
       }

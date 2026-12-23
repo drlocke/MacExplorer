@@ -492,7 +492,7 @@ public final class FileOperationCenter {
             let gone = removed.filter { model.table.contains($0) }
             guard !relocations.isEmpty || !gone.isEmpty else { continue }
             // A renamed selected result stays selected under its new identity.
-            for tab in app.windows.flatMap(\.tabs) where tab.directory === model {
+            for tab in app.windows.flatMap(\.allTabs) where tab.directory === model {
                 let renamed = relocations.filter { tab.selection.selectedIDs.contains($0.old) }.map(\.new.id)
                 if !renamed.isEmpty { tab.selection.expectSelection(of: renamed, reveals: false) }
             }

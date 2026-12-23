@@ -113,6 +113,8 @@ public enum ExplorerCommandHandlers {
             ArrangementCommands(),
             GoCommands(environment: environment),
             TabCommands(environment: environment),
+            TwoFoldersCommands(environment: environment),
+            WorkspaceCommands(environment: environment),
             WindowCommands(environment: environment),
             AddressCommands(environment: environment),
             SearchCommands(environment: environment),

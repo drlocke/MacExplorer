@@ -25,8 +25,8 @@ final class TabCommands: CommandHandler {
 
     /// The tab a command acts on: the clicked tab of a tab context menu, else the active tab.
     private func targetTab(in context: CommandContext) -> TabModel? {
-        if let id = context.clickedTabID, let tab = context.app.tab(withID: id) { return tab }
-        return context.window?.activeTab
+        if let id = context.clickedTabID, let tab = context.app.tab(withID: id) { return tab.stripTab }
+        return context.window?.activeStripTab
     }
 
     // MARK: Validation
@@ -125,7 +125,7 @@ final class TabCommands: CommandHandler {
             window.duplicateTab(tab)
         case .tabNext, .tabPrevious:
             Self.commitPendingRename(in: window)
-            if window.activeTab !== tab { window.select(tab) }
+            if window.activeStripTab !== tab { window.select(tab) }
             window.selectAdjacentTab(forward: command == .tabNext)
         case .tabMoveToNewWindow:
             guard let moved = window.moveTabToNewWindow(tab) else { return }

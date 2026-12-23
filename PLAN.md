@@ -220,6 +220,7 @@ Consequences: every command is reachable from the menu bar (Mac rule), has exact
 | Quick access pins, favorites, recent files, frequent folders, libraries, network locations, saved searches, search history, address history | `~/Library/Application Support/MacExplorer/*.json` | Versioned JSON, atomic writes, debounced saving |
 | Per-folder view settings | `~/Library/Application Support/MacExplorer/view-settings.json` | LRU-bounded (10 000 folders) |
 | Session (windows, tabs, history heads) | `~/Library/Application Support/MacExplorer/session.json` | Saved on change (debounced) and on quit |
+| Workspaces (saved sets of tabs, TAB-085) | `~/Library/Application Support/MacExplorer/workspaces.json` | Saved on change |
 | Trash ledger (original locations of items we trashed) | `~/Library/Application Support/MacExplorer/trash-ledger.json` | Pruned when items leave the trash |
 | New item templates | `~/Library/Application Support/MacExplorer/Templates/` | Plain files; the user can add their own |
 | Thumbnails | Memory cache (Quick Look keeps its own disk cache) | — |
@@ -658,6 +659,10 @@ Detailed specification: [`docs/plan/features/02-tabs.md`](docs/plan/features/02-
 | TAB-018 | Drag tabs between windows (merge) | P1 | full | ExplorerChromeUI |
 | TAB-081 | Move Tab to New Window / Merge All Windows | P2 | full | ExplorerCommands |
 | TAB-082 | Drag a tab to other apps | P2 | full | ExplorerChromeUI |
+| TAB-083 | Two folders side by side in one tab | P1 | full | ExplorerModel |
+| TAB-084 | Copy and move to the other side | P1 | full | ExplorerCommands |
+| TAB-085 | Workspaces: saved sets of tabs | P1 | full | ExplorerModel |
+| TAB-086 | Manage workspaces | P1 | full | ExplorerCommands |
 | TAB-029 | Drag files onto a tab | P0 | full | ExplorerChromeUI |
 | TAB-027 | "Open in New Tab" command | P0 | full | ExplorerCommands |
 | TAB-028 | Middle-click and ⌘-click open a folder in a new tab | P0 | full | ExplorerModel |

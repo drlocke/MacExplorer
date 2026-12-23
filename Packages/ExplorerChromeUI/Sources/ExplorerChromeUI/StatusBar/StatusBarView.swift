@@ -291,7 +291,10 @@ public final class StatusBarView: NSView {
         let tab = self.tab
         let counts = tab?.contents.counts ?? ContentCounts()
         let access = tab.flatMap(Self.accessText(of:))
-        itemCountLabel.stringValue = tab == nil ? "" : access ?? counts.itemsText
+        // Two folders have their own status lines (TAB-083); the count stays here only next to
+        // the button that clears the filters.
+        let sidesShowCounts = windowModel.isSplit
+        itemCountLabel.stringValue = tab == nil || (sidesShowCounts && (!counts.isFiltered || access != nil)) ? "" : access ?? counts.itemsText
         clearFiltersButton.isHidden = !counts.isFiltered || access != nil
         let clearTitle = AccessibleControlLabel.removingEllipsis(CommandCatalog.title(of: .viewClearFilters))
         clearFiltersButton.controlLabel = AccessibleControlLabel(label: clearTitle, help: commands.shortcutText(for: .viewClearFilters, formatter: dependencies.functionKeys))
@@ -299,7 +302,7 @@ public final class StatusBarView: NSView {
 
         // While a drag hovers a target, the drop description replaces the selection (OPS-024);
         // a transient message ("Nothing to paste") does for 2 s (A11Y-G027, A11Y-G121).
-        selectionLabel.stringValue = dropText ?? feedbackText ?? selectionText(tab: tab, settings: settings)
+        selectionLabel.stringValue = dropText ?? feedbackText ?? (sidesShowCounts ? "" : selectionText(tab: tab, settings: settings))
         let freeSpace = freeSpaceText(tab: tab, settings: settings)
         freeSpaceLabel.stringValue = freeSpace ?? ""
         freeSpaceLabel.isHidden = freeSpace == nil

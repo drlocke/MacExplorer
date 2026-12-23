@@ -207,7 +207,7 @@ public final class DialogEnvironment {
     /// carries the job's source name (Copy To, Move To, drags and pastes out of a folder).
     static func sourceFolder(of state: OperationJobState, app: AppModel) -> URL? {
         guard let name = state.progress.sourceName, !name.isEmpty, let tabID = state.origin.tabID else { return nil }
-        let tab = app.windows.lazy.flatMap(\.tabs).first { $0.id == tabID }
+        let tab = app.windows.lazy.flatMap(\.allTabs).first { $0.id == tabID }
         guard let folder = tab?.location.folderURL else { return nil }
         return app.displayName(ofFolder: folder) == name || FileNameCodec.displayName(of: folder) == name ? folder : nil
     }

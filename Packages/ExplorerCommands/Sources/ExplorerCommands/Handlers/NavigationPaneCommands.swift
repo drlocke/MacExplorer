@@ -29,6 +29,7 @@ final class NavigationPaneCommands: CommandHandler {
         .navShowGallery: AppSettings.Keys.navigationPaneShowGallery,
         .navShowThisMac: AppSettings.Keys.navigationPaneShowThisMac,
         .navShowNetwork: AppSettings.Keys.navigationPaneShowNetwork,
+        .navShowWorkspaces: AppSettings.Keys.navigationPaneShowWorkspaces,
         .navShowTags: AppSettings.Keys.navigationPaneShowTags,
         .navShowTrash: AppSettings.Keys.navigationPaneShowTrash,
     ]

@@ -223,7 +223,7 @@ public final class SpringSessionCoordinator {
             }
         }
         if let tab {
-            window.select(tab)
+            window.activate(tab)
         } else if let original = originalTabID.flatMap(window.tab(withID:)) {
             window.select(original)
         }

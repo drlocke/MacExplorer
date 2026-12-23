@@ -89,6 +89,7 @@ public final class OpenRequestRouter {
         for (location, selecting) in targets {
             if app.settings[AppSettings.Keys.generalReuseTabShowingFolder], let tab = existingTab(showing: location), let window = tab.window {
                 window.selectAndAnnounce(tab)
+                window.focusSide(tab)
                 if !selecting.isEmpty { tab.selection.expectSelection(of: selecting) }
                 app.onWindowActivationRequested?(window)
                 results.append(.reusedTab(tab.id))
@@ -116,7 +117,7 @@ public final class OpenRequestRouter {
         let ordered = [app.keyWindow].compactMap { $0 } + app.windows.filter { $0.id != app.keyWindowID }
         for window in ordered {
             if let active = window.activeTab, active.location.isSameLocation(as: location) { return active }
-            if let tab = window.tabs.first(where: { $0.location.isSameLocation(as: location) }) { return tab }
+            if let tab = window.allTabs.first(where: { $0.location.isSameLocation(as: location) }) { return tab }
         }
         return nil
     }

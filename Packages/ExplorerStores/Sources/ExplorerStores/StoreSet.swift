@@ -91,6 +91,8 @@ public final class StoreSet: Sendable {
     public let libraries: LibraryStore
     /// `session.json` (TAB-070).
     public let session: SessionStore
+    /// Saved sets of tabs (TAB-085).
+    public let workspaces: WorkspaceStore
     /// Mapped drives, network locations and servers (DEV-044, DEV-049).
     public let networkLocations: NetworkLocationStore
     /// The tag registry (MAC-G022).
@@ -115,6 +117,7 @@ public final class StoreSet: Sendable {
         viewSettings: ViewSettingsStore,
         libraries: LibraryStore,
         session: SessionStore,
+        workspaces: WorkspaceStore,
         networkLocations: NetworkLocationStore,
         tags: TagRegistryStore,
         customActions: CustomActionsStore,
@@ -134,6 +137,7 @@ public final class StoreSet: Sendable {
         self.viewSettings = viewSettings
         self.libraries = libraries
         self.session = session
+        self.workspaces = workspaces
         self.networkLocations = networkLocations
         self.tags = tags
         self.customActions = customActions
@@ -156,6 +160,7 @@ public final class StoreSet: Sendable {
         async let viewSettings = ViewSettingsStore.open(environment)
         async let libraries = LibraryStore.open(environment)
         async let session = SessionStore.open(environment, options: options.session)
+        async let workspaces = WorkspaceStore.open(environment)
         async let networkLocations = NetworkLocationStore.open(environment)
         async let tags = TagRegistryStore.open(environment, colorResolver: options.tagColorResolver)
         async let customActions = CustomActionsStore.open(environment)
@@ -178,6 +183,7 @@ public final class StoreSet: Sendable {
             viewSettings: viewSettings,
             libraries: libraries,
             session: session,
+            workspaces: workspaces,
             networkLocations: networkLocations,
             tags: tags,
             customActions: customActions,
@@ -188,7 +194,7 @@ public final class StoreSet: Sendable {
     /// Every store with a file.
     public var persistentStores: [any PersistentStore] {
         [settings, keyBindings, commandBar, quickAccess, favorites, recentItems, recentDestinations, addressHistory, searchHistory,
-         viewSettings, libraries, session, networkLocations, tags, customActions, searchConnectors]
+         viewSettings, libraries, session, workspaces, networkLocations, tags, customActions, searchConnectors]
     }
 
     /// Export and import of settings (MAC-G075).

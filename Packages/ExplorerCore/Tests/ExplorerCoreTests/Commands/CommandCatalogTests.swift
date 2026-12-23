@@ -13,7 +13,7 @@ struct CommandCatalogTests {
         for id in ids {
             #expect(CommandCatalog.isWellFormed(id), "\(id) does not match the category pattern")
         }
-        #expect(ids.count == 478)
+        #expect(ids.count == 503)
     }
 
     @Test func everyGeneratedConstantHasADescriptorOrIsAnAlias() throws {
@@ -109,11 +109,13 @@ struct CommandCatalogTests {
     @Test func kindsMatchTheAppendixCounts() {
         let kinds = Dictionary(grouping: CommandCatalog.descriptors, by: \.kind).mapValues(\.count)
         // Appendix A: 312 actions, 85 toggles, 42 dynamic lists, 31 submenus; D-56 adds 5 actions,
-        // DEV-162 the two buttons of the access-denied page, MAC-G070 Check for Updates….
-        #expect(kinds[.action] == 320)
-        #expect(kinds[.toggle] == 85)
-        #expect(kinds[.dynamicList] == 42)
-        #expect(kinds[.submenu] == 31)
+        // DEV-162 the two buttons of the access-denied page, MAC-G070 Check for Updates…, TAB-083 and
+        // TAB-084 four actions and a toggle, TAB-085 and TAB-086 seventeen actions, a toggle, a
+        // dynamic list and a submenu.
+        #expect(kinds[.action] == 341)
+        #expect(kinds[.toggle] == 87)
+        #expect(kinds[.dynamicList] == 43)
+        #expect(kinds[.submenu] == 32)
     }
 
     @Test func radioGroupsMatchTheAppendix() {

@@ -4,12 +4,13 @@ import Foundation
 
 /// A section of the navigation pane (PANE-002 headings style).
 public nonisolated enum NavigationSection: String, Hashable, Sendable, CaseIterable {
-    case cloud, quickAccess, locations, tags
+    case cloud, workspaces, quickAccess, locations, tags
 
     /// "Cloud", "Quick access", "Locations", "Tags" / „Cloud“, „Schnellzugriff“, „Orte“, „Tags“.
     public var title: String {
         switch self {
         case .cloud: loc("navigationPane.section.cloud")
+        case .workspaces: loc("navigationPane.section.workspaces")
         case .quickAccess: loc("navigationPane.section.quickAccess")
         case .locations: loc("navigationPane.section.locations")
         case .tags: loc("navigationPane.section.tags")
@@ -59,6 +60,10 @@ public nonisolated enum NavigationNodeKind: Hashable, Sendable {
     case tag
     /// "All Tags…".
     case allTags
+    /// A saved workspace (TAB-085).
+    case workspace
+    /// "Save Current Tabs" at the end of the workspaces.
+    case saveWorkspace
     /// Trash.
     case trash
     /// A folder below a root.
@@ -156,6 +161,8 @@ public nonisolated struct NavigationNode: Hashable, Sendable, Identifiable {
     public var accessibilityLabel: String
     /// The pin of a pin row.
     public var pinID: UUID?
+    /// The workspace of a workspace row.
+    public var workspaceID: UUID?
     /// Where drops go.
     public var dropDestination: NavigationDropDestination = .refuse
     /// What the commands may do.
@@ -196,6 +203,22 @@ public nonisolated struct NavigationNode: Hashable, Sendable, Identifiable {
 
     /// The real folder of the row (drag source, Quick Look, Copy as Path), `nil` for virtual rows.
     public var folderURL: URL? { VirtualItems.isVirtual(item) || kind == .archive ? nil : item.url }
+}
+
+/// The items of workspace rows: commands find the clicked workspace through them.
+public nonisolated enum WorkspaceItems {
+    private static let prefix = "virtual:workspace:"
+
+    /// The virtual item of a workspace.
+    public static func item(for workspace: Workspace) -> FileItem {
+        VirtualItems.item(id: VirtualItems.id("workspace", workspace.id.uuidString), target: nil, name: workspace.name, symbolName: workspace.symbolName)
+    }
+
+    /// The workspace an item stands for.
+    public static func workspaceID(of item: FileItem) -> UUID? {
+        guard item.id.rawValue.hasPrefix(prefix) else { return nil }
+        return UUID(uuidString: String(item.id.rawValue.dropFirst(prefix.count)))
+    }
 }
 
 /// What changed in a ``NavigationTreeModel``.

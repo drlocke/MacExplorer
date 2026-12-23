@@ -55,6 +55,8 @@ struct NavigationCellContext {
     var metrics: NavigationRowMetrics
     /// The node's folder is cut (pending move): its icon is ghosted like cut items (OPS-002).
     var isCut = false
+    /// The shortcut of a workspace, shown at the trailing edge (TAB-085).
+    var shortcut: String?
     /// The node's folder is shared over SMB from this Mac (the shared badge, PANE-016).
     var isSharedOnNetwork = false
 }
@@ -85,6 +87,7 @@ final class NavigationCellView: NSTableCellView {
     let badgeView = NSImageView()
     let titleField = NavigationTitleField(labelWithString: "")
     let pinGlyph = NSImageView()
+    let shortcutLabel = NSTextField(labelWithString: "")
     let statusGlyph = NSImageView()
     let ejectButton: AccessibleButton
     let spinner = NSProgressIndicator()
@@ -133,6 +136,9 @@ final class NavigationCellView: NSTableCellView {
         pinGlyph.image = SymbolCatalog.image("pin.fill", pointSize: 10)
         pinGlyph.contentTintColor = .tertiaryLabelColor
         pinGlyph.setAccessibilityElement(false)
+        shortcutLabel.textColor = .tertiaryLabelColor
+        shortcutLabel.isHidden = true
+        shortcutLabel.setAccessibilityElement(false)
         statusGlyph.contentTintColor = .secondaryLabelColor
         statusGlyph.setAccessibilityElement(false)
         ejectButton.contentTintColor = .secondaryLabelColor
@@ -143,7 +149,7 @@ final class NavigationCellView: NSTableCellView {
         spinner.controlSize = .small
         spinner.isDisplayedWhenStopped = false
         spinner.setAccessibilityElement(false)
-        for view in [iconView, badgeView, titleField, pinGlyph, statusGlyph, ejectButton, spinner] { addSubview(view) }
+        for view in [iconView, badgeView, titleField, shortcutLabel, pinGlyph, statusGlyph, ejectButton, spinner] { addSubview(view) }
         setAccessibilityElement(true)
         setAccessibilityRole(.cell)
     }
@@ -171,7 +177,7 @@ final class NavigationCellView: NSTableCellView {
         self.node = node
         metrics = context.metrics
         let titleFont = context.isCurrent ? NSFont.systemFont(ofSize: metrics.fontSize, weight: .semibold) : NSFont.systemFont(ofSize: metrics.fontSize)
-        let titleColor: NSColor = node.isAvailable && node.status != .disconnected ? .labelColor : .secondaryLabelColor
+        let titleColor: NSColor = node.isAvailable && node.status != .disconnected && node.kind != .saveWorkspace ? .labelColor : .secondaryLabelColor
         titleField.rowFont = titleFont
         titleField.font = titleFont
         titleField.textColor = titleColor
@@ -199,6 +205,9 @@ final class NavigationCellView: NSTableCellView {
         }
         badgeView.isHidden = badge == nil
         pinGlyph.isHidden = !node.isPinned
+        shortcutLabel.isHidden = context.shortcut == nil
+        shortcutLabel.stringValue = context.shortcut ?? ""
+        shortcutLabel.font = NSFont.systemFont(ofSize: max(10, metrics.fontSize - 2))
         if let symbol = NavigationNodeFacts.cloudStatusSymbol(of: node) {
             statusGlyph.image = SymbolCatalog.image(symbol, pointSize: 11)
             showsStatus = NavigationNodeFacts.showsStatusWithoutHover(node, alwaysShows: context.alwaysShowsAvailability) || context.isHovered
@@ -260,7 +269,7 @@ final class NavigationCellView: NSTableCellView {
     /// than its file-system icon.
     static func usesSymbol(_ node: NavigationNode, style: AppSettings.NavigationPaneIconStyle) -> Bool {
         switch node.kind {
-        case .tag, .allTags, .tags, .home, .gallery, .network, .networkHost, .networkShare, .thisMac, .trash, .libraries, .library,
+        case .tag, .allTags, .tags, .workspace, .saveWorkspace, .home, .gallery, .network, .networkHost, .networkShare, .thisMac, .trash, .libraries, .library,
              .quickAccessGroup, .systemSettings, .device:
             return true
         default:
@@ -333,6 +342,9 @@ final class NavigationCellView: NSTableCellView {
         if isSpinning { placeTrailing(spinner, width: 14, height: 14) }
         placeTrailing(statusGlyph, width: 14, height: 14)
         placeTrailing(pinGlyph, width: 12, height: 12)
+        let shortcutSize = shortcutLabel.intrinsicContentSize
+        // A narrow pane shows the name rather than the shortcut.
+        if !shortcutLabel.isHidden, trailing > 150 { placeTrailing(shortcutLabel, width: ceil(shortcutLabel.fittingTextWidth) + 4, height: ceil(shortcutSize.height)) } else { shortcutLabel.frame = .zero }
         let titleX = iconFrame.maxX + 6
         let titleHeight = ceil(titleField.intrinsicContentSize.height)
         titleField.frame = mirroredIfNeeded(NSRect(x: titleX, y: ((height - titleHeight) / 2).rounded(), width: max(0, trailing - titleX), height: titleHeight))

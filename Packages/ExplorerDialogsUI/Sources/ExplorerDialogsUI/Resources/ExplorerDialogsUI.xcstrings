@@ -23962,6 +23962,23 @@
         }
       }
     },
+    "setting.navigation.pane.showWorkspaces.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Show workspaces"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arbeitsbereiche anzeigen"
+          }
+        }
+      }
+    },
     "setting.navigation.pane.thisMacLabel.label" : {
       "extractionState" : "manual",
       "localizations" : {

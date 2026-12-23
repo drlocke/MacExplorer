@@ -41,6 +41,10 @@ This area covers the Windows 11 tab strip in the title-bar row and every tab com
 | TAB-018 | Drag tabs between windows (merge) | P1 | full | ExplorerChromeUI |
 | TAB-081 | Move Tab to New Window / Merge All Windows | P2 | full | ExplorerCommands |
 | TAB-082 | Drag a tab to other apps | P2 | full | ExplorerChromeUI |
+| TAB-083 | Two folders side by side in one tab | P1 | full | ExplorerModel |
+| TAB-084 | Copy and move to the other side | P1 | full | ExplorerCommands |
+| TAB-085 | Workspaces: saved sets of tabs | P1 | full | ExplorerModel |
+| TAB-086 | Manage workspaces | P1 | full | ExplorerCommands |
 | TAB-029 | Drag files onto a tab | P0 | full | ExplorerChromeUI |
 | TAB-027 | "Open in New Tab" command | P0 | full | ExplorerCommands |
 | TAB-028 | Middle-click and ⌘-click open a folder in a new tab | P0 | full | ExplorerModel |
@@ -358,6 +362,42 @@ This area covers the Windows 11 tab strip in the title-bar row and every tab com
   - MacExplorer's own drop targets recognise the private tab type first and never treat the drag as a move or copy of the folder.
 - Mac implementation: `NSDraggingSession` with `public.file-url` plus the private pasteboard type `de.macexplorer.MacExplorer.tab`; `draggingSession(_:sourceOperationMaskFor:)` returns `[.copy, .link]` outside the app; `draggingSession(_:endedAt:operation:)` ignores `.delete`.
 - Notes: Mac extension. The press-and-hold rule (D-67) resolves the conflict with the manual tear-out loop of TAB-017, which cannot also be an `NSDraggingSession`.
+
+**TAB-083 · Two folders side by side in one tab** — `P1` · `full` · owner: ExplorerModel(TabSplit) with ExplorerChromeUI(SplitContentViewController)
+- Behaviour:
+  - Two Folders splits the content of the active tab into two sides with a divider. The second side opens on the folder it showed last in this tab, else on the folder of the tab. The tab is titled "Downloads | Documents".
+  - Each side is a complete browser with its own history, selection, search and scroll position, a header with the end of its path and its own status line; the window's status bar leaves the item and selection counts to the sides.
+  - One side is active: its header is tinted and has an accent line. A click in a side or moving the keyboard focus into it activates it. The navigation pane, address bar, search box, command bar and the details and preview panes act on the active side.
+  - Go to Other Side moves the focus to the other side, Swap Sides exchanges them. The divider is dragged; a double-click makes both sides equal; a side is at least 140 pt wide while there is room for it.
+  - Switching it off keeps the active side. Closing, duplicating, moving, tearing out and reopening the tab takes both sides; the session restores them.
+- Mac implementation: `view.twoFolders` `⌥⇧⌘S` (command bar toggle, View menu), `view.otherSide` `⌥⇧⌘O`, `view.swapSides`; `TabModel.split` holds the companion tab model, `WindowModel.activeTab` is the active side and `activeStripTab` the tab of the strip.
+- Notes: Mac extension; Windows needs two windows. The divider is an accessibility splitter with 5 % steps.
+
+**TAB-084 · Copy and move to the other side** — `P1` · `full` · owner: ExplorerCommands(TwoFoldersCommands)
+- Behaviour:
+  - While a tab shows two folders, the command bar offers "Copy →" and "Move →"; the arrow points to the inactive side ("←" when the trailing side is active).
+  - They copy or move the selection of the active side into the folder of the other side with the normal conflict handling, progress and undo, and clear the selection so the next items can be picked.
+  - Without a selection they say what to select. They are disabled with the reason where the other side takes no files (Home, This Mac, search results) or shows the same folder.
+- Mac implementation: `edit.copyToOtherSide` `⌥⇧⌘K`, `edit.moveToOtherSide` `⌥⇧⌘M`; Edit menu after Copy To ▸ and Move To ▸.
+- Notes: Mac extension.
+
+**TAB-085 · Workspaces: saved sets of tabs** — `P1` · `full` · owner: ExplorerModel(WindowWorkspaces) with ExplorerStores(WorkspaceStore)
+- Behaviour:
+  - A workspace holds the tabs of a window in order: each tab's folder, the second folder of a split tab with the divider position, the active tab, and the view of every folder (layout, sort order, grouping, columns, icon size). It holds no history, selection or scroll position.
+  - The navigation pane lists them in the section Workspaces above Quick access, with symbol, name and shortcut, followed by Save Current Tabs. The section can be hidden (`navigation.pane.showWorkspaces`).
+  - A click, `↩`, the shortcut or the Window menu shows a workspace: its tabs replace the tabs of the window. Tabs that are not part of the workspace being left go to the reopen stack as one entry (TAB-080). The arrow keys only move the selection. A middle-click or `⌘`-click opens it in a new window.
+  - The open workspace is emphasized, also after a relaunch. Working in it never changes what was saved; only Update with Current Tabs does (TAB-086).
+  - A folder that no longer exists opens as an error page in its tab, like after a relaunch.
+- Mac implementation: `workspace.select1` … `workspace.select9` `⌥⇧⌘1` … `⌥⇧⌘9`, `workspace.saveTabs`, `workspace.open`, `workspace.openInNewWindow`; `workspaces.json` in the application support folder; views are applied through the per-folder view settings when the folder opens.
+- Notes: Mac extension. `⌃⌥` with digits is not used, because these are VoiceOver keys (Appendix A §1.3).
+
+**TAB-086 · Manage workspaces** — `P1` · `full` · owner: ExplorerCommands(WorkspaceCommands)
+- Behaviour:
+  - Save Current Tabs names the workspace after the active folder and starts the rename in its new row; with the pane hidden a message names it.
+  - The context menu of a row and Window ▸ Workspaces offer Update with Current Tabs, Rename, Symbol ▸, Move Up, Move Down and Delete…. In the menu bar they act on the workspace the window shows and are disabled without one.
+  - Deleting asks first; it changes neither the open tabs nor any folder or file.
+- Mac implementation: `workspace.update`, `workspace.rename`, `workspace.symbol`, `workspace.moveUp`, `workspace.moveDown`, `workspace.delete`; `F2` renames and `⌘⌫` deletes the focused row; every action is also an accessibility action of the row.
+- Notes: Mac extension.
 
 **TAB-029 · Drag files onto a tab** — `P0` · `full` · owner: ExplorerChromeUI(TabStripView) with ExplorerOperations(FileOperationEngine)
 - Behaviour:

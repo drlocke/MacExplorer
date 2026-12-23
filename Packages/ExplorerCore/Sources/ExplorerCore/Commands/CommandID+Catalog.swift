@@ -190,6 +190,10 @@ public extension CommandID {
     static let editCopyToFolder = CommandID("edit.copyToFolder")
     /// Move to Folder…
     static let editMoveToFolder = CommandID("edit.moveToFolder")
+    /// Copy to Other Side / Copy → (command bar)
+    static let editCopyToOtherSide = CommandID("edit.copyToOtherSide")
+    /// Move to Other Side / Move → (command bar)
+    static let editMoveToOtherSide = CommandID("edit.moveToOtherSide")
     /// Show Clipboard
     static let editShowClipboard = CommandID("edit.showClipboard")
     /// Select All
@@ -242,6 +246,12 @@ public extension CommandID {
     static let viewDetailsPane = CommandID("view.detailsPane")
     /// Preview Pane
     static let viewPreviewPane = CommandID("view.previewPane")
+    /// Two Folders
+    static let viewTwoFolders = CommandID("view.twoFolders")
+    /// Swap Sides
+    static let viewSwapSides = CommandID("view.swapSides")
+    /// Go to Other Side
+    static let viewOtherSide = CommandID("view.otherSide")
     /// Make Navigation Pane Wider
     static let viewNavigationPaneWider = CommandID("view.navigationPaneWider")
     /// Make Navigation Pane Narrower
@@ -534,6 +544,44 @@ public extension CommandID {
     static let windowCloseWindow = CommandID("window.closeWindow")
     /// Close All Windows
     static let windowCloseAll = CommandID("window.closeAll")
+    /// Workspaces
+    static let workspaceMenu = CommandID("workspace.menu")
+    /// Save Current Tabs
+    static let workspaceSaveTabs = CommandID("workspace.saveTabs")
+    /// Update with Current Tabs
+    static let workspaceUpdate = CommandID("workspace.update")
+    /// Workspace 1
+    static let workspaceSelect1 = CommandID("workspace.select1")
+    /// Workspace 2
+    static let workspaceSelect2 = CommandID("workspace.select2")
+    /// Workspace 3
+    static let workspaceSelect3 = CommandID("workspace.select3")
+    /// Workspace 4
+    static let workspaceSelect4 = CommandID("workspace.select4")
+    /// Workspace 5
+    static let workspaceSelect5 = CommandID("workspace.select5")
+    /// Workspace 6
+    static let workspaceSelect6 = CommandID("workspace.select6")
+    /// Workspace 7
+    static let workspaceSelect7 = CommandID("workspace.select7")
+    /// Workspace 8
+    static let workspaceSelect8 = CommandID("workspace.select8")
+    /// Workspace 9
+    static let workspaceSelect9 = CommandID("workspace.select9")
+    /// Open
+    static let workspaceOpen = CommandID("workspace.open")
+    /// Open in New Window
+    static let workspaceOpenInNewWindow = CommandID("workspace.openInNewWindow")
+    /// Rename Workspace
+    static let workspaceRename = CommandID("workspace.rename")
+    /// Symbol
+    static let workspaceSymbol = CommandID("workspace.symbol")
+    /// Move Workspace Up
+    static let workspaceMoveUp = CommandID("workspace.moveUp")
+    /// Move Workspace Down
+    static let workspaceMoveDown = CommandID("workspace.moveDown")
+    /// Delete Workspace…
+    static let workspaceDelete = CommandID("workspace.delete")
     /// Edit Address
     static let addressEdit = CommandID("address.edit")
     /// Show Address History
@@ -624,6 +672,8 @@ public extension CommandID {
     static let navShowNetwork = CommandID("nav.showNetwork")
     /// Show Tags
     static let navShowTags = CommandID("nav.showTags")
+    /// Show Workspaces
+    static let navShowWorkspaces = CommandID("nav.showWorkspaces")
     /// Show Trash
     static let navShowTrash = CommandID("nav.showTrash")
     /// Navigation Pane Settings…

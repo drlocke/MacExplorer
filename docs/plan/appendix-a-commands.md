@@ -257,6 +257,8 @@ Every command of the app, grouped by category in the fixed category order. Colum
 | edit.moveTo | Move To | Verschieben nach | arrow.right.square | — (suggested ⌃⇧⌘M) |  | — (Alt, H, M) | dynamic list | CMD-066, OPS-017, OPS-019, OPS-124, A11Y-G042 |
 | edit.copyToFolder | Copy to Folder… | In Ordner kopieren … | folder.badge.plus | — |  | — (Choose location…) | action | CMD-067, OPS-018 |
 | edit.moveToFolder | Move to Folder… | In Ordner verschieben … | folder.fill.badge.plus | — |  | — (Choose location…) | action | CMD-066, OPS-017 |
+| edit.copyToOtherSide | Copy to Other Side / Copy → / Copy ← (command bar) | Auf die andere Seite kopieren / Kopieren → / Kopieren ← (Befehlsleiste) | arrow.right.doc.on.clipboard | ⌥⇧⌘K |  | — | action | TAB-084 |
+| edit.moveToOtherSide | Move to Other Side / Move → / Move ← (command bar) | Auf die andere Seite verschieben / Verschieben → / Verschieben ← (Befehlsleiste) | arrowshape.right | ⌥⇧⌘M |  | — | action | TAB-084 |
 | edit.showClipboard | Show Clipboard | Zwischenablage einblenden | clipboard | — |  | — | action | CMD-502 |
 | select.all | Select All | Alles auswählen | checkmark.circle | ⌘A |  | Ctrl+A | action | CMD-015, CMD-077, CMD-344, OPS-112, VIEW-188, PANE-057, A11Y-G024 |
 | select.none | Select None | Nichts auswählen | circle.slash | ⌥⌘A |  | — | action | CMD-015, CMD-077, OPS-113, VIEW-189 |
@@ -283,6 +285,9 @@ Every command of the app, grouped by category in the fixed category order. Colum
 | view.navigationPane | Navigation Pane | Navigationsbereich | sidebar.left | ⌃⌘S · ⌥⌘S[H] |  | — | toggle | CMD-010, CMD-120, VIEW-080, PANE-001 |
 | view.detailsPane | Details Pane / Details (command bar) | Detailbereich / Details (Befehlsleiste) | sidebar.right | ⌥⌘I · ⌥⇧⌘P[H] |  | Alt+Shift+P | toggle | CMD-018, CMD-122, CMD-306, VIEW-081, PANE-069, A11Y-G016 |
 | view.previewPane | Preview Pane | Vorschaubereich | rectangle.righthalf.inset.filled | ⇧⌘P |  | Alt+P | toggle | CMD-121, CMD-304, VIEW-082, PANE-081, MAC-G011, A11Y-G016 |
+| view.twoFolders | Two Folders | Zwei Ordner | rectangle.split.2x1 | ⌥⇧⌘S |  | — | toggle | TAB-083 |
+| view.swapSides | Swap Sides | Seiten tauschen | arrow.left.arrow.right | — |  | — | action | TAB-083 |
+| view.otherSide | Go to Other Side | Zur anderen Seite wechseln | arrow.left.arrow.right.square | ⌥⇧⌘O |  | — | action | TAB-083 |
 | view.navigationPaneWider | Make Navigation Pane Wider | Navigationsbereich verbreitern | arrow.left.and.line.vertical.and.arrow.right | — |  | — (drag the splitter) | action | A11Y-G040, PANE-001 |
 | view.navigationPaneNarrower | Make Navigation Pane Narrower | Navigationsbereich verschmälern | arrow.right.and.line.vertical.and.arrow.left | — |  | — (drag the splitter) | action | A11Y-G040, PANE-001 |
 | view.sidePaneWider | Make Details Pane Wider / Make Preview Pane Wider | Detailbereich verbreitern / Vorschaubereich verbreitern | arrow.left.and.line.vertical.and.arrow.right | — |  | — (drag the splitter) | action | A11Y-G040, PANE-069, PANE-081 |
@@ -429,6 +434,25 @@ Every command of the app, grouped by category in the fixed category order. Colum
 | window.showContextMenu | Show Context Menu | Kontextmenü anzeigen | contextualmenu.and.cursorarrow | ⇧⌘M · ⇧F10[H] · ⌃↩ (system "Show contextual menu") · Menu key[L] |  | Shift+F10, Menu key | action | CMD-190, CMD-336, CMD-366, VIEW-192, TAB-008, NAV-017, A11Y-G045, MENUS-G16 |
 | window.closeWindow | Close Window | Fenster schließen | xmark.rectangle | ⇧⌘W |  | Alt+F4 | action | CMD-045, CMD-348, TAB-045 |
 | window.closeAll | Close All Windows | Alle Fenster schließen | xmark.rectangle.fill | ⌥⌘W ([⌥] of Close Tab) |  | — | action | CMD-045, TAB-046 |
+| workspace.menu | Workspaces | Arbeitsbereiche | rectangle.stack | — |  | — | submenu | TAB-085 |
+| workspace.saveTabs | Save Current Tabs | Aktuelle Tabs sichern | plus.rectangle.on.rectangle | — |  | — | action | TAB-085 |
+| workspace.update | Update with Current Tabs | Mit aktuellen Tabs aktualisieren | arrow.triangle.2.circlepath | — |  | — | action | TAB-086 |
+| workspace.select1 | Workspace 1 (the name of the workspace) | Arbeitsbereich 1 (der Name des Arbeitsbereichs) | 1.square | ⌥⇧⌘1 |  | — | action | TAB-085 |
+| workspace.select2 | Workspace 2 (the name of the workspace) | Arbeitsbereich 2 (der Name des Arbeitsbereichs) | 2.square | ⌥⇧⌘2 |  | — | action | TAB-085 |
+| workspace.select3 | Workspace 3 (the name of the workspace) | Arbeitsbereich 3 (der Name des Arbeitsbereichs) | 3.square | ⌥⇧⌘3 |  | — | action | TAB-085 |
+| workspace.select4 | Workspace 4 (the name of the workspace) | Arbeitsbereich 4 (der Name des Arbeitsbereichs) | 4.square | ⌥⇧⌘4 |  | — | action | TAB-085 |
+| workspace.select5 | Workspace 5 (the name of the workspace) | Arbeitsbereich 5 (der Name des Arbeitsbereichs) | 5.square | ⌥⇧⌘5 |  | — | action | TAB-085 |
+| workspace.select6 | Workspace 6 (the name of the workspace) | Arbeitsbereich 6 (der Name des Arbeitsbereichs) | 6.square | ⌥⇧⌘6 |  | — | action | TAB-085 |
+| workspace.select7 | Workspace 7 (the name of the workspace) | Arbeitsbereich 7 (der Name des Arbeitsbereichs) | 7.square | ⌥⇧⌘7 |  | — | action | TAB-085 |
+| workspace.select8 | Workspace 8 (the name of the workspace) | Arbeitsbereich 8 (der Name des Arbeitsbereichs) | 8.square | ⌥⇧⌘8 |  | — | action | TAB-085 |
+| workspace.select9 | Workspace 9 (the name of the workspace) | Arbeitsbereich 9 (der Name des Arbeitsbereichs) | 9.square | ⌥⇧⌘9 |  | — | action | TAB-085 |
+| workspace.open | Open | Öffnen | rectangle.stack | — |  | — | action | TAB-085 |
+| workspace.openInNewWindow | Open in New Window | In neuem Fenster öffnen | macwindow.on.rectangle | — |  | — | action | TAB-085 |
+| workspace.rename | Rename Workspace | Arbeitsbereich umbenennen | pencil | — |  | — | action | TAB-086 |
+| workspace.symbol | Symbol | Symbol | star.square | — |  | — | dynamic list | TAB-086 |
+| workspace.moveUp | Move Workspace Up | Arbeitsbereich nach oben bewegen | arrow.up | — |  | — | action | TAB-086 |
+| workspace.moveDown | Move Workspace Down | Arbeitsbereich nach unten bewegen | arrow.down | — |  | — | action | TAB-086 |
+| workspace.delete | Delete Workspace… | Arbeitsbereich löschen … | trash | — |  | — | action | TAB-086 |
 | address.edit | Edit Address | Adresse bearbeiten | character.cursor.ibeam | ⌘L · click on the empty address area |  | Ctrl+L, Alt+D | action | CMD-288, CMD-300, CMD-311, NAV-015, NAV-030, NAV-031, NAV-032, NAV-033, NAV-034, NAV-036, NAV-046, NAV-048, NAV-049, NAV-052 |
 | address.showHistory | Show Address History | Adressverlauf anzeigen | chevron.down.circle | F4 · ⌥↓[A] |  | F4, Alt+↓ | action | CMD-327, NAV-060, NAV-062, NAV-063 |
 | address.menu | Address Bar | Adressleiste | menubar.rectangle | — |  | — | submenu | CMD-288, NAV-017 |
@@ -473,6 +497,7 @@ Every command of the app, grouped by category in the fixed category order. Colum
 | nav.showGallery | Show Gallery | Katalog anzeigen | photo.on.rectangle | — |  | — | toggle | CMD-281, PANE-017 |
 | nav.showThisMac | Show This Mac | „Dieser Mac“ anzeigen | desktopcomputer | — |  | — | toggle | PANE-017, VIEW-127 |
 | nav.showNetwork | Show Network | Netzwerk anzeigen | network | — |  | — | toggle | CMD-281, PANE-017, VIEW-126 |
+| nav.showWorkspaces | Show Workspaces | Arbeitsbereiche anzeigen | rectangle.stack | — |  | — | toggle | TAB-085 |
 | nav.showTags | Show Tags | Tags anzeigen | tag | — |  | — | toggle | MAC-G020 |
 | nav.showTrash | Show Trash | Papierkorb anzeigen | trash | — |  | — | toggle | CMD-281, PANE-017 |
 | nav.settings | Navigation Pane Settings… | Einstellungen für den Navigationsbereich … | gearshape | — |  | — | action | CMD-281, PANE-017, PANE-036 |
@@ -807,7 +832,7 @@ Rules:
 - `[⌥]` = Option alternate of the item above (same key character). `▸` = submenu. `⟨dynamic⟩` = children computed at runtime from the named source. `---` = separator.
 - Menu items show SF Symbols (macOS 26 menus show item images).
 - The Help menu's search field (system) finds every item, which replaces the Windows ribbon KeyTips (CMD-049).
-- Commands that are **not** in the menu bar by design: the containers of the command bar and context menus (`view.layoutMenu`, `view.seeMore`, `file.moreOptionsMenu`, `file.manageFileMenu`, `cloud.providerMenu`), `share.share` (the menu bar offers the same services through `share.shareMenu`), and the global hotkeys `app.globalNewWindow` and `app.globalSearch` (configured in *Settings ▸ General ▸ Global shortcuts*). Every other command appears at least once below.
+- Commands that are **not** in the menu bar by design: the containers of the command bar and context menus (`view.layoutMenu`, `view.seeMore`, `file.moreOptionsMenu`, `file.manageFileMenu`, `cloud.providerMenu`), `share.share` (the menu bar offers the same services through `share.shareMenu`), `workspace.open` (the menu bar opens workspaces by name through `workspace.select1` … `workspace.select9`), and the global hotkeys `app.globalNewWindow` and `app.globalSearch` (configured in *Settings ▸ General ▸ Global shortcuts*). Every other command appears at least once below.
 
 ### MacExplorer
 
@@ -984,6 +1009,8 @@ Rules:
   - `edit.copyAsUNCPath` *(enabled on SMB volumes)*
 - `edit.copyTo` ▸ ⟨dynamic: recent destinations, Desktop, Documents, Downloads, Music, Pictures, Movies; --- `edit.copyToFolder`⟩
 - `edit.moveTo` ▸ ⟨same list; --- `edit.moveToFolder`⟩
+- `edit.copyToOtherSide`
+- `edit.moveToOtherSide`
 - ---
 - `select.all`
 - `select.none`
@@ -1120,6 +1147,7 @@ Rules:
   - `nav.showGallery`
   - `nav.showThisMac`
   - `nav.showNetwork`
+  - `nav.showWorkspaces`
   - `nav.showTags`
   - `nav.showTrash`
   - ---
@@ -1137,6 +1165,10 @@ Rules:
 - `view.previewPane`
 - `view.sidePaneWider`
 - `view.sidePaneNarrower`
+- ---
+- `view.twoFolders`
+- `view.otherSide`
+- `view.swapSides`
 - ---
 - `view.showMenu` ▸
   - `view.itemCheckBoxes`
@@ -1340,6 +1372,19 @@ Rules:
 - `tab.closeToRight`
 - `tab.moveToNewWindow`
 - `tab.mergeAllWindows`
+- ---
+- `workspace.menu` ▸
+  - `workspace.select1` … `workspace.select9` *(titles are the names; a missing one is hidden)*
+  - ---
+  - `workspace.saveTabs`
+  - `workspace.update`
+  - `workspace.openInNewWindow`
+  - ---
+  - `workspace.rename`
+  - `workspace.symbol` ▸
+  - `workspace.moveUp`
+  - `workspace.moveDown`
+  - `workspace.delete`
 - ---
 - `window.focusNextArea`
 - `window.focusPreviousArea`
@@ -1740,10 +1785,12 @@ The boot volume shows no Format, Encrypt/Decrypt or Eject.
 | Network host | §5.14 |
 | Libraries root | [OPEN-FOLDER] \| `tools.newLibrary` · `tools.restoreDefaultLibraries` \| `nav.showLibraries` |
 | Library | [OPEN-FOLDER] \| `tools.manageLibrary` · `tools.setSaveLocation` ▸ · `tools.optimizeLibraryFor` ▸ \| `edit.paste` *(into the save location)* \| `tools.libraryShowInNavigationPane` · `tools.changeLibraryIcon` · `tools.restoreLibrarySettings` \| `file.rename` · `tools.deleteLibrary` \| `file.properties` |
+| Workspaces section header, "Save Current Tabs" row | `workspace.saveTabs` \| `nav.showWorkspaces` \| `nav.settings` |
+| Workspace | `workspace.open` · `workspace.openInNewWindow` \| `workspace.update` \| `workspace.rename` · `workspace.symbol` ▸ \| `workspace.moveUp` · `workspace.moveDown` \| `workspace.delete` |
 | Tags section header | `nav.showTags` \| `nav.settings` |
 | Tag | [OPEN-FOLDER] *(opens the tag view)* \| `nav.renameTag` · `nav.tagColor` ▸ · `nav.deleteTag` \| `nav.removeFromNavigationPane` \| `search.save` *(save the tag view)* |
 | Trash | [OPEN-FOLDER] \| `file.pinToQuickAccess` \| `trash.empty` \| `trash.settings` \| `nav.showTrash` |
-| Pane background | `nav.showLibraries` · `nav.showAllFolders` · `nav.expandToOpenFolder` \| `nav.showHome` · `nav.showGallery` · `nav.showThisMac` · `nav.showNetwork` · `nav.showTags` · `nav.showTrash` \| `nav.resetDefaultPins` · `nav.importFinderFavorites` \| `nav.settings` |
+| Pane background | `nav.showLibraries` · `nav.showAllFolders` · `nav.expandToOpenFolder` \| `nav.showHome` · `nav.showGallery` · `nav.showThisMac` · `nav.showNetwork` · `nav.showWorkspaces` · `nav.showTags` · `nav.showTrash` \| `nav.resetDefaultPins` · `nav.importFinderFavorites` \| `nav.settings` |
 
 ### 5.20 Breadcrumb segment and address bar
 
@@ -1880,12 +1927,14 @@ Row 3 of the window (plan §5.2), a custom `CommandBarView` on the Liquid Glass 
 | 11 | contextual groups (§6.2) | icon + label | Appear and disappear with the location/selection (not merely disabled), inserted in the order of §6.2. |
 | — | flexible space | | |
 | 12 | `view.seeMore` "…" | icon only (`ellipsis.circle`) | Overflow menu (§6.3). Never overflows itself. |
-| 13 | `view.detailsPane` "Details" | icon `sidebar.right` + label, toggle | Far right, pressed state while the details pane is shown. |
+| 13 | `view.twoFolders` "Two Folders" | icon `rectangle.split.2x1` + label, toggle | Pressed state while the tab shows two folders (TAB-083). |
+| 14 | `view.detailsPane` "Details" | icon `sidebar.right` + label, toggle | Far right, pressed state while the details pane is shown. |
 
 ### 6.2 Contextual groups
 
 | Condition | Group (in this order) | Feature IDs |
 |---|---|---|
+| The tab shows **two folders** (before every other group) | `edit.copyToOtherSide` "Copy →" · `edit.moveToOtherSide` "Move →" *(the arrow points to the other side)* · `view.swapSides` | TAB-083, TAB-084 |
 | Location = **Home** | — (New disabled; Filter shows the Home kind filters) | CMD-011, PANE-040 |
 | Location = **This Mac** | `network.connectToServer` · `network.disconnectNetworkDrive` | CMD-031, DEV-008 |
 | Location = **Network** | `network.connectToServer`; host selected: + `network.connectAs` · `network.shareScreen` *(if offered)*; mounted share selected: + `network.disconnect` | CMD-031, CMD-156, DEVICES-G1, DEVICES-G2 |
@@ -1899,7 +1948,7 @@ Row 3 of the window (plan §5.2), a custom `CommandBarView` on the Liquid Glass 
 | Selection = **ejectable volume(s)** (This Mac, navigation pane focus) | `drive.eject` | CMD-027, CMD-162 |
 | Location = **folder** (default) | — | CMD-001 |
 
-Location groups come first, then selection groups. Contextual buttons always show a label while space allows (Windows).
+Location groups come first, then selection groups. The labels of `edit.copyToOtherSide` and `edit.moveToOtherSide` collapse last, together with Details; `view.swapSides` shows its icon only. Contextual buttons always show a label while space allows (Windows).
 
 ### 6.3 "See more (…)" overflow menu
 

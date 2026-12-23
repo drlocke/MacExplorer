@@ -27,6 +27,8 @@ public struct CommandDescriptor: Identifiable, Hashable, Sendable {
         case alternate
         /// The command bar label ("Details", "Sort").
         case commandBar
+        /// The command bar label while the other side of two folders is the leading one ("Copy ←").
+        case commandBarLeading
         /// The See more menu title (`app.settings` "Options").
         case seeMore
         /// The Tools menu title (`app.settings` "Folder Options…").

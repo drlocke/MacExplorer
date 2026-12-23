@@ -20,7 +20,15 @@ public final class TabModel: Identifiable {
     /// The app (held strongly: tasks of the tab may outlive its window).
     @ObservationIgnored public let app: AppModel
     /// The window that contains the tab.
-    @ObservationIgnored public internal(set) weak var window: WindowModel?
+    @ObservationIgnored public internal(set) weak var window: WindowModel? {
+        didSet { split?.companion.window = window }
+    }
+    /// The second folder shown beside this one (TAB-083); only a tab of the strip has one.
+    public internal(set) var split: TabSplit?
+    /// The tab whose second folder this is; `nil` for the tabs of the strip.
+    @ObservationIgnored public internal(set) weak var host: TabModel?
+    /// The second folder that was closed last: Two Folders brings it back.
+    @ObservationIgnored var lastSplit: TabState.Split?
 
     /// The Back/Forward history (its current entry is the location).
     public private(set) var history: NavigationHistory
@@ -44,6 +52,8 @@ public final class TabModel: Identifiable {
     public private(set) var capabilities: LocationCapabilities = .none
     /// The resolved per-folder view settings.
     public private(set) var resolvedView = ResolvedViewSettings.fallback
+    /// The view a workspace asks for, applied when the folder's view is resolved (TAB-085).
+    @ObservationIgnored var requestedView: Workspace.FolderView?
     /// A placeholder instead of the items.
     public private(set) var placeholder: TabPlaceholder?
     /// The non-blocking banner under the address bar.
@@ -59,8 +69,10 @@ public final class TabModel: Identifiable {
     @ObservationIgnored private(set) var titleLanguage = LocalizationOverride.effectiveLanguage
     /// The activity tier (TABS-G10).
     public private(set) var activityTier: TabActivityTier = .cold
-    /// Whether the tab is the active tab of its window.
-    public internal(set) var isActiveInWindow = false
+    /// Whether the tab is shown in its window: the active tab, with both folders of a split.
+    public internal(set) var isActiveInWindow = false {
+        didSet { split?.companion.isActiveInWindow = isActiveInWindow }
+    }
     /// The scroll anchor the view reported last (used when no view exists).
     public var scrollAnchor: NavigationHistory.ScrollAnchor?
     /// Folders expanded in Details (VIEWS-G237); ``inlineExpansion`` follows every change.
@@ -111,7 +123,9 @@ public final class TabModel: Identifiable {
     /// VIEWS-G283).
     public private(set) var hasStarted = false
     /// Why the tab closed, `nil` while it is open (a closed window gives its tabs its reason).
-    public internal(set) var closeReason: CloseReason?
+    public internal(set) var closeReason: CloseReason? {
+        didSet { split?.companion.closeReason = closeReason }
+    }
     /// The sync state of a cloud folder (the address bar's cloud indicator, NAV-021); `nil`
     /// outside iCloud Drive and File Provider domains.
     public private(set) var folderSyncState: FolderSyncState?
@@ -196,6 +210,7 @@ public final class TabModel: Identifiable {
         git.tab = self
         search.restore(request: state.search)
         configureSelection()
+        if let stored = state.split { split = TabSplit(state: stored, host: self) }
         contentsToken = contents.addObserver { [weak self] change in self?.contentsDidChange(change) }
         settledContentsToken = contents.addSettledObserver { [weak self] change in self?.contentsDidSettle(change) }
         inFlightToken = inFlight.addObserver { [weak self] change in
@@ -264,7 +279,7 @@ public final class TabModel: Identifiable {
         copy.updateCurrentTitle(titleInfo.cacheTitle)
         return TabState(id: id, history: copy, search: search.request, navigationPaneExpansion: navigationPaneExpansion,
                         navigationPaneScroll: navigationPaneScroll, galleryCollectionFilter: galleryCollectionFilter,
-                        cachedTitle: titleInfo.cacheTitle, cachedIcon: titleInfo.cachedIcon)
+                        cachedTitle: titleInfo.cacheTitle, cachedIcon: titleInfo.cachedIcon, split: split?.state)
     }
 
     /// A restored background tab that has not loaded was validated (TABS-G14): a moved folder,
@@ -850,7 +865,7 @@ public final class TabModel: Identifiable {
             let resolved = await self.app.viewSettingsService.resolve(target, capabilities: capabilities, children: children, volumeClass: volumeClass,
                                                                      isCloudFolder: isCloud)
             guard !Task.isCancelled, self.location.isSameLocation(as: target) else { return }
-            self.apply(resolved)
+            self.apply(self.applyingRequestedView(to: resolved, at: target))
             self.restoreStoredExpansionIfNeeded()
         }
     }
@@ -1355,6 +1370,7 @@ public final class TabModel: Identifiable {
     /// typed name like any focus loss (TAB-004, OPS-085); the commit keeps the tab alive until
     /// its job is submitted.
     func close() {
+        split?.companion.close()
         navigationGeneration += 1
         search.teardown()
         if rename.isEditing, let typed = browserView?.pendingRenameText {

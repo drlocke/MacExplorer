@@ -397,6 +397,6 @@ struct StoreSetTests {
         #expect(fixture.storeFileExists(StoreFileName.tags))
         #expect(fixture.storeFileExists(StoreFileName.session))
         // Every store with a file, the search connectors (SRCH-094) included.
-        #expect(stores.persistentStores.count == 16)
+        #expect(stores.persistentStores.count == 17)
     }
 }

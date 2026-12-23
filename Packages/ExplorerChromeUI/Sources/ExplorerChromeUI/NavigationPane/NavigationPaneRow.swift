@@ -54,7 +54,10 @@ enum NavigationNodeFacts {
     static func targetKind(of node: NavigationNode, volumes: VolumeLookup) -> ContextMenuLayout.TargetKind? {
         switch node.kind {
         case .separator, .systemSettings: return nil
-        case .heading(let section): return section == .tags ? .navigationTagsHeader : .navigationBackground
+        case .heading(.tags): return .navigationTagsHeader
+        case .heading(.workspaces), .saveWorkspace: return .navigationWorkspacesHeader
+        case .heading: return .navigationBackground
+        case .workspace: return .navigationWorkspace
         case .home, .quickAccessGroup: return .navigationHome
         case .gallery: return .navigationGallery
         case .cloudRoot: return .navigationCloudRoot
@@ -88,7 +91,7 @@ enum NavigationNodeFacts {
     /// applicable, in this order (A11Y-G007), then the capacity of volumes.
     static func accessibilityValue(of node: NavigationNode, isCurrent: Bool, capacity: String?, isCut: Bool = false, isShared: Bool = false) -> String? {
         var parts: [String] = []
-        if isCurrent { parts.append(loc("navigationPane.accessibility.currentFolder")) }
+        if isCurrent { parts.append(node.kind == .workspace ? loc("navigationPane.workspace.open") : loc("navigationPane.accessibility.currentFolder")) }
         // "cut" / „ausgeschnitten“ like cut items in the list (OPS-002).
         if isCut { parts.append(ItemSpeechFormatter.State.cut.word) }
         // "shared on the network" for folders shared over SMB from this Mac (PANE-016).

@@ -180,9 +180,26 @@ final class CommandBarButton: AccessibleButton {
         applySymbol()
     }
 
+    /// Draws the symbol mirrored: Copy and Move to Other Side point at the other side (TAB-084).
+    var mirrorsSymbol = false {
+        didSet { if mirrorsSymbol != oldValue { applySymbol() } }
+    }
+
     private func applySymbol() {
-        image = SymbolCatalog.image(symbolName, accessibilityDescription: nil, pointSize: scaledSymbolPointSize, weight: .regular)
+        let symbol = SymbolCatalog.image(symbolName, accessibilityDescription: nil, pointSize: scaledSymbolPointSize, weight: .regular)
+        image = mirrorsSymbol ? Self.mirrored(symbol) : symbol
         image?.isTemplate = true
+    }
+
+    private static func mirrored(_ symbol: NSImage) -> NSImage {
+        NSImage(size: symbol.size, flipped: false) { rect in
+            let transform = NSAffineTransform()
+            transform.translateX(by: rect.width, yBy: 0)
+            transform.scaleX(by: -1, yBy: 1)
+            transform.concat()
+            symbol.draw(in: rect)
+            return true
+        }
     }
 
     /// Draws the button at a text scale.

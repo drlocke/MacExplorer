@@ -1004,6 +1004,31 @@ This checklist is the acceptance list for MacExplorer 1.0. It contains the Defin
 - [x] Dropping the tab drag on a MacExplorer folder or tab performs no file operation; tabs on virtual locations start no folder-reference drag.
 - [ ] Verified by: ExplorerChromeUITests/TabDragControllerTests (pasteboard types and operation mask); manual: drag to Terminal and to the Dock Trash.
 
+### TAB-083 · Two folders side by side in one tab (P1)
+- [x] Two Folders shows both folders with a header and a status line each; the tab is titled "A | B".
+- [x] Clicking a side or moving the focus into it activates it; navigation and the window title follow the active side.
+- [x] Swap Sides keeps the active folder; dragging the divider keeps at least 140 pt for each side.
+- [x] Switching off keeps the active side; closing, reopening, duplicating and moving the tab take both sides; the session restores them.
+- [x] Verified by: ExplorerModelTests/TabSplitTests, ExplorerCoreTests/TabSplitStateTests, ExplorerChromeUITests/SplitContentTests, ExplorerCommandsTests/TwoFoldersCommandsTests, AppTests/WorkspacesE2ETests.
+
+### TAB-084 · Copy and move to the other side (P1)
+- [x] Copy and Move to Other Side act on the selection of the active side, go to the folder of the other side and clear the selection.
+- [x] Without a selection a hint is shown and nothing is copied; with the same folder on both sides they are disabled with the reason.
+- [x] Verified by: ExplorerCommandsTests/TwoFoldersCommandsTests, AppTests/WorkspacesE2ETests.
+
+### TAB-085 · Workspaces: saved sets of tabs (P1)
+- [x] Saving keeps the order of the tabs, the second folder of a split tab, the active tab and the view of each folder; opening restores them.
+- [x] Opening replaces every tab of the window; tabs that were not saved come back with `⇧⌘T`; an unchanged workspace leaves nothing to reopen.
+- [x] The section is above Quick access with symbol and shortcut; a click opens, the arrow keys do not; the open workspace is marked.
+- [x] The saved state changes only with Update with Current Tabs; the workspaces and the marked one survive a relaunch.
+- [x] Verified by: ExplorerModelTests/WorkspaceTests, ExplorerStoresTests/WorkspaceStoreTests, ExplorerChromeUITests/NavigationPaneWorkspacesTests, ExplorerCommandsTests/WorkspaceCommandsTests, AppTests/WorkspacesE2ETests.
+
+### TAB-086 · Manage workspaces (P1)
+- [x] Save Current Tabs starts the rename in the new row, or names the workspace in a message when the pane is hidden.
+- [x] Rename, Symbol, Move Up, Move Down and Update act on the clicked row, from the menu bar on the workspace of the window.
+- [x] Delete asks first and leaves the open tabs alone.
+- [x] Verified by: ExplorerCommandsTests/WorkspaceCommandsTests, ExplorerStoresTests/WorkspaceStoreTests, ExplorerChromeUITests/NavigationPaneWorkspacesTests.
+
 ### TAB-029 · Drag files onto a tab (P0)
 - [x] Hovering a file drag over an inactive tab highlights it and activates it after the system spring-loading delay; Space during a MacExplorer drag activates it at once.
 - [x] Dropping directly on a tab moves the files into that tab's folder on the same volume and copies them to another volume; `⌥` copies, `⌥⌘` creates aliases; `⌘Z` undoes the drop.

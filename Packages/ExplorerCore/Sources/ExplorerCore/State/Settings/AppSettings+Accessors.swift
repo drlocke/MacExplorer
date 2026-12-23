@@ -878,6 +878,12 @@ extension AppSettings {
             set { settings[Keys.navigationPaneRemovableDrivesAtTopLevel] = newValue }
         }
 
+        /// `navigation.pane.showWorkspaces`
+        public var paneShowWorkspaces: Bool {
+            get { settings[Keys.navigationPaneShowWorkspaces] }
+            set { settings[Keys.navigationPaneShowWorkspaces] = newValue }
+        }
+
         /// `navigation.pane.showTags`
         public var paneShowTags: Bool {
             get { settings[Keys.navigationPaneShowTags] }
