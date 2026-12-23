@@ -160,6 +160,11 @@ command bar while a drive is selected. The analysis opens in the current tab and
 ask for it, never in the background. You can go on working in other tabs, or stop it with
 **Cancel**.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../images/disk-space-dark.png">
+  <img src="../images/disk-space-light.png" alt="The disk space analysis of a home folder: a ring chart next to a list of folders with the largest first">
+</picture>
+
 - **Folders** shows a ring chart and a list with the largest folder first. Click a segment or
   double-click a folder to look inside; the centre of the chart, **Up** (⌘↑) and **Back** (⌘[) lead
   out again. Point at a segment to see its name, size and share.
@@ -185,6 +190,8 @@ the same contents, and the group that can free the most space comes first. One f
 kept; the check boxes of the others are on. **Keep** chooses which one stays: the original
 (recommended), the newest or the oldest file. Check or uncheck single files with a click on the box
 or ⌥Space. The last unchecked file of a group can't be checked, so one copy always stays.
+
+![The Duplicates page with groups of identical files: one file of each group stays, the others are checked for the Trash](../images/duplicates-light.png)
 
 **Move to Trash** moves the checked files to the Trash, and ⌘Z brings them back. The space becomes
 free when you empty the Trash. A file that changed after the comparison is left alone.

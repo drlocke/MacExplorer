@@ -10,6 +10,8 @@ Solutions for the problems people run into most often with MacExplorer, plus how
 | Servers don't appear, a network drive doesn't reconnect | [Network shares](#network-shares) |
 | A folder takes long to load | [Slow folders](#slow-folders) |
 | Search is slow or doesn't find a file | [Search is slow or misses files](#search-is-slow-or-misses-files) |
+| The disk space analysis or the duplicates search leaves something out | [Disk space and duplicates](#disk-space-and-duplicates) |
+| A 3D model has no preview | [3D models](guide/06-panes-and-preview.md#3d-models) in the User Guide |
 | Folders from other apps still open in Finder | [Folders still open in Finder](#folders-still-open-in-finder) |
 | ⌥⌘E or another global shortcut does nothing | [A global shortcut does not work](#a-global-shortcut-does-not-work) |
 | Another app no longer reacts to ⌥⌘E while MacExplorer is running | [Another app no longer reacts to the shortcut](#another-app-no-longer-reacts-to-the-shortcut) |
@@ -114,7 +116,7 @@ MacExplorer shows large folders while it is still reading them and never blocks 
 
 ## Search is slow or misses files
 
-MacExplorer searches with Spotlight, the index of macOS, and scans folders that Spotlight doesn't index. The status line of the results says which one was used (*Searched with Spotlight*, *Searched with Spotlight and by scanning folders*).
+MacExplorer searches with Spotlight, the index of macOS, and scans folders that Spotlight doesn't index. When Spotlight doesn't answer right away, or may not look into the folder, MacExplorer scans the folder itself. Results appear while the search is running, and Stop ends it at once. The status line of the results says which one was used (*Searched with Spotlight*, *Searched with Spotlight and by scanning folders*).
 
 | Problem | What to do |
 |---|---|
@@ -126,6 +128,21 @@ MacExplorer searches with Spotlight, the index of macOS, and scans folders that 
 | `grun` doesn't find "Grün.txt" | In indexed folders, Spotlight keeps ä, ö, ü and å apart from a, o, u. Type the umlaut: `grün` finds "Grün" and "Grun". In folders MacExplorer scans itself, `grun` finds "Grün" too. Accents such as é, ç and ñ are matched either way. Details in [Search](guide/07-search.md#accents-and-umlauts-diacritics). |
 | Tagged items are missing from a tag view | Tag views use Spotlight; items on drives Spotlight doesn't index aren't shown, and MacExplorer says so. |
 | Recent files of other apps don't appear on Home | They need Spotlight indexing of the startup disk. |
+
+## Disk space and duplicates
+
+**Analyze Disk Space** and its **Duplicates** list run only when you start them. The bar below the list says what the numbers leave out.
+
+| Problem | What to do |
+|---|---|
+| Folders could not be read | MacExplorer may not look into them. Choose **Full Disk Access…** in the bar below the list, allow it in System Settings, then choose **Analyze Again**. |
+| Files in the cloud are missing from the total | Files that are only in the cloud take no space on this Mac. They are not downloaded, and duplicates among them are not found. |
+| The numbers are out of date | They follow what you do in MacExplorer. After changes by other apps, choose **Analyze Again**. |
+| Removing copies freed less than expected | The space becomes free when you empty the Trash. Copies on an APFS drive can also share their storage; removing one of them then frees less than its size. |
+| Two identical files are not listed as duplicates | Files under 100 KB, apps and other packages, hidden folders, system folders and your Library folder are left out on purpose. |
+| *This drive has no Trash. Nothing was removed.* | The files are still there. On such a drive you can only delete them permanently (⌥⌘⌫), which can't be undone. |
+
+More in [What uses the space](guide/08-locations-and-devices.md#what-uses-the-space).
 
 ## Folders still open in Finder
 

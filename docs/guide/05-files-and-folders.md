@@ -742,6 +742,11 @@ dragging**, then drag files to the top of the window to drop them onto AirDrop, 
 Is the backup complete? Which of two versions is the newer one, and what changed? A comparison shows
 two folders or two files side by side in a tab of its own.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../images/comparison-dark.png">
+  <img src="../images/comparison-light.png" alt="Two versions of a folder compared as trees side by side, with filters above them and symbols between them">
+</picture>
+
 **Start a comparison:**
 
 | What you have | What to do |
@@ -779,6 +784,11 @@ only in the cloud. Double-click a pair of files, or press ↩ Return, to see wha
 - **Other files** are compared byte by byte: you see whether they are the same, where the first
   difference is, and how many bytes differ. An inserted byte moves everything behind it, so all of
   that counts as different.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../images/comparison-text-dark.png">
+  <img src="../images/comparison-text-light.png" alt="Two versions of a text file side by side with aligned lines and highlighted changes">
+</picture>
 
 **Copy from one side to the other:**
 

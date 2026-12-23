@@ -23,7 +23,7 @@ This guide is for two kinds of readers:
 |---|---|
 | [1. Getting started](guide/01-getting-started.md) | Install MacExplorer, the first launch and its setup assistant, what the privacy permissions mean, making MacExplorer the default file manager (and going back to Finder), the window at a glance, the global shortcut ⌥⌘E (like Win+E). |
 | [2. Navigating](guide/02-navigation.md) | The address bar and its breadcrumbs, typing paths (`~`, `%APPDATA%`, `shell:Downloads`, `\\server\share`), copying the address, Back, Forward, Up and history, the navigation pane, Home, This Mac and Gallery. |
-| [3. Tabs and windows](guide/03-tabs-and-windows.md) | Opening, closing, reopening, duplicating and moving tabs, tearing tabs out and merging windows, several windows, and how MacExplorer restores your session. |
+| [3. Tabs and windows](guide/03-tabs-and-windows.md) | Opening, closing, reopening, duplicating and moving tabs, tearing tabs out and merging windows, two folders side by side in one tab, workspaces that save sets of tabs, several windows, and how MacExplorer restores your session. |
 | [4. Views](guide/04-views.md) | The eight layouts, sorting, grouping and filtering, columns, folder templates ("Optimize this folder for"), per-folder views and Apply to Folders, hidden files, file name extensions, check boxes, compact view and text size. |
 
 ### Part 2: Working with files
@@ -31,9 +31,9 @@ This guide is for two kinds of readers:
 | Chapter | What you learn |
 |---|---|
 | [5. Working with files and folders](guide/05-files-and-folders.md) | **Cut, Copy and Paste with ⌘X, ⌘C and ⌘V**, name conflicts, new folders and files, renaming, progress and undo, drag and drop with modifier keys, the Trash, compressing and extracting, Properties, Open With, Send To, Quick Actions, tags, sharing, and comparing folders and files. |
-| [6. Panes, preview and Quick Look](guide/06-panes-and-preview.md) | The details pane, the preview pane and the file formats it shows, Quick Look and the status bar. |
+| [6. Panes, preview and Quick Look](guide/06-panes-and-preview.md) | The details pane, the preview pane and the file formats it shows, 3D models, Quick Look and the status bar. |
 | [7. Search](guide/07-search.md) | The search box, search scopes, the search syntax (`kind:`, `date:`, `size:`), indexed and non-indexed locations, saved searches, and the Windows search options. |
-| [8. Locations, drives and devices](guide/08-locations-and-devices.md) | Drives and volumes, ejecting, network servers and mapped drives, cloud storage, iPhones and cameras, archives as folders, the Trash, Libraries and tag views. |
+| [8. Locations, drives and devices](guide/08-locations-and-devices.md) | Drives and volumes, ejecting, what uses the space and duplicate files, network servers and mapped drives, cloud storage, iPhones and cameras, archives as folders, the Trash, Libraries and tag views. |
 
 ### Part 3: Making it yours
 
@@ -51,7 +51,7 @@ This guide is for two kinds of readers:
 |---|---|
 | [Keyboard shortcuts](KEYBOARD_SHORTCUTS.md) | Every shortcut of both keyboard presets, grouped like the menus. |
 | [Windows features in MacExplorer](FEATURES.md) | An overview by area, the Windows features that have a Mac alternative instead, and one page per area with every File Explorer feature and how MacExplorer provides it. |
-| [Troubleshooting](TROUBLESHOOTING.md) | Permissions, network shares, slow folders, Spotlight, the default file manager, shortcut conflicts, resetting, diagnostics and uninstalling. |
+| [Troubleshooting](TROUBLESHOOTING.md) | Permissions, network shares, slow folders, Spotlight, disk space and duplicates, the default file manager, shortcut conflicts, resetting, diagnostics and uninstalling. |
 | [Integrations](integrations/README.md) | Ready-to-use examples for Alfred, Raycast, Keyboard Maestro and Terminal. |
 | [Read me](../README.md) and [change log](../CHANGELOG.md) | Overview, installation, building from source, release notes. |
 
@@ -62,7 +62,8 @@ This guide is for two kinds of readers:
 | Install MacExplorer and set it up | [Getting started](guide/01-getting-started.md) |
 | Cut, copy and paste files | [Cut, copy and paste](guide/05-files-and-folders.md#cut-copy-and-paste) |
 | Type a path or jump to a folder | [Navigating](guide/02-navigation.md) |
-| Work with several folders side by side | [Tabs and windows](guide/03-tabs-and-windows.md) |
+| Work with two folders side by side | [Two folders side by side](guide/03-tabs-and-windows.md#two-folders-side-by-side) |
+| Switch between sets of tabs | [Workspaces](guide/03-tabs-and-windows.md#workspaces-save-sets-of-tabs) |
 | See file extensions or hidden files | [Views](guide/04-views.md) |
 | See what is different in two folders or files | [Compare folders and files](guide/05-files-and-folders.md#compare-folders-and-files) |
 | Preview a file without opening it | [Panes, preview and Quick Look](guide/06-panes-and-preview.md) |
