@@ -221,6 +221,7 @@ Consequences: every command is reachable from the menu bar (Mac rule), has exact
 | Per-folder view settings | `~/Library/Application Support/MacExplorer/view-settings.json` | LRU-bounded (10 000 folders) |
 | Session (windows, tabs, history heads) | `~/Library/Application Support/MacExplorer/session.json` | Saved on change (debounced) and on quit |
 | Workspaces (saved sets of tabs, TAB-085) | `~/Library/Application Support/MacExplorer/workspaces.json` | Saved on change |
+| Cloud files whose space is still to be freed (DEV-210) | `~/Library/Application Support/MacExplorer/cloud-space.json` | Saved on change; at most 5,000 entries, given up after 30 days |
 | Trash ledger (original locations of items we trashed) | `~/Library/Application Support/MacExplorer/trash-ledger.json` | Pruned when items leave the trash |
 | New item templates | `~/Library/Application Support/MacExplorer/Templates/` | Plain files; the user can add their own |
 | Thumbnails | Memory cache (Quick Look keeps its own disk cache) | — |
@@ -486,6 +487,7 @@ Decisions taken while consolidating the research and the catalogs. They override
 | D-129 | Test infrastructure out of release builds, and unused code | Test doubles live in separate library targets that only test targets depend on (`ExplorerModelTestSupport`, `ExplorerDialogsUITestSupport`, `ExplorerDesignTestSupport`); the hosted test bundle compiles their sources. The snapshot mode with its own doubles, `AppConfiguration.snapshot` and the `--snapshot…`, `-MXTestForceNOFILE` and `-MXTestScreens` arguments are compiled only without the `DISTRIBUTION` compilation condition. Removed as unused after checking: `PopoverMenuButton`, `VirtualAccessibilityContainer`, `NetworkVolumeInspector`/`NetworkVolumeDetails`, `NetBIOSClient`, Unix owner IDs in ZIP files, `unmountAllSnapshots` and other duplicates; PANE-153 shows only the protocol family, DEV-041 has no NetBIOS fallback, and Quick Look previews encrypted archive entries only with a password remembered for the session (DEV-085: extract, update and open ask through a password sheet). Package tests check time budgets with `expectWithinBudget` (budget plus hard limit); AppKit event-loop tests run exclusively behind their package's gate. Also built in the round: DEV-154 (the explanation before Time Machine opens) and DEV-079 (drops onto non-ZIP archives refused with a message). The last five `Recording…` doubles of ExplorerDialogsUI and `SpyPasteboard` of ExplorerModel moved into their test-support targets later (D-132). |
 | D-132 | Test doubles and view order (2026-11-04) | The last six test doubles moved into ExplorerDialogsUITestSupport and ExplorerModelTestSupport; the cut-items rotor and *Select Git changes* follow the view order instead of an unordered set; the main-thread budget of the slow-volume tests applies to blocking the scheduler does not explain (reference probe). |
 | D-133 | AutoPlay off by default (2026-12-01) | `integrations.autoPlay.enabled` defaults to false, unlike Windows: on a Mac the chooser appeared for every drive the user connected, and every drive of a session queued another one. The user turns AutoPlay on in Settings ▸ Integrations ▸ AutoPlay; `drive.openAutoPlay` works either way. With AutoPlay on, one in-app chooser is shown at a time and the chooser, the waiting prompt and the notification of a drive that is unmounted, ejected or disconnected go away without an action (DEV-025). |
+| D-135 | Freeing space of cloud files (2026-12-23) | MacExplorer frees the local copy of a cloud file only through `FileManager.evictUbiquitousItem(at:)` and only when macOS reports the file as uploaded, without error, conflict or transfer, unchanged, not pinned, not excluded and not open (DEV-211). An unknown status counts as "not uploaded". Freeing after the upload is a choice per cloud and **off by default**, because eviction is not verified with real accounts of other providers yet; the default is in one place, `AppSettings.CloudFreePolicy.standard`. The owner prefers "on" once [the manual procedure](docs/RELEASING.md#75-freeing-space-of-cloud-files) passed for OneDrive and Google Drive. Whether a provider keeps files online-only or mirrors them completely is a setting of its own app, which MacExplorer cannot change; the guide explains it. |
 
 
 ## 6. Feature specification
@@ -2011,6 +2013,10 @@ Detailed specification: [`docs/plan/features/08-devices.md`](docs/plan/features/
 | DEV-207 | Largest files | P2 | full | ExplorerModel |
 | DEV-208 | Find duplicates | P2 | full | ExplorerFileSystem |
 | DEV-209 | Remove duplicates safely | P2 | full | ExplorerModel |
+| DEV-210 | Free up space after uploading | P1 | partial | ExplorerModel |
+| DEV-211 | Conditions for freeing a cloud file | P0 | full | ExplorerSystem |
+| DEV-212 | Free Up Space in a whole cloud | P1 | full | ExplorerDialogsUI |
+| DEV-213 | Cloud-only items explained, known providers | P2 | full | ExplorerSystem |
 
 
 ### 6.9 Mac-specific must-haves of a Finder replacement
@@ -2197,6 +2203,8 @@ Detailed specification: [`docs/plan/features/12-rules.md`](docs/plan/features/12
 | RULE-010 | Complete files, missing folders and running | P1 | full | ExplorerModel |
 | RULE-011 | Export and import | P2 | full | ExplorerModel |
 | RULE-012 | Rules by keyboard and with VoiceOver | P1 | full | ExplorerDialogsUI |
+| RULE-013 | Free up space in cloud folders | P1 | partial | ExplorerModel |
+| RULE-014 | Rules never download cloud-only files | P0 | full | ExplorerModel |
 
 ### 6.13 Finding commands and folders
 

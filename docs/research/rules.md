@@ -101,3 +101,19 @@ Windows File Explorer has no rules. Windows users write scripts for the Task Sch
 - **design:** See the specification in `docs/plan/features/12-rules.md`.
 - **feasibility:** full (Mac extension)
 - **priority:** P1
+
+#### RULE-013 · Free up space in cloud folders
+- **id:** RULE-013
+- **name:** Free up space in cloud folders
+- **windows:** Not available.
+- **design:** See the specification in `docs/plan/features/12-rules.md`.
+- **feasibility:** partial (depends on the provider)
+- **priority:** P1
+
+#### RULE-014 · Rules never download cloud-only files
+- **id:** RULE-014
+- **name:** Rules never download cloud-only files
+- **windows:** Not available.
+- **design:** See the specification in `docs/plan/features/12-rules.md`.
+- **feasibility:** full (Mac extension)
+- **priority:** P0

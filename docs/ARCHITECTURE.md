@@ -448,6 +448,7 @@ flowchart LR
 | Libraries, network locations, tags, custom actions, search connectors | `libraries.json`, `mappedDrives.json`, `tags.json`, `custom-actions.json`, `search-connectors.json` | ExplorerStores |
 | Session (windows, tabs, history heads) | `session.json` | `SessionStore` |
 | Workspaces (saved sets of tabs) | `workspaces.json` | `WorkspaceStore` |
+| Cloud files whose space is still to be freed | `cloud-space.json` | `CloudSpaceStore` |
 | Automatic rules; activity list and handled items | `rules.json`; `rule-history.json` | `RulesStore` |
 | Address and search history | `address-history.json`, `search-history.json` | ExplorerStores |
 | Entries used in Find Command or Folder… | `command-usage.json` | `CommandUsageStore` |

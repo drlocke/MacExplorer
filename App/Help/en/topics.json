@@ -394,6 +394,19 @@
   ]
  },
  {
+  "id": "cloud-space",
+  "title": "Cloud files and disk space",
+  "page": "files",
+  "anchor": "cloud-space",
+  "keywords": [
+   "cloud",
+   "free up space",
+   "onedrive",
+   "google drive",
+   "online only"
+  ]
+ },
+ {
   "id": "automation",
   "title": "Using MacExplorer with Alfred, Raycast, Keyboard Maestro and other tools",
   "page": "automation",

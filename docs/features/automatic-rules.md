@@ -4,7 +4,7 @@
 
 [Features](../FEATURES.md) › Automatic rules
 
-12 features: 12 full, 0 partial, 0 not applicable. The status and the columns are explained in [How to read the tables](../FEATURES.md#how-to-read-the-tables).
+14 features: 13 full, 1 partial, 0 not applicable. The status and the columns are explained in [How to read the tables](../FEATURES.md#how-to-read-the-tables).
 
 ## Specification
 
@@ -22,6 +22,8 @@
 | <a id="rule-010"></a>RULE-010 | Complete files, missing folders and running | Full | Unfinished downloads (`.crdownload`, `.download`, `.part` …) are left out. A new item is handled when its size and date did not change for 2 seconds, a folder when nothing inside it changed. |
 | <a id="rule-011"></a>RULE-011 | Export and import | Full | One rule or all rules are written into a JSON file and read back. Imported rules are off. |
 | <a id="rule-012"></a>RULE-012 | Rules by keyboard and with VoiceOver | Full | `⌘N` new rule, `⌘D` duplicate, `⌫` delete, `⌥⌘↑` and `⌥⌘↓` move, `⌘S` apply changes. Every control can be reached with `⇥`. |
+| <a id="rule-013"></a>RULE-013 | Free up space in cloud folders | Partial | The action "free up space" removes the local copy of a file that is in the cloud. It works only for folders in a cloud; elsewhere the rule says so and cannot be turned on. |
+| <a id="rule-014"></a>RULE-014 | Rules never download cloud-only files | Full | A file that is only in the cloud is left alone by every rule until it is on this Mac. The preview says so. |
 
 ---
 

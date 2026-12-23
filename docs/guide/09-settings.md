@@ -290,6 +290,12 @@ The **Index** section also lists every volume with its Spotlight status, **Rebui
 
 The section also shows Finder's *Remove items from the Trash after 30 days* setting (it is set in Finder; **Open Finder Settings** takes you there).
 
+**Cloud** lists the clouds of this Mac, each with its own choice:
+
+| Setting | Default |
+|---|---|
+| Free up space after uploading | Never (or right after the upload, or after 1 or 7 days without opening), see [Free up space in the cloud](08-locations-and-devices.md#free-up-space-in-the-cloud) |
+
 **Names**
 
 | Setting | Default |

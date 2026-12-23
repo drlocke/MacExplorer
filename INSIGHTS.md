@@ -1232,3 +1232,30 @@ entitlements, because macOS refuses to launch an app that has them without a mat
   build it before; leave the import out.
 - `#expect(items.allSatisfy(\.isOn))` does not compile (the key path becomes a throwing closure in the
   macro); write `{ $0.isOn }`. Mutating calls cannot stand inside `#expect` either.
+
+## Findings (cloud files on demand)
+
+- "Not reported" is not "uploaded". The resource keys of a cloud item are missing when its provider does
+  not run or does not support them. Freeing treats every missing value as an obstacle
+  (`CloudSpaceObstacle.unknownStatus`).
+- `evictUbiquitousItem(at:)` answers with NSFileProviderError codes: −2007 changes not uploaded, −2008 not
+  evictable, −2006 a child is not evictable. An unresolved conflict is −2015 (not −1006). A call that
+  returns without an error proves nothing: look at the item again.
+- Free Up Space has to take away the pin first. When the eviction fails, put it back, or the file has
+  silently lost "Always Keep on This Device".
+- Asking `proc_listpidspath` whether one file is open took about 390 ms per file. One snapshot of the
+  file descriptors of all processes of the user takes about 15 ms and serves a whole batch. Neither sees
+  processes of other users, nor a file that was closed after it was mapped into memory.
+- With the policy "do not materialize", listing a cloud-only *folder* fails with `EDEADLK`, too. A folder
+  the user opens needs a thread without the policy, on a lane of its own (`.cloudListing`): the first
+  listing can take as long as the network does.
+- `SF_DATALESS` cannot be set on a test file. Everything about cloud-only files goes through a fake
+  (`CloudSpaceAccessing`, `FakeFileSystem`), never through the user's cloud folders.
+- `Data(contentsOf:)`, `NSImage(contentsOf:)`, `FileHandle`, `NSWorkspace` icons, bookmarks and signature
+  checks download a cloud-only file on any thread without the policy. The places that did are listed in
+  the `fix(…): …cloud-only…` commits.
+- Not solved: single paths from FSEvents in `NameIndex.apply(_:)`, the active tab of a restored session and
+  the start folder of a new window can still load the list of a cloud-only folder (never its files). An
+  archive that takes longer than 120 s to download has to be opened again.
+- A package whose library product and test-support product differ has its tests in the scheme
+  `<Package>-Package`. `build-for-testing` with the plain scheme succeeds without compiling one test.

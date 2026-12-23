@@ -46,6 +46,16 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   open, notify, and run shortcuts and scripts. Every change is listed under **Activity** with Undo, and
   a rule never deletes anything permanently. Rules work while MacExplorer is open.
 
+- **Free up space in the cloud.** Files you copy, move or save into OneDrive, Google Drive, iCloud Drive
+  or another cloud can give back their space on your Mac once they are uploaded: right away, or after 1
+  or 7 days without opening (Settings ▸ Files ▸ Cloud, off by default). **Free Up Space in …** in the
+  context menu of a cloud shows what is on this Mac, what can be freed and what stays, before it frees
+  anything. The rule **Keep cloud folders lean** does it regularly. A file is freed only when macOS
+  reports it as uploaded, and never while it is open, changed, in conflict or always kept on this
+  device.
+- The details pane explains what it means that a file is only in the cloud. Nextcloud, Proton Drive,
+  Synology Drive and Egnyte show their own name.
+
 ### Changed
 
 - Your home folder is one of the default pinned folders in Quick access. Existing installations get
@@ -63,6 +73,14 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   the files in search results and tag views.
 - An external drive that macOS has not fully described yet right after it was connected also
   appears between This Mac and Network, not only inside This Mac.
+- Folders that are only in the cloud open and expand in the navigation pane instead of showing an
+  error, and a slow cloud no longer holds up other folders.
+- A ZIP or another archive that is only in the cloud is downloaded when you open or extract it, and
+  not before.
+- Files that are only in the cloud are no longer downloaded by accident by the Gallery, by Properties,
+  by searches inside archives, by Clean Up, or by looking for a Git repository.
+- Free Up Space leaves **Always Keep on This Device** on when the cloud refuses to free the item.
+- A file that changed both here and in the cloud shows **Conflict** instead of **Sync error**.
 
 ## [1.0.4] - 2026-12-19
 

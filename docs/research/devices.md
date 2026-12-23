@@ -1770,6 +1770,38 @@ Target platform assumptions: macOS 26 or later (deployment target 26.0), Swift 6
 - **Feasibility:** full
 - **Priority:** P2
 
+#### DEV-210 — Free up space after uploading
+- **Windows:** OneDrive and Storage Sense free files that were not opened for a number of days; nothing is tied to the upload.
+- **Shortcut:** none
+- **Mac:** `evictUbiquitousItem(at:)` after macOS reports the upload; a persistent queue, because an upload can take longer than the app runs.
+- **Design:** A choice per cloud in Settings ▸ Files ▸ Cloud, off by default.
+- **Feasibility:** partial (eviction depends on the provider)
+- **Priority:** P1
+
+#### DEV-211 — Conditions for freeing a cloud file
+- **Windows:** OneDrive refuses files that are not in sync.
+- **Shortcut:** none
+- **Mac:** Ubiquitous item resource keys, `SF_DATALESS`, the pin attribute, `proc_pidinfo` for open files. Codes of `NSFileProviderError` tell refusals apart.
+- **Design:** Everything unknown counts as "not uploaded"; look again after freeing.
+- **Feasibility:** full
+- **Priority:** P0
+
+#### DEV-212 — Free Up Space in a whole cloud
+- **Windows:** "Free up space" on the OneDrive root frees everything without a preview.
+- **Shortcut:** none
+- **Mac:** A walk with the policy "do not materialize" that does not enter cloud-only folders.
+- **Design:** A sheet that counts first, says what stays and why, and sums up honestly.
+- **Feasibility:** full
+- **Priority:** P1
+
+#### DEV-213 — Cloud-only items explained, known providers
+- **Windows:** The details pane shows "Available when online".
+- **Shortcut:** none
+- **Mac:** Folder names in `~/Library/CloudStorage` and bundle identifiers of the desktop apps of Nextcloud, Proton Drive, Synology Drive and Egnyte are published by the providers or by package managers. For ownCloud, Tresorit, MEGA, pCloud, Sync, Seafile, kDrive, OpenCloud and Mountain Duck no reliable source for both was found, so they stay under the name of their folder.
+- **Design:** One sentence below the name.
+- **Feasibility:** full
+- **Priority:** P2
+
 ---
 
 ### Cross-cutting implementation notes

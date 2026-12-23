@@ -121,6 +121,8 @@ time.
 - **Two keyboard presets**: *Windows* (default, Return opens and F2 renames) and *Finder-compatible*,
   with every shortcut customizable.
 - **Global shortcut** ⌥⌘E opens a new window from any app, like Win+E.
+- **Cloud files on demand**: frees the space of files in OneDrive, Google Drive, iCloud Drive and others
+  once they are uploaded, only when you want it, and never downloads a file without being asked.
 - Network servers, iCloud Drive and other cloud storage, Finder tags, Services, AppleScript,
   Shortcuts, the `mxopen` command-line tool and [launcher integrations](docs/integrations/README.md).
 - Full **VoiceOver** and keyboard-only support, Dark Mode, and **English and German** UI.

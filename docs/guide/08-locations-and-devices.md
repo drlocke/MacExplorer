@@ -329,6 +329,7 @@ Inside cloud folders a **Status** column and small icons show where each file is
 | Download Now | Downloads the selection without opening it. |
 | Always Keep on This Device | Keeps the selection downloaded (Windows: "Always keep on this device"). |
 | Free Up Space | Removes the local copy; the file stays in the cloud. |
+| Free Up Space in OneDrive… (the name of the cloud) | The same for a whole cloud, see [below](#free-up-space-in-the-cloud). |
 | Pause Syncing | Pauses syncing, for providers that support it. |
 | Don’t Sync This Item | Stops syncing the item; it is removed from your other devices. |
 | Resolve Conflicts… | Shows the conflicting versions with **Keep This Version**, **Keep Both** and **Keep All**. |
@@ -338,6 +339,49 @@ MacExplorer never downloads cloud-only files in the background: thumbnails come 
 and folder sizes, searches and previews don't download anything. Quick Look downloads a file when
 you ask to see it (**Settings ▸ View ▸ Preview pane and Quick Look ▸ Download cloud-only files for
 Quick Look**).
+
+Opening a file that is only in the cloud downloads it. Opening a folder loads its list, but not the
+files in it. The details pane says so for each item.
+
+### Free up space in the cloud
+
+A file that is safely in the cloud does not have to use space on your Mac as well. MacExplorer can
+remove the local copies in three ways:
+
+- **After uploading**: in **Settings ▸ Files ▸ Cloud** choose for each cloud when files you copy, move or
+  save there with MacExplorer are freed: right after the upload, or after 1 or 7 days without opening.
+  The default is **Never**.
+- **A whole cloud at once**: right-click the cloud in the navigation pane and choose **Free Up Space in
+  …**. MacExplorer first counts what is on this Mac, what can be freed and what stays, without
+  downloading anything. You can limit it to files you haven't opened for 30 or 90 days.
+- **By itself, regularly**: the [automatic rule](13-automation.md#automatic-rules) **Keep cloud folders
+  lean** frees files you haven't opened for 30 days.
+
+MacExplorer frees a file only when macOS reports it as uploaded. These files stay on your Mac: files
+that are not uploaded yet, have a sync error or a conflict, are open in an app, changed a moment ago, or
+are marked **Always Keep on This Device**. When MacExplorer cannot find out whether a file is uploaded,
+it stays, too. Nothing is deleted from the cloud.
+
+If a cloud app doesn't let MacExplorer free space, MacExplorer tells you once and stops asking. Your
+files stay as they are. Free the space in the cloud app instead, or choose **Try Again** in **Settings ▸
+Files ▸ Cloud**.
+
+### Download files only when you need them
+
+Whether a cloud shows files without downloading them is decided in the settings of its own app.
+MacExplorer cannot change the settings of another app.
+
+- **Google Drive**: open the settings of Google Drive for desktop, choose **Folders from Drive** (or
+  **Google Drive**) and select **Stream files**. With **Mirror files** everything in My Drive is always
+  on your Mac, and Free Up Space has no effect there. Before you switch from Mirror to Stream, wait
+  until everything is uploaded, and check that before you delete the old local folder. Shared drives are
+  always streamed.
+- **OneDrive**: files are downloaded on demand by default. Folders marked **Always Keep on This Device**
+  are downloaded completely, including everything added to them later. Turn the mark off for folders
+  that don't have to be on your Mac.
+- **iCloud Drive**: turn on **System Settings ▸ your name ▸ iCloud ▸ Drive ▸ Optimize Mac Storage**.
+  macOS then removes local copies by itself when space runs low.
+- **Other clouds**: look for "online-only", "on-demand" or "virtual files" in the settings of the app.
 
 Moving items out of iCloud Drive or deleting them there removes them from all your devices;
 MacExplorer warns you first (**Settings ▸ Files ▸ Delete and Trash ▸ Show warning before removing

@@ -7124,6 +7124,32 @@ Hardware-dependent items are verified with disk images created by the tests (`hd
 - [x] A file that changed after it was compared is not moved.
 - [x] Verified by: ExplorerModelTests/StorageCenterTests, ExplorerBrowserUITests/StoragePageTests, AppTests/DiskSpaceE2ETests
 
+### DEV-210 · Free up space after uploading (P1)
+- [ ] Settings ▸ Files ▸ Cloud lists each cloud with its own choice; the default is Never, and nothing is recorded then.
+- [ ] A file copied into the cloud with MacExplorer is freed after its upload, or 1 or 7 days after it was last opened; files others put there are not touched.
+- [ ] What waits survives a restart, is bounded, and is looked at less and less often; nothing runs while MacExplorer copies.
+- [ ] A cloud that refuses three times is asked no more; one notification says so, and Try Again resumes.
+- [ ] (manual) With a real OneDrive and a real Google Drive account, one new test file is freed after its upload (docs/RELEASING.md, 7.5).
+- [ ] Verified by: ExplorerCoreTests/CloudSpaceQueueTests, ExplorerStoresTests/CloudSpaceStoreTests, ExplorerModelTests/CloudSpaceCenterTests, ExplorerDialogsUITests/SettingsWindowTests.
+
+### DEV-211 · Conditions for freeing a cloud file (P0)
+- [ ] A file that is not uploaded, uploading, failed, in conflict, paused, downloading, excluded, pinned (also by a folder), open, or changed during the check stays, each for its own reason.
+- [ ] A status macOS does not give means that the file stays.
+- [ ] After freeing, a file that is still on this Mac counts as refused; nothing is ever deleted.
+- [ ] Verified by: ExplorerSystemTests/CloudSpaceGuardTests, ExplorerSystemTests/CloudSpaceReclaimerTests.
+
+### DEV-212 · Free Up Space in a whole cloud (P1)
+- [ ] The sheet says how much is on this Mac, what can be freed, and what stays and why, before anything is freed.
+- [ ] Counting downloads nothing and does not enter cloud-only folders.
+- [ ] All files, or only files not opened for 30 or 90 days; Cancel stops; the summary names what stayed and a refusal.
+- [ ] The command is in the context menu of a cloud root, in Tools ▸ Cloud Files, and nowhere outside clouds.
+- [ ] Verified by: ExplorerDialogsUITests/FreeUpCloudSheetTests, ExplorerSystemTests/CloudSpaceReclaimerTests, ExplorerCommandsTests/CloudCommandsTests.
+
+### DEV-213 · Cloud-only items explained, known providers (P2)
+- [ ] The details pane says where a cloud-only item is and what opening it does; items on this Mac have no such line.
+- [ ] Nextcloud, Proton Drive, Synology Drive and Egnyte show their name; unknown clouds show the name of their folder.
+- [ ] Verified by: ExplorerChromeUITests/DetailsPaneAcceptanceTests, ExplorerSystemTests/CloudStatusServiceTests.
+
 ### Open issues
 
 1. **DEV-186 catalog entry still uses three buttons.** The DEV-186 checks follow the CMD-202 model: [Just Once] as the default button, [Always] for the type, and the per-file default through Always Open With ▸. The DEV-186 entry in features/08-devices.md still specifies [Always for This File] and [Always for All “.ext” Files] as the default button, plus the undocumented `com.apple.LaunchServices.OpenWith` xattr. It must be aligned with CMD-202 and CMD-203, as features/07-menus.md open issue 2 requires, or become a cross-reference to CMD-202.
@@ -8146,6 +8172,18 @@ Unless stated otherwise, every criterion is checked in English and German (`-App
 ### RULE-012 · Rules by keyboard and with VoiceOver (P1)
 - [ ] Every control has a label; new, duplicate, delete, move and apply have keys.
 - [ ] Verified by: ExplorerDialogsUITests/RulesWindowTests, manual: go through the window with the keyboard and with VoiceOver.
+
+### RULE-013 · Free up space in cloud folders (P1)
+- [ ] The action works only in cloud folders; elsewhere the rule says so and cannot be turned on.
+- [ ] After a move into the cloud the space is freed once the file is uploaded.
+- [ ] The preview names the files that stay and why; files that stay write no activity line.
+- [ ] A cloud that refuses is named in the list; Run Now tries again.
+- [ ] Verified by: ExplorerCoreTests/RuleModelTests, ExplorerModelTests/CloudRulesTests.
+
+### RULE-014 · Rules never download cloud-only files (P0)
+- [ ] A cloud-only file is left alone by every rule until it is on this Mac, and the preview says so.
+- [ ] Neither "contains" nor "does not contain" is true for a cloud-only file.
+- [ ] Verified by: ExplorerCoreTests/RuleModelTests, ExplorerModelTests/CloudRulesTests.
 
 ## 13. Finding commands and folders
 

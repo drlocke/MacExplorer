@@ -20,6 +20,8 @@ This area covers rules that watch a folder and move, rename, tag or otherwise ha
 | RULE-010 | Complete files, missing folders and running | P1 | full | ExplorerModel |
 | RULE-011 | Export and import | P2 | full | ExplorerModel |
 | RULE-012 | Rules by keyboard and with VoiceOver | P1 | full | ExplorerDialogsUI |
+| RULE-013 | Free up space in cloud folders | P1 | partial | ExplorerModel |
+| RULE-014 | Rules never download cloud-only files | P0 | full | ExplorerModel |
 
 #### 6.12.1 Specification
 
@@ -116,3 +118,20 @@ This area covers rules that watch a folder and move, rename, tag or otherwise ha
   - Each control has a label that says what it is for; results and moves are announced.
 - Mac implementation: standard SwiftUI controls with accessibility labels.
 - Notes: None.
+
+**RULE-013 · Free up space in cloud folders** — `P1` · `partial` · owner: ExplorerModel(RulesCenter) with ExplorerSystem(CloudSpaceReclaimer)
+- Behaviour:
+  - The action "free up space" / „Speicherplatz freigeben“ removes the local copy of a file that is in the cloud. It works only for folders in a cloud; elsewhere the rule says so and cannot be turned on.
+  - After an action that brings the item into the cloud (move, copy …), the space is freed once the file is uploaded, whatever the setting of DEV-210 says.
+  - The preview names files that would stay and why (not uploaded yet, always kept on this device …). Files that stay leave no line in the activity list.
+  - The template "Keep cloud folders lean" frees files not opened for 30 days, once a day.
+  - When the cloud refuses, the rule says so; Run Now tries again.
+- Mac implementation: `RuleAction.Kind.freeUpSpace`; the conditions of DEV-211; one run writes at most 100 lines into the activity list. A rule that only frees space, on a schedule or by Run Now, looks at files again although it handled them before.
+- Notes: partial like DEV-210. There is no Undo: opening the file downloads it again. Older versions show the action as unknown, keep it and do not run the rule.
+
+**RULE-014 · Rules never download cloud-only files** — `P0` · `full` · owner: ExplorerModel(RuleScanner)
+- Behaviour:
+  - A file that is only in the cloud is left alone by every rule until it is on this Mac. The preview says so.
+  - Conditions about the text inside a file are not met by a cloud-only file, neither "contains" nor "does not contain", because its text is not known.
+- Mac implementation: `RulePlan.downloadsItem(cloudRoot:)`, `SearchQuery.withoutContents(termsMatchContents:isNegated:)`.
+- Notes: before, moving such a file downloaded it without a word, and "does not contain" was true for files nobody had read.

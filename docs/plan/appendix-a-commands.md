@@ -608,6 +608,7 @@ Every command of the app, grouped by category in the fixed category order. Colum
 | cloud.downloadNow | Download Now | Jetzt laden | icloud.and.arrow.down | — |  | — | action | CMD-236, DEV-062, DEV-066, DEV-067, DEV-074 |
 | cloud.keepOnDevice | Always Keep on This Device | Immer auf diesem Gerät beibehalten | checkmark.icloud | — |  | — | toggle | CMD-236, DEV-064 |
 | cloud.freeUpSpace | Free Up Space | Speicherplatz freigeben | icloud.slash | — |  | — | action | CMD-236, DEV-065 |
+| cloud.freeUpSpaceInCloud | Free Up Space in Cloud… / Free Up Space in %@… | Speicherplatz in der Cloud freigeben … / Speicherplatz in %@ freigeben … | icloud.slash | — |  | — | action | DEV-212 |
 | cloud.pauseSync | Pause Syncing / Resume Syncing | Synchronisierung anhalten / Synchronisierung fortsetzen | pause.circle | — |  | — | toggle | DEV-069 |
 | cloud.excludeFromSync | Don't Sync This Item | Dieses Objekt nicht synchronisieren | nosign | — |  | — | toggle | DEV-073 |
 | cloud.resolveConflicts | Resolve Conflicts… | Konflikte lösen … | exclamationmark.icloud | — |  | — | action | DEV-068 |
@@ -1349,6 +1350,7 @@ Rules:
   - `cloud.downloadNow`
   - `cloud.keepOnDevice`
   - `cloud.freeUpSpace`
+  - `cloud.freeUpSpaceInCloud`
   - ---
   - `cloud.pauseSync`
   - `cloud.excludeFromSync`
@@ -1836,7 +1838,7 @@ The boot volume shows no Format, Encrypt/Decrypt or Eject.
 |---|---|
 | Home | `file.openInNewTab` · `file.openInNewWindow` \| `view.customizeHome` \| `nav.showHome` |
 | Gallery | `file.openInNewTab` · `file.openInNewWindow` \| `view.manageCollection` \| `nav.showGallery` |
-| Cloud root (iCloud Drive, File Provider domain) | [OPEN-FOLDER] \| `file.pinToQuickAccess` \| `cloud.downloadNow` · `cloud.keepOnDevice` · `cloud.freeUpSpace` \| `cloud.openProviderApp` · `cloud.iCloudSettings` *(iCloud)* \| `edit.copyAsPath` · `tools.openInTerminal` \| `file.properties` |
+| Cloud root (iCloud Drive, File Provider domain) | [OPEN-FOLDER] \| `file.pinToQuickAccess` \| `cloud.downloadNow` · `cloud.keepOnDevice` · `cloud.freeUpSpaceInCloud` \| `cloud.openProviderApp` · `cloud.iCloudSettings` *(iCloud)* \| `edit.copyAsPath` · `tools.openInTerminal` \| `file.properties` |
 | Quick access pin | [OPEN-FOLDER] \| `file.pinToQuickAccess` *(Unpin)* · `nav.movePinUp` · `nav.movePinDown` \| `edit.copy` · `edit.paste` · `file.rename` \| `share.shareMenu` ▸ · `archive.compressToMenu` ▸ · `edit.copyAsPath` · `tools.openInTerminal` · `tools.analyzeDiskSpace` \| [TAGS] \| `file.moreOptionsMenu` ▸ (as §5.3) \| `file.moveToTrash` \| `file.properties`. A pin whose target is missing: `file.pinToQuickAccess` *(Unpin)* \| `file.properties`. |
 | Folder (tree child) | `nav.expand` / `nav.collapse` \| [OPEN-FOLDER] \| `edit.cut` · `edit.copy` · `edit.paste` · `file.rename` \| `file.pinToQuickAccess` · `share.shareMenu` ▸ · `archive.compressToMenu` ▸ · `edit.copyAsPath` \| `tools.openInTerminal` · `tools.analyzeDiskSpace` \| `file.newFolder` *(inside this folder)* \| [TAGS] \| `file.moreOptionsMenu` ▸ (as §5.3) \| `file.moveToTrash` \| `file.properties` |
 | This Mac | `nav.expand` / `nav.collapse` \| `file.openInNewTab` · `file.openInNewWindow` \| `file.pinToQuickAccess` \| `network.connectToServer` · `network.mapNetworkDrive` · `network.disconnectNetworkDrive` · `network.addNetworkLocation` \| `drive.ejectAll` \| `tools.diskUtility` · `tools.aboutThisMac` \| `nav.showThisMac` |

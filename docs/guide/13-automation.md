@@ -72,6 +72,7 @@ Actions run from top to bottom, each on the result of the one before.
 | Compress, extract | The original stays. To remove it, add **move to the Trash** as the next action. |
 | Open with an app, show a notification | |
 | Run a shortcut, a shell script or an AppleScript | The path of the item is passed as an argument (`$1` in a shell script). A script is stopped after five minutes. |
+| Free up space | Only in cloud folders such as iCloud Drive or OneDrive: removes the copy on this Mac once the file is uploaded. The file stays in the cloud. After **move** or **copy** into a cloud folder, the rule waits for the upload. |
 | Move to Trash | Rules never delete anything permanently |
 
 If an item with the same name is there already, both are kept and the new one gets a number. You can also skip the item, or replace the old one, which then moves to the Trash.
@@ -85,6 +86,8 @@ If an item with the same name is there already, both are kept and the new one ge
 - **Downloads**: MacExplorer waits until a file is complete.
 - **Folder or drive missing**: the rule waits and goes on as soon as the folder is back.
 - **The rule pauses itself** when it handles the same item again and again, or thousands of items within minutes. The list says why; check the rule and turn it on again.
+- **Files that are only in the cloud** are left alone until you download them; a rule never downloads a file. Conditions about the text inside a file are not met by such files.
+- **A cloud app that doesn't free space**: the list says so. Choose **Run Now** to try again.
 - **System folders**, the Library, Applications and your whole home folder can't be watched; choose a folder such as Downloads instead.
 
 ### Keys in the window

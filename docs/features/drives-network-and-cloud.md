@@ -4,7 +4,7 @@
 
 [Features](../FEATURES.md) › Drives, devices, network, cloud, archives, Trash, libraries, special folders and integrations
 
-206 features: 144 full, 52 partial, 10 not applicable. The status and the columns are explained in [How to read the tables](../FEATURES.md#how-to-read-the-tables).
+210 features: 147 full, 53 partial, 10 not applicable. The status and the columns are explained in [How to read the tables](../FEATURES.md#how-to-read-the-tables).
 
 **Sections:** [This Mac and drive presentation](#this-mac-and-drive-presentation) · [Drive operations](#drive-operations) · [Removable media, phones and cameras](#removable-media-phones-and-cameras) · [Disk images and optical media](#disk-images-and-optical-media) · [Network](#network) · [Cloud storage (iCloud Drive and File Provider)](#cloud-storage-icloud-drive-and-file-provider) · [Compressed folders and archives](#compressed-folders-and-archives) · [Trash (Windows Recycle Bin)](#trash-windows-recycle-bin) · [Eject, removable drives and the Trash](#eject-removable-drives-and-the-trash) · [Libraries](#libraries) · [Special folders](#special-folders) · [Developer integrations](#developer-integrations) · [AI actions](#ai-actions) · [Share, send, media and image actions](#share-send-media-and-image-actions) · [Versions and backup](#versions-and-backup) · [Security, permissions and file attributes](#security-permissions-and-file-attributes) · [Aliases, symbolic links and shortcuts](#aliases-symbolic-links-and-shortcuts) · [File associations and default apps](#file-associations-and-default-apps) · [Finder replacement and macOS integration](#finder-replacement-and-macos-integration) · [Covered by other entries](#covered-by-other-entries)
 
@@ -118,7 +118,7 @@
 | <a id="dev-074"></a>DEV-074 | Legacy `.icloud` placeholder files | Full | Tools ▸ Cloud Files ▸ Download Now |
 | <a id="dev-075"></a>DEV-075 | iCloud Desktop & Documents (Known Folder Backup) | Partial | Tools ▸ Cloud Files ▸ iCloud Settings…<br>Enabling it is a system setting; no nagging banner . |
 | <a id="dev-076"></a>DEV-076 | OneDrive Personal Vault | Not applicable | OneDrive-specific feature without a macOS counterpart. Mac alternative: an encrypted disk image or a password-protected ZIP. |
-| <a id="dev-077"></a>DEV-077 | Storage Sense dehydration schedule | Not applicable | "Optimize Mac Storage" evicts automatically when space is low; there is no schedule API. Mac alternative: Free Up Space and System Settings ▸ General ▸ Storage.<br>Tools ▸ System ▸ Storage Settings… |
+| <a id="dev-077"></a>DEV-077 | Storage Sense dehydration schedule | Not applicable | "Optimize Mac Storage" evicts automatically when space is low; there is no schedule API. Mac alternatives: Free Up Space, freeing after the upload, the rule "Keep cloud folders lean" and System Settings ▸ General ▸ Storage.<br>Tools ▸ System ▸ Storage Settings… |
 
 ## Compressed folders and archives
 
@@ -308,6 +308,10 @@
 | <a id="dev-207"></a>DEV-207 | Largest files | Full | File ▸ Analyze Disk Space |
 | <a id="dev-208"></a>DEV-208 | Find duplicates | Full | File ▸ Analyze Disk Space |
 | <a id="dev-209"></a>DEV-209 | Remove duplicates safely | Full | Every group suggests one file to keep; the check boxes of the others are on. |
+| <a id="dev-210"></a>DEV-210 | Free up space after uploading | Partial | Whether eviction works depends on the provider and is not verified with real OneDrive and Google Drive accounts, hence the default. |
+| <a id="dev-211"></a>DEV-211 | Conditions for freeing a cloud file | Full | [DEV-210](#dev-210), [DEV-212](#dev-212) and [RULE-013](automatic-rules.md#rule-013) free a file only when macOS says that it is uploaded and nothing speaks against it: no upload running or failed, no download, no conflict, sync not paused, not excluded from sync, not pinned (itself or a … |
+| <a id="dev-212"></a>DEV-212 | Free Up Space in a whole cloud | Full | Tools ▸ Cloud Files ▸ Free Up Space in Cloud… |
+| <a id="dev-213"></a>DEV-213 | Cloud-only items explained, known providers | Full | The details pane says below the name what a cloud-only item is: "Only in OneDrive – Personal. Takes up no space on this Mac. Opening it downloads it.", for folders "Opening the folder loads its list, but not the files in it." The preview … |
 
 ## Covered by other entries
 

@@ -1021,6 +1021,37 @@ Needs a test Apple Account with iCloud Drive and, where named, OneDrive or Googl
 
 **Record:** section 7.4.
 
+#### 7.5 Freeing space of cloud files
+
+DEV-210, DEV-211. The tests use fakes only, so whether a provider really gives space back is checked here.
+Run it for iCloud Drive, OneDrive and Google Drive (**Stream files**), each with a test account.
+
+**Use one new test file and nothing else.** Do not run *Free Up Space in …* for the whole cloud, do not
+use a rule, and do not touch files that were there before. Keep the original on the Desktop until the end.
+
+1. Create the file: `head -c 5000000 /dev/urandom > ~/Desktop/mx-evict-test.bin && shasum -a 256 ~/Desktop/mx-evict-test.bin`.
+   Write down the checksum.
+2. In Settings ▸ Files ▸ Cloud set this cloud to **Right after the upload**, and every other one to **Never**.
+3. In MacExplorer copy the file into the top folder of the cloud (Google Drive: into My Drive) and wait
+   until the website of the provider shows it.
+4. Wait up to five minutes. Expected: the Status column shows *Available when online*, and
+   `stat -f "%Sf %b" <file>` prints `dataless` and `0` blocks (or a few).
+5. Open the file's Properties: the size is still 5 MB. The website still shows the file.
+6. Choose **Download Now**, wait for *Available on this device*, and compare the checksum with step 1.
+7. Choose **Always Keep on This Device**, wait 15 minutes. Expected: the file stays downloaded.
+8. Set the cloud back to **Never**, delete the test file in the cloud, then the original on the Desktop.
+
+| Result | Meaning |
+|---|---|
+| Steps 4 to 7 as expected | Eviction works for this provider. Note provider, app version and macOS version. |
+| A notification says that the cloud kept the files, or doesn't say whether files are uploaded | MacExplorer behaves as designed; freeing is not possible for this provider. Note the log lines of `log show --last 30m --predicate 'subsystem == "de.macexplorer"'`. |
+| The checksum differs, the file is missing on the website, or a file you did not choose became online-only | **Release blocker.** Stop, set every cloud to **Never**, and keep the original. |
+
+The default of the setting (`AppSettings.CloudFreePolicy.standard`, D-135) changes only after this passed
+for OneDrive and Google Drive.
+
+**Record:** section 7.5.
+
 ### 8. Mouse, drag and drop, and other apps
 
 | ID | Steps | Expected result |

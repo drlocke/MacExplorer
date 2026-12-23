@@ -94,13 +94,13 @@ Each area has a page with every feature of that area.
 | [Navigation pane, Home, Gallery, details pane, preview pane, status bar, Properties](features/panes-and-properties.md) | 155 | 120 | 25 | 10 |
 | [Search and filtering](features/search.md) | 123 | 93 | 28 | 2 |
 | [Command surfaces: command bar, ribbon mapping, context menus, Send To, Open With, keyboard](features/commands-and-keyboard.md) | 98 | 76 | 9 | 13 |
-| [Drives, devices, network, cloud, archives, Trash, libraries, special folders and integrations](features/drives-network-and-cloud.md) | 206 | 144 | 52 | 10 |
+| [Drives, devices, network, cloud, archives, Trash, libraries, special folders and integrations](features/drives-network-and-cloud.md) | 210 | 147 | 53 | 10 |
 | [Mac-specific must-haves of a Finder replacement](features/mac-integration.md) | 52 | 42 | 10 | 0 |
 | [Accessibility, keyboard-only use, performance and robustness](features/accessibility-and-performance.md) | 76 | 69 | 7 | 0 |
 | [Comparing folders and files](features/comparing.md) | 13 | 13 | 0 | 0 |
-| [Automatic rules](features/automatic-rules.md) | 12 | 12 | 0 | 0 |
+| [Automatic rules](features/automatic-rules.md) | 14 | 13 | 1 | 0 |
 | [Finding commands and folders](features/finding-commands-and-folders.md) | 7 | 7 | 0 | 0 |
-| **All areas** | **1,251** | **1,030** | **176** | **45** |
+| **All areas** | **1,257** | **1,034** | **178** | **45** |
 
 The counts include 22 engineering and quality items (tests, audits, performance budgets), which each page lists in a table of its own. Another 369 entries of the specification only point to a feature that is specified in another place, mostly the Windows 10 ribbon commands; each page lists them in one line at its end, with a link to the feature that covers them.
 
@@ -187,7 +187,7 @@ These Windows features have nothing MacExplorer could provide on the Mac. Each o
 | [DEV-058](features/drives-network-and-cloud.md#dev-058) | Offline Files and Sync Center | macOS has no client-side cache for SMB shares. Mac alternative: cloud folders with Always Keep on This Device. |
 | [DEV-059](features/drives-network-and-cloud.md#dev-059) | HomeGroup | Removed from Windows 10 1803; nothing to map. Mac alternative: File Sharing and AirDrop. |
 | [DEV-076](features/drives-network-and-cloud.md#dev-076) | OneDrive Personal Vault | OneDrive-specific feature without a macOS counterpart. Mac alternative: an encrypted disk image or a password-protected ZIP. |
-| [DEV-077](features/drives-network-and-cloud.md#dev-077) | Storage Sense dehydration schedule | "Optimize Mac Storage" evicts automatically when space is low; there is no schedule API. Mac alternative: Free Up Space and System Settings ▸ General ▸ Storage. |
+| [DEV-077](features/drives-network-and-cloud.md#dev-077) | Storage Sense dehydration schedule | "Optimize Mac Storage" evicts automatically when space is low; there is no schedule API. Mac alternatives: Free Up Space, freeing after the upload, the rule "Keep cloud folders lean" and System Settings ▸ General ▸ Storage. |
 | [DEV-119](features/drives-network-and-cloud.md#dev-119) | Known-folder Location tab | The Location tab is omitted from Properties of Desktop, Documents etc. Reason: macOS has no supported relocation of the home special folders. Mac alternative: iCloud "Desktop & Documents Folders"; Windows' [Find Target…] corresponds to *Show in Finder*/reveal. |
 | [DEV-151](features/drives-network-and-cloud.md#dev-151) | Pin to Start | macOS has no Start menu and no public API to add items to the Dock. Mac alternatives: Pin to Quick access and "Add to Dock". |
 | [DEV-165](features/drives-network-and-cloud.md#dev-165) | System and Archive attributes | macOS has no user-visible System or Archive attribute; `SF_*` flags are root-only and used by SIP, and DOS attributes of FAT/SMB files are not exposed by public API (smbfs maps Hidden to `UF_HIDDEN` only). Mac alternative: Hidden and Locked; SIP protection is reported by [DEV-161](features/drives-network-and-cloud.md#dev-161). |

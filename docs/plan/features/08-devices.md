@@ -218,6 +218,10 @@ Cross-cutting services introduced or refined here (see 6.8.20): `ProcessRunning`
 | DEV-207 | Largest files | P2 | full | ExplorerModel |
 | DEV-208 | Find duplicates | P2 | full | ExplorerFileSystem + ExplorerModel |
 | DEV-209 | Remove duplicates safely | P2 | full | ExplorerModel + ExplorerBrowserUI |
+| DEV-210 | Free up space after uploading | P1 | partial | ExplorerModel |
+| DEV-211 | Conditions for freeing a cloud file | P0 | full | ExplorerSystem |
+| DEV-212 | Free Up Space in a whole cloud | P1 | full | ExplorerDialogsUI |
+| DEV-213 | Cloud-only items explained, known providers | P2 | full | ExplorerSystem + ExplorerChromeUI |
 
 Cross-referenced IDs (specified by their owning area, one line each at their position below): DEV-019, DEV-022, DEV-061, DEV-096, DEV-097, DEV-104, DEV-105, DEV-117, DEV-118, DEV-121, DEV-122, DEV-173, DEV-174, DEV-175, DEV-182, DEV-183, DEV-186, DEV-197.
 
@@ -591,7 +595,7 @@ Cross-referenced IDs (specified by their owning area, one line each at their pos
 **DEV-067 · Preventing accidental hydration** — `P0` · `full` · owner: ExplorerCore(IOPolicy) + all service packages
 - Behaviour: no background activity downloads a cloud-only file: folder size calculation, content search, hashing, thumbnails, previews, metadata columns, Git status, archive listing and Clean Up never materialize dataless files. Sizes of dataless files show the logical size (`fileSize`), "Size on disk" 0. A cloud-only file in the preview pane shows its thumbnail (when the provider supplies one) plus "Download to preview" / „Zum Anzeigen der Vorschau laden“ and a [Download] button; Quick Look downloads only while `view.quickLook.downloadCloudFiles` = true (default).
 - Mac implementation: every background worker thread calls `setiopolicy_np(IOPOL_TYPE_VFS_MATERIALIZE_DATALESS_FILES, IOPOL_SCOPE_THREAD, IOPOL_MATERIALIZE_DATALESS_FILES_OFF)` explicitly (the process may inherit ON); the thread that performs a user-initiated open or copy sets `…_ON`. Dataless = `SF_DATALESS` in `st_flags`; with OFF, access fails (`EDEADLK` for directories; verify the error for files) instead of downloading. Thumbnails only through `QLThumbnailGenerator`. A shared helper `withIOPolicy(_:_:)` is defined in ExplorerCore (pure wrapper around the libc call, permitted helper) and used by every package.
-- Notes: correctness requirement, invisible when it works.
+- Notes: correctness requirement, invisible when it works. Opening or expanding a cloud-only folder is a request of the user and loads its list on a lane of its own (`IOScheduler` `.cloudListing`), so that a slow cloud holds up nothing else; opening a cloud-only archive downloads it first.
 
 **DEV-068 · Sync errors and conflicts** — `P1` · `full` · owner: ExplorerSystem(CloudStatusService) + ExplorerDialogsUI(ResolveConflictsSheet)
 - Behaviour: items with upload/download errors show the error badge; the tooltip carries the provider's `localizedDescription`. The status bar shows "1 sync issue" / „1 Synchronisierungsproblem“ (plural variants) with a click that selects the affected items. Items with unresolved conflicts offer `cloud.resolveConflicts` ("Resolve Conflicts…" / „Konflikte lösen …“): a sheet lists the current and each conflicting version with modification date and saving computer, with [Keep This Version], [Keep Both] (the other version is saved as a copy named with the duplicate style) and [Keep All]; afterwards the conflicts are marked resolved.
@@ -641,7 +645,7 @@ Cross-referenced IDs (specified by their owning area, one line each at their pos
 **DEV-077 · Storage Sense dehydration schedule** — `P2` · `n/a` · owner: —
 - Behaviour: not offered. Reason: "Optimize Mac Storage" evicts automatically when space is low; there is no schedule API.
 - Mac implementation: none; the user guide mentions it and `tools.storageSettings` opens Storage settings.
-- Notes: Mac alternative: Free Up Space (DEV-065) and System Settings ▸ General ▸ Storage.
+- Notes: Mac alternatives: Free Up Space (DEV-065), freeing after the upload (DEV-210), the rule "Keep cloud folders lean" (RULE-013) and System Settings ▸ General ▸ Storage.
 
 #### 6.8.7 Compressed folders and archives
 
@@ -1321,6 +1325,26 @@ Engine summary (DEV-092): ZIP is handled in-process by MacExplorer's own ZIP imp
 - Behaviour: every group suggests one file to keep; the check boxes of the others are on. *Keep* chooses the rule: the original (recommended: not in Downloads, no "copy" or "(2)" in the name, the older one), the newest or the oldest file. The marks are independent of the selection; a click on the box and ⌥Space change them, and the last unmarked file of a group cannot be marked. [Move to Trash] moves the marked files to the Trash as one operation with undo; the footer says how much space that is and that it becomes free when the Trash is emptied. There is no way to delete permanently from the footer.
 - Mac implementation: right before the operation, `DuplicateFinder.changedFiles(among:)` leaves out files that changed since they were compared.
 - Notes: files that share their contents through APFS clones or hard links free less than their size; the numbers account for it.
+
+**DEV-210 · Free up space after uploading** — `P1` · `partial` · owner: ExplorerModel(CloudSpaceCenter)
+- Behaviour: Settings ▸ Files ▸ Cloud lists every cloud of this Mac with *Free up space after uploading*: Never (default), Right after the upload, After 1 day without opening, After 7 days without opening. It covers what the user copies, moves, duplicates, compresses, extracts or creates in the cloud with MacExplorer; files that other apps or other computers put there are not touched. Once a file is uploaded and the time has passed, its local copy is removed and it stays in the cloud. What waits survives a restart; turning the setting off forgets it. When a cloud refuses three times in a row, or never says whether files are uploaded, MacExplorer stops asking it, says so once in a notification with [Open <provider>], and shows the reason with [Try Again] in Settings.
+- Mac implementation: `CloudSpaceQueue` (ExplorerCore, a value) in `cloud-space.json`, at most 5,000 entries. One timer set to the next entry that is worth a look: after 1, 2, 5, 15 and 30 minutes, then once an hour, given up after 30 days. Nothing is freed while MacExplorer copies, in Low Power Mode, or under thermal or memory pressure. The end of the uploads that `CloudUploadMonitor` watches only brings the look forward. Runs only in the production app, never in tests, snapshots or headless modes.
+- Notes: partial: whether eviction works depends on the provider and is not verified with real OneDrive and Google Drive accounts, hence the default (D-135). A folder covers the files that were in it when the operation ended.
+
+**DEV-211 · Conditions for freeing a cloud file** — `P0` · `full` · owner: ExplorerSystem(CloudSpaceReclaimer)
+- Behaviour: DEV-210, DEV-212 and RULE-013 free a file only when macOS says that it is uploaded and nothing speaks against it: no upload running or failed, no download, no conflict, sync not paused, not excluded from sync, not pinned (itself or a folder around it), not open in an app, not changed a moment ago, and the same size and date before and after the check. What macOS does not say counts as "no". Packages are freed as a whole or not at all. Nothing is ever deleted. Afterwards the file has to be cloud-only; "done" without effect counts as a refusal.
+- Mac implementation: `CloudSpaceFacts` reads the resource keys, the flags and the pin; `CloudSpaceObstacle` names what speaks against it; open files come from one look at the file descriptors of the user's processes (`proc_pidinfo`). The only call that frees is `FileManager.evictUbiquitousItem(at:)`.
+- Notes: processes of other users cannot be looked at, and a file that is mapped into memory after it was closed is not seen as open. For those only a refusal of macOS (`EBUSY`) remains.
+
+**DEV-212 · Free Up Space in a whole cloud** — `P1` · `full` · owner: ExplorerDialogsUI(FreeUpCloudSheet)
+- Behaviour: `cloud.freeUpSpaceInCloud` ("Free Up Space in OneDrive – Personal…" / „Speicherplatz in OneDrive – Personal freigeben …“) in the context menu of a cloud root, in Tools ▸ Cloud Files and in Find Command or Folder…. A sheet counts first: how much of the cloud is on this Mac, how much can be freed, what stays and why. *Free up:* chooses all files or only files not opened for 30 or 90 days. [Free Up 11.7 GB] works through them, largest first, with progress; Cancel stops and keeps what is freed. At the end the sheet says what was freed, what stayed and why, and whether the cloud refused. `cloud.freeUpSpace` on the folder of a whole cloud opens the same sheet.
+- Mac implementation: `CloudSpaceReclaimer.survey` walks the cloud with the policy "do not materialize" and does not enter folders that are only in the cloud. Every file passes the conditions of DEV-211 again right before it is freed.
+- Notes: "opened" is the later of the date the file was last opened (without one: added) and the date it was modified.
+
+**DEV-213 · Cloud-only items explained, known providers** — `P2` · `full` · owner: ExplorerSystem(CloudProviderDetector) + ExplorerChromeUI(DetailsPaneView)
+- Behaviour: the details pane says below the name what a cloud-only item is: "Only in OneDrive – Personal. Takes up no space on this Mac. Opening it downloads it.", for folders "Opening the folder loads its list, but not the files in it." The preview pane and the tooltip name the cloud, too. Besides OneDrive, Dropbox, Google Drive and Box, MacExplorer knows Nextcloud, Proton Drive, Synology Drive and Egnyte by name and opens their apps.
+- Mac implementation: `FileItem.isCloudOnly`, `AppModel.cloudName(of:)`, `CloudProviderKind`.
+- Notes: only folder names and bundle identifiers that the providers or package managers publish are in the list. Every other cloud works the same way under the name of its folder, without *Open <provider>*.
 
 #### 6.8.20 Cross-cutting implementation rules for this area
 
