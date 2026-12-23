@@ -19,6 +19,11 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **Workspaces** in the navigation pane save all tabs of a window with their folders and views. A
   click, or ⌥⇧⌘1 to ⌥⇧⌘9, replaces the tabs of the window with the saved ones; ⇧⌘T brings back the
   previous tabs. A workspace changes only when you choose **Update with Current Tabs**.
+- **Analyze Disk Space** (context menu of folders and drives, File menu, and command bar for a
+  selected drive) shows what uses the space: a ring chart next to the list of folders, largest first,
+  and the largest files. It runs only when you start it. All file commands work on the results.
+- **Duplicates** on the same page finds files with identical contents and suggests which copies can
+  go. They move to the Trash with undo, and one file of every group always stays.
 
 ### Changed
 

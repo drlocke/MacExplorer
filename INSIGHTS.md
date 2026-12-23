@@ -1101,3 +1101,16 @@ platform integration. Newest entries at the top of each section.
   both presets.
 - `NSTextField.intrinsicContentSize` is 2 to 3 pt too narrow for modifier glyphs (`⌥⇧⌘1`); size such
   labels with `fittingTextWidth`. The snapshot report lists them under `clippedTexts`.
+- Sizes from `getattrlistbulk`: `ATTR_FILE_ALLOCSIZE` counts every hard link, so an analysis must
+  remember file identities with a link count above 1. Clones report their full allocated size; only
+  `ATTR_CMNEXT_PRIVATESIZE` tells what a removal frees.
+- `ItemSorter` keeps folders and files apart even when "folders on top" is off (folders last when
+  descending). Size columns that measure folders (`storageSize`, `storageShare`) compare both kinds
+  together; other keys must not. Missing values sort as the largest, which would put folders that are
+  not measured yet on top, so these columns rank them as the smallest.
+- Results that only live in memory need a location that can open without them: a restored
+  `Location.storage` page shows its start button and must never begin to scan by itself.
+- `NSAccessibilityElement` subclasses in a `defaultIsolation(MainActor)` package must be `nonisolated`
+  and `@unchecked Sendable`, with `MainActor.assumeIsolated` in the overrides.
+- A snapshot of the Details list in a dark, 760 pt wide window is the quickest check of a page with an
+  accessory view: the chart moves above the list there (`--snapshot-state disk-space`).

@@ -152,6 +152,46 @@ Versions and Customize (a custom drive icon).
 
 > **Not needed on the Mac.** "Optimize and defragment": macOS maintains its drives by itself.
 
+### What uses the space
+
+**Analyze Disk Space** shows which folders and files fill a drive or a folder. Choose it in the
+context menu of a folder, a drive or the empty area of a folder, in the **File** menu, or in the
+command bar while a drive is selected. The analysis opens in the current tab and runs only when you
+ask for it, never in the background. You can go on working in other tabs, or stop it with
+**Cancel**.
+
+- **Folders** shows a ring chart and a list with the largest folder first. Click a segment or
+  double-click a folder to look inside; the centre of the chart, **Up** (⌘↑) and **Back** (⌘[) lead
+  out again. Point at a segment to see its name, size and share.
+- **Largest Files** lists the largest files of the folder and everything inside it. **File ▸ Open
+  File Location** (⌥⌘R) shows a file in its folder.
+- **Duplicates** finds files with identical contents (see below).
+
+The items are normal files and folders: open them, look at them with Quick Look or move them to the
+Trash, and take that back with ⌘Z. The numbers follow what you do in MacExplorer. After changes by
+other apps, choose **Analyze Again**.
+
+The bar below the list says what the numbers leave out: folders MacExplorer may not read, other
+drives inside the folder, and files that are only in the cloud. Those use no space on this Mac and
+are not downloaded. A file with several hard links counts once. Copies that share their storage (APFS
+clones) each count with their full size, although removing one frees less. If many folders can't be
+read, give MacExplorer
+[Full Disk Access](01-getting-started.md#full-disk-access).
+
+#### Find and remove duplicates
+
+Open **Duplicates** on the same page to compare the files of the folder. Each group holds files with
+the same contents, and the group that can free the most space comes first. One file of each group is
+kept; the check boxes of the others are on. **Keep** chooses which one stays: the original
+(recommended), the newest or the oldest file. Check or uncheck single files with a click on the box
+or ⌥Space. The last unchecked file of a group can't be checked, so one copy always stays.
+
+**Move to Trash** moves the checked files to the Trash, and ⌘Z brings them back. The space becomes
+free when you empty the Trash. A file that changed after the comparison is left alone.
+
+The search skips files smaller than 100 KB, apps and other packages, hidden folders, system folders and
+your Library folder, because apps keep identical files there on purpose. It shows at most 1,000 groups.
+
 ### Disk images
 
 Disk images are files that contain a whole disk (`.dmg`, `.iso`, `.img`, `.cdr`, `.sparseimage`,
