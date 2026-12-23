@@ -34,7 +34,7 @@ This area covers a list of the user's servers with every way into them: files, T
 - Behaviour:
   - Servers and groups are put in order by dragging or with Move Up and Move Down. A server dragged onto a group moves into it. Groups do not nest and stand before the servers without a group.
   - New Server Group… adds a group and starts renaming it in the pane. Rename works there for servers and groups alike.
-  - Remove… asks first. It removes the entry only: nothing changes on the server, and mounted volumes stay. Removing a group removes its servers; the question says how many.
+  - Remove… asks first. It removes the entry only: nothing changes on the server, and mounted volumes stay. For a group with servers the question says how many and offers both: "Remove Group Only" / „Nur Gruppe entfernen“ (the default; the servers stay in the list without a group) and "Remove Group and Servers" / „Gruppe und Server entfernen“.
 - Mac implementation: `server.newGroup`, `server.rename`, `server.moveUp`, `server.moveDown`, `server.remove`; private pasteboard type `de.macexplorer.server`.
 - Notes: None.
 

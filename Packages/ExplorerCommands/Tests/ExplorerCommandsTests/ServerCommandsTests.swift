@@ -226,6 +226,37 @@ import Testing
         #expect(fixture.app.servers.list.servers.map(\.name) == ["Box"])
     }
 
+    @Test func removingAGroupCanKeepItsServers() async throws {
+        let (fixture, window) = try await setup()
+        try await perform(.serverOpen, on: .group(office.id), in: fixture, window)
+        var buttons: [String] = []
+        fixture.dialogs.alertResponse = { request in
+            buttons = request.buttons.map(\.id)
+            return AlertResponse(buttonID: "keepServers")
+        }
+        #expect(await fixture.perform(.serverRemove) == .performed)
+        #expect(buttons == ["keepServers", "remove", AlertButton.cancel.id])
+        #expect(fixture.app.servers.list.groups.isEmpty)
+        #expect(fixture.app.servers.list.servers(in: nil).map(\.name) == ["Box"])
+        #expect(window.activeTab?.location == .servers(group: nil))
+        _ = await fixture.app.undo.undo()
+        #expect(fixture.app.servers.list.servers(in: office.id).map(\.name) == ["Box"])
+    }
+
+    @Test func removingAnEmptyGroupAsksOnlyOnce() async throws {
+        let (fixture, window) = try await setup()
+        fixture.dialogs.alertResponse = { _ in AlertResponse(buttonID: "remove") }
+        try await perform(.serverRemove, on: .server(serverID), in: fixture, window)
+        var buttons: [String] = []
+        fixture.dialogs.alertResponse = { request in
+            buttons = request.buttons.map(\.id)
+            return AlertResponse(buttonID: "remove")
+        }
+        try await perform(.serverRemove, on: .group(office.id), in: fixture, window)
+        #expect(buttons == ["remove", AlertButton.cancel.id])
+        #expect(fixture.app.servers.list.isEmpty)
+    }
+
     @Test func copyAddressCopiesTheLinkOfAWay() async throws {
         let (fixture, window) = try await setup()
         let pasteboard = fixture.testPasteboard.pasteboard

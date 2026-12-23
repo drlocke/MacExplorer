@@ -8206,6 +8206,7 @@ Unless stated otherwise, every criterion is checked in English and German (`-App
 - [ ] Servers move within and between groups and groups among themselves, by dragging and by command.
 - [ ] A new group is renamed in the pane; empty names change nothing.
 - [ ] Removing asks, removes only the entry and leaves the overview of a removed group.
+- [ ] Removing a group with servers offers to keep the servers without a group or to remove them too; ⌘Z brings back either.
 - [ ] Verified by: ExplorerCoreTests/ServerListTests, ExplorerModelTests/ServerCenterTests, ExplorerCommandsTests/ServerCommandsTests, ExplorerChromeUITests/NavigationPaneServersTests.
 
 ### SRV-003 · Connecting (P1)

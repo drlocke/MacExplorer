@@ -77,7 +77,7 @@ import Testing
         let servers = fixture.app.servers
         let before = servers.list
         let window = try await fixture.openWindow(at: "Documents")
-        servers.update(.remove, windowID: window.id) { $0.removeGroup(office.id) }
+        servers.update(.remove, windowID: window.id) { $0.removeGroup(office.id, keepingServers: false) }
         #expect(servers.list.servers.map(\.name) == ["Web"])
         _ = await fixture.app.undo.undo()
         #expect(servers.list == before)

@@ -348,7 +348,8 @@ password inside a pasted link is dropped.
 | Right-click a server | **Connect Using ▸**, **Edit Server…**, **Copy Address**, **Disconnect** and more |
 
 Drag servers and groups to put them in order or to move a server into another group. **Remove…** only
-takes the entry off the list; nothing changes on the server. **Edit ▸ Undo** brings it back.
+takes the entry off the list; nothing changes on the server. When you remove a group, MacExplorer asks
+whether its servers stay in the list without a group or go too. **Edit ▸ Undo** brings everything back.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../images/servers-dark.png">

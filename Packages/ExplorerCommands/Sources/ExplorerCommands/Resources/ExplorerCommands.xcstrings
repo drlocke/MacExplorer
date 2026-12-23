@@ -3273,7 +3273,7 @@
         }
       }
     },
-    "server.remove.emptyGroup %@": {
+    "server.remove.group %@": {
       "comment": "Servers (SRV-001).",
       "extractionState": "manual",
       "localizations": {
@@ -3291,64 +3291,80 @@
         }
       }
     },
-    "server.remove.group %@ %lld": {
-      "comment": "Servers (SRV-001).",
+    "server.remove.group.all": {
+      "comment": "Servers (SRV-002).",
       "extractionState": "manual",
       "localizations": {
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gruppe „%1$@“ und %#@servers@ aus der Liste entfernen?"
-          },
-          "substitutions": {
-            "servers": {
-              "argNum": 2,
-              "formatSpecifier": "lld",
-              "variations": {
-                "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "ihren %2$lld Server"
-                    }
-                  },
-                  "other": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "ihre %2$lld Server"
-                    }
-                  }
+            "value": "Gruppe und Server entfernen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Group and Servers"
+          }
+        }
+      }
+    },
+    "server.remove.group.detail %lld": {
+      "comment": "Servers (SRV-002).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sie enthält %lld Server. Du kannst ihn ohne Gruppe in der Liste behalten oder mit entfernen. Der Server selbst bleibt, wie er ist."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "Sie enthält %lld Server. Du kannst sie ohne Gruppe in der Liste behalten oder mit entfernen. Die Server selbst bleiben, wie sie sind."
                 }
               }
             }
           }
         },
         "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Remove the group “%1$@” and %#@servers@ from the list?"
-          },
-          "substitutions": {
-            "servers": {
-              "argNum": 2,
-              "formatSpecifier": "lld",
-              "variations": {
-                "plural": {
-                  "one": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "its %2$lld server"
-                    }
-                  },
-                  "other": {
-                    "stringUnit": {
-                      "state": "translated",
-                      "value": "its %2$lld servers"
-                    }
-                  }
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "It contains %lld server. You can keep it in the list without a group or remove it too. The server itself stays as it is."
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "It contains %lld servers. You can keep them in the list without a group or remove them too. The servers themselves stay as they are."
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "server.remove.group.only": {
+      "comment": "Servers (SRV-002).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nur Gruppe entfernen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove Group Only"
           }
         }
       }

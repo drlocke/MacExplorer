@@ -359,22 +359,30 @@ final class ServerCommands: CommandHandler {
         return chrome.beginRenamingServerEntry(target) ? .performed : .unavailable
     }
 
+    /// Remove… (SRV-002): asks first. A group with servers offers both: keeping them in the list
+    /// without a group (the default) or removing them too.
     private func remove(_ target: ServerTarget, in context: CommandContext) async -> CommandResult {
         let app = context.app
         guard let dialogs = app.dialogs, let name = app.servers.name(of: target) else { return .unavailable }
-        let question: String
-        if case .group(let id) = target {
-            question = CommandTexts.removeServerGroupQuestion(name, servers: app.servers.list.servers(in: id).count)
-        } else {
-            question = CommandTexts.removeServerQuestion(name)
-        }
-        let request = AlertRequest(message: question, informativeText: CommandTexts.removeServerDetail,
+        var request = AlertRequest(message: CommandTexts.removeServerQuestion(name), informativeText: CommandTexts.removeServerDetail,
                                    buttons: [AlertButton(id: "remove", title: CommandTexts.removeServerButton, role: .destructive), .cancel], style: .warning)
-        guard await dialogs.showAlert(request, anchor: context.dialogAnchor).buttonID == "remove" else { return .cancelled }
+        if case .group(let id) = target {
+            request.message = CommandTexts.removeServerGroupQuestion(name)
+            let count = app.servers.list.servers(in: id).count
+            if count > 0 {
+                request.informativeText = CommandTexts.removeServerGroupDetail(servers: count)
+                request.buttons = [
+                    AlertButton(id: "keepServers", title: CommandTexts.removeServerGroupOnlyButton, role: .default),
+                    AlertButton(id: "remove", title: CommandTexts.removeServerGroupAndServersButton, role: .destructive), .cancel,
+                ]
+            }
+        }
+        let answer = await dialogs.showAlert(request, anchor: context.dialogAnchor).buttonID
+        guard answer == "remove" || answer == "keepServers" else { return .cancelled }
         app.servers.update(.remove, windowID: context.window?.id, tabID: context.tab?.id) { list in
             switch target {
             case .server(let id): list.removeServer(id)
-            case .group(let id): list.removeGroup(id)
+            case .group(let id): list.removeGroup(id, keepingServers: answer == "keepServers")
             case .way: break
             }
         }

@@ -130,10 +130,14 @@ nonisolated enum CommandTexts {
     static var newServerGroupName: String { loc("server.group.newName") }
     /// "Remove “web1” from the list?"
     static func removeServerQuestion(_ name: String) -> String { loc("server.remove.question \(name)") }
-    /// "Remove the group “Work” with 3 servers from the list?"
-    static func removeServerGroupQuestion(_ name: String, servers: Int) -> String {
-        servers == 0 ? loc("server.remove.emptyGroup \(name)") : loc("server.remove.group \(name) \(servers)")
-    }
+    /// "Remove the group “Work” from the list?"
+    static func removeServerGroupQuestion(_ name: String) -> String { loc("server.remove.group \(name)") }
+    /// "It contains 3 servers. You can keep them in the list without a group or remove them too. …"
+    static func removeServerGroupDetail(servers: Int) -> String { loc("server.remove.group.detail \(servers)") }
+    /// "Remove Group Only": its servers stay in the list.
+    static var removeServerGroupOnlyButton: String { loc("server.remove.group.only") }
+    /// "Remove Group and Servers".
+    static var removeServerGroupAndServersButton: String { loc("server.remove.group.all") }
     /// Only the entry goes.
     static var removeServerDetail: String { loc("server.remove.detail") }
     /// "Remove".

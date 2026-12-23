@@ -52,7 +52,7 @@ struct ServerListTests {
         let first = server("a", web), second = server("b", web), third = server("c")
         let before = ServerList(groups: [web], servers: [first, second, third])
         var after = before
-        after.removeGroup(web.id)
+        after.removeGroup(web.id, keepingServers: false)
         #expect(names(after.servers) == ["c"])
         let undo = after.changes(to: before)
         // Meanwhile another entry was added and one renamed.
@@ -64,6 +64,17 @@ struct ServerListTests {
         #expect(names(now.servers(in: web.id)) == ["a", "b"])
         #expect(names(now.servers(in: nil)) == ["renamed", "d"])
         #expect(before.changes(to: before).isEmpty)
+    }
+
+    @Test func theServersOfARemovedGroupCanStay() {
+        let before = ServerList(groups: [web], servers: [server("a", web), server("c"), server("b", web)])
+        var list = before
+        list.removeGroup(web.id, keepingServers: true)
+        #expect(list.groups.isEmpty)
+        #expect(names(list.servers(in: nil)) == ["a", "c", "b"])
+        let undo = list.changes(to: before)
+        list.apply(undo)
+        #expect(list == before)
     }
 
     @Test func namesStayUnique() {

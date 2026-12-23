@@ -80,9 +80,13 @@ public struct ServerList: Hashable, Sendable {
     /// Removes a server.
     public mutating func removeServer(_ id: UUID) { servers.removeAll { $0.id == id } }
 
-    /// Removes a group with its servers.
-    public mutating func removeGroup(_ id: UUID) {
-        servers.removeAll { $0.groupID == id }
+    /// Removes a group. Its servers go with it, or stay in the list without a group.
+    public mutating func removeGroup(_ id: UUID, keepingServers: Bool) {
+        if keepingServers {
+            for index in servers.indices where servers[index].groupID == id { servers[index].groupID = nil }
+        } else {
+            servers.removeAll { $0.groupID == id }
+        }
         groups.removeAll { $0.id == id }
     }
 
