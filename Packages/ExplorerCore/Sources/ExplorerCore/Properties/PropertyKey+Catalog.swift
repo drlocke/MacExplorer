@@ -408,4 +408,12 @@ public extension PropertyKey {
 public extension PropertyKey {
     /// Colour of a tag in the All Tags folder (MAC-G020)
     static let tagColor = PropertyKey("tagColor")
+    /// Space an item takes on the disk, contents included (DEV-206)
+    static let storageSize = PropertyKey("storageSize")
+    /// Share of an item in the space of its folder (DEV-206)
+    static let storageShare = PropertyKey("storageShare")
+    /// Group of files with the same contents (DEV-208)
+    static let duplicateGroup = PropertyKey("duplicateGroup")
+    /// Whether a duplicate is kept (DEV-209)
+    static let duplicateStatus = PropertyKey("duplicateStatus")
 }

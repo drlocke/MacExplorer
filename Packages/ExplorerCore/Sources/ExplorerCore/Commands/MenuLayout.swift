@@ -245,6 +245,8 @@ public enum MenuLayout {
         /// The active tab shows two folders, and the folder beside the active one is the leading side
         /// (TAB-083).
         case twoFolders, otherSideIsLeading
+        /// One folder or drive is selected that the disk space analysis can measure (DEV-206).
+        case driveSelected
     }
 
     /// The kind of the active location (derived from ``Location``).
@@ -253,6 +255,8 @@ public enum MenuLayout {
         case folder, home, thisMac, network, networkHost, trash, libraries, library, gallery, searchResults
         /// Archives, tag views and devices.
         case archive, tagView, allTags, device
+        /// A disk space analysis (DEV-206).
+        case storage
 
         /// The kind of a location (union folders count as folders).
         public init(_ location: Location) {
@@ -271,6 +275,7 @@ public enum MenuLayout {
             case .tag: self = .tagView
             case .allTags: self = .allTags
             case .device: self = .device
+            case .storage: self = .storage
             }
         }
     }

@@ -3457,6 +3457,13 @@ extension CommandCatalog {
 
     private static func appendToolsCommands(to list: inout [CommandDescriptor]) {
         list.append(CommandDescriptor(
+            id: .toolsAnalyzeDiskSpace,
+            kind: .action,
+            symbolName: "chart.pie",
+            featureIDs: ["DEV-206", "DEV-207", "DEV-208"],
+            titleKeys: [.standard: locKey("command.tools.analyzeDiskSpace.title")]
+        ))
+        list.append(CommandDescriptor(
             id: .toolsOpenInTerminal,
             kind: .action,
             symbolName: "terminal",

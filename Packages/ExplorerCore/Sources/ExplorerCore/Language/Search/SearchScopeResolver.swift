@@ -109,6 +109,8 @@ extension Location {
             return .fixed(SearchScope(location: .libraries, includesSubfolders: false))
         case .allTags:
             return .fixed(SearchScope(location: .allTags, includesSubfolders: false))
+        case .storage(let view):
+            return .fixed(SearchScope(location: .folder(view.folder)))
         }
     }
 }
@@ -266,7 +268,7 @@ public enum SearchScopeResolver {
         case .archive(let url, _):
             let name = context.locationName.isEmpty ? FileNameCodec.displayName(of: url) : context.locationName
             return loc("search.ui.placeholder \(name)")
-        case .folder, .library, .special, .device, .networkHost:
+        case .folder, .library, .special, .device, .networkHost, .storage:
             return loc("search.ui.placeholder \(context.locationName)")
         }
     }
@@ -309,6 +311,8 @@ public enum SearchScopeResolver {
             return [thisMac, Segment(kind: .location, title: loc("search.ui.scope.tag \(tag.name)"), toolTip: nil, scope: SearchScope(location: .tag(tag)))]
         case .search(let request):
             return segments(for: request.scope, context: context)
+        case .storage(let view):
+            return segments(for: .folder(view.folder), context: context)
         }
     }
 }

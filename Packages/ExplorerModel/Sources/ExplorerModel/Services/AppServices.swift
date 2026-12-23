@@ -110,6 +110,11 @@ public struct AppServices {
     /// Other apps' file progress in the visible folders (MAC-G050); `nil` = not observed.
     public var foreignProgress: (any ForeignProgressObserving)?
 
+    /// Measures disk space on request (DEV-206).
+    public var storageAnalyzer = StorageAnalyzer()
+    /// Finds files with the same contents on request (DEV-208).
+    public var duplicateFinder = DuplicateFinder()
+
     /// Services from explicit instances (tests and the composition root).
     public init(
         fileSystem: any FileSystemAccess, lister: any FolderListing, watcher: any FolderWatching, details: any ItemDetailsLoading,

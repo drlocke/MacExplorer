@@ -490,6 +490,9 @@ Automatic detection is off on network volumes (VIEWS-G273), where folders use `g
 | Libraries (root) | Large icons | Details: `name` 250 · `type` 140 | `name` ↑ | none | DEV-107 |
 | Library | the library's *Optimize for* template (C.2.1) | that template's columns | as template | `libraryLocation` ("Arrange by: Folder") | DEV-110. Arrange by: General/Documents: Folder, Author (`authors`), Date modified, Tag (`tags`), Type, Name · Pictures: Folder, Month (`date` MONTH), Day (`date` DAY), Rating, Tag · Music: Folder, Album, Artist (`artist`), Song (`title`), Genre, Rating · Videos: Folder, Year (`year`, else the year of `date`), Type, Length (`duration`) |
 | Limited-access folder | as template | as template; every column except `name` shows "—" | `name` ↑ | none | NAV-G026 |
+| Disk space: folders | Details | `name` 240 · `storageShare` 150 · `storageSize` 100 | `storageSize` ↓ | none | DEV-206. Folders and files together, largest first; hidden items are listed too |
+| Disk space: largest files | Details | `name` 280 · `storageSize` 100 · `folder` 240 · `dateModified` 130 | `storageSize` ↓ | none | DEV-207 |
+| Disk space: duplicates | Details | `name` 280 · `folder` 260 · `dateModified` 130 · `duplicateStatus` 130 | `name` ↑ | `duplicateGroup` ↑ | DEV-208. Groups by the space they can free |
 
 ### C.2.3 Header menu, Sort By and Group By lists (VIEW-021, VIEW-041, VIEW-050, CMD-009, CMD-124, CMD-125, CMD-126, CMD-285)
 

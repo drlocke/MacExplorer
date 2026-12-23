@@ -310,6 +310,7 @@ public final class BrowserViewController: NSViewController, BrowserViewControlli
             _ = self.tab.tagNoLongerUsedMessage
             _ = self.tab.deviceEmptyStateMessage
             _ = self.tab.unresponsiveServerVolume
+            self.context.storagePage.observeState()
             // The state follows the text size and the contrast settings live (A11Y-G081).
             _ = self.environment.textScale.factor
             _ = self.environment.accessibility.snapshot
@@ -319,6 +320,12 @@ public final class BrowserViewController: NSViewController, BrowserViewControlli
             guard let self else { return }
             self.observePageBarInputs()
             self.pageBars.update()
+        })
+        trackers.append(ObservationTracker.track { [weak self] in
+            guard let self else { return }
+            _ = self.environment.textScale.factor
+            _ = self.environment.accessibility.snapshot
+            self.updateStorageChart()
         })
         trackers.append(ObservationTracker.track { [weak self] in
             guard let self else { return }
@@ -454,11 +461,22 @@ public final class BrowserViewController: NSViewController, BrowserViewControlli
             _ = app.devices.devices
         case .folder:
             _ = tab.isShowingAdministratorListing
+        case .storage:
+            context.storagePage.observeBars()
         default:
             break
         }
         _ = environment.textScale.factor
         _ = environment.accessibility.snapshot
+    }
+
+    /// Shows the chart of a disk space analysis beside its list, and nothing for other pages (DEV-206).
+    private func updateStorageChart() {
+        guard let container = view as? BrowserContainerView else { return }
+        let chart = context.storagePage.updateChart()
+        guard container.accessoryView !== chart else { return }
+        container.accessoryView = chart
+        container.layoutSubtreeIfNeeded()
     }
 
     /// The bars changed: the container shows them around the layout.
@@ -630,6 +648,8 @@ public final class BrowserViewController: NSViewController, BrowserViewControlli
             tab.search.rerun()
         case .command(let command):
             context.sendPaneCommand(command)
+        case .startStorageWork:
+            if let view = tab.storageView { tab.app.storage.restart(view) }
         case .openFullDiskAccessSettings:
             let privacy = tab.app.services.privacy
             Task { _ = await privacy.openPrivacySettings(for: .fullDiskAccess) }
@@ -1293,7 +1313,7 @@ final class BrowserContainerView: NSView {
     private static func keyViews(of bar: NSView) -> [NSView] {
         switch bar {
         case let info as InfoBarView: info.buttons
-        case let header as PageHeaderView: header.buttons
+        case let header as PageHeaderView: header.controls
         default: []
         }
     }
@@ -1312,6 +1332,15 @@ final class BrowserContainerView: NSView {
     }
     /// The state overlay.
     weak var stateView: NSView?
+    /// A view beside or above the items (the chart of a disk space analysis).
+    var accessoryView: NSView? {
+        didSet {
+            guard accessoryView !== oldValue else { return }
+            oldValue?.removeFromSuperview()
+            if let accessoryView { addSubview(accessoryView, positioned: .above, relativeTo: nil) }
+            needsLayout = true
+        }
+    }
     /// The bars above the items.
     var topBars: [NSView] = [] {
         didSet {
@@ -1334,7 +1363,8 @@ final class BrowserContainerView: NSView {
         let width = bounds.width
         let top = topBars.reduce(CGFloat(0)) { $0 + PageBarsController.height(of: $1, width: width) }
         let bottom = bottomBars.reduce(CGFloat(0)) { $0 + PageBarsController.height(of: $1, width: width) }
-        return NSRect(x: 0, y: top, width: width, height: max(0, bounds.height - top - bottom))
+        let area = NSRect(x: 0, y: top, width: width, height: max(0, bounds.height - top - bottom))
+        return accessoryView == nil ? area : Self.accessoryFrames(in: area).items
     }
 
     override func layout() {
@@ -1353,7 +1383,34 @@ final class BrowserContainerView: NSView {
             bar.frame = NSRect(x: 0, y: bottom, width: width, height: height)
         }
         let area = NSRect(x: 0, y: y, width: width, height: max(0, bottom - y))
-        if layoutView?.frame != area { layoutView?.frame = area }
-        if stateView?.frame != area { stateView?.frame = area }
+        var items = area
+        if let accessoryView {
+            let frames = Self.accessoryFrames(in: area)
+            accessoryView.isHidden = frames.accessory.isEmpty
+            if accessoryView.frame != frames.accessory { accessoryView.frame = frames.accessory }
+            items = frames.items
+        }
+        if layoutView?.frame != items { layoutView?.frame = items }
+        if stateView?.frame != items { stateView?.frame = items }
+    }
+
+    /// Below this width the accessory view sits above the items instead of beside them.
+    static let sideBySideWidth: CGFloat = 720
+    /// The least height of a useful accessory view above the items, and what the items keep.
+    static let minimumAccessoryHeight: CGFloat = 140
+    static let minimumItemHeight: CGFloat = 160
+
+    /// Where the accessory view and the items go: side by side in a wide area, one above the other
+    /// in a narrow one (one half of a split tab), the items alone where both do not fit.
+    static func accessoryFrames(in area: NSRect) -> (accessory: NSRect, items: NSRect) {
+        if area.width >= sideBySideWidth {
+            let width = min(560, max(280, (area.width * 0.42).rounded()))
+            return (NSRect(x: area.minX, y: area.minY, width: width, height: area.height),
+                    NSRect(x: area.minX + width, y: area.minY, width: area.width - width, height: area.height))
+        }
+        let height = min(area.width, 320, (area.height * 0.45).rounded(), area.height - minimumItemHeight)
+        guard height >= minimumAccessoryHeight else { return (.zero, area) }
+        return (NSRect(x: area.minX, y: area.minY, width: area.width, height: height),
+                NSRect(x: area.minX, y: area.minY + height, width: area.width, height: area.height - height))
     }
 }

@@ -83,7 +83,7 @@ final class ArchiveCommands: CommandHandler {
     /// Items can be compressed next to themselves: real files outside archives and the Trash.
     private func canCompress(_ context: CommandContext) -> Bool {
         !context.fileItems.isEmpty && context.archiveFree && !context.isInTrash
-            && (context.capabilities.canCreateItems || context.isSearchResults || context.isTagView || context.location == .home)
+            && (context.capabilities.canCreateItems || context.isSearchResults || context.isTagView || context.isStoragePage || context.location == .home)
     }
 
     /// The one archive file the extract commands act on.

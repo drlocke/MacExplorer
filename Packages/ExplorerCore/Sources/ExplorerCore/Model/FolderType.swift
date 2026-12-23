@@ -47,6 +47,12 @@ public enum FolderType: String, Codable, Sendable, CaseIterable {
     /// The All Tags folder: one item per tag with Name, Colour and Items (MAC-G020). The view
     /// record is keyed by this type (D-66).
     case allTags
+    /// A disk space analysis by folder (DEV-206).
+    case storage
+    /// The largest files of a disk space analysis (DEV-207).
+    case largestFiles
+    /// The duplicate files of a disk space analysis (DEV-208).
+    case duplicates
 
     /// The five templates a user can pick in Properties ▸ Customize.
     public static let userSelectable: [FolderType] = [.generalItems, .documents, .pictures, .music, .videos]
@@ -76,6 +82,9 @@ public enum FolderType: String, Codable, Sendable, CaseIterable {
         case "archive": self = .archive
         case "device": self = .device
         case "allTags": self = .allTags
+        case "storage": self = .storage
+        case "largestFiles": self = .largestFiles
+        case "duplicates": self = .duplicates
         default:
             guard let legacy = Self.legacyRawValues[rawValue] else { return nil }
             self = legacy
@@ -88,6 +97,17 @@ public enum FolderType: String, Codable, Sendable, CaseIterable {
     /// The entry Properties ▸ Customize "Optimize this folder for" shows: the type itself when the
     /// user can choose it, otherwise General items (Downloads and the virtual locations).
     public var optimizeForChoice: FolderType { isUserSelectable ? self : .generalItems }
+}
+
+extension StorageView.Mode {
+    /// The folder type whose view record stores the columns and the order of the page.
+    public var folderType: FolderType {
+        switch self {
+        case .folders: .storage
+        case .largestFiles: .largestFiles
+        case .duplicates: .duplicates
+        }
+    }
 }
 
 /// The state of one column filter (Details view header dropdown): the property and the bucket

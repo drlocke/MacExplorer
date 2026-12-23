@@ -81,6 +81,7 @@ public enum PropertyCatalog {
         case .libraries, .library: scope = [.fileItems, .library]
         case .search, .tag: scope = [.fileItems, .search]
         case .allTags: scope = .allTags
+        case .storage: scope = [.fileItems, .storage]
         case .archive: scope = [.fileItems, .archive]
         }
         if context.isCloudFolder { scope.insert(.cloud) }

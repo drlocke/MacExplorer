@@ -29,7 +29,7 @@ struct PropertyCatalogTests {
 
     @Test func everyGeneratedKeyHasExactlyOneDescriptorInTableOrder() {
         let keys = PropertyCatalog.keys
-        #expect(keys.count == 200)
+        #expect(keys.count == 204)
         #expect(Set(keys).count == keys.count)
         let generated = [
             PropertyKey.name, .fileName, .extension, .type, .kind, .perceivedType, .contentType, .uti, .size, .sizeOnDisk,
@@ -37,7 +37,7 @@ struct PropertyCatalogTests {
         #expect(Array(keys.prefix(10)) == generated)
         // The Appendix C rows end with libraryLocation; the supplementary properties follow.
         #expect(keys[keys.count - PropertyCatalog.supplementaryKeys.count - 1] == .libraryLocation)
-        #expect(PropertyCatalog.supplementaryKeys == [.tagColor])
+        #expect(PropertyCatalog.supplementaryKeys == [.tagColor, .storageSize, .storageShare, .duplicateGroup, .duplicateStatus])
         #expect(keys.suffix(PropertyCatalog.supplementaryKeys.count) == PropertyCatalog.supplementaryKeys[...])
         for key in keys { #expect(PropertyCatalog.descriptor(for: key)?.key == key) }
         #expect(PropertyCatalog.descriptor(for: PropertyKey("noSuchProperty")) == nil)

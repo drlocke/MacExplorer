@@ -2006,6 +2006,10 @@ Detailed specification: [`docs/plan/features/08-devices.md`](docs/plan/features/
 | DEV-203 | Show in Finder | P1 | full | ExplorerSystem |
 | DEV-204 | Privileged operations | P1 | full | ExplorerOperations |
 | DEV-205 | Preferred external apps | P2 | full | ExplorerStores |
+| DEV-206 | Disk space analysis | P2 | full | ExplorerModel |
+| DEV-207 | Largest files | P2 | full | ExplorerModel |
+| DEV-208 | Find duplicates | P2 | full | ExplorerFileSystem |
+| DEV-209 | Remove duplicates safely | P2 | full | ExplorerModel |
 
 
 ### 6.9 Mac-specific must-haves of a Finder replacement

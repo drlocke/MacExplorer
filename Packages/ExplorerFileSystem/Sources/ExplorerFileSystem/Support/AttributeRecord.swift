@@ -35,7 +35,14 @@ struct AttributeRecord: Sendable, Hashable {
     var totalSize: Int64?
     var allocatedSize: Int64?
     var isMountPoint = false
+    /// The bytes that deleting the file would free (`ATTR_CMNEXT_PRIVATESIZE`), only in
+    /// ``AttributeList/storageRequest()``; smaller than ``allocatedSize`` for APFS clones.
+    var privateSize: Int64?
+    /// The extended flags (`ATTR_CMNEXT_EXT_FLAGS`), only in ``AttributeList/storageRequest()``.
+    var extendedFlags: UInt64 = 0
 
+    /// Whether the file may share blocks with a clone or a snapshot (`EF_MAY_SHARE_BLOCKS`).
+    var mayShareBlocks: Bool { extendedFlags & UInt64(EF_MAY_SHARE_BLOCKS) != 0 }
     var isDirectory: Bool { objectType == .directory }
     var isSymbolicLink: Bool { objectType == .symbolicLink }
     var isDataless: Bool { flags & FileFlags.systemDataless != 0 }
@@ -120,6 +127,16 @@ enum AttributeList {
         return list
     }
 
+    /// The request of the disk space analysis: ``sizeRequest()`` plus the private size and the
+    /// extended flags. The call needs `FSOPT_ATTR_CMN_EXTENDED`; file systems without these
+    /// attributes leave them out of the returned set or refuse the request.
+    static func storageRequest() -> attrlist {
+        var list = sizeRequest()
+        list.commonattr |= attrgroup_t(ATTR_CMN_MODTIME)
+        list.forkattr = attrgroup_t(ATTR_CMNEXT_PRIVATESIZE | ATTR_CMNEXT_EXT_FLAGS)
+        return list
+    }
+
     /// Reads the T0 attributes of one item (`getattrlist`, `FSOPT_NOFOLLOW`).
     static func record(atPath path: String) throws(ExplorerError) -> AttributeRecord {
         var list = listingRequest(bulk: false)
@@ -188,6 +205,11 @@ enum AttributeList {
         if file & attrgroup_t(ATTR_FILE_LINKCOUNT) != 0 { record.linkCount = reader.uint32() }
         if file & attrgroup_t(ATTR_FILE_TOTALSIZE) != 0 { record.totalSize = reader.int64() }
         if file & attrgroup_t(ATTR_FILE_ALLOCSIZE) != 0 { record.allocatedSize = reader.int64() }
+
+        // Only requests with `FSOPT_ATTR_CMN_EXTENDED` set these bits.
+        let extended = returned.forkattr
+        if extended & attrgroup_t(ATTR_CMNEXT_PRIVATESIZE) != 0 { record.privateSize = reader.int64() }
+        if extended & attrgroup_t(ATTR_CMNEXT_EXT_FLAGS) != 0 { record.extendedFlags = reader.uint64() ?? 0 }
         return record
     }
 

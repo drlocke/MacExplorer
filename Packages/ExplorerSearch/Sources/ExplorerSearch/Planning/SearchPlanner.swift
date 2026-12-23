@@ -186,6 +186,8 @@ public struct SearchPlanner: Sendable {
             switch scope {
             case .folder(let url):
                 planFolders(restricted([url], by: pathRestriction), recursive: recursive)
+            case .storage(let view):
+                planFolders(restricted([view.folder], by: pathRestriction), recursive: recursive)
             case .library(let id):
                 planFolders(restricted(context.libraryRoots[id] ?? [], by: pathRestriction), recursive: recursive)
             case .special(let id):

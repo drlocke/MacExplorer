@@ -92,6 +92,9 @@ extension CommandContext {
         return false
     }
 
+    /// Whether the tab shows a disk space analysis (DEV-206).
+    var isStoragePage: Bool { tab?.storageView != nil }
+
     /// Whether the tab shows a tag view.
     var isTagView: Bool {
         switch tab?.location {

@@ -204,6 +204,7 @@ extension MenuLayout {
             .command(.fileShowPackageContents),
             .command(.fileShowInFinder),
             .command(.toolsOpenInTerminal, alternate: Alternate(.toolsOpenInTerminalTab)),
+            .command(.toolsAnalyzeDiskSpace),
             .separator,
             .command(.tabClose, alternate: Alternate(.windowCloseAll)),
             .command(.windowCloseWindow),

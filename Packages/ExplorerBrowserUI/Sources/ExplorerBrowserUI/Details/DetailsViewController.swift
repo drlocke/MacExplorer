@@ -283,7 +283,9 @@ final class DetailsViewController: NSViewController, BrowserLayout, ItemSurface,
         let iconSize = max(CGFloat(settings.detailsIconSize), metrics.detailsRowIconSize)
         let rowHeight = max(metrics.detailsRowHeight(forFontSize: fontSize), iconSize + 4)
         if outlineView.rowHeight != rowHeight { outlineView.rowHeight = rowHeight }
-        let checkBoxes = context.setting(AppSettings.Keys.viewItemCheckBoxes)
+        // The list of duplicates always has check boxes: they mark the files for the Trash (DEV-209).
+        let marksFiles = context.storagePage.duplicates != nil
+        let checkBoxes = marksFiles || context.setting(AppSettings.Keys.viewItemCheckBoxes)
         let underline: AppSettings.SingleClickUnderline? = context.setting(AppSettings.Keys.generalClickItems) == .singleClick
             ? context.setting(AppSettings.Keys.generalSingleClickUnderline) : nil
         presentation = DetailsRowPresentation(
@@ -370,7 +372,7 @@ final class DetailsViewController: NSViewController, BrowserLayout, ItemSurface,
                 cell.isFilterActive = filters[setting.key] ?? false
                 cell.actions = self
                 cell.headerView = headerView
-                cell.selectAllState = setting.key == .name && presentation.showsCheckBoxes ? selectAllState : nil
+                cell.selectAllState = setting.key == .name && presentation.showsCheckBoxes && context.storagePage.duplicates == nil ? selectAllState : nil
             }
             if let current = outlineView.tableColumns.firstIndex(of: column), current != index {
                 outlineView.moveColumn(current, toColumn: index)
@@ -803,7 +805,7 @@ final class DetailsViewController: NSViewController, BrowserLayout, ItemSurface,
     private func refreshSelectionState() {
         guard let context else { return }
         let selection = context.tab.selection
-        let showsAllBoxes = presentation.showsCheckBoxes && !selection.isEmpty
+        let showsAllBoxes = presentation.showsCheckBoxes && (!selection.isEmpty || context.storagePage.duplicates != nil)
         outlineView.enumerateAvailableRowViews { rowView, row in
             guard let node = self.tree.node(at: row), let id = node.itemID else { return }
             let state = self.visualState(for: id, row: row)
@@ -822,7 +824,7 @@ final class DetailsViewController: NSViewController, BrowserLayout, ItemSurface,
     }
 
     private func updateSelectAllHeader() {
-        guard presentation.showsCheckBoxes, let cell = outlineView.tableColumns.first?.headerCell as? DetailsHeaderCell else { return }
+        guard presentation.showsCheckBoxes, context?.storagePage.duplicates == nil, let cell = outlineView.tableColumns.first?.headerCell as? DetailsHeaderCell else { return }
         let state = selectAllState
         if cell.selectAllState != state {
             cell.selectAllState = state
@@ -910,14 +912,15 @@ final class DetailsViewController: NSViewController, BrowserLayout, ItemSurface,
             progress: progress?.isForeign == false ? progress?.overlay : nil,
             partialCopyLabel: context.partialCopyLabel(of: item)
         )
-        cell.onCheckBoxToggle = { [weak self] id in self?.context?.tab.selection.toggleCheckBox(id) }
+        cell.onCheckBoxToggle = { [weak self] id in self?.context?.toggleCheckBox(id) }
         let node = tree.node(at: row)
         cell.configure(item: item, displayName: context.nameFormatter.displayName(for: item), presentation: presentation, iconContent: iconContent,
                        state: state, environment: styleEnvironment, imageProvider: context.imageProvider,
                        accessibility: context.environment.accessibility,
                        highlights: context.hitHighlighter?.ranges(in: context.nameFormatter.displayName(for: item)) ?? [],
-                       disclosure: node?.disclosure ?? .none, depth: node?.depth ?? 0)
-        cell.checkBoxVisible = presentation.showsCheckBoxes && (state.isSelected || row == hoveredRow || !context.tab.selection.isEmpty)
+                       disclosure: node?.disclosure ?? .none, depth: node?.depth ?? 0,
+                       mark: context.storagePage.mark(of: item.id), dotColor: context.storagePage.color(of: item))
+        cell.checkBoxVisible = presentation.showsCheckBoxes && (cell.mark != nil || state.isSelected || row == hoveredRow || !context.tab.selection.isEmpty)
         // "Report.pdf, downloading, 45 percent" (MAC-G051): the progress comes right after the name.
         let badges = (progress.map { [$0.spokenState] } ?? []) + cell.iconView.accessibilityBadgeStates
             + ItemStyle(state: state, environment: styleEnvironment, shape: .row).accessibilityStates
@@ -1060,6 +1063,12 @@ final class DetailsViewController: NSViewController, BrowserLayout, ItemSurface,
                 spoken = incomplete
                 toolTip = incomplete
             }
+        }
+        if key == .storageShare { bar = context.storagePage.shareBar(of: item) }
+        // A folder an analysis has not measured yet (DEV-206).
+        if key == .storageSize, text.isEmpty, item.isFolderLike, let view = context.tab.storageView, context.app.storage.analysis(of: view.root).isRunning {
+            text = SizeFormatter.calculatingText
+            spoken = AccessibleControlLabel.removingEllipsis(text)
         }
         cell.configure(text: text, spoken: spoken, alignment: Self.alignment(of: PropertyCatalog.descriptor(for: key)), fontSize: presentation.valueFontSize,
                        toolTip: toolTip, state: visualState(for: item.id, row: row), environment: styleEnvironment, bar: bar)
@@ -1399,12 +1408,13 @@ final class DetailsViewController: NSViewController, BrowserLayout, ItemSurface,
         guard row != hoveredRow else { return }
         let old = hoveredRow
         hoveredRow = row
+        context?.storagePage.rowHovered(row.flatMap { tree.node(at: $0) }.flatMap { tree.item(of: $0) })
         for index in [old, row].compactMap({ $0 }) {
             guard let rowView = outlineView.rowView(atRow: index, makeIfNecessary: false) as? DetailsRowView else { continue }
             rowView.isHovered = index == row
             if let cell = rowView.view(atColumn: 0) as? NameCellView {
                 cell.isHovered = index == row
-                cell.checkBoxVisible = presentation.showsCheckBoxes && (index == row || cell.checkBox?.check == .on || !(context?.tab.selection.isEmpty ?? true))
+                cell.checkBoxVisible = presentation.showsCheckBoxes && (index == row || cell.mark != nil || cell.checkBox?.check == .on || !(context?.tab.selection.isEmpty ?? true))
                 // Available-state cloud badges appear on hover when they are not always shown (DEV-063).
                 if let item = cell.item, item.cloudStatus != nil, cell.renameField == nil,
                    cell.iconView.content?.showsCloudBadge != (!columnKeys.contains(.cloudStatus) && (context?.showsCloudBadge(for: item, isHovered: index == row) ?? true)) {

@@ -220,7 +220,9 @@ public struct CommandContext {
         if app.clipboard.canPasteAsNewFile { facts.insert(.pasteboardHasTextOrImage) }
         if app.undo.canUndo { facts.insert(.canUndo) }
         if app.undo.canRedo { facts.insert(.canRedo) }
+        // Search results and the lists of a disk space analysis offer Open File Location.
         if case .search? = tab?.location { facts.insert(.searchResult) }
+        if tab?.storageView != nil { facts.insert(.searchResult) }
         // TAB-083: the command bar offers Copy →, Move → and Swap Sides beside a second folder.
         if let tab, tab.otherSide != nil {
             facts.insert(.twoFolders)
@@ -293,6 +295,7 @@ public nonisolated enum CommandFacts {
             }
             if item.kind == .volume { facts.insert(.ejectableVolumesSelected) }
         }
+        if items.count == 1, items[0].kind == .volume { facts.insert(.driveSelected) }
         if allImages { facts.insert(.allImages) }
         if allFolders { facts.insert(.allFolders) }
         if allFiles { facts.insert(.allFiles) }

@@ -182,14 +182,14 @@ public final class DirectoryLister: DirectoryEnumerating, Sendable {
 
     /// Reads every entry of an open directory with `getattrlistbulk`.
     static func bulkRead(descriptor: Int32, bufferSize: Int, request: attrlist = AttributeList.listingRequest(bulk: true),
-                         cancelled: CancellationFlag, counters: ListingCounters?, _ handle: (AttributeRecord) -> Void) -> BulkResult {
+                         options: UInt64 = 0, cancelled: CancellationFlag, counters: ListingCounters?, _ handle: (AttributeRecord) -> Void) -> BulkResult {
         var list = request
         let size = max(16 * 1024, bufferSize)
         let buffer = UnsafeMutableRawPointer.allocate(byteCount: size, alignment: 16)
         defer { buffer.deallocate() }
         while true {
             if cancelled.isCancelled { return .cancelled }
-            let count = getattrlistbulk(descriptor, &list, buffer, size, 0)
+            let count = getattrlistbulk(descriptor, &list, buffer, size, options)
             counters?.record(.getattrlistbulk)
             if count < 0 {
                 let code = errno

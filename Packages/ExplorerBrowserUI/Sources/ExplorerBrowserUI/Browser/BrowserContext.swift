@@ -35,6 +35,8 @@ final class BrowserContext {
     private(set) lazy var dropTarget = DropTargetController(context: self)
     /// Info tips (VIEW-170 … VIEW-173).
     private(set) lazy var infoTips = InfoTipController(context: self)
+    /// The chart, colours and marks of a disk space analysis (DEV-206 … DEV-209).
+    private(set) lazy var storagePage = StoragePageController(context: self)
     /// Key routing (MENUS-G9, MENUS-G11, CMD-349, CMD-366).
     private(set) lazy var keys = KeyInputRouting(context: self)
 

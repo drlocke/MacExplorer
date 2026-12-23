@@ -156,7 +156,7 @@ public enum CommandBarLayout {
         public var location: MenuLayout.LocationKind
         /// Selection facts: `hasSelection`, `hostSelected`, `offersScreenSharing`,
         /// `mountedShareSelected`, `archiveSelected`, `allImages`, `diskImagesSelected`,
-        /// `ejectableVolumesSelected`.
+        /// `ejectableVolumesSelected`, `driveSelected`.
         public var facts: Set<MenuLayout.Fact>
 
         /// A context.
@@ -209,6 +209,7 @@ public enum CommandBarLayout {
         }
         switch context.location {
         case .thisMac:
+            if facts.contains(.driveSelected) { add(.thisMac, .toolsAnalyzeDiskSpace) }
             add(.thisMac, .networkConnectToServer)
             add(.thisMac, .networkDisconnectNetworkDrive)
         case .network, .networkHost:

@@ -237,6 +237,12 @@ public final class OpenIntentResolver {
             guard facing.modelPath != item.url.modelPath else { return nil }
             return intent(for: .folderLocation(facing), gesture: gesture, surface: .itemList, modifiers: modifiers)
         }
+        // Folders of a disk space analysis open inside it (DEV-206); Open in New Tab or Window and
+        // Open Folder Location lead to the folder itself.
+        if let view = tab?.storageView, view.mode == .folders, item.kind == .folder, !VirtualItems.isVirtual(item),
+           gesture != .openInNewTab, gesture != .openInNewWindow {
+            return intent(for: .storage(view.showing(item.url)), gesture: gesture, surface: .itemList, modifiers: modifiers)
+        }
         guard case .search? = tab?.location, item.kind == .archiveEntry || item.kind == .archiveFolder, let entry = item.archivePath,
               !Self.isProgramEntry(entry, item: item) else { return nil }
         let parent = (entry as NSString).deletingLastPathComponent

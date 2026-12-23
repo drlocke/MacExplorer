@@ -614,6 +614,7 @@ Every command of the app, grouped by category in the fixed category order. Colum
 | cloud.iCloudSettings | iCloud Settings… | iCloud-Einstellungen … | gearshape | — |  | — | action | PANE-035, DEV-072, DEV-075 |
 | tools.openInTerminal | Open in Terminal | Im Terminal öffnen | terminal | — (suggested ⌃⇧⌘T) |  | — | action | CMD-028, CMD-041, CMD-250, NAV-047, NAV-077, DEV-128, MENUS-G23 |
 | tools.openInTerminalTab | Open in Terminal (New Tab) | Im Terminal öffnen (neuer Tab) | terminal.fill | — ([⌥] of Open in Terminal) |  | — | action | CMD-028, CMD-192, MAC-G091 |
+| tools.analyzeDiskSpace | Analyze Disk Space | Speicherplatz analysieren | chart.pie | — |  | — | action | DEV-206, DEV-207, DEV-208 |
 | tools.runInTerminal | Run in Terminal | Im Terminal ausführen | chevron.left.forwardslash.chevron.right | — |  | — | action | CMD-172, CMD-254, DEV-190 |
 | tools.runInTerminalAsAdmin | Run in Terminal as Administrator | Im Terminal als Administrator ausführen | person.badge.key | — |  | — (Run as administrator) | action | CMD-172, CMD-235 |
 | tools.installFont | Install Font | Schrift installieren | textformat | — |  | — | action | CMD-253 |
@@ -891,6 +892,7 @@ Rules:
 - `file.showInFinder`
 - `tools.openInTerminal`
   - `tools.openInTerminalTab` [⌥]
+- `tools.analyzeDiskSpace`
 - ---
 - `tab.close`
   - `window.closeAll` [⌥]
@@ -1485,6 +1487,7 @@ Shared blocks referenced below (expanded in place):
 - `file.pinToQuickAccess` · `share.shareMenu` ▸ · `archive.compressToMenu` ▸ · `edit.copyAsPath`
 - ---
 - `tools.openInTerminal`
+- `tools.analyzeDiskSpace`
 - `cloud.providerMenu` ▸ *(cloud folders)*
 - ---
 - [TAGS]
@@ -1540,6 +1543,7 @@ Items are the intersection of what every target supports; count-aware titles.
 - `file.newMenu` ▸ · `file.newFolder`
 - ---
 - `tools.openInTerminal`
+- `tools.analyzeDiskSpace`
 - `image.importFromDevice` ▸ *(Continuity Camera)*
 - ---
 - `file.moreOptionsMenu` ▸ = `file.pinToQuickAccess` *(current folder)* · `share.giveAccessMenu` ▸ · `address.copyAddress` · `tools.folderActionsSetup` · --- · `file.showInFinder`
@@ -1660,6 +1664,7 @@ Items are the intersection of what every target supports; count-aware titles.
 - `drive.format` *(not the boot volume)* · `drive.encrypt` / `drive.decrypt` *(external or non-boot APFS)* · `drive.unlock` *(locked APFS volume)* · `drive.changePassword` *(encrypted APFS volume)* · `drive.firstAid`
 - ---
 - `tools.openInTerminal`
+- `tools.analyzeDiskSpace`
 - `edit.copyAsPath` · `share.sendToDesktop` *(title "Create Alias on Desktop")*
 - ---
 - `file.moreOptionsMenu` ▸ = `share.advancedSharing` · `file.restorePreviousVersions` · `file.includeInLibrary` ▸ · `drive.cleanUp` · --- · `file.showInFinder`
@@ -1683,6 +1688,7 @@ The boot volume shows no Format, Encrypt/Decrypt or Eject.
 - `drive.format` · `drive.encrypt` / `drive.decrypt` · `drive.unlock` *(locked APFS volume)* · `drive.changePassword` *(encrypted APFS volume)* · `drive.firstAid`
 - ---
 - `tools.openInTerminal`
+- `tools.analyzeDiskSpace`
 - `edit.copyAsPath` · `share.sendToDesktop` *(title "Create Alias on Desktop")*
 - ---
 - `file.moreOptionsMenu` ▸ = `share.advancedSharing` · `file.restorePreviousVersions` · `file.includeInLibrary` ▸ · `drive.cleanUp` · --- · `file.showInFinder`
@@ -1700,6 +1706,7 @@ The boot volume shows no Format, Encrypt/Decrypt or Eject.
 - `network.copyServerAddress` · `edit.copyAsUNCPath` *(SMB)* · `edit.copyAsPath`
 - ---
 - `tools.openInTerminal`
+- `tools.analyzeDiskSpace`
 - ---
 - `network.disconnect`
 - ---
@@ -1777,8 +1784,8 @@ The boot volume shows no Format, Encrypt/Decrypt or Eject.
 | Home | `file.openInNewTab` · `file.openInNewWindow` \| `view.customizeHome` \| `nav.showHome` |
 | Gallery | `file.openInNewTab` · `file.openInNewWindow` \| `view.manageCollection` \| `nav.showGallery` |
 | Cloud root (iCloud Drive, File Provider domain) | [OPEN-FOLDER] \| `file.pinToQuickAccess` \| `cloud.downloadNow` · `cloud.keepOnDevice` · `cloud.freeUpSpace` \| `cloud.openProviderApp` · `cloud.iCloudSettings` *(iCloud)* \| `edit.copyAsPath` · `tools.openInTerminal` \| `file.properties` |
-| Quick access pin | [OPEN-FOLDER] \| `file.pinToQuickAccess` *(Unpin)* · `nav.movePinUp` · `nav.movePinDown` \| `edit.copy` · `edit.paste` · `file.rename` \| `share.shareMenu` ▸ · `archive.compressToMenu` ▸ · `edit.copyAsPath` · `tools.openInTerminal` \| [TAGS] \| `file.moreOptionsMenu` ▸ (as §5.3) \| `file.moveToTrash` \| `file.properties`. A pin whose target is missing: `file.pinToQuickAccess` *(Unpin)* \| `file.properties`. |
-| Folder (tree child) | `nav.expand` / `nav.collapse` \| [OPEN-FOLDER] \| `edit.cut` · `edit.copy` · `edit.paste` · `file.rename` \| `file.pinToQuickAccess` · `share.shareMenu` ▸ · `archive.compressToMenu` ▸ · `edit.copyAsPath` \| `tools.openInTerminal` \| `file.newFolder` *(inside this folder)* \| [TAGS] \| `file.moreOptionsMenu` ▸ (as §5.3) \| `file.moveToTrash` \| `file.properties` |
+| Quick access pin | [OPEN-FOLDER] \| `file.pinToQuickAccess` *(Unpin)* · `nav.movePinUp` · `nav.movePinDown` \| `edit.copy` · `edit.paste` · `file.rename` \| `share.shareMenu` ▸ · `archive.compressToMenu` ▸ · `edit.copyAsPath` · `tools.openInTerminal` · `tools.analyzeDiskSpace` \| [TAGS] \| `file.moreOptionsMenu` ▸ (as §5.3) \| `file.moveToTrash` \| `file.properties`. A pin whose target is missing: `file.pinToQuickAccess` *(Unpin)* \| `file.properties`. |
+| Folder (tree child) | `nav.expand` / `nav.collapse` \| [OPEN-FOLDER] \| `edit.cut` · `edit.copy` · `edit.paste` · `file.rename` \| `file.pinToQuickAccess` · `share.shareMenu` ▸ · `archive.compressToMenu` ▸ · `edit.copyAsPath` \| `tools.openInTerminal` · `tools.analyzeDiskSpace` \| `file.newFolder` *(inside this folder)* \| [TAGS] \| `file.moreOptionsMenu` ▸ (as §5.3) \| `file.moveToTrash` \| `file.properties` |
 | This Mac | `nav.expand` / `nav.collapse` \| `file.openInNewTab` · `file.openInNewWindow` \| `file.pinToQuickAccess` \| `network.connectToServer` · `network.mapNetworkDrive` · `network.disconnectNetworkDrive` · `network.addNetworkLocation` \| `drive.ejectAll` \| `tools.diskUtility` · `tools.aboutThisMac` \| `nav.showThisMac` |
 | Volume (internal / removable / network) | §5.11 / §5.12 / §5.13, preceded by `nav.expand` / `nav.collapse`; the row also shows the ⏏ button (`drive.eject`) |
 | Network | `nav.expand` / `nav.collapse` \| `file.openInNewTab` · `file.openInNewWindow` \| `file.pinToQuickAccess` \| `network.connectToServer` · `network.mapNetworkDrive` · `network.disconnectNetworkDrive` \| `network.settings` \| `nav.showNetwork` |
@@ -1946,6 +1953,7 @@ Row 3 of the window (plan §5.2), a custom `CommandBarView` on the Liquid Glass 
 | Selection contains **images** only | `image.setDesktopPicture` · `image.rotateLeft` · `image.rotateRight` | CMD-020, CMD-021 |
 | Selection = **disk image(s)** | `drive.mount` | CMD-026, CMD-173 |
 | Selection = **ejectable volume(s)** (This Mac, navigation pane focus) | `drive.eject` | CMD-027, CMD-162 |
+| Selection = **one drive** | `tools.analyzeDiskSpace` | DEV-206 |
 | Location = **folder** (default) | — | CMD-001 |
 
 Location groups come first, then selection groups. The labels of `edit.copyToOtherSide` and `edit.moveToOtherSide` collapse last, together with Details; `view.swapSides` shows its icon only. Contextual buttons always show a label while space allows (Windows).

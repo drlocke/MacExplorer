@@ -5328,6 +5328,173 @@
         }
       }
     },
+    "storage.duplicates.changed %lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Datei hat sich seit der Suche geändert und bleibt liegen."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Dateien haben sich seit der Suche geändert und bleiben liegen."
+                }
+              }
+            }
+          }
+        },
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld file changed since the search and stays where it is."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld files changed since the search and stay where they are."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "storage.duplicates.goes" : {
+      "comment" : "Status of a duplicate that is marked for removal",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den Papierkorb"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "To the Trash"
+          }
+        }
+      }
+    },
+    "storage.duplicates.group %@ %@" : {
+      "comment" : "Header of a group of duplicates: the size of one file, the space the other copies take",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ pro Datei · %2$@ frei machen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ each · %2$@ to free up"
+          }
+        }
+      }
+    },
+    "storage.duplicates.stays" : {
+      "comment" : "Status of a duplicate that is not removed",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bleibt erhalten"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stays"
+          }
+        }
+      }
+    },
+    "storage.keep.newest" : {
+      "comment" : "Which duplicate stays",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neueste"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Newest"
+          }
+        }
+      }
+    },
+    "storage.keep.oldest" : {
+      "comment" : "Which duplicate stays",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Älteste"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Oldest"
+          }
+        }
+      }
+    },
+    "storage.keep.recommended" : {
+      "comment" : "Which duplicate stays",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original (empfohlen)"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Original (recommended)"
+          }
+        }
+      }
+    },
+    "storage.trash.unavailable" : {
+      "comment" : "Move to Trash from a disk space analysis on a drive without a Trash",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Laufwerk hat keinen Papierkorb. Es wurde nichts entfernt."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This drive has no Trash. Nothing was removed."
+          }
+        }
+      }
+    },
     "tab.crashRecovery.ignore" : {
       "extractionState" : "manual",
       "localizations" : {

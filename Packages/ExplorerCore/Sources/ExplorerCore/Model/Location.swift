@@ -39,6 +39,8 @@ public indirect enum Location: Hashable, Codable, Sendable {
     /// A camera, phone or scanner (ImageCaptureCore); `innerPath` is "" for the device root,
     /// otherwise a folder path such as "DCIM/100APPLE" (browsable like an archive).
     case device(DeviceID, innerPath: String)
+    /// The disk space analysis of a folder or drive (DEV-206 … DEV-209).
+    case storage(StorageView)
 
     /// The file system folder behind the location, if it is a real folder.
     public var folderURL: URL? {
@@ -72,6 +74,46 @@ public struct NetworkHost: Hashable, Codable, Sendable {
         self.serviceTypes = serviceTypes
         self.domain = domain
     }
+}
+
+/// One page of a disk space analysis: the folder shown, the folder or drive that was analysed,
+/// and the way the results are listed.
+public struct StorageView: Hashable, Codable, Sendable {
+    /// How the results are listed.
+    public enum Mode: String, Hashable, Codable, Sendable, CaseIterable {
+        /// The contents of the folder, largest first, with the chart (DEV-206).
+        case folders
+        /// The largest files of the folder and all its subfolders (DEV-207).
+        case largestFiles
+        /// Groups of files with the same contents (DEV-208).
+        case duplicates
+    }
+
+    /// The folder or drive the analysis started at.
+    public var root: URL
+    /// The folder shown: the root or a folder inside it.
+    public var folder: URL
+    /// The way the results are listed.
+    public var mode: Mode
+
+    /// A page; without `folder` it shows the root.
+    public init(root: URL, folder: URL? = nil, mode: Mode = .folders) {
+        self.root = root
+        self.folder = folder ?? root
+        self.mode = mode
+    }
+
+    /// The normalized path of ``root``.
+    public var rootPath: String { Location.normalizedPath(root.path(percentEncoded: false)) }
+    /// The normalized path of ``folder``.
+    public var folderPath: String { Location.normalizedPath(folder.path(percentEncoded: false)) }
+    /// Whether the page shows the folder the analysis started at.
+    public var isAtRoot: Bool { rootPath == folderPath || !Location.path(folderPath, isInside: rootPath) }
+
+    /// The same page for another folder of the analysis.
+    public func showing(_ folder: URL) -> StorageView { StorageView(root: root, folder: folder, mode: mode) }
+    /// The same folder listed in another way.
+    public func listing(_ mode: Mode) -> StorageView { StorageView(root: root, folder: folder, mode: mode) }
 }
 
 /// The identity of a library. The four Windows libraries have well-known identifiers;

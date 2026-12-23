@@ -162,6 +162,7 @@ struct FolderTypeTitleTests {
         #expect(FolderType.allCases.map(\.rawValue) == [
             "generalItems", "documents", "pictures", "music", "videos", "downloads", "home", "thisMac", "network",
             "networkHost", "trash", "libraries", "gallery", "searchResults", "tagResults", "archive", "device", "allTags",
+            "storage", "largestFiles", "duplicates",
         ])
         #expect(FolderType(rawValue: "allTags") == .allTags)
         #expect(FolderType.tagView.rawValue == "tagResults")

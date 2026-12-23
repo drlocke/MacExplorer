@@ -86,7 +86,9 @@ public struct ItemSorter: Sendable {
             if descriptor.key == .name, let nameRanks { return nameRanks }
             return self.columnRanks(of: items, key: descriptor.key, collation: collation)
         }
-        let isFolder = items.map(\.sortsAsFolder)
+        // Measured sizes (DEV-206) compare folders with files: the largest item is on top.
+        let isMeasured = descriptors.first.map { Self.measuredKeys.contains($0.key) } ?? false
+        let isFolder = isMeasured ? [Bool](repeating: false, count: count) : items.map(\.sortsAsFolder)
         let primaryAscending = descriptors.first?.ascending ?? true
         let foldersFirst = options.keepsFoldersOnTop || primaryAscending
         // Pack block + up to three column ranks into one word and the name rank + position into
@@ -146,6 +148,9 @@ extension ItemSorter {
     /// The item count above which per-item values are computed in chunks on all cores.
     static let parallelThreshold = 20_000
 
+    /// The columns of the disk space analysis (DEV-206).
+    static let measuredKeys: Set<PropertyKey> = [.storageSize, .storageShare]
+
     /// The natural-order keys of the display names of `items` (of the items at `indices`
     /// only, in their order, when given).
     func nameKeys(of items: [FileItem], at indices: [Int]?, collation: NaturalCompare) -> [NaturalCompare.SortKey] {
@@ -162,7 +167,9 @@ extension ItemSorter {
     func columnRanks(of items: [FileItem], key: PropertyKey, collation: NaturalCompare) -> [Int] {
         let provider = options.valueProvider
         let context = options.valueContext
-        let values = Self.parallelMap(count: items.count) { provider?(items[$0], key) ?? items[$0].propertyValue(for: key, context: context) }
+        var values = Self.parallelMap(count: items.count) { provider?(items[$0], key) ?? items[$0].propertyValue(for: key, context: context) }
+        // A folder that is not measured yet is the smallest, not the largest.
+        if Self.measuredKeys.contains(key) { values = values.map { $0.isMissing ? .number(-1) : $0 } }
         if let ranks = Self.numericRanks(of: values) { return ranks }
         var slots: [PropertyValue: Int] = [:]
         var distinct: [PropertyValue] = []

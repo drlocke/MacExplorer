@@ -470,7 +470,27 @@ final class SnapshotSession {
             await showSecondFolder(in: window)
         case .workspaces:
             await showWorkspaces(in: window, environment: environment)
+        case .diskSpace:
+            await showDiskSpace(.folders, tab: tab, until: deadline)
+        case .largestFiles:
+            await showDiskSpace(.largestFiles, tab: tab, until: deadline)
+        case .duplicates:
+            await showDiskSpace(.duplicates, tab: tab, until: deadline)
         }
+    }
+
+    /// Analyses the tab's folder and shows a list of the finished analysis.
+    private static func showDiskSpace(_ mode: StorageView.Mode, tab: TabModel, until deadline: ContinuousClock.Instant) async {
+        guard let folder = tab.folderURL else { return }
+        await tab.analyzeDiskSpace(of: folder)
+        await tab.showStorageList(mode)
+        let storage = tab.app.storage
+        func isRunning() -> Bool { mode == .duplicates ? storage.duplicates(in: folder).isRunning : storage.analysis(of: folder).isRunning }
+        while isRunning() || tab.contents.isArranging || tab.contents.snapshot.isEmpty, ContinuousClock.now < deadline {
+            try? await Task.sleep(for: .milliseconds(50))
+        }
+        // The chart and the list follow the finished analysis.
+        try? await Task.sleep(for: .milliseconds(800))
     }
 
     /// Opens Downloads beside the tab's folder.

@@ -2052,6 +2052,24 @@
         }
       }
     },
+    "breadcrumb.storage.title": {
+      "comment": "First crumb of a disk space analysis (DEV-206).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicherplatz"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disk Space"
+          }
+        }
+      }
+    },
     "bucket.alpha.aToH": {
       "comment": "Group By and column filter bucket label (Appendix C §C.3, VIEW-053…VIEW-056).",
       "extractionState": "manual",
@@ -10664,6 +10682,24 @@
         }
       }
     },
+    "command.tools.analyzeDiskSpace.title": {
+      "comment": "Disk space analysis (DEV-206).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicherplatz analysieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyze Disk Space"
+          }
+        }
+      }
+    },
     "command.tools.askAboutFile.title": {
       "extractionState": "manual",
       "localizations": {
@@ -15342,6 +15378,24 @@
         }
       }
     },
+    "folderType.duplicates": {
+      "comment": "Disk space analysis (DEV-206).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplikate"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicates"
+          }
+        }
+      }
+    },
     "folderType.gallery": {
       "comment": "Folder type template name (VIEW-071, Appendix B §B.4.2).",
       "extractionState": "manual",
@@ -15468,6 +15522,24 @@
         }
       }
     },
+    "folderType.largestFiles": {
+      "comment": "Disk space analysis (DEV-206).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Größte Dateien"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Largest Files"
+          }
+        }
+      }
+    },
     "folderType.libraries": {
       "comment": "Folder type template name (VIEW-071, Appendix B §B.4.2).",
       "extractionState": "manual",
@@ -15572,6 +15644,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Search results"
+          }
+        }
+      }
+    },
+    "folderType.storage": {
+      "comment": "Disk space analysis (DEV-206).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicherplatz"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disk Space"
           }
         }
       }
@@ -17396,6 +17486,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ – Search Results in %2$@"
+          }
+        }
+      }
+    },
+    "location.storage.title %@": {
+      "comment": "Tab title; %@ is the folder name (DEV-206).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Speicherplatz: %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disk Space: %@"
           }
         }
       }
@@ -20465,6 +20573,42 @@
         }
       }
     },
+    "property.duplicateGroup.title": {
+      "comment": "Disk space analysis (DEV-206).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplikate"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicates"
+          }
+        }
+      }
+    },
+    "property.duplicateStatus.title": {
+      "comment": "Disk space analysis (DEV-206).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Status"
+          }
+        }
+      }
+    },
     "property.duration.title": {
       "comment": "Column and property title (Appendix C §C.1, VIEW-023).",
       "extractionState": "manual",
@@ -22945,6 +23089,42 @@
           "stringUnit": {
             "state": "translated",
             "value": "Slide count"
+          }
+        }
+      }
+    },
+    "property.storageShare.title": {
+      "comment": "Disk space analysis (DEV-206).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Anteil"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share"
+          }
+        }
+      }
+    },
+    "property.storageSize.title": {
+      "comment": "Disk space analysis (DEV-206).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Belegt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Used"
           }
         }
       }

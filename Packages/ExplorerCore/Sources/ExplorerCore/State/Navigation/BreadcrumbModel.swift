@@ -32,6 +32,8 @@ public struct BreadcrumbSegment: Hashable, Sendable, Identifiable {
         case specialFolder
         /// The final "Search Results in …" crumb.
         case searchResults
+        /// The first crumb of a disk space analysis; the analysed folder follows (DEV-206).
+        case storage
     }
 
     /// Stable within one model: the segment's position and location identity.
@@ -53,13 +55,14 @@ public struct BreadcrumbSegment: Hashable, Sendable, Identifiable {
 
     /// Whether items may be dropped onto the segment (NAV-019): file-system segments and the
     /// Trash accept drops; This Mac, Network, Home, Gallery, Libraries, search results and
-    /// read-only archive and device segments refuse them.
+    /// read-only archive and device segments and a disk space analysis refuse them.
     public var acceptsDrops: Bool {
-        switch kind {
+        if case .storage = location { return false }
+        return switch kind {
         case .volume, .folder, .cloudRoot, .networkShare: true
         case .virtualRoot: location == .trash
         case .specialFolder: location == .special(.applications)
-        case .networkHost, .archive, .archiveFolder, .device, .deviceFolder, .library, .tag, .searchResults: false
+        case .networkHost, .archive, .archiveFolder, .device, .deviceFolder, .library, .tag, .searchResults, .storage: false
         }
     }
 
@@ -187,13 +190,20 @@ public struct BreadcrumbModel: Hashable, Sendable {
             return Self.chain(for: location, context: context)
         }()
         chain += target
-        let built = chain.enumerated().map { index, item in
+        var built = chain.enumerated().map { index, item in
             Self.segment(for: item, index: index, isCurrent: index == chain.count - 1, context: context)
+        }
+        if case .storage(let view) = location {
+            let root = Location.storage(view.showing(view.root))
+            built.insert(BreadcrumbSegment(id: "storage:" + root.identityKey, location: root, title: loc("breadcrumb.storage.title"), kind: .storage,
+                                           isCurrent: false, posixPath: nil, tagColor: nil, symbolName: root.symbolName), at: 0)
         }
         segments = built
         if case .search(let request) = location {
             let scopeTitle = request.connector?.shortName ?? (built.count >= 2 ? built[built.count - 2].title : "")
             title = Location.searchTitle(query: request.query, scopeName: scopeTitle)
+        } else if case .storage = location {
+            title = Location.storageTitle(folderName: built.last?.title ?? "")
         } else {
             title = built.last?.title ?? ""
         }
@@ -221,6 +231,7 @@ public struct BreadcrumbModel: Hashable, Sendable {
         var current = location
         while chain.count < 512 {
             if let path = current.folderPath, context.volumes.cloudRoot(at: path) != nil { break }
+            if case .storage(let view) = current, view.isAtRoot { break }
             guard let parent = current.parent(in: context.volumes, serversUnderNetwork: context.serversUnderNetwork) else { break }
             chain.append(parent)
             current = parent
@@ -284,6 +295,8 @@ public struct BreadcrumbModel: Hashable, Sendable {
             return make(context.deviceName(id), .device)
         case .special(let id):
             return make(Location.specialFolderName(id), .specialFolder)
+        case .storage(let view):
+            return make(context.displayName(ofFolder: view.folderPath), .folder, path: view.folderPath)
         }
     }
 
@@ -327,6 +340,8 @@ public struct BreadcrumbModel: Hashable, Sendable {
         case .device(let id, let inner):
             let innerPath = Location.normalizedInnerPath(inner)
             return innerPath.isEmpty ? context.deviceName(id) : context.deviceName(id) + "/" + innerPath
+        case .storage(let view):
+            return context.presentedPath(view.folderPath)
         }
     }
 

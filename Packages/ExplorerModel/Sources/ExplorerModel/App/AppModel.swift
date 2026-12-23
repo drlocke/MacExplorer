@@ -73,6 +73,9 @@ public final class AppModel {
     /// The Gallery (PANE-058, PANE-062).
     public var gallery: GalleryModel { storageGallery }
     @ObservationIgnored private var storageGallery: GalleryModel!
+    /// The disk space analyses and duplicate searches (DEV-206 … DEV-209).
+    public var storage: StorageCenter { storageStorage }
+    @ObservationIgnored private var storageStorage: StorageCenter!
     /// The providers of the virtual locations (registered with ``locationProviders``).
     @ObservationIgnored public private(set) var virtualProviders = VirtualLocationProviders()
     /// Model-to-model events (``addObserver(_:)``).
@@ -311,6 +314,7 @@ public final class AppModel {
         storageNetwork = NetworkModel(app: self, browser: services.locations.network, shares: services.locations.shares)
         storageDevices = DevicesModel(app: self, browser: services.locations.devices)
         storageGallery = GalleryModel(app: self)
+        storageStorage = StorageCenter(app: self)
         folderProvider.dependencies.volumeLookup = { [weak self] url in self?.volumes.volume(containing: url) }
         searchProvider.settings = { [weak self] in self?.settings ?? AppSettings() }
         locationProviders.register(folderProvider, priority: 0)
@@ -327,6 +331,7 @@ public final class AppModel {
         trash.start()
         network.start()
         gallery.start()
+        storage.start()
         capacities.start()
         nameIndex = NameIndexController(app: self, index: services.nameIndex)
         nameIndex.start()
@@ -357,6 +362,7 @@ public final class AppModel {
         providers.tag = tagProvider
         providers.special = SpecialFolderLocationProvider(folders: folderProvider, specialFolders: specialFolders)
         providers.device = DeviceLocationProvider(devices: devices, scheduler: scheduler)
+        providers.storage = StorageLocationProvider(app: self, folders: folderProvider)
         for provider in providers.all { locationProviders.register(provider, priority: 10) }
         virtualProviders = providers
         searchProvider.locations = { [weak self] _ in self?.searchLocations() ?? SearchEngine.Locations() }
@@ -494,6 +500,7 @@ public final class AppModel {
                 arrangement.keepsFoldersOnTop = newSettings[AppSettings.Keys.viewKeepFoldersOnTop]
                 arrangement.usesNaturalOrder = newSettings[AppSettings.Keys.viewNaturalSort]
                 arrangement.sizeUnits = newSettings[AppSettings.Keys.viewSizeUnits]
+                arrangement.adapt(to: tab.location)
                 tab.contents.settings = arrangement
                 tab.selection.sizeUnits = arrangement.sizeUnits
                 tab.selection.showsFileNameExtensions = arrangement.showsFileNameExtensions
@@ -554,6 +561,7 @@ public final class AppModel {
         arrangement.readsFolderSizes = services.folderSizes != nil
         // Temps of running operations are never listed (OPS-G011).
         arrangement.operationTemporaries = operations.activeTemporaryItems
+        arrangement.adapt(to: location)
         return arrangement
     }
 
@@ -1506,6 +1514,7 @@ public final class AppModel {
         network.stop()
         devices.deactivate()
         gallery.stop()
+        storage.stop()
         capacities.stop()
     }
 

@@ -13,6 +13,7 @@ struct FolderTemplatesTests {
             "`videos`": "videos", "`downloads`": "downloads", "This Mac": "thisMac", "Network": "network",
             "Network host (share list)": "networkHost", "Trash": "trash", "Search results (template `searchResults`)": "searchResults",
             "Tag view (template `tagResults`)": "tagResults", "Archive (inside)": "archive", "Libraries (root)": "libraries",
+            "Disk space: folders": "storage", "Disk space: largest files": "largestFiles", "Disk space: duplicates": "duplicates",
         ]
         var result: [String: (String, [(String, Double)])] = [:]
         var inSection = false
@@ -33,7 +34,7 @@ struct FolderTemplatesTests {
     }()
 
     @Test func appendixTablesAreReadable() {
-        #expect(Self.appendixTemplates.count == 14)
+        #expect(Self.appendixTemplates.count == 17)
     }
 
     /// Devices (DEV-028) and All Tags (MAC-G020) are specified outside Appendix C §C.2.
@@ -69,6 +70,9 @@ struct FolderTemplatesTests {
         (.networkHost, [ExplorerCore.SortDescriptor(key: .name)], nil, true),
         (.archive, [ExplorerCore.SortDescriptor(key: .name)], nil, true),
         (.libraries, [ExplorerCore.SortDescriptor(key: .name)], nil, true),
+        (.folderType(.storage), [ExplorerCore.SortDescriptor(key: .storageSize, ascending: false)], nil, true),
+        (.folderType(.largestFiles), [ExplorerCore.SortDescriptor(key: .storageSize, ascending: false)], nil, true),
+        (.folderType(.duplicates), [ExplorerCore.SortDescriptor(key: .name)], .duplicateGroup, true),
     ]
 
     @Test(arguments: sortAndGroup)
@@ -168,7 +172,7 @@ struct FolderTemplatesTests {
     @Test func templateIdentifiersAndRawValues() {
         #expect(FolderTemplates.TemplateID.allWithViews.map(\.rawValue) == [
             "generalItems", "documents", "pictures", "music", "videos", "downloads", "searchResults", "tagResults", "trash",
-            "thisMac", "network", "networkHost", "archive", "libraries", "device", "allTags",
+            "thisMac", "network", "networkHost", "archive", "libraries", "device", "allTags", "storage", "largestFiles", "duplicates",
         ])
         #expect(FolderTemplates.TemplateID(rawValue: "tagResults") == .tagResults)
         #expect(FolderTemplates.TemplateID(rawValue: "tagView") == .tagResults, "legacy spelling")

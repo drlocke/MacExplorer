@@ -63,6 +63,8 @@ enum ContentStateAction: Hashable, Sendable {
     /// Disconnect a network volume whose server stopped responding (DEV-052): ejects the volume
     /// mounted at the URL.
     case disconnect(URL)
+    /// Starts the analysis or the search for duplicates of a disk space page (DEV-206, DEV-208).
+    case startStorageWork
 
     /// The button title.
     func title(placeholderTitle: String? = nil) -> String {
@@ -82,6 +84,7 @@ enum ContentStateAction: Hashable, Sendable {
         case .searchWeb: loc("state.search.web")
         case .properties: loc("state.access.properties")
         case .goBack: loc("state.access.goBack")
+        case .startStorageWork: loc("storage.start")
         case .openPrivacySettings, .connect, .searchAgain, .tryAgain: placeholderTitle ?? NavigationTexts.tryAgainTitle
         }
     }
@@ -125,6 +128,7 @@ enum BrowserContentState: Equatable {
         // Home draws its own sections and their hints (PANE-040).
         if tab.location == .home { return .items }
         if tab.location == .trash, tab.app.trash.needsFullDiskAccess { return trashCard }
+        if let state = storageState(of: tab) { return state }
         let contents = tab.contents
         let gathers = gathersResults(tab.location)
         switch contents.loadingState {

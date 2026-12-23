@@ -132,6 +132,7 @@ struct AddressResolverTests {
         case .allTags: return "allTags"
         case .special(let id): return "special " + id.rawValue
         case .device(let id, let inner): return "device \(id.rawValue)|\(inner)"
+        case .storage(let view): return "storage \(view.mode.rawValue) " + path(view.folder)
         }
     }
 

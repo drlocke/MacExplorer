@@ -1050,6 +1050,8 @@ public final class NavigationTreeModel {
         switch location {
         case .folder(let url):
             return await revealFolder(url.modelPath)
+        case .storage(let view):
+            return await revealFolder(view.folderPath)
         case .archive(let archive, let inner):
             guard var id = await revealFolder(archive.modelPath) else { return nil }
             for component in inner.split(separator: "/").map(String.init) {

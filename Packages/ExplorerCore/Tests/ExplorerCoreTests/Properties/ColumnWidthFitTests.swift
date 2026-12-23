@@ -73,7 +73,7 @@ struct ColumnWidthFitTests {
         }
         samples.append(LocalizationOverride.withLanguage("en") { SizeFormatter.calculatingText })
         let sizeKeys = PropertyCatalog.all.filter { $0.valueType == .size }.map(\.key)
-        #expect(sizeKeys.count == 6)
+        #expect(sizeKeys.count == 7)
         for key in sizeKeys {
             for sample in samples {
                 #expect(Self.width(of: sample) <= (try Self.width(of: key)), "\(key): “\(sample)”")
