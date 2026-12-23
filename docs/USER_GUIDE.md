@@ -30,7 +30,7 @@ This guide is for two kinds of readers:
 
 | Chapter | What you learn |
 |---|---|
-| [5. Working with files and folders](guide/05-files-and-folders.md) | **Cut, Copy and Paste with ⌘X, ⌘C and ⌘V**, name conflicts, new folders and files, renaming, progress and undo, drag and drop with modifier keys, the Trash, compressing and extracting, Properties, Open With, Send To, Quick Actions, tags and sharing. |
+| [5. Working with files and folders](guide/05-files-and-folders.md) | **Cut, Copy and Paste with ⌘X, ⌘C and ⌘V**, name conflicts, new folders and files, renaming, progress and undo, drag and drop with modifier keys, the Trash, compressing and extracting, Properties, Open With, Send To, Quick Actions, tags, sharing, and comparing folders and files. |
 | [6. Panes, preview and Quick Look](guide/06-panes-and-preview.md) | The details pane, the preview pane and the file formats it shows, Quick Look and the status bar. |
 | [7. Search](guide/07-search.md) | The search box, search scopes, the search syntax (`kind:`, `date:`, `size:`), indexed and non-indexed locations, saved searches, and the Windows search options. |
 | [8. Locations, drives and devices](guide/08-locations-and-devices.md) | Drives and volumes, ejecting, network servers and mapped drives, cloud storage, iPhones and cameras, archives as folders, the Trash, Libraries and tag views. |
@@ -64,6 +64,7 @@ This guide is for two kinds of readers:
 | Type a path or jump to a folder | [Navigating](guide/02-navigation.md) |
 | Work with several folders side by side | [Tabs and windows](guide/03-tabs-and-windows.md) |
 | See file extensions or hidden files | [Views](guide/04-views.md) |
+| See what is different in two folders or files | [Compare folders and files](guide/05-files-and-folders.md#compare-folders-and-files) |
 | Preview a file without opening it | [Panes, preview and Quick Look](guide/06-panes-and-preview.md) |
 | Find a file | [Search](guide/07-search.md) |
 | Eject a USB drive or connect to a server | [Locations, drives and devices](guide/08-locations-and-devices.md) |

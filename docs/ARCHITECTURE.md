@@ -370,6 +370,17 @@ flowchart LR
   non-persistent website data store, and remote content blocked until the user loads it.
 - The Space bar opens the system Quick Look panel (`QuickLookPanelController`).
 
+## Comparing
+
+- `Location.comparison(ComparisonRequest)` is a location like any other: tab, breadcrumb, history and
+  session need no special case. `TabModel.comparison` holds the `ComparisonModel` of the tab.
+- `FolderComparer` (ExplorerFileSystem) streams both trees and then the results of the file contents;
+  `ComparisonTree`, `TextComparison`, `ByteComparison` and `ComparisonCopyPlan` (ExplorerCore) are
+  pure values.
+- Copying turns the plan into a normal copy operation. Its approved replacements carry the size and
+  date the user saw in the preview; a file that changed since goes to the conflict dialog.
+- ExplorerBrowserUI shows a comparison as a layout family of its own (`BrowserLayoutFamily.comparison`).
+
 ## Persistence
 
 | Data | Location | Owner |

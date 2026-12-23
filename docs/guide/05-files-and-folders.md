@@ -35,6 +35,7 @@ sections below say so in a **Coming from Windows** or **Coming from Finder** not
 - [Quick Actions, custom actions and Services](#quick-actions-custom-actions-and-services)
 - [Tags](#tags)
 - [Share and AirDrop](#share-and-airdrop)
+- [Compare folders and files](#compare-folders-and-files)
 
 ## Quick reference
 
@@ -735,6 +736,63 @@ assign, for example, ⌃1 to ⌃7 in **Settings ▸ Keyboard**.
 
 **Share while dragging:** turn on **Settings ▸ Files ▸ Drag and drop ▸ Show share targets while
 dragging**, then drag files to the top of the window to drop them onto AirDrop, Mail or Messages.
+
+## Compare folders and files
+
+Is the backup complete? Which of two versions is the newer one, and what changed? A comparison shows
+two folders or two files side by side in a tab of its own.
+
+**Start a comparison:**
+
+| What you have | What to do |
+|---|---|
+| Two items in the same folder | Select both, right-click, **Compare** |
+| Two items in different places | Right-click the first, **Remember for Comparison**; right-click the second, **Compare with "Name"** |
+| Two open tabs | Right-click one of the tabs, **Compare with Tab ▸**, choose the other |
+
+The same commands are in **Tools ▸ Compare**. You can compare a folder with a folder and a file with a
+file, but not aliases, items in archives or items in the Trash.
+
+**Folders.** Both folders are shown as trees with matching rows. The symbol in the middle says what is
+going on:
+
+| Symbol | Meaning |
+|---|---|
+| = | The same contents, even if the dates differ |
+| ≠ | Different |
+| ‹ or › in a circle | Different, and the item on this side is newer |
+| ← or → | Only on this side |
+
+Click the filters above the trees to see only some of them, for example **Right Newer** and **Only
+Right**. While MacExplorer reads the files, the status bar shows the progress; the button next to it,
+or ⌘., stops. Files that were not read yet are compared by size and date, and so are files that are
+only in the cloud. Double-click a pair of files, or press ↩ Return, to see what is different in them;
+⌘[ goes back to the folders.
+
+**Files.** What you see depends on the files:
+
+- **Texts** have aligned lines. Changes inside a line are highlighted, and the strip at the right edge
+  shows where in the text they are. **Options ▾** in the command bar ignores white space, upper and
+  lower case, or line endings. Texts over 10 MB are compared byte by byte.
+- **Images** are shown side by side, or as an **Overlay** with a slider that fades from one to the
+  other.
+- **Other files** are compared byte by byte: you see whether they are the same, where the first
+  difference is, and how many bytes differ. An inserted byte moves everything behind it, so all of
+  that counts as different.
+
+**Copy from one side to the other:**
+
+| Task | Keys | Command bar |
+|---|---|---|
+| Next, previous difference | ⌥⌘↓, ⌥⌘↑ | The arrows; they count **Difference 1 of 3** |
+| Copy the selection to the left, to the right | ⌥⌘←, ⌥⌘→ | **Copy to Left**, **Copy to Right** |
+| Swap the sides | – | The ⇄ button |
+
+Before several items are copied or a file is replaced, a list shows what will be new and what will be
+replaced. A newer file that would be replaced by an older one is marked in red. Replaced files go to the
+Trash, and ⌘Z brings them back. Copying never deletes anything on the other side.
+
+If another program changes the files, press ⌘R to compare again.
 
 ---
 

@@ -19,6 +19,12 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **Workspaces** in the navigation pane save all tabs of a window with their folders and views. A
   click, or ⌥⇧⌘1 to ⌥⇧⌘9, replaces the tabs of the window with the saved ones; ⇧⌘T brings back the
   previous tabs. A workspace changes only when you choose **Update with Current Tabs**.
+- **Compare** two folders or two files in a tab. Folders are shown side by side with what is
+  different, newer or missing on each side; texts with aligned lines and highlighted changes, images
+  side by side or overlaid, other files byte by byte. **Copy to Left** and **Copy to Right** (⌥⌘←,
+  ⌥⌘→) show first what will be new and what will be replaced, and Undo brings replaced files back.
+  Select two items and choose **Compare**, use **Remember for Comparison** for items in different
+  places, or **Compare with Tab**.
 
 ### Changed
 
