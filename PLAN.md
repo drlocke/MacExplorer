@@ -861,6 +861,7 @@ Detailed specification: [`docs/plan/features/03-views.md`](docs/plan/features/03
 | VIEW-156 | Custom folder picture and folder icon | → | cross-reference | — |
 | VIEW-157 | Thumbnail pipeline, cache and placeholders | P0 | full | ExplorerPreview |
 | VIEW-158 | Thumbnails on network, removable and cloud locations | P1 | partial | ExplorerPreview |
+| VIEW-159 | 3D model thumbnails (STL, 3MF) | P1 | full | ExplorerPreview |
 | VIEW-160 | Alias and symbolic link arrow overlay | P0 | full | ExplorerPreview |
 | VIEW-161 | Sync / availability status overlays and Status column | → | cross-reference | — |
 | VIEW-162 | Shared overlay | → | cross-reference | — |

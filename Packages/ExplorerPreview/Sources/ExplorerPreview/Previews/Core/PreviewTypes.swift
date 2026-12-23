@@ -222,6 +222,12 @@ public enum PreviewUnsupportedReason: Sendable, Hashable {
     case unsupportedMediaFormat
     /// A model format the system cannot load (glTF without a system loader, PANE-092).
     case unsupportedModelFormat
+    /// A 3D model file that is cut off or contradicts itself (PANE-092).
+    case damagedModel
+    /// A 3D model file without triangles (PANE-092).
+    case emptyModel
+    /// A 3D model above the limits of the preview (PANE-092).
+    case complexModel
 }
 
 /// Every state of the preview pane (PANE-094, PANE-097, PANE-099).
@@ -336,6 +342,9 @@ extension PreviewState {
             let detail: String? = switch reason {
             case .noRenderer: nil
             case .unsupportedMediaFormat, .unsupportedModelFormat: loc("preview.state.unsupported.openInOtherApp")
+            case .damagedModel: loc("preview.state.unsupported.damagedModel")
+            case .emptyModel: loc("preview.state.unsupported.emptyModel")
+            case .complexModel: loc("preview.state.unsupported.complexModel")
             }
             return PreviewStatePresentation(symbolName: "doc.questionmark", message: loc("preview.state.noPreview"), detail: detail)
         case .folder:

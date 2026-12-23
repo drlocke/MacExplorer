@@ -19,6 +19,11 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **Workspaces** in the navigation pane save all tabs of a window with their folders and views. A
   click, or ⌥⇧⌘1 to ⌥⇧⌘9, replaces the tabs of the window with the saved ones; ⇧⌘T brings back the
   previous tabs. A workspace changes only when you choose **Update with Current Tabs**.
+- 3D models: `.3mf` and `.stl` files show the model as their thumbnail in every layout and in the
+  details pane; a 3MF file shows the picture its slicer stored in it. The preview pane shows 3MF
+  files, too: rotate, move and zoom the model with the mouse, the trackpad or the keyboard, and see
+  its size in millimeters and the number of triangles and objects. Damaged and very large models
+  say why there is no preview.
 
 ### Changed
 

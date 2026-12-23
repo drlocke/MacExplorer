@@ -111,7 +111,7 @@ previewed. A new selection cancels the previous preview at once.
 | Fonts | TTF, OTF, TTC, OTC, DFONT, WOFF, WOFF2 | A specimen in several sizes, with **Install Font** (or "Installed"). |
 | Email | EML, EMLX, Outlook MSG | From, To, Cc, Subject, Date, the message and its attachments (click to open, Control-click to save). |
 | Archives | ZIP, 7z, RAR, tar and compressed tar, ISO, CAB | The list of contents with sizes and dates, the totals, and **Extract All…**. |
-| 3D models | USDZ and other USD files, Reality files, STL, OBJ, PLY, ABC; glTF/GLB when macOS can load them | A model you can rotate and zoom, with **Reset View**. |
+| 3D models | 3MF, STL, OBJ, PLY, ABC, USDZ and other USD files, Reality files; glTF/GLB when macOS can load them | A model you can rotate, move and zoom; for 3MF and STL with its size in millimeters and the number of triangles and objects. See [3D models](#3d-models). |
 | Links | Aliases, symbolic links, internet shortcuts (`.webloc`, `.url`, `.inetloc`), Windows shortcuts (`.lnk`) | The original item or the address, with **Show Original**. Windows shortcuts show their target, arguments and start folder. |
 
 A picture in the preview pane, with its dimensions and color profile under it:
@@ -129,6 +129,7 @@ View ▸ Advanced settings ▸ Show rich previews in the preview pane**.
 | Message | Meaning |
 |---|---|
 | Select a file to preview. | Nothing is selected. |
+| The 3D model is damaged or incomplete. / The file contains no 3D model. / This 3D model is too large for the preview. | An STL or 3MF file that MacExplorer can't show; see [3D models](#3d-models). |
 | No preview available. | A folder, or a file type without a previewer. Turn on **Preview folder contents** (see below) to see folder thumbnails. |
 | N items selected | Several items are selected; see the setting below. |
 | This file is stored in … Download it to preview. | A cloud-only file. **Download Now** downloads it; nothing is downloaded on its own. |
@@ -143,6 +144,24 @@ View ▸ Advanced settings ▸ Show rich previews in the preview pane**.
   ⌘A and ⌘C. While the pane has the focus, ⌘C copies text, not files. ⎋ returns to the file list.
 - Previews are read-only.
 - You can drag a picture or selected text out of the preview into another app.
+
+### 3D models
+
+| To | Mouse or trackpad | Keyboard (focus in the preview) |
+|---|---|---|
+| Rotate and tilt | Drag; or turn two fingers | Arrow keys |
+| Move | Drag with the right or middle button, or hold ⇧ and drag | ⇧ and the arrow keys |
+| Zoom | Pinch or scroll, or the buttons above the model | + and − |
+| Show the first view again | **Reset View**, or double-tap with two fingers | 0 |
+
+- The size is width × depth × height. STL files store no unit; MacExplorer reads them in
+  millimeters, like every slicer. With several objects it is the size of all of them together.
+- Files from Bambu Studio, OrcaSlicer, PrusaSlicer and other programs that write 3MF work.
+  MacExplorer shows the shapes, not the filament colors; the thumbnail of a 3MF file is the picture
+  that the slicer stored, if there is one.
+- A sliced file without a model (`.gcode.3mf`) shows the picture of its plate.
+- Models with more than two million triangles and STL files over 256 MB are not shown. Open them
+  with your 3D app.
 
 ### Preview settings
 

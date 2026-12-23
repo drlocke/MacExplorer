@@ -138,6 +138,7 @@ Conventions:
 | VIEW-156 | Custom folder picture and folder icon | full | P2 |
 | VIEW-157 | Thumbnail pipeline, cache and placeholders | full | P0 |
 | VIEW-158 | Thumbnails on network, removable and cloud locations | partial | P1 |
+| VIEW-159 | 3D model thumbnails (STL, 3MF) | full | P1 |
 | VIEW-160 | Shortcut arrow overlay | full | P0 |
 | VIEW-161 | Sync / availability status overlays and Status column | partial | P1 |
 | VIEW-162 | Shared overlay | partial | P2 |
@@ -1296,6 +1297,13 @@ The Search tab options are owned by the SRCH area. This section records them so 
 - **Mac:** Network volumes (`volumeIsLocalKey == false`) get lower concurrency and an optional "Show thumbnails on network volumes" setting. iCloud/File Provider files that are not downloaded (`ubiquitousItemDownloadingStatus == .notDownloaded`) must **not** trigger a download: QL uses provider thumbnails where available (`NSFileProviderThumbnailing` on the provider side). Otherwise show the icon. Removable volumes: normal. TCC: reading thumbnails in Desktop/Documents/Downloads, removable and network volumes needs the corresponding TCC consent (non-sandboxed apps get per-folder prompts, or Full Disk Access).
 - **Shortcut / Design:** —
 - **Feasibility:** partial (depends on the provider supplying thumbnails for evicted cloud files)
+- **Priority:** P1
+
+#### VIEW-159 — 3D model thumbnails (STL, 3MF)
+- **Windows:** 3D Viewer and 3D Builder (or PowerToys for STL) install thumbnail handlers that draw the model; slicers store a picture of the plate in the 3MF package.
+- **Mac:** Probed on macOS 27.2 with generated cubes: `QLThumbnailGenerator` has no thumbnail for 3MF (error 102), `MDLAsset.canImportFileExtension("3mf")` is false and RealityKit has no importer. For STL Quick Look draws a flat grey front view (1.5 s for the first one) and Model I/O loads the mesh. So both formats need own readers (STL is trivial, 3MF is a ZIP with XML) and an own renderer.
+- **Shortcut / Design:** Transparent background, no page border, the same view as the preview pane.
+- **Feasibility:** full
 - **Priority:** P1
 
 ---

@@ -133,6 +133,7 @@ This area specifies how a folder's contents are presented and selected: the eigh
 | VIEW-156 | Custom folder picture and folder icon | — | — | → PANE-139 (panes area) |
 | VIEW-157 | Thumbnail pipeline, cache and placeholders | P0 | full | ExplorerPreview |
 | VIEW-158 | Thumbnails on network, removable and cloud locations | P1 | partial | ExplorerPreview |
+| VIEW-159 | 3D model thumbnails (STL, 3MF) | P1 | full | ExplorerPreview |
 | VIEW-160 | Alias and symbolic link arrow overlay | P0 | full | ExplorerPreview + ExplorerDesign |
 | VIEW-161 | Sync / availability status overlays and Status column | — | — | → DEV-062 (devices area) |
 | VIEW-162 | Shared overlay | — | — | → DEV-070 (devices area) |
@@ -859,7 +860,7 @@ Scope decision: in scope as a purely additive Mac adaptation of the Windows Deta
 - Notes: —
 
 **VIEW-154 · Other thumbnail formats** — `P1` · `partial` · owner: ExplorerPreview(ThumbnailService)
-- Behaviour: Fonts (glyph sample), USDZ/Reality/OBJ/STL models, audio files with embedded artwork, `.webloc` (link icon), application bundles (bundle icon), archives (type icon), and every format with an installed third-party Quick Look thumbnail extension show thumbnails automatically. Windows `.exe` and `.lnk` files show their type icon only.
+- Behaviour: Fonts (glyph sample), USDZ/Reality/OBJ models (STL and 3MF: VIEW-159), audio files with embedded artwork, `.webloc` (link icon), application bundles (bundle icon), archives (type icon), and every format with an installed third-party Quick Look thumbnail extension show thumbnails automatically. Windows `.exe` and `.lnk` files show their type icon only.
 - Mac implementation: `QLThumbnailGenerator` (system and third-party `QLThumbnailProvider` extensions); audio fallback AVFoundation `commonKeyArtwork`.
 - Notes: Partial: no system thumbnailer for Windows executables and shortcut targets.
 
@@ -879,6 +880,11 @@ Scope decision: in scope as a purely additive Mac adaptation of the Windows Deta
 - Behaviour: Network and slow volumes: thumbnails with "Show thumbnails" (Settings ▸ View ▸ Network and slow volumes, default on) for visible items only, at most 2 concurrent jobs per volume, started after scrolling has paused 150 ms. Removable volumes follow their performance class (VIEWS-G270). Cloud items that are not downloaded never trigger a download: they show the provider's thumbnail when Quick Look gets one, otherwise the type icon with a cloud badge. Items in TCC-protected locations without consent show icons and never re-prompt per item.
 - Mac implementation: Key `view.network.thumbnails` (Bool, true); dataless policy of VIEWS-G274; volume class from `VolumeClassifier`.
 - Notes: Partial: depends on providers supplying thumbnails for evicted files.
+
+**VIEW-159 · 3D model thumbnails (STL, 3MF)** — `P1` · `full` · owner: ExplorerPreview(ModelThumbnailRenderer)
+- Behaviour: `.3mf` and `.stl` files show the model as their thumbnail wherever thumbnails appear (icon layouts, Tiles, Content, details pane, Properties, conflict dialog), without a page border and on a transparent background. A 3MF file shows the picture its slicer stored (the plate in its filament colours) when there is one of at least 128 pixels that is not blank; otherwise, and for every STL file, MacExplorer draws the triangles from the front right, slightly above, with the build direction (Z) up. Damaged files, files without a model and models above the limits keep the type icon (an STL file: Quick Look's picture, if it has one). Cloud-only files are never read (VIEW-158).
+- Mac implementation: own readers (`STLParser` for binary and ASCII STL; `ThreeMFPackage` for 3MF with units, components, transforms, several objects and the Production Extension of Bambu Studio and OrcaSlicer) and a depth-buffered CPU rasterizer on two background queues, cancellable. Files are untrusted: at most 2 million triangles, 256 MB per STL file, 256 MB of uncompressed XML and 100,000 placements per 3MF file; no document type declarations. A Quick Look thumbnail extension for 3MF takes precedence.
+- Notes: macOS 27 has no Quick Look, Model I/O or RealityKit support for 3MF, and its STL thumbnail is a flat grey front view. Colours and materials inside a 3MF file are not read. Other model formats: VIEW-154.
 
 #### Overlays
 

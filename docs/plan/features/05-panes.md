@@ -630,9 +630,14 @@ This area covers everything around the content view of a tab: the **navigation p
 - Notes: PowerToys add-on parity.
 
 **PANE-092 · 3D model preview** — `P2` · `full` · owner: ExplorerPreview(ModelPreviewProvider)
-- Behaviour: `.usdz`, `.usda`, `.usdc`, `.reality` preview through Quick Look; `.stl`, `.obj`, `.ply`, `.abc` load into an orbitable view (drag rotates, pinch zooms) with [Reset View] / [Ansicht zurücksetzen]. glTF/GLB are previewed when the system can load them, otherwise "No preview available.".
-- Mac implementation: `QLPreviewView` for USD; Model I/O `MDLAsset(url:)` rendered in RealityKit `RealityView` (not SceneKit).
-- Notes: glTF support depends on the system loader (open issue).
+- Behaviour:
+  - `.usdz`, `.usda`, `.usdc`, `.reality` preview through Quick Look; `.3mf`, `.stl`, `.obj`, `.ply`, `.abc` load into an interactive view that opens with the same view as the thumbnail (VIEW-159). glTF/GLB are previewed when the system can load them, otherwise "No preview available.".
+  - Drag rotates around the vertical axis and tilts, right-drag, middle-drag or ⇧-drag moves, pinch and scroll zoom, a two-finger rotation turns, a two-finger double-tap resets. The bar has [Zoom Out], [Zoom In] and [Reset View] / [Ansicht zurücksetzen].
+  - Keyboard: the arrow keys rotate, with ⇧ they move, + and − zoom, 0 resets. VoiceOver finds one image element "3D model <name>" with the facts as its value and custom actions for rotating, tilting, zooming and resetting.
+  - The bar shows the width, depth and height in millimetres (STL, which has no unit: one unit is one millimetre; 3MF: converted from the unit of the file; no size for OBJ, PLY and ABC), the number of triangles and the number of objects (STL and 3MF).
+  - "No preview available." says why: "The 3D model is damaged or incomplete.", "The file contains no 3D model." or "This 3D model is too large for the preview. Open the file with another app." (limits of VIEW-159). A sliced 3MF file without a model (`.gcode.3mf`) shows the picture of its plate.
+- Mac implementation: `QLPreviewView` for USD; own readers for STL and 3MF (VIEW-159), Model I/O `MDLAsset(url:)` for the other formats, on two background queues; RealityKit `RealityView` with a `LowLevelMesh` (not SceneKit) inside an `NSView` that handles the events.
+- Notes: glTF support depends on the system loader (open issue). Colours and materials of 3MF files are not shown.
 
 **PANE-093 · Archive contents preview** — `P2` · `full` · owner: ExplorerPreview(ArchivePreviewProvider)
 - Behaviour: For zip, 7z, rar, tar and compressed tar archives: a read-only tree of the entries (name, size, date modified), totals "%lld items, %@ (compressed %@)" / „%lld Objekte, %@ (komprimiert %@)“, and [Extract All…] / [Alle extrahieren …]. Password-protected archives list what the format exposes and mark encrypted entries.

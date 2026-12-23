@@ -1647,13 +1647,198 @@
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "3D-Modell. Zum Drehen ziehen, zum Zoomen zusammenziehen oder scrollen."
+            "value": "Zum Drehen ziehen oder die Pfeiltasten verwenden, zum Verschieben die Umschalttaste halten. Zum Zoomen zusammenziehen, scrollen oder Plus und Minus drücken."
           }
         },
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "3D model. Drag to rotate, pinch or scroll to zoom."
+            "value": "Drag or use the arrow keys to rotate, hold Shift to move. Pinch, scroll or press plus and minus to zoom."
+          }
+        }
+      }
+    },
+    "preview.model.accessibility.dimensions %@ %@ %@": {
+      "comment": "Spoken by VoiceOver; no “…”, “›” or emoji. Width, depth and height.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ mal %2$@ mal %3$@ Millimeter"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ by %2$@ by %3$@ millimeters"
+          }
+        }
+      }
+    },
+    "preview.model.accessibility.label %@": {
+      "comment": "Spoken by VoiceOver; no “…”, “›” or emoji.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D-Modell %@"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3D model %@"
+          }
+        }
+      }
+    },
+    "preview.model.action.rotateDown": {
+      "comment": "Spoken by VoiceOver; no “…”, “›” or emoji.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach unten kippen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilt down"
+          }
+        }
+      }
+    },
+    "preview.model.action.rotateLeft": {
+      "comment": "Spoken by VoiceOver; no “…”, “›” or emoji.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach links drehen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotate left"
+          }
+        }
+      }
+    },
+    "preview.model.action.rotateRight": {
+      "comment": "Spoken by VoiceOver; no “…”, “›” or emoji.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach rechts drehen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rotate right"
+          }
+        }
+      }
+    },
+    "preview.model.action.rotateUp": {
+      "comment": "Spoken by VoiceOver; no “…”, “›” or emoji.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach oben kippen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tilt up"
+          }
+        }
+      }
+    },
+    "preview.model.dimensions %@ %@ %@": {
+      "comment": "Width, depth and height of a 3D model.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ × %2$@ × %3$@ mm"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ × %2$@ × %3$@ mm"
+          }
+        }
+      }
+    },
+    "preview.model.help": {
+      "comment": "Tooltip of the 3D model in the preview pane.",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zum Drehen ziehen, zum Verschieben mit der rechten Maustaste oder gedrückter Umschalttaste ziehen, zum Zoomen zusammenziehen oder scrollen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Drag to rotate, right-drag or Shift-drag to move, pinch or scroll to zoom"
+          }
+        }
+      }
+    },
+    "preview.model.objects %lld": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekt"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld Objekte"
+                }
+              }
+            }
+          }
+        },
+        "en": {
+          "variations": {
+            "plural": {
+              "one": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld object"
+                }
+              },
+              "other": {
+                "stringUnit": {
+                  "state": "translated",
+                  "value": "%lld objects"
+                }
+              }
+            }
           }
         }
       }
@@ -2611,6 +2796,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "This file on a network volume is %@, so it isn’t previewed automatically."
+          }
+        }
+      }
+    },
+    "preview.state.unsupported.complexModel": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieses 3D-Modell ist zu groß für die Vorschau. Öffne die Datei mit einer anderen App."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This 3D model is too large for the preview. Open the file with another app."
+          }
+        }
+      }
+    },
+    "preview.state.unsupported.damagedModel": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das 3D-Modell ist beschädigt oder unvollständig."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The 3D model is damaged or incomplete."
+          }
+        }
+      }
+    },
+    "preview.state.unsupported.emptyModel": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Datei enthält kein 3D-Modell."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The file contains no 3D model."
           }
         }
       }

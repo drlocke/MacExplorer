@@ -2047,6 +2047,14 @@ This checklist is the acceptance list for MacExplorer 1.0. It contains the Defin
 - [x] A dataless iCloud file shows an icon with cloud badge and is not downloaded (materialization counter 0).
 - [x] Verified by: ExplorerPreviewTests/ThumbnailServiceTests, ExplorerFileSystemTests/DatalessPolicyTests
 
+### VIEW-159 · 3D model thumbnails (STL, 3MF) (P1)
+- [x] A binary STL, an ASCII STL and a 3MF fixture without a picture show the drawn model, bare and on a transparent background; STL and 3MF of the same box give the same picture.
+- [x] A 3MF fixture with a stored picture shows it (by its package relationship or at the slicers' usual place); a blank, broken or tiny picture is ignored and the model drawn.
+- [x] Units, components, transforms, mirrored and several objects and model parts in other files (Production Extension) give the right size, triangle and object count.
+- [x] Cut-off, contradictory and oversized files, component cycles and multiplications, archives with impossible offsets, a deflate bomb and a document type declaration are refused without a crash; the file keeps its type icon.
+- [x] Cloud-only models are not read; cancelling stops the reader.
+- [x] Verified by: ExplorerPreviewTests/ModelFileTests, ExplorerPreviewTests/ModelThumbnailTests
+
 ### VIEW-160 · Alias and symbolic link arrow overlay (P0)
 - [x] An alias and a symbolic link show the arrow badge at the bottom-left in Details and in Large icons; a regular file does not.
 - [x] VoiceOver describes them as alias / symbolic link.
@@ -3857,9 +3865,12 @@ Acceptance criteria for PLAN.md §6.5. Test suites follow `<Package>Tests/<Compo
 - [x] Verified by: ExplorerPreviewTests/StructuredPreviewTests
 
 ### PANE-092 · 3D model preview (P2)
-- [x] `.usdz` and `.stl` fixtures render and can be rotated by dragging; [Reset View] restores the initial camera.
+- [x] `.usdz`, `.stl` and `.3mf` fixtures render and can be rotated by dragging; right-drag and ⇧-drag move, pinch and scroll zoom; [Reset View] restores the initial camera.
+- [x] The bar shows "20 × 20 × 10 mm" and "12 triangles · 1 object" for a box fixture (German: „12 Dreiecke · 1 Objekt“, decimal comma).
+- [x] With the focus in the preview the arrow keys rotate, ⇧ and the arrow keys move, + and − zoom and 0 resets; F6 leaves the pane. VoiceOver reads the name and the facts and offers the steps as actions.
+- [x] A damaged, an empty and a too large model each say so below "No preview available."; a sliced 3MF without a model shows its picture.
 - [x] A model format the system cannot load shows "No preview available.".
-- [x] Verified by: ExplorerPreviewTests/ModelPreviewTests
+- [x] Verified by: ExplorerPreviewTests/ModelPreviewTests, ExplorerPreviewTests/ModelPreviewViewTests, ExplorerPreviewTests/PreviewKeyboardTrapTests
 
 ### PANE-093 · Archive contents preview (P2)
 - [x] A zip fixture with 3 files in 2 folders shows the tree and the totals line.
