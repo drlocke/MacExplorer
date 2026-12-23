@@ -43,7 +43,7 @@ This guide is for two kinds of readers:
 | [10. Keyboard](guide/10-keyboard.md) | Working without the mouse, the Windows and Finder-compatible keyboard presets, changing shortcuts, type-to-select. |
 | [11. MacExplorer, macOS and Finder](guide/11-mac-and-finder.md) | Using MacExplorer instead of Finder: what moves to MacExplorer when it is the default file manager, what stays with Finder, how to go back. Then the Windows concepts and habits and their Mac equivalents. |
 | [12. Accessibility](guide/12-accessibility.md) | VoiceOver, keyboard-only use, Full Keyboard Access, Voice Control, text size, contrast, reduced motion and known limitations. |
-| [13. Automation](guide/13-automation.md) | AppleScript, `macexplorer://` links, the Services menu, Shortcuts actions and the `mxopen` command. |
+| [13. Automation](guide/13-automation.md) | **Automatic rules** that tidy up folders, AppleScript, `macexplorer://` links, the Services menu, Shortcuts actions and the `mxopen` command. |
 
 ### Reference
 
@@ -65,6 +65,7 @@ This guide is for two kinds of readers:
 | Work with several folders side by side | [Tabs and windows](guide/03-tabs-and-windows.md) |
 | See file extensions or hidden files | [Views](guide/04-views.md) |
 | See what is different in two folders or files | [Compare folders and files](guide/05-files-and-folders.md#compare-folders-and-files) |
+| Let new files sort themselves | [Automatic rules](guide/13-automation.md#automatic-rules) |
 | Preview a file without opening it | [Panes, preview and Quick Look](guide/06-panes-and-preview.md) |
 | Find a file | [Search](guide/07-search.md) |
 | Find out what fills a drive, or remove duplicates | [What uses the space](guide/08-locations-and-devices.md#what-uses-the-space) |

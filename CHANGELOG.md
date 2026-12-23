@@ -35,6 +35,12 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   ⌥⌘→) show first what will be new and what will be replaced, and Undo brings replaced files back.
   Select two items and choose **Compare**, use **Remember for Comparison** for items in different
   places, or **Compare with Tab**.
+- **Automatic Rules** (Tools menu) tidy up folders for you: "When an item appears in Downloads and its
+  kind is PDF, move it to Invoices and add the tag Invoice". Start from an example or from **Create
+  Rule for This Folder…** in the context menu, and see in the preview what a rule would do before you
+  turn it on. Rules move, copy, rename, tag, sort into subfolders by date or kind, compress, extract,
+  open, notify, and run shortcuts and scripts. Every change is listed under **Activity** with Undo, and
+  a rule never deletes anything permanently. Rules work while MacExplorer is open.
 
 ### Changed
 

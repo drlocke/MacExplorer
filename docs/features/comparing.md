@@ -26,4 +26,4 @@
 
 ---
 
-Previous: [Accessibility, keyboard-only use, performance and robustness](accessibility-and-performance.md) · [All areas](../FEATURES.md)
+Previous: [Accessibility, keyboard-only use, performance and robustness](accessibility-and-performance.md) · Next: [Automatic rules](automatic-rules.md) · [All areas](../FEATURES.md)

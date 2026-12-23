@@ -1160,3 +1160,28 @@ platform integration. Newest entries at the top of each section.
 - An `ObservationTracker` only follows what its closure reads through observable properties. A view
   that stores the shown model in a plain property needs one tracker that first reads the current
   model from the tab and then updates; a second tracker keeps watching the old model.
+
+## Findings (rules)
+
+- FSEvents tell that something changed, not that a file is complete. A rule needs two looks with the
+  same size and date (`RuleSettling`); files whose dates are older than a minute count at once.
+- "New since the rule was turned on" cannot rely on the creation or modification date: a moved or
+  unpacked file keeps its old ones. `dateAdded` is right, but FAT and many servers do not record it, so
+  a `RuleBaseline` of the folder decides there.
+- Record an item as handled *before* the first step. Recording it afterwards runs the rule again after
+  a crash and lets two rules that move an item back and forth never see each other's work.
+- A plural variation in a String Catalog must contain its number. "Also apply to the 5 existing items"
+  and "Also apply to existing items" are therefore two keys.
+- The right side of `&&` and `||` is an autoclosure and cannot contain `await`; split the expression.
+- Key equivalents inside a SwiftUI `Menu` or `contextMenu` exist only once the menu was opened. The
+  Automatic Rules window handles them in `performKeyEquivalent`; the menu items only show them.
+- `WindowSnapshot` draws a view that contains a material view by view, so text and lines a hosting view
+  draws itself are missing next to a SwiftUI `ScrollView` (its soft edge is a material). The note at the
+  bottom of the Automatic Rules window is therefore only in the snapshot of the activity list. A glass
+  sidebar renders black text in dark snapshots; with Reduce Transparency, which snapshots turn on, the
+  window uses a plain split item.
+- `AppTests` compile the sources of `ExplorerModelTestSupport` and `ExplorerDialogsUITestSupport` into
+  their own bundle. Importing one of these modules there builds only when another target happened to
+  build it before; leave the import out.
+- `#expect(items.allSatisfy(\.isOn))` does not compile (the key path becomes a throwing closure in the
+  macro); write `{ $0.isOn }`. Mutating calls cannot stand inside `#expect` either.
