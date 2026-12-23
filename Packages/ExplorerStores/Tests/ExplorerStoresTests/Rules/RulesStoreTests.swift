@@ -36,6 +36,7 @@ struct RulesStoreTests {
         let json = """
         {"version":1,"rules":[{"name":"Good","folder":"/tmp/a","actions":[{"kind":"moveToTrash"}],"conditions":{"mode":"all","nodes":[]}},7]}
         """
+        try fixture.folder("store")
         try Data(json.utf8).write(to: fixture.directory.fileURL(StoreFileName.rules))
         let store = await RulesStore.open(fixture.environment)
         #expect(store.rules.map(\.name) == ["Good"])

@@ -54,6 +54,9 @@ import Testing
     @Test func theFilledMenusHaveEntriesWithPayloads() async throws {
         let fixture = try await CommandFixture.make()
         try await fixture.openWindow(at: "Documents")
+        // Sort By lists only the visible columns that have no menu item of their own.
+        await fixture.perform(.viewLayoutDetails)
+        await fixture.perform(.columnToggle, payload: .property(.title))
         let context = fixture.context()
         let lists = CommandFinderCatalog.menuBar(preset: .windows).lists
         for source in [MenuLayout.DynamicSource.templates, .sortColumns, .columns] {

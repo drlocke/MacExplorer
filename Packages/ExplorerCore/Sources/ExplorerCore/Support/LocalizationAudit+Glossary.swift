@@ -175,6 +175,8 @@ public extension LocalizationAudit {
 
         /// The findings for one value; each names the concept.
         public func check(_ text: String, language: String, key: String) -> [Finding] {
+            // Words the user may type in the command finder: Windows and older names on purpose (PAL-002).
+            if key.hasPrefix("commandFinder.keywords.") { return [] }
             var findings: [Finding] = []
             for concept in concepts {
                 for variant in concept.forbidden where variant.language == language {

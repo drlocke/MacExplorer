@@ -722,7 +722,7 @@ enum SettingsCatalog {
             key: Keys.privacySaveSearchHistory.name,
             valueType: .bool,
             defaultValue: Keys.privacySaveSearchHistory.defaultValue.settingValue,
-            featureIDs: ["SRCH-084", "SRCH-087"]
+            featureIDs: ["SRCH-084", "SRCH-087", "PAL-006"]
         ),
         SettingDescriptor(
             key: Keys.privacySaveAddressHistory.name,

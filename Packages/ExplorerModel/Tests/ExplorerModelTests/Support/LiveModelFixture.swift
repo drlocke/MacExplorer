@@ -60,6 +60,8 @@ final class LiveModelFixture {
         var operationServices = OperationServices.standard(applicationSupportDirectory: temp.url("Application Support"), homeDirectory: home)
         operationServices.trash = FolderTrash(folder: temp.url("Trash"))
         let processRunner = ProcessRunner()
+        // Undo writes tags and other metadata back, as in the app (`AppServices.live`).
+        operationServices.metadataRestorer = WriterUndoRestorer(dependencies: WriterUndo.Dependencies(passwords: ArchivePasswordStore(), processRunner: processRunner))
         // Conflicts, errors and questions reach the fixture's recording presenter.
         let bridge = OperationDialogBridge()
         services.dialogBridge = bridge

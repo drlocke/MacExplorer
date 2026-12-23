@@ -75,7 +75,8 @@ import Testing
         #expect(activity.resultPath == moved.modelPath)
         #expect(!fixture.app.undo.canUndo, "a rule never takes the place of the user's own Undo")
 
-        #expect(await center.undo(activity.id) == nil)
+        let problem = await center.undo(activity.id)
+        #expect(problem == nil, "\(problem ?? "")")
         #expect(exists(fixture, "Downloads/vase.3mf"))
         #expect(center.activities.first?.undoneAt != nil)
         try await letRulesWork(services, center, rounds: 6)
@@ -252,10 +253,10 @@ import Testing
         await center.waitUntilIdle()
         #expect(exists(fixture, "Downloads/vase.3mf"), "it is not time yet")
         #expect(services.watchedFolders.isEmpty, "a schedule needs no watcher")
-        for _ in 0..<5 {
+        // The rule arms its timer in the background, so the clock moves on until the rule ran.
+        try await eventuallyOnMain(timeout: .seconds(20), "the rule runs at the full hour") {
             scheduler.advance(by: 900)
-            await center.waitUntilIdle()
+            return exists(fixture, "Documents/Projects/vase.3mf")
         }
-        #expect(exists(fixture, "Documents/Projects/vase.3mf"))
     }
 }

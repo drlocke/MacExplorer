@@ -11,9 +11,13 @@ import Testing
 /// The panel of Find Command or Folder… (PAL-001, PAL-004, PAL-007): keys, rows, footer, focus
 /// and what VoiceOver reads.
 @MainActor
-@Suite(.serialized, .limitedConcurrency, .timeLimit(.minutes(3))) struct CommandFinderPanelTests {
+@Suite(.serialized, .limitedConcurrency, .timeLimit(.minutes(3))) final class CommandFinderPanelTests {
+    /// Kept until the test ends: the windows close with their fixture, and the panel with its window.
+    private var fixtures: [ChromeFixture] = []
+
     private func setup(_ text: String = "") async throws -> (fixture: ChromeFixture, controller: ExplorerWindowController, finder: CommandFinderPanelController) {
         let fixture = try await ChromeFixture.make()
+        fixtures.append(fixture)
         let log = fixture.log
         fixture.app.commands.register(BlockCommandHandler([.goFindCommandOrFolder, .goGoToFolder, .searchRecentSearches, .fileNewFolder, .editPaste, .viewHiddenItems],
                                                           state: { command, _ in
@@ -29,7 +33,11 @@ import Testing
         let window = try await fixture.openWindow(at: "Documents")
         let controller = fixture.makeController(window)
         controller.toggleCommandFinder(text: text)
-        return (fixture, controller, try #require(controller.commandFinder))
+        let finder = try #require(controller.commandFinder)
+        // Suites run side by side in one process: a window of another test that becomes key must not
+        // close this panel. The tests that need it call `windowDidResignKey(_:)` themselves.
+        finder.panel?.delegate = nil
+        return (fixture, controller, finder)
     }
 
     private func type(_ text: String, in finder: CommandFinderPanelController) {

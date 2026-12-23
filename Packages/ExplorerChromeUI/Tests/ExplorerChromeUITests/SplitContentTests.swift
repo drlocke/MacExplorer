@@ -57,6 +57,7 @@ import Testing
 
     @Test func anotherSplitTabKeepsItsCountsUpToDate() async throws {
         let fixture = try await ChromeFixture.make()
+        fixture.fileSystem.addFile(fixture.home + "/Documents/note.txt")
         let (window, controller, _) = try await split(fixture)
         // The window already shows a split tab, so the same content controller takes the new sides.
         let second = window.openTab(at: fixture.location("Downloads"))

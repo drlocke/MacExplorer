@@ -239,6 +239,7 @@ struct LocalizationAuditTests {
         #expect(try audit(["command.app.settings.title.toolsMenu": simple("Folder Options…", "Ordneroptionen\u{00A0}…")]).isEmpty)
         #expect(try audit(["address.name.thisPC": simple("This PC", "Dieser PC")]).isEmpty)
         #expect(try audit(["address.name.recycleBin": simple("Recycle Bin", "Papierkorb")]).isEmpty)
+        #expect(try audit(["commandFinder.keywords.trash": simple("Recycle Bin", "Papierkorb leeren")]).isEmpty)
         #expect(try audit(["shortcut.windows.modifier.ctrl": simple("Ctrl", "Strg")]).isEmpty)
         #expect(try audit(["dialog.moreDetails": simple("More details", "Mehr Details")]).isEmpty)
         #expect(try audit(["edit.redo.title": simple("Redo", "Wiederholen")]).isEmpty)
