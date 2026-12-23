@@ -93,6 +93,20 @@ struct RemoteAccessLauncherTests {
         #expect(RemoteAccessLauncher.rdpURL(host: "fe80::5", port: 3390)?.absoluteString == "rdp://full%20address=s%3Afe80%3A%3A5%3A3390")
     }
 
+    /// SRV-005: a value cannot add a line to the file, and `ssh` never reads a name as an option.
+    @Test func valuesCannotAddSettingsOrOptions() {
+        let contents = RemoteAccessLauncher.rdpFileContents(host: "pc\r\ngatewayhostname:s:evil", user: "alex\nalternate shell:s:evil.exe")
+        #expect(contents.components(separatedBy: "\r\n").count == 4, "three settings and the end")
+        #expect(!contents.replacingOccurrences(of: "\r\n", with: "").contains("\n"))
+        #expect(RemoteAccessLauncher.sshURL(host: "web1.example.com", port: 2222, user: "alex")?.absoluteString == "ssh://alex@web1.example.com:2222")
+        #expect(RemoteAccessLauncher.sshURL(host: "web1", port: 22, user: nil)?.absoluteString == "ssh://web1")
+        #expect(RemoteAccessLauncher.sshURL(host: "fd00::5", port: 2222, user: nil)?.absoluteString == "ssh://[fd00::5]:2222")
+        #expect(RemoteAccessLauncher.sshURL(host: "-oProxyCommand=x", user: nil) == nil)
+        #expect(RemoteAccessLauncher.sshURL(host: "web1", user: "-oProxyCommand=x") == nil)
+        #expect(RemoteAccessLauncher.sshURL(host: "web1;x", user: nil) == nil)
+        #expect(RemoteAccessLauncher.sshURL(host: "web1", port: 70_000, user: nil) == nil)
+    }
+
     @Test func remoteDesktopWritesATemporaryFileAndOpensItWithTheClient() async throws {
         let directory = try TemporaryDirectory()
         let temporary = RemoteAccessLauncher.defaultTemporaryDirectory(cachesDirectory: directory.url)

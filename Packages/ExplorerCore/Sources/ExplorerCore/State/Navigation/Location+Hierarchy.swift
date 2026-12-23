@@ -157,8 +157,9 @@ extension Location {
     /// - The Applications union has the parent chain of `/Applications`; Utilities' parent is
     ///   the Applications union.
     /// - A comparison inside two folders goes to the comparison of their parent folders (CMP-001).
-    /// - Home, Gallery, This Mac, Network, Trash, Libraries, All Tags and the comparison of the
-    ///   chosen pair have no parent.
+    /// - A group of servers goes to the list of all servers (SRV-004).
+    /// - Home, Gallery, This Mac, Network, Trash, Libraries, All Tags, all servers and the
+    ///   comparison of the chosen pair have no parent.
     public func parent(in snapshot: VolumeSnapshot, serversUnderNetwork: Bool = true) -> Location? {
         switch self {
         case .folder:
@@ -195,6 +196,8 @@ extension Location {
             return .thisMac
         case .comparison(let request):
             return request.parent.map(Location.comparison)
+        case .servers(let group):
+            return group == nil ? nil : .servers(group: nil)
         case .special(let id):
             switch id {
             case .applications: return Self.folder(path: "/")
@@ -288,6 +291,7 @@ extension Location {
         case .storage(let view):
             "storage:" + view.mode.rawValue + ":" + Self.canonicalPath(view.rootPath) + "#" + Self.canonicalPath(view.folderPath)
         case .comparison(let request): request.identityKey
+        case .servers(let group): "servers:" + (group?.uuidString ?? "")
         }
     }
 

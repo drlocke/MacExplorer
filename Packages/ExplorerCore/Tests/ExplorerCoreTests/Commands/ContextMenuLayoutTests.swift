@@ -221,9 +221,9 @@ struct ContextMenuLayoutTests {
     }
 
     @Test func networkVolumeAndHost() {
-        #expect(text(.networkVolume, facts: [.smb, .passwordSaved]) == "file.open file.openInNewTab file.openInNewWindow | file.pinToQuickAccess network.reconnectAtLogin network.forgetPassword | network.copyServerAddress edit.copyAsUNCPath edit.copyAsPath | tools.openInTerminal tools.analyzeDiskSpace | network.disconnect | file.properties")
-        #expect(text(.networkHost) == "file.open file.openInNewTab file.openInNewWindow | network.connectAs network.mapNetworkDrive | file.pinToQuickAccess network.copyServerAddress | file.properties")
-        #expect(text(.networkHost, facts: [.offersScreenSharing, .offersRemoteDesktop, .offersSSH, .offersWebpage, .connected]) == "file.open file.openInNewTab file.openInNewWindow | network.connectAs network.mapNetworkDrive network.shareScreen network.remoteDesktop network.connectSSH network.openDeviceWebpage | file.pinToQuickAccess network.copyServerAddress | network.disconnect | file.properties")
+        #expect(text(.networkVolume, facts: [.smb, .passwordSaved]) == "file.open file.openInNewTab file.openInNewWindow | file.pinToQuickAccess server.add network.reconnectAtLogin network.forgetPassword | network.copyServerAddress edit.copyAsUNCPath edit.copyAsPath | tools.openInTerminal tools.analyzeDiskSpace | network.disconnect | file.properties")
+        #expect(text(.networkHost) == "file.open file.openInNewTab file.openInNewWindow | network.connectAs network.mapNetworkDrive | server.add file.pinToQuickAccess network.copyServerAddress | file.properties")
+        #expect(text(.networkHost, facts: [.offersScreenSharing, .offersRemoteDesktop, .offersSSH, .offersWebpage, .connected]) == "file.open file.openInNewTab file.openInNewWindow | network.connectAs network.mapNetworkDrive network.shareScreen network.remoteDesktop network.connectSSH network.openDeviceWebpage | server.add file.pinToQuickAccess network.copyServerAddress | network.disconnect | file.properties")
         #expect(text(.savedNetworkLocation) == "file.open file.openInNewTab file.openInNewWindow | file.rename network.removeNetworkLocation | network.copyServerAddress | file.properties")
         #expect(text(.networkBackground) == "view.layoutMenu sort.menu view.refresh | network.connectToServer network.mapNetworkDrive network.disconnectNetworkDrive | network.settings")
     }
@@ -271,8 +271,12 @@ struct ContextMenuLayoutTests {
         #expect(text(.navigationWorkspacesHeader) == "workspace.saveTabs | nav.showWorkspaces | nav.settings")
         #expect(text(.navigationWorkspace).hasPrefix("workspace.open workspace.openInNewWindow | workspace.update | workspace.rename workspace.symbol"))
         #expect(text(.navigationWorkspace).hasSuffix("| workspace.moveUp workspace.moveDown | workspace.delete"))
+        #expect(text(.serversHeader) == "server.showAll server.checkAgain | server.new server.newGroup server.importSSH | nav.showServers | nav.settings")
+        #expect(text(.server) == "server.open server.connect server.openInNewTab | server.checkAgain server.disconnect | server.edit server.rename server.duplicate server.copyAddress | server.moveUp server.moveDown | server.remove")
+        #expect(text(.serverGroup) == "server.open server.openInNewTab | server.new server.checkAgain | server.rename server.moveUp server.moveDown | server.remove")
+        #expect(text(.serverWay) == "server.open server.openInNewTab | server.makeDefault server.checkAgain server.disconnect | server.edit server.copyAddress")
         #expect(text(.navigationTrash) == "file.open file.openInNewTab file.openInNewWindow | file.pinToQuickAccess | trash.empty | trash.settings | nav.showTrash")
-        #expect(text(.navigationBackground) == "nav.showLibraries nav.showAllFolders nav.expandToOpenFolder | nav.showHome nav.showGallery nav.showThisMac nav.showNetwork nav.showWorkspaces nav.showTags nav.showTrash | nav.resetDefaultPins nav.importFinderFavorites | nav.settings")
+        #expect(text(.navigationBackground) == "nav.showLibraries nav.showAllFolders nav.expandToOpenFolder | nav.showHome nav.showGallery nav.showThisMac nav.showNetwork nav.showServers nav.showWorkspaces nav.showTags nav.showTrash | nav.resetDefaultPins nav.importFinderFavorites | nav.settings")
     }
 
     /// PANE-029: the folder node.

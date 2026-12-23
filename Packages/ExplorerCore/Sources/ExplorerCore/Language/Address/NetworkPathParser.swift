@@ -231,7 +231,8 @@ public enum NetworkPathParser {
         if let user, !user.isEmpty {
             text += (user.addingPercentEncoding(withAllowedCharacters: .urlUserAllowed) ?? user) + "@"
         }
-        text += host.addingPercentEncoding(withAllowedCharacters: hostAllowed) ?? host
+        let hostPart = host.contains(":") && !host.hasPrefix("[") ? "[" + host + "]" : host
+        text += hostPart.addingPercentEncoding(withAllowedCharacters: hostAllowed) ?? hostPart
         if let port { text += ":\(port)" }
         for component in components {
             text += "/" + (component.addingPercentEncoding(withAllowedCharacters: pathAllowed) ?? component)

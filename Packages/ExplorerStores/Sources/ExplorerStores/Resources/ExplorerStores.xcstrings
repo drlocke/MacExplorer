@@ -457,6 +457,24 @@
         }
       }
     },
+    "transfer.section.servers": {
+      "comment": "Settings transfer: the servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servers"
+          }
+        }
+      }
+    },
     "transfer.section.settings": {
       "comment": "Export Settings section (MAC-G075).",
       "extractionState": "manual",

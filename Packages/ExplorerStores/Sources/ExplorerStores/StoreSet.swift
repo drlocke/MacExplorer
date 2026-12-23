@@ -95,6 +95,8 @@ public final class StoreSet: Sendable {
     public let session: SessionStore
     /// Saved sets of tabs (TAB-085).
     public let workspaces: WorkspaceStore
+    /// Servers and their groups (SRV-001).
+    public let servers: ServerListStore
     /// Automatic rules and their activity (RULE-001).
     public let rules: RulesStore
     /// Mapped drives, network locations and servers (DEV-044, DEV-049).
@@ -123,6 +125,7 @@ public final class StoreSet: Sendable {
         libraries: LibraryStore,
         session: SessionStore,
         workspaces: WorkspaceStore,
+        servers: ServerListStore,
         rules: RulesStore,
         networkLocations: NetworkLocationStore,
         tags: TagRegistryStore,
@@ -145,6 +148,7 @@ public final class StoreSet: Sendable {
         self.libraries = libraries
         self.session = session
         self.workspaces = workspaces
+        self.servers = servers
         self.rules = rules
         self.networkLocations = networkLocations
         self.tags = tags
@@ -170,6 +174,7 @@ public final class StoreSet: Sendable {
         async let libraries = LibraryStore.open(environment)
         async let session = SessionStore.open(environment, options: options.session)
         async let workspaces = WorkspaceStore.open(environment)
+        async let servers = ServerListStore.open(environment)
         async let rules = RulesStore.open(environment)
         async let networkLocations = NetworkLocationStore.open(environment)
         async let tags = TagRegistryStore.open(environment, colorResolver: options.tagColorResolver)
@@ -195,6 +200,7 @@ public final class StoreSet: Sendable {
             libraries: libraries,
             session: session,
             workspaces: workspaces,
+            servers: servers,
             rules: rules,
             networkLocations: networkLocations,
             tags: tags,
@@ -206,7 +212,7 @@ public final class StoreSet: Sendable {
     /// Every store with a file.
     public var persistentStores: [any PersistentStore] {
         [settings, keyBindings, commandBar, quickAccess, favorites, recentItems, recentDestinations, addressHistory, searchHistory,
-         commandUsage, viewSettings, libraries, session, workspaces, rules, networkLocations, tags, customActions, searchConnectors]
+         commandUsage, viewSettings, libraries, session, workspaces, servers, rules, networkLocations, tags, customActions, searchConnectors]
     }
 
     /// Export and import of settings (MAC-G075).
@@ -218,6 +224,7 @@ public final class StoreSet: Sendable {
             tags: tags,
             customActions: customActions,
             networkLocations: networkLocations,
+            servers: servers,
             savedSearches: savedSearches,
             appVersion: appVersion,
             clock: environment.clock

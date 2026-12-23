@@ -65,7 +65,7 @@ public enum CommandFinderCatalog {
     public static let prefixingMenus: Set<CommandID> = [
         .fileNewMenu, .fileOpenWith, .archiveCompressToMenu, .shareSendToMenu, .shareGiveAccessMenu, .searchScopeMenu, .searchAdvancedMenu,
         .viewTextSizeMenu, .sortMenu, .groupMenu, .viewFilterMenu, .columnMenu, .viewShowMenu, .navMenu, .viewOptimizeFolderFor,
-        .networkMenu, .driveMenu, .driveDiskImageMenu, .toolsLibrariesMenu,
+        .networkMenu, .serverMenu, .driveMenu, .driveDiskImageMenu, .toolsLibrariesMenu,
     ]
 
     /// The title of an item with the title of its menu in front, unless it names the menu itself.
@@ -218,6 +218,8 @@ public enum CommandFinderCatalog {
         .viewRefresh: locKey("commandFinder.keywords.refresh"),
         .viewTextBigger: locKey("commandFinder.keywords.textSize"),
         .viewTwoFolders: locKey("commandFinder.keywords.twoFolders"),
+        .serverNew: locKey("commandFinder.keywords.newServer"),
+        .serverShowAll: locKey("commandFinder.keywords.allServers"),
         .workspaceSaveTabs: locKey("commandFinder.keywords.saveTabs"),
     ]
 

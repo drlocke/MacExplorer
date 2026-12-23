@@ -553,7 +553,9 @@ extension NavigationHistory {
             child = view.isAtRoot ? nil : ItemID(url: view.folder)
         case .comparison(let request):
             child = ItemID(rawValue: "comparison:" + request.innerPath)
-        case .special(.applications), .search, .home, .thisMac, .network, .trash, .libraries, .gallery, .allTags:
+        case .servers(let group?):
+            child = ServerListIDs.group(group)
+        case .special(.applications), .search, .home, .thisMac, .network, .trash, .libraries, .gallery, .allTags, .servers(group: nil):
             child = nil
         }
         return UpTarget(location: parent, selecting: child)

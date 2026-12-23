@@ -27,6 +27,7 @@ public struct SettingsTransfer: Sendable {
         case tags
         case customActions
         case networkFavorites
+        case servers
         case savedSearches
 
         /// The localized check box title.
@@ -41,6 +42,7 @@ public struct SettingsTransfer: Sendable {
             case .tags: locKey("transfer.section.tags")
             case .customActions: locKey("transfer.section.customActions")
             case .networkFavorites: locKey("transfer.section.networkFavorites")
+            case .servers: locKey("transfer.section.servers")
             case .savedSearches: locKey("transfer.section.savedSearches")
             }
         }
@@ -58,6 +60,14 @@ public struct SettingsTransfer: Sendable {
         public var schemaVersion: Int
         /// The explicitly set `settings.v1` values (no `ui.*`, no `System` rows).
         public var values: [String: SettingValue]
+    }
+
+    /// The servers with their groups (SRV-001): addresses and user names, never passwords.
+    public struct ServersSection: Codable, Hashable, Sendable {
+        /// The groups in order.
+        public var groups: [ServerGroup]
+        /// The servers.
+        public var servers: [ServerEntry]
     }
 
     /// An exported saved search file.
@@ -90,6 +100,8 @@ public struct SettingsTransfer: Sendable {
         public var customActions: [CustomAction]?
         /// Network favorites: URLs only, never passwords.
         public var networkFavorites: [URL]?
+        /// The servers and groups.
+        public var servers: ServersSection?
         /// The saved-search files.
         public var savedSearches: [SavedSearchFile]?
 
@@ -102,6 +114,7 @@ public struct SettingsTransfer: Sendable {
             if tags != nil { result.insert(.tags) }
             if customActions != nil { result.insert(.customActions) }
             if networkFavorites != nil { result.insert(.networkFavorites) }
+            if servers != nil { result.insert(.servers) }
             if savedSearches != nil { result.insert(.savedSearches) }
             return result
         }
@@ -140,6 +153,7 @@ public struct SettingsTransfer: Sendable {
     let tags: TagRegistryStore
     let customActions: CustomActionsStore
     let networkLocations: NetworkLocationStore
+    let servers: ServerListStore
     let savedSearches: SavedSearchStore
     let appVersion: String
     let clock: StoreClock
@@ -151,6 +165,7 @@ public struct SettingsTransfer: Sendable {
         tags: TagRegistryStore,
         customActions: CustomActionsStore,
         networkLocations: NetworkLocationStore,
+        servers: ServerListStore,
         savedSearches: SavedSearchStore,
         appVersion: String,
         clock: StoreClock = .system
@@ -161,6 +176,7 @@ public struct SettingsTransfer: Sendable {
         self.tags = tags
         self.customActions = customActions
         self.networkLocations = networkLocations
+        self.servers = servers
         self.savedSearches = savedSearches
         self.appVersion = appVersion
         self.clock = clock
@@ -182,6 +198,7 @@ public struct SettingsTransfer: Sendable {
         if sections.contains(.tags) { document.tags = tags.entries }
         if sections.contains(.customActions) { document.customActions = customActions.actions }
         if sections.contains(.networkFavorites) { document.networkFavorites = networkLocations.exportableURLs }
+        if sections.contains(.servers) { document.servers = ServersSection(groups: servers.list.groups, servers: servers.list.servers) }
         if sections.contains(.savedSearches) {
             var files: [SavedSearchFile] = []
             for url in await savedSearches.savedSearchFiles() {
@@ -235,6 +252,7 @@ public struct SettingsTransfer: Sendable {
         if let tags = document.tags { counts[.tags] = tags.count }
         if let actions = document.customActions { counts[.customActions] = actions.count }
         if let urls = document.networkFavorites { counts[.networkFavorites] = urls.count }
+        if let section = document.servers { counts[.servers] = section.servers.count }
         if let files = document.savedSearches { counts[.savedSearches] = files.count }
         return Preview(
             appVersion: document.appVersion,
@@ -291,6 +309,10 @@ public struct SettingsTransfer: Sendable {
         if wanted.contains(.networkFavorites), let urls = document.networkFavorites {
             networkLocations.importFavoriteServers(urls, replacing: replacing)
             result.importedSections.insert(.networkFavorites)
+        }
+        if wanted.contains(.servers), let section = document.servers {
+            servers.importList(ServerList(groups: section.groups, servers: section.servers), replacing: replacing)
+            result.importedSections.insert(.servers)
         }
         if wanted.contains(.savedSearches), let files = document.savedSearches {
             result.savedSearchFiles = try await writeSavedSearches(files, replacing: replacing)

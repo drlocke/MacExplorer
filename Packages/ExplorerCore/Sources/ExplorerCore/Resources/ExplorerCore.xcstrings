@@ -3803,6 +3803,24 @@
         }
       }
     },
+    "command.category.server": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servers"
+          }
+        }
+      }
+    },
     "command.category.share": {
       "extractionState": "manual",
       "localizations": {
@@ -9084,6 +9102,24 @@
         }
       }
     },
+    "command.nav.showServers.title": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server anzeigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show Servers"
+          }
+        }
+      }
+    },
     "command.nav.showTags.title": {
       "extractionState": "manual",
       "localizations": {
@@ -10015,6 +10051,384 @@
           "stringUnit": {
             "state": "translated",
             "value": "Toggle Selection of Focused Item"
+          }
+        }
+      }
+    },
+    "command.server.add.title": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zu den Servern hinzufügen …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add to Servers…"
+          }
+        }
+      }
+    },
+    "command.server.checkAgain.title": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erneut prüfen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check Again"
+          }
+        }
+      }
+    },
+    "command.server.connect.title": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinden über"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect Using"
+          }
+        }
+      }
+    },
+    "command.server.copyAddress.title": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Adresse kopieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy Address"
+          }
+        }
+      }
+    },
+    "command.server.disconnect.title": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trennen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Disconnect"
+          }
+        }
+      }
+    },
+    "command.server.duplicate.title": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server duplizieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Duplicate Server"
+          }
+        }
+      }
+    },
+    "command.server.edit.title": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server bearbeiten …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit Server…"
+          }
+        }
+      }
+    },
+    "command.server.importSSH.title": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus SSH-Konfiguration importieren …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Import from SSH Configuration…"
+          }
+        }
+      }
+    },
+    "command.server.makeDefault.title": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als Standard verwenden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use as Default"
+          }
+        }
+      }
+    },
+    "command.server.menu.title": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servers"
+          }
+        }
+      }
+    },
+    "command.server.moveDown.title": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach unten bewegen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Down"
+          }
+        }
+      }
+    },
+    "command.server.moveUp.title": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach oben bewegen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Up"
+          }
+        }
+      }
+    },
+    "command.server.new.title": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neuer Server …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Server…"
+          }
+        }
+      }
+    },
+    "command.server.newGroup.title": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Neue Servergruppe …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "New Server Group…"
+          }
+        }
+      }
+    },
+    "command.server.open.title": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verbinden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect"
+          }
+        }
+      }
+    },
+    "command.server.open.title.alternate": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open"
+          }
+        }
+      }
+    },
+    "command.server.openInNewTab.title": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In neuem Tab verbinden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Connect in New Tab"
+          }
+        }
+      }
+    },
+    "command.server.openInNewTab.title.alternate": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In neuem Tab öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open in New Tab"
+          }
+        }
+      }
+    },
+    "command.server.remove.title": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entfernen …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remove…"
+          }
+        }
+      }
+    },
+    "command.server.rename.title": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Umbenennen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rename"
+          }
+        }
+      }
+    },
+    "command.server.showAll.title": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Server zeigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show All Servers"
           }
         }
       }
@@ -13752,6 +14166,24 @@
         }
       }
     },
+    "commandFinder.keywords.allServers": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Serverliste, Verbindungen, Status"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "server list, connections, status"
+          }
+        }
+      }
+    },
     "commandFinder.keywords.applications": {
       "extractionState": "manual",
       "localizations": {
@@ -14126,6 +14558,24 @@
         }
       }
     },
+    "commandFinder.keywords.newServer": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server hinzufügen, Verbindung, SSH, Fernzugriff"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "add server, connection, ssh, remote"
+          }
+        }
+      }
+    },
     "commandFinder.keywords.newTextDocument": {
       "extractionState": "manual",
       "localizations": {
@@ -14496,6 +14946,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Gespeicherte Suchen"
+          }
+        }
+      }
+    },
+    "commandFinder.section.servers": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servers"
           }
         }
       }
@@ -18763,6 +19231,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "%1$@ – Search Results in %2$@"
+          }
+        }
+      }
+    },
+    "location.servers.title": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Servers"
           }
         }
       }
@@ -31734,6 +32220,744 @@
           "stringUnit": {
             "state": "translated",
             "value": "Trash"
+          }
+        }
+      }
+    },
+    "server.failure.noAnswer %@": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ antwortet nicht. Der Server ist vielleicht ausgeschaltet, im Ruhezustand oder in einem anderen Netzwerk."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” doesn’t answer. It may be turned off, asleep or in another network."
+          }
+        }
+      }
+    },
+    "server.failure.refused %@ %@ %@": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%1$@“ ist da, aber %2$@ antwortet nicht an Port %3$@."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” is there, but %2$@ doesn’t answer at port %3$@."
+          }
+        }
+      }
+    },
+    "server.failure.wayNoAnswer %@ %@": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%1$@“ ist da, aber %2$@ antwortet nicht. Vielleicht blockiert eine Firewall den Zugang."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%1$@” is there, but %2$@ doesn’t answer. A firewall may block it."
+          }
+        }
+      }
+    },
+    "server.problem.emptyAddress": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gib die Adresse des Servers ein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter the address of the server."
+          }
+        }
+      }
+    },
+    "server.problem.invalidAddress": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das ist keine Serveradresse. Beispiele: nas.local, 192.168.1.20 oder smb://nas/fotos"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This isn’t a server address. Examples: nas.local, 192.168.1.20 or smb://nas/photos"
+          }
+        }
+      }
+    },
+    "server.problem.invalidPath": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Ordner ist ungültig. Beispiel: fotos/2026"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This folder isn’t valid. Example: photos/2026"
+          }
+        }
+      }
+    },
+    "server.problem.invalidPort": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein Port ist eine Zahl von 1 bis 65535."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A port is a number from 1 to 65535."
+          }
+        }
+      }
+    },
+    "server.problem.invalidUser": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dieser Benutzername enthält nicht erlaubte Zeichen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This user name contains characters that aren’t allowed."
+          }
+        }
+      }
+    },
+    "server.problem.missingPath": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NFS braucht den Ordner, den der Server freigibt, zum Beispiel volume1/medien."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NFS needs the folder the server shares, for example volume1/media."
+          }
+        }
+      }
+    },
+    "server.problem.noWays": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge mindestens einen Zugang hinzu."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add at least one way in."
+          }
+        }
+      }
+    },
+    "server.problem.unsupportedAddress %@": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer kann keine Verbindung zu „%@“-Adressen herstellen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer can’t connect to “%@” addresses."
+          }
+        }
+      }
+    },
+    "server.status.accessDenied": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer darf nicht auf Geräte im lokalen Netzwerk zugreifen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MacExplorer isn’t allowed to reach devices on the local network"
+          }
+        }
+      }
+    },
+    "server.status.checking": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wird geprüft …"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Checking…"
+          }
+        }
+      }
+    },
+    "server.status.nameNotFound %@": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Name „%@“ wurde nicht gefunden"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The name “%@” can’t be found"
+          }
+        }
+      }
+    },
+    "server.status.noService": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antwortet nicht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doesn’t answer"
+          }
+        }
+      }
+    },
+    "server.status.notReachable": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nicht erreichbar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not reachable"
+          }
+        }
+      }
+    },
+    "server.status.reachable": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erreichbar"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reachable"
+          }
+        }
+      }
+    },
+    "server.status.sshConfig": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal verbindet mit deiner SSH-Konfiguration, das lässt sich nicht prüfen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal connects with your SSH configuration, which can’t be checked"
+          }
+        }
+      }
+    },
+    "server.status.sshName %@": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Name „%@“ wurde nicht gefunden, steht aber vielleicht in deiner SSH-Konfiguration"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The name “%@” can’t be found, but it may be in your SSH configuration"
+          }
+        }
+      }
+    },
+    "server.status.unknown": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unbekannt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown"
+          }
+        }
+      }
+    },
+    "server.status.wayDoesNotAnswer %@": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ antwortet nicht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ doesn’t answer"
+          }
+        }
+      }
+    },
+    "server.status.waysDoNotAnswer %@": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ antworten nicht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ don’t answer"
+          }
+        }
+      }
+    },
+    "server.system.linux": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Linux"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Linux"
+          }
+        }
+      }
+    },
+    "server.system.mac": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mac"
+          }
+        }
+      }
+    },
+    "server.system.nas": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NAS oder Cloud"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "NAS or cloud"
+          }
+        }
+      }
+    },
+    "server.system.other": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Server"
+          }
+        }
+      }
+    },
+    "server.system.windows": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Windows"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Windows"
+          }
+        }
+      }
+    },
+    "server.way.fileAccess": {
+      "comment": "A way into a server that shows files, as the subject of a sentence: File access doesn't answer",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateizugriff"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "File access"
+          }
+        }
+      }
+    },
+    "server.way.files": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files"
+          }
+        }
+      }
+    },
+    "server.way.ftp": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien (FTP, nur lesen)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files (FTP, read-only)"
+          }
+        }
+      }
+    },
+    "server.way.nfs": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien (NFS)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files (NFS)"
+          }
+        }
+      }
+    },
+    "server.way.remoteDesktop": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remotedesktop"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remote Desktop"
+          }
+        }
+      }
+    },
+    "server.way.screenSharing": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bildschirmfreigabe"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screen Sharing"
+          }
+        }
+      }
+    },
+    "server.way.smb": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien (SMB)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files (SMB)"
+          }
+        }
+      }
+    },
+    "server.way.ssh": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal (SSH)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal (SSH)"
+          }
+        }
+      }
+    },
+    "server.way.terminal": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Terminal"
+          }
+        }
+      }
+    },
+    "server.way.unknown %@": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Braucht eine neuere Version (%@)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needs a newer version (%@)"
+          }
+        }
+      }
+    },
+    "server.way.webdav": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dateien (WebDAV)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Files (WebDAV)"
+          }
+        }
+      }
+    },
+    "server.way.withDetail %@ %@": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ (%2$@)"
+          }
+        }
+      }
+    },
+    "server.wayStatus.answers %@": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ antwortet"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ answers"
+          }
+        }
+      }
+    },
+    "server.wayStatus.checking %@": {
+      "comment": "Servers (SRV-001).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wird geprüft"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ is being checked"
           }
         }
       }

@@ -36,13 +36,13 @@ struct SettingsCatalogTests {
     }()
 
     @Test func appendixIsReadable() {
-        #expect(Self.appendixRows.count == 275)
+        #expect(Self.appendixRows.count == 276)
     }
 
     @Test func catalogHasExactlyTheAppendixRowsInOrder() {
         #expect(AppSettings.catalog.map(\.key) == Self.appendixRows.map(\.key))
-        #expect(AppSettings.catalog.count == 275)
-        #expect(AppSettings.catalog.filter { !$0.isUIState }.count == 247)
+        #expect(AppSettings.catalog.count == 276)
+        #expect(AppSettings.catalog.filter { !$0.isUIState }.count == 248)
         #expect(AppSettings.uiStateDescriptors.count == 28)
     }
 

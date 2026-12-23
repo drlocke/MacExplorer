@@ -172,6 +172,8 @@ public enum MenuLayout {
         case tagColors
         /// The symbols of a workspace.
         case workspaceSymbols
+        /// The ways into a server, the default first (SRV-003).
+        case serverWays
         /// The other tabs with a folder to compare with (CMP-011).
         case comparisonTabs
         /// The command bar label modes (``CommandBarLayout/LabelMode``).
@@ -261,6 +263,8 @@ public enum MenuLayout {
         case storage
         /// Two compared folders or files.
         case comparison
+        /// A group of servers, or all of them (SRV-004).
+        case servers
 
         /// The kind of a location (union folders count as folders).
         public init(_ location: Location) {
@@ -281,6 +285,7 @@ public enum MenuLayout {
             case .device: self = .device
             case .storage: self = .storage
             case .comparison: self = .comparison
+            case .servers: self = .servers
             }
         }
     }

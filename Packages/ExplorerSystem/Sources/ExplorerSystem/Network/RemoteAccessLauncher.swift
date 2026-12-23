@@ -187,14 +187,19 @@ public struct RemoteAccessLauncher: Sendable {
 
     /// The `.rdp` file text (UTF-8, CRLF): `full address:s:host[:port]`,
     /// `prompt for credentials on client:i:1`, `username:s:DOMAIN\user` when known.
+    ///
+    /// Line breaks and control characters are dropped: a value cannot add a setting to the file.
     public static func rdpFileContents(host: String, port: UInt16? = nil, user: String? = nil, domain: String? = nil) -> String {
-        var address = host
+        func singleLine(_ value: String) -> String {
+            String(String.UnicodeScalarView(value.unicodeScalars.filter { !CharacterSet.controlCharacters.contains($0) && !CharacterSet.newlines.contains($0) }))
+        }
+        var address = singleLine(host)
         if address.contains(":"), !address.hasPrefix("[") { address = "[" + address + "]" }
         if let port, port != 3389 { address += ":\(port)" }
         var lines = ["full address:s:\(address)", "prompt for credentials on client:i:1"]
         if let user, !user.isEmpty, !NetworkHostConnectionStatus.isGuestUser(user) {
             let name = domain.map { $0.isEmpty ? user : $0 + "\\" + user } ?? user
-            lines.append("username:s:\(name)")
+            lines.append("username:s:\(singleLine(name))")
         }
         return lines.joined(separator: "\r\n") + "\r\n"
     }
@@ -282,12 +287,25 @@ public struct RemoteAccessLauncher: Sendable {
         }
     }
 
-    /// `ssh://user@host` for "Connect with SSH…" (P2).
-    public static func sshURL(host: String, user: String?) -> URL? {
+    /// `ssh://user@host:port` for "Connect with SSH…" and the Terminal way of a server. The
+    /// handler passes host and user to `ssh`, so names it could read as an option or a command
+    /// give no address (SRV-005).
+    public static func sshURL(host: String, port: Int? = nil, user: String?) -> URL? {
+        var hostPart = host
+        while hostPart.hasSuffix(".") { hostPart.removeLast() }
+        guard ServerValidation.isValidHost(hostPart) else { return nil }
+        if hostPart.contains(":"), !hostPart.hasPrefix("[") { hostPart = "[" + hostPart + "]" }
         var components = URLComponents()
         components.scheme = "ssh"
-        components.host = host
-        if let user, !user.isEmpty { components.user = user }
+        components.host = hostPart
+        if let port, port != 22 {
+            guard ServerValidation.isValidPort(port) else { return nil }
+            components.port = port
+        }
+        if let user, !user.isEmpty {
+            guard ServerValidation.isValidUser(user, for: .ssh) else { return nil }
+            components.user = user
+        }
         return components.url
     }
 
