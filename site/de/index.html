@@ -49,7 +49,8 @@
         <h1>MacExplorer</h1>
         <p class="tagline">Der Windows-Explorer, neu gebaut als native Mac-App.</p>
         <p class="lead">Dateien mit der Tastatur ausschneiden und einfügen, eine Adressleiste, die immer zeigt, wo du
-          bist, Tabs, acht Ansichten und ein Vorschaubereich, mit dem Aussehen und Verhalten von macOS.</p>
+          bist, Tabs, zwei Ordner nebeneinander, acht Ansichten und ein Vorschaubereich, mit dem Aussehen und Verhalten
+          von macOS.</p>
         <div class="buttons">
           <a class="button button-primary" href="https://github.com/drlocke/MacExplorer/releases/latest">Bei GitHub laden</a>
           <a class="button button-secondary" href="https://github.com/drlocke/MacExplorer">Auf GitHub ansehen</a>
@@ -104,7 +105,68 @@
 
     <section id="features" aria-labelledby="features-title">
       <div class="container">
-        <h2 id="features-title">Funktionen</h2>
+        <h2 id="features-title">Mehr als Kopieren und Einfügen</h2>
+        <p class="section-intro">Werkzeuge für die größeren Aufgaben: Ordner sortieren, zwischen Projekten wechseln und
+          herausfinden, was sich geändert hat und was den Platz belegt.</p>
+        <article class="showcase">
+          <div class="showcase-text">
+            <h3>Zwei Ordner in einem Tab</h3>
+            <p>Zeig einen zweiten Ordner neben dem ersten und sortiere Dateien von einem in den anderen.
+              <strong>Kopieren&nbsp;→</strong> und <strong>Verschieben&nbsp;→</strong> schicken die Auswahl auf die andere Seite, oder du
+              ziehst sie hinüber.</p>
+            <p>Pfad, Verlauf, Auswahl und Statuszeile hat jede Seite für sich. <kbd>⌥⇧⌘S</kbd> schaltet den
+              zweiten Ordner ein und aus.</p>
+          </div>
+          <picture>
+            <source srcset="../assets/two-folders-dark.png" media="(prefers-color-scheme: dark)" width="1400" height="785">
+            <img src="../assets/two-folders-light.png" width="1400" height="785" loading="lazy" alt="Ein Tab mit zwei Ordnern nebeneinander: links Downloads mit einer ausgewählten Rechnung, rechts der Ordner Invoices, dazu die Tasten zum Kopieren und Verschieben in der Befehlsleiste">
+          </picture>
+        </article>
+        <article class="showcase">
+          <div class="showcase-text">
+            <h3>Arbeitsbereiche</h3>
+            <p>Steuer, 3D-Druck, Website: Sichere alle Tabs eines Fensters unter einem Namen, mit ihren Ordnern und Ansichten.
+              Ein Klick im Navigationsbereich holt sie zurück, oder <kbd>⌥⇧⌘1</kbd> bis <kbd>⌥⇧⌘9</kbd>.</p>
+            <p>Danach kannst du frei weiterarbeiten. Ein Arbeitsbereich ändert sich nur, wenn du ihn selbst aktualisierst.</p>
+          </div>
+          <picture>
+            <source srcset="../assets/workspaces-dark.png" media="(prefers-color-scheme: dark)" width="1400" height="785">
+            <img src="../assets/workspaces-light.png" width="1400" height="785" loading="lazy" alt="Der Navigationsbereich mit drei gesicherten Arbeitsbereichen, Taxes 2026, 3D Printing und Website, und den offenen Tabs des ersten">
+          </picture>
+        </article>
+        <article class="showcase">
+          <div class="showcase-text">
+            <h3>Ordner und Dateien vergleichen</h3>
+            <p>Sieh bei zwei Ordnern, was auf welcher Seite anders oder neuer ist oder fehlt. Öffne ein Dateipaar und vergleiche
+              Texte Zeile für Zeile, Bilder nebeneinander oder übereinander und alles andere Byte für Byte.</p>
+            <p>Kopiere die Unterschiede dann nach links oder nach rechts. Bevor eine Datei ersetzt wird, zeigt eine Liste, was
+              passiert, und Widerrufen holt ersetzte Dateien zurück.</p>
+          </div>
+          <picture>
+            <source srcset="../assets/comparison-dark.png" media="(prefers-color-scheme: dark)" width="1400" height="878">
+            <img src="../assets/comparison-light.png" width="1400" height="878" loading="lazy" alt="Zwei Fassungen eines Ordners im Vergleich als Bäume nebeneinander, dazwischen Symbole für andere, neuere und fehlende Dateien">
+          </picture>
+        </article>
+        <article class="showcase">
+          <div class="showcase-text">
+            <h3>Sehen, was den Platz belegt</h3>
+            <p>Analysiere ein Laufwerk oder einen Ordner: Ein Ringdiagramm und eine Liste mit dem größten Ordner zuerst zeigen,
+              wo der Platz geblieben ist. Dieselbe Seite nennt die größten Dateien und findet Duplikate mit identischem
+              Inhalt.</p>
+            <p>Die Analyse läuft nur, wenn du sie startest. Duplikate, die du entfernst, kommen in den Papierkorb, und eine Datei
+              jeder Gruppe bleibt immer erhalten.</p>
+          </div>
+          <picture>
+            <source srcset="../assets/disk-space-dark.png" media="(prefers-color-scheme: dark)" width="1400" height="878">
+            <img src="../assets/disk-space-light.png" width="1400" height="878" loading="lazy" alt="Die Speicherplatzanalyse eines Benutzerordners mit einem Ringdiagramm neben einer nach Größe sortierten Ordnerliste">
+          </picture>
+        </article>
+      </div>
+    </section>
+
+    <section id="all-features" class="alt" aria-labelledby="all-features-title">
+      <div class="container">
+        <h2 id="all-features-title">Funktionen im Überblick</h2>
         <p class="section-intro">Gebaut nach einer Spezifikation des Explorers, Funktion für Funktion. Windows-Funktionen,
           die es auf dem Mac nicht geben kann, sind mit ihrer nächsten Mac-Alternative dokumentiert.</p>
         <ul class="grid">
@@ -127,17 +189,23 @@
           <li class="card">
             <h3>Alle acht Ansichten</h3>
             <p>Extra große, große, mittelgroße und kleine Symbole, Liste, Details, Kacheln und Inhalt, mit
-              Gruppierung, Spaltenfiltern und Ansichten pro Ordner.</p>
+              Gruppierung, Spaltenfiltern, Spalten, die das Fenster ausfüllen, und Ansichten pro Ordner.</p>
           </li>
           <li class="card">
             <h3>Vorschaubereich</h3>
             <p>Bilder, PDF, Audio, Video, Quellcode mit Syntaxhervorhebung, Markdown, CSV, JSON, Schriften,
-              3D-Modelle, Archive und alles, was die Übersicht anzeigen kann.</p>
+              Archive und alles, was die Übersicht anzeigen kann.</p>
+          </li>
+          <li class="card">
+            <h3>3D-Modelle</h3>
+            <p>3MF- und STL-Dateien zeigen das Modell als Miniatur. Im Vorschaubereich drehst, verschiebst und
+              zoomst du es und siehst seine Größe in Millimetern.</p>
           </li>
           <li class="card">
             <h3>Leistungsfähige Suche</h3>
-            <p>Die Windows-Suchsyntax wie <code>kind:document size:&gt;10MB</code>, mit Spotlight und einer
-              eigenen Suche für Laufwerke, die Spotlight nicht indiziert.</p>
+            <p>Die Windows-Suchsyntax wie <code>kind:document size:&gt;10MB</code>. Treffer erscheinen schon,
+              während die Suche noch läuft, mit Spotlight oder, wo Spotlight nicht antwortet, mit einer eigenen
+              Suche.</p>
           </li>
           <li class="card">
             <h3>Start, Katalog, Dieser Mac</h3>
@@ -158,7 +226,7 @@
       </div>
     </section>
 
-    <section id="screenshots" class="alt" aria-labelledby="screenshots-title">
+    <section id="screenshots" aria-labelledby="screenshots-title">
       <div class="container">
         <h2 id="screenshots-title">Bildschirmfotos</h2>
         <p class="section-intro">Helles und dunkles Erscheinungsbild, passend zu deinen Systemeinstellungen. Die Bilder
@@ -180,11 +248,19 @@
             <img src="../assets/this-mac-dark.png" width="1400" height="878" loading="lazy" alt="Die Seite Dieser Mac im dunklen Erscheinungsbild mit den Standardordnern und dem Laufwerk Macintosh HD samt freiem Speicher">
             <figcaption>Dieser Mac im dunklen Erscheinungsbild</figcaption>
           </figure>
+          <figure>
+            <img src="../assets/comparison-text-light.png" width="1400" height="878" loading="lazy" alt="Zwei Fassungen einer Textdatei nebeneinander mit ausgerichteten Zeilen und hervorgehobenen Änderungen">
+            <figcaption>Zwei Fassungen eines Texts, die Änderungen sind hervorgehoben</figcaption>
+          </figure>
+          <figure>
+            <img src="../assets/duplicates-light.png" width="1400" height="878" loading="lazy" alt="Die Seite Duplikate mit Gruppen identischer Dateien; eine Datei jeder Gruppe bleibt, die anderen sind angehakt">
+            <figcaption>Duplikate: Eine Datei jeder Gruppe bleibt erhalten</figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <section id="install" aria-labelledby="install-title">
+    <section id="install" class="alt" aria-labelledby="install-title">
       <div class="container">
         <h2 id="install-title">Installation</h2>
         <div class="columns">
@@ -244,7 +320,7 @@ make install        # baut und installiert nach /Applications</code></pre>
       </div>
     </section>
 
-    <section id="open-source" class="alt" aria-labelledby="open-source-title">
+    <section id="open-source" aria-labelledby="open-source-title">
       <div class="container">
         <h2 id="open-source-title">Kostenlos und Open Source</h2>
         <p class="section-intro">MacExplorer ist freie Software unter der GNU General Public License v3.0. Quellcode,

@@ -22,6 +22,8 @@ and, above all, the code. Where this document and the code disagree, the code is
 - [File operations engine](#file-operations-engine)
 - [Search](#search)
 - [Preview](#preview)
+- [Comparing](#comparing)
+- [Disk space and duplicates](#disk-space-and-duplicates)
 - [Persistence](#persistence)
 - [Localization](#localization)
 - [System integration](#system-integration)
@@ -223,11 +225,19 @@ flowchart TB
 - `WindowModel` holds the tabs, the active tab, pane visibility and layout. `TabModel` holds the
   location, its `NavigationHistory`, view settings, search state and rename state.
 - Every `Location` case (`folder`, `home`, `thisMac`, `network`, `networkHost`, `trash`,
-  `libraries`, `library`, `gallery`, `search`, `archive`, `tag`, `allTags`, `special`, `device`)
-  has a `LocationProvider`. A `DirectoryModel` owns the provider's session and the item table of
-  one location; tabs, windows and panes that show the same location share it through the
+  `libraries`, `library`, `gallery`, `search`, `archive`, `tag`, `allTags`, `special`, `device`,
+  `storage`, `comparison`) has a `LocationProvider`. A `DirectoryModel` owns the provider's session
+  and the item table of one location; tabs, windows and panes that show the same location share it through the
   `DirectoryModelRegistry`. Each tab keeps only its own projection (`FolderContents`) and
   selection.
+- A tab with two folders owns a `TabSplit`: its `companion` is a full `TabModel` with its own history,
+  selection, search and view, but it is not in the strip. `WindowModel.activeStripTab` is the tab in
+  the strip, `activeTab` the active side, on which the address bar, the commands and the panes act;
+  `allTabs` lists every open folder. `SplitContentViewController` (ExplorerChromeUI) hosts both views.
+- A workspace (`WorkspaceStore`) keeps the tabs of a window without history, selection and scroll
+  position, plus the view of every folder. `WindowModel.captureWorkspace` records it;
+  `openWorkspace` replaces the tabs and puts the previous ones, unless a workspace already holds
+  them, on the list of closed items, so *Reopen Closed Tab* brings them back.
 - Recents is not a location (decision D-33): *Go ▸ Recents* opens Home with the *Recent* section
   focused.
 
@@ -383,6 +393,17 @@ flowchart LR
 - Copying turns the plan into a normal copy operation. Its approved replacements carry the size and
   date the user saw in the preview; a file that changed since goes to the conflict dialog.
 - ExplorerBrowserUI shows a comparison as a layout family of its own (`BrowserLayoutFamily.comparison`).
+
+## Disk space and duplicates
+
+- `Location.storage(StorageView)` is the page of *Analyze Disk Space*, with its folders, largest files
+  and duplicates. Nothing here runs before the user starts it.
+- `StorageAnalyzer` (ExplorerFileSystem) reads folders with `getattrlistbulk` on the analysis lane of the
+  `IOScheduler` and fills a `StorageTree`, which can be read while the analysis is running. Sizes are
+  allocated sizes, a hard-linked file counts once, nothing is downloaded, and mounted volumes and
+  unreadable folders are listed instead of measured.
+- `DuplicateFinder` narrows files down by size and by samples of their contents before it compares
+  SHA-256 checksums. The marked files go to the Trash as a normal, undoable operation.
 
 ## Persistence
 

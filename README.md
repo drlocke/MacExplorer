@@ -6,8 +6,8 @@
 
 **The Windows File Explorer, rebuilt as a native Mac app.**
 
-Cut and paste with the keyboard, a breadcrumb address bar, tabs, eight view layouts and a preview pane,
-with the look and feel of macOS.
+Cut and paste with the keyboard, a breadcrumb address bar, tabs, two folders side by side, eight view
+layouts and a preview pane, with the look and feel of macOS.
 
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 [![Platform: macOS 26+](https://img.shields.io/badge/platform-macOS%2026%2B-lightgrey?logo=apple)](#requirements)
@@ -72,6 +72,8 @@ time.
   Interoperates with Finder: what you copy there pastes as a copy, and *Move Item Here* (⌥⌘V) moves it.
 - **Undo** for file operations, renaming many items at once, *Copy as Path*, new items from templates.
 - **ZIP, 7z and TAR archives**, the **Trash with Restore**, disk images and aliases.
+- **Compare** two folders or two files: see what is different, newer or missing, down to the changed
+  lines of a text, and copy the differences to the other side after a preview.
 
 **Navigation**
 
@@ -80,21 +82,35 @@ time.
   web addresses all work.
 - **Tabs** with the Windows 11 behaviour: reopen, duplicate, reorder, drag a tab into its own window
   or into another one. Windows and tabs come back at the next launch.
+- **Two Folders** (⌥⇧⌘S) shows a second folder in the same tab; **Copy →** and **Move →** send the
+  selection to the other side.
+- **Workspaces** save all tabs of a window with their folders and views. A click in the navigation
+  pane, or ⌥⇧⌘1 to ⌥⇧⌘9, brings them back.
 - **Home, Gallery, This Mac and Network** pages and a navigation pane tree with Quick access.
 
 **Views and panes**
 
 - **All eight Windows layouts**: Extra large, Large, Medium and Small icons, List, Details, Tiles and
-  Content, with grouping, column filters and per-folder view settings.
+  Content, with grouping, column filters, columns that fill the window and per-folder view settings.
 - **Preview pane** for images, PDF, audio and video, text and source code with syntax highlighting,
   Markdown, CSV, JSON, XML, web pages, mail messages, fonts, 3D models, archives, and everything
   Quick Look can show. Space opens Quick Look.
+- **3D models**: 3MF and STL files show the model as their thumbnail, and the preview pane lets you
+  rotate, move and zoom it.
 - **Details pane**, **status bar** with counts, sizes and free space, and **Properties** windows.
 
 **Search**
 
 - **Windows search syntax** (`kind:document size:>10MB datemodified:this week`), powered by Spotlight,
   plus a built-in crawler for drives Spotlight does not index, including search inside archives.
+  Results appear while the search is still running.
+
+**Disk space**
+
+- **Analyze Disk Space** shows what fills a drive or a folder, as a ring chart and a list with the
+  largest folder first, and lists the largest files. It runs only when you start it.
+- **Duplicates** finds files with identical contents. The copies go to the Trash, and one file of every
+  group always stays.
 
 **Mac integration**
 
@@ -108,6 +124,10 @@ time.
 <p align="center">
   <img src="docs/images/preview-text-light.png" width="49%" alt="The preview pane showing a rendered Markdown file next to the Details view of the Documents folder">
   <img src="docs/images/home-light.png" width="49%" alt="The Home page with Quick access folders, Favorites and Recent files">
+</p>
+<p align="center">
+  <img src="docs/images/two-folders-light.png" width="49%" alt="One tab with two folders side by side: Downloads on the left and the Invoices folder on the right">
+  <img src="docs/images/disk-space-light.png" width="49%" alt="The disk space analysis with a ring chart next to a list of folders sorted by size">
 </p>
 
 ### Coming from Windows or from Finder
@@ -231,13 +251,13 @@ The full specification is in [PLAN.md](PLAN.md) and its acceptance checklist in 
 
 MacExplorer has no telemetry, no analytics and no crash-report upload. It only goes on the network when
 you ask it to, for example when you connect to a server, open *Network* or load remote content in a web
-page preview. Settings and data stay on your Mac; **Settings ▸ Privacy** turns off and clears recent
+page preview, and, once you allow it, to ask GitHub for a new version once a day. Settings and data stay on your Mac; **Settings ▸ Privacy** turns off and clears recent
 files, frequent folders and search history.
 
 ## Project status
 
-MacExplorer is under active development towards its first public release, **1.0.0**
-([Changelog](CHANGELOG.md)).
+MacExplorer is released and under active development. The [Changelog](CHANGELOG.md) lists what changed
+in each version and, under *Unreleased*, what comes with the next one.
 
 - About 1,200 specified features, each with an ID, an owning package and a Definition of Done in
   [CHECK.md](CHECK.md); the acceptance run is still in progress.

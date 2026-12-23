@@ -39,5 +39,13 @@
 <p>Select an item and press <kbd data-mx-command="file.rename">F2</kbd> or choose File ▸ Rename. A slow second click on the name of a selected item renames it too (Settings ▸ Accessibility ▸ “Rename by clicking a selected name”). Press <kbd>Return</kbd> to keep the new name or <kbd>Esc</kbd> to cancel; <kbd data-mx-command="edit.undo">⌘Z</kbd> undoes a rename.</p>
 <p>The name is selected without its extension, so typing replaces only the name. If a name contains a character the volume does not allow, MacExplorer says which characters are invalid and keeps the field open. A slash in a name is fine on Mac volumes: it is shown as a slash, like in Finder, and copied paths show the colon that macOS stores.</p>
 <p id="no-autocorrect"><strong>Name fields never change what you type.</strong> MacExplorer never auto-corrects file names, paths or search text. Spelling correction, automatic capitalisation, smart quotes, smart dashes and text replacements are always off in the rename field, the address bar, the search field, New Folder names and Connect to Server, whatever your keyboard settings say.</p>
+
+<h2 id="compare">Comparing folders and files</h2>
+<p>Select two folders or two files and choose Compare in the context menu or in Tools ▸ Compare. For items in different places, choose Remember for Comparison on the first one and Compare with it on the second. Folders are shown side by side with what is different, newer or missing on each side; texts show the changed lines, images can be laid over each other, and other files are compared byte by byte.</p>
+<p><kbd data-mx-command="compare.nextDifference">⌥⌘↓</kbd> and <kbd data-mx-command="compare.previousDifference">⌥⌘↑</kbd> go to the next and previous difference. <kbd data-mx-command="compare.copyToLeft">⌥⌘←</kbd> and <kbd data-mx-command="compare.copyToRight">⌥⌘→</kbd> copy the selection to the other side. Before a file is replaced, a list shows what will happen; replaced files go to the Trash, and <kbd data-mx-command="edit.undo">⌘Z</kbd> brings them back.</p>
+
+<h2 id="disk-space">Disk space and duplicates</h2>
+<p>File ▸ Analyze Disk Space, also in the context menu of folders and drives, shows what uses the space: a ring chart and a list with the largest folder first, and the largest files. The analysis runs only when you start it. Files that are only in the cloud take no space on this Mac and are not downloaded.</p>
+<p>Duplicates on the same page finds files with identical contents. Check the copies that can go and choose Move to Trash; one file of every group always stays. The space becomes free when you empty the Trash.</p>
 </body>
 </html>

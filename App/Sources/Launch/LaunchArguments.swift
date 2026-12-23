@@ -16,6 +16,7 @@ import Foundation
 /// | `--snapshot-layout <layout>` | The layout of the snapshot window (a `ViewLayout` raw value). |
 /// | `--snapshot-appearance light\|dark` | The appearance of the snapshot. |
 /// | `--snapshot-name <name>` | The file name stem of the snapshot (default: derived from the options). |
+/// | `--snapshot-scale <n>` | Renders on a display with at least `n` pixels per point (`2` for the documentation's pictures); fails without one. |
 /// | `--snapshot-width <pt>` | The content width of the snapshot window (default 1180 pt; localization runs check narrow windows). |
 /// | `--snapshot-pane details\|preview` | Shows the details or preview pane in the snapshot window (PANE-165 reviews). |
 /// | `--snapshot-select <name>` | Selects the item of that name in the snapshot window's folder (the panes show it). |
@@ -51,6 +52,8 @@ nonisolated struct LaunchArguments: Hashable, Sendable {
     static let snapshotName = "--snapshot-name"
     /// `--snapshot-width`.
     static let snapshotWidth = "--snapshot-width"
+    /// `--snapshot-scale`.
+    static let snapshotScale = "--snapshot-scale"
     /// `--snapshot-pane`.
     static let snapshotPane = "--snapshot-pane"
     /// `--snapshot-select`.
@@ -125,7 +128,7 @@ nonisolated struct LaunchArguments: Hashable, Sendable {
         /// The selected item is renamed inline and a colon was typed: the field refuses it and
         /// its balloon explains why (the balloon is reviewed as the window `renameBalloon`).
         case renameInvalid = "rename-invalid"
-        /// The tab shows Downloads as its second folder (TAB-083).
+        /// The tab (Downloads) shows the Invoices folder as its second folder (TAB-083).
         case twoFolders = "two-folders"
         /// Three workspaces, the first one open with a split tab and a second tab (TAB-085).
         case workspaces
@@ -167,6 +170,8 @@ nonisolated struct LaunchArguments: Hashable, Sendable {
         var tabCount = 1
         /// A transient state to render.
         var state: SnapshotState? = nil
+        /// The least pixels per point of the display the window is rendered on (`nil` = any).
+        var scale: Double? = nil
 
         /// The prefix of a search location (`search:<text>` searches Documents for the text).
         static let searchPrefix = "search:"
@@ -249,7 +254,8 @@ nonisolated struct LaunchArguments: Hashable, Sendable {
                 dialog: value(after: Self.snapshotDialog).flatMap { name in SnapshotDialog.allCases.first { $0.rawValue.lowercased() == name.lowercased() } },
                 measuresSpare: arguments.contains(Self.snapshotMeasureSpare),
                 tabCount: value(after: Self.snapshotTabs).flatMap(Int.init).map { min(max($0, 1), 50) } ?? 1,
-                state: value(after: Self.snapshotState).flatMap { SnapshotState(rawValue: $0.lowercased()) }
+                state: value(after: Self.snapshotState).flatMap { SnapshotState(rawValue: $0.lowercased()) },
+                scale: value(after: Self.snapshotScale).flatMap(Double.init).flatMap { $0 >= 1 ? $0 : nil }
             )
         } else {
             snapshot = nil

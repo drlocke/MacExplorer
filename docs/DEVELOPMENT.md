@@ -252,6 +252,10 @@ settings, history or pasteboard.
 | `--snapshot-width <pt>` | The content width (default 1180 pt). |
 | `--snapshot-pane details\|preview` | Show the details or preview pane. |
 | `--snapshot-select <name>` | Select an item, so the panes show it. |
+| `--snapshot-state <state>` | Bring the window into a state first: `two-folders`, `workspaces`, `comparison`, `comparison-text`, `disk-space`, `largest-files`, `duplicates`, `address-edit`, `details-grouped`, `details-descending`, `home-collapsed` or `rename-invalid`. `SnapshotStateFixture.swift` holds the extra sample files of the first seven. |
+| `--snapshot-dialog <dialog>` | Also render a dialog, such as `properties`, `settings` or `conflicts` (all values: `SnapshotDialog` in `LaunchArguments.swift`). |
+| `--snapshot-tabs <n>` | Open this many tabs at the location. |
+| `--snapshot-scale <n>` | Open the window on a display with this backing scale (2 for a Retina display) instead of the main display; without such a display nothing is rendered. |
 
 Add `-MacExplorerLanguage de -AppleLanguages "(de)"` for German. Example:
 
@@ -265,7 +269,11 @@ build/Products.noindex/MacExplorer.app/Contents/MacOS/MacExplorer --snapshot bui
   Mac, Gallery, Network, Trash, Libraries and All Tags, light and dark, English and German.
   `LAYOUTS="extraLargeIcons mediumIcons smallIcons"` renders the other three layouts.
 - `scripts/docs-screenshots.sh` renders the documentation screenshots into `docs/images/` from
-  the existing build. Look at every image before you commit it.
+  the existing build. It needs a Retina display that is connected and awake (`--snapshot-scale 2`).
+  `ONLY="home-light two-folders-dark"` renders some of them, `OUT=build/docs-images` renders into
+  another folder for a review. Look at every image before you commit it: apps installed on your Mac
+  can change the document icons, and the accent color of your Mac colors the folders. The website
+  uses smaller copies ([site/README.md](../site/README.md)).
 
 ## Debugging
 

@@ -210,8 +210,13 @@ buttons, and the tab bar reappears as soon as you open a second tab.
 ## Two folders side by side
 
 To sort files from one folder into another, show both in the same tab: click **Two Folders** in the
-command bar, press **⌥⇧⌘S**, or choose **View ▸ Two Folders**. The tab is then titled
-"Downloads | Documents".
+command bar, press **⌥⇧⌘S**, or choose **View ▸ Two Folders**. The tab is then titled with both
+folders, for example "Downloads | Invoices".
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../images/two-folders-dark.png">
+  <img src="../images/two-folders-light.png" alt="One tab with two folders side by side: Downloads on the left as the active side with a selected invoice, the Invoices folder on the right, and the Copy and Move buttons in the command bar">
+</picture>
 
 Each side is a browser of its own, with its path at the top and its status line at the bottom. The
 side with the tinted header is the **active side**: the navigation pane, the address bar, the search
@@ -235,6 +240,11 @@ quit and start MacExplorer again.
 A workspace is a named set of tabs, for example everything you need for your taxes. It remembers
 the folders, also the second folder of a split tab, and how each folder looks: layout, sorting,
 grouping and columns.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../images/workspaces-dark.png">
+  <img src="../images/workspaces-light.png" alt="The Workspaces section of the navigation pane with Taxes 2026, 3D Printing and Website and their shortcuts; the tabs of Taxes 2026 are open">
+</picture>
 
 - **Save**: open the tabs you want, then click **Save Current Tabs** under **Workspaces** in the
   navigation pane. Type a name and press ↩.
