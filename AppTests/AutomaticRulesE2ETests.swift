@@ -12,8 +12,9 @@ extension AppE2E {
     /// command, the window, a rule from a template that sorts a new file, and Undo.
     @Suite(.timeLimit(.minutes(3))) struct AutomaticRulesE2ETests {
         @Test func aRuleFromATemplateSortsANewFile() async throws {
-            let fixture = try await AppTestFixture.make()
-            defer { fixture.tearDown() }
+            let harness = try await DialogHarness.make()
+            defer { harness.tearDown() }
+            let fixture = harness.fixture
             let inbox = try fixture.folder("Inbox")
             _ = try fixture.file("Inbox/Old.pdf")
             _ = try await fixture.openKeyWindow(at: inbox)
@@ -21,7 +22,7 @@ extension AppE2E {
             #expect(!rules.isStarted, "rules never start by themselves in tests")
 
             _ = await fixture.environment.menuTarget.perform(.toolsCreateRuleForFolder)?.value
-            let coordinator = try #require(fixture.app.dialogs as? DialogCoordinator)
+            let coordinator = try harness.coordinator
             let model = try #require(coordinator.rulesWindow?.model)
             #expect(model.selection == .gallery)
             model.add(.sortPDFs)

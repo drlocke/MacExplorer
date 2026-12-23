@@ -142,6 +142,50 @@ import Testing
         #expect(center.rules.allSatisfy { $0.isEnabled })
     }
 
+    @Test(arguments: [false, true]) func itemsInSubfoldersCountOnlyWhenIncluded(_ includesSubfolders: Bool) async throws {
+        let (fixture, services, center) = try await makeFixture()
+        var rule = modelRule(fixture)
+        rule.includesSubfolders = includesSubfolders
+        #expect(center.turnOn(center.add(rule), includingExistingItems: false))
+        try await eventuallyOnMain(timeout: .seconds(20)) { services.watchedFolders.count == 1 }
+        try write(fixture, "Downloads/top.3mf")
+        try write(fixture, "Downloads/Prints/inner.3mf")
+        services.signalChange()
+        try await eventuallyOnMain(timeout: .seconds(20)) { exists(fixture, "Documents/Projects/top.3mf") }
+        try await letRulesWork(services, center, rounds: 4)
+        #expect(exists(fixture, "Documents/Projects/inner.3mf") == includesSubfolders)
+        #expect(exists(fixture, "Downloads/Prints/inner.3mf") == !includesSubfolders)
+    }
+
+    /// Another app that writes the same file again and again must not fill the target folder.
+    @Test func aRuleThatHandlesTheSameItemAgainAndAgainPausesItself() async throws {
+        let (fixture, services, center) = try await makeFixture()
+        let id = center.add(modelRule(fixture))
+        #expect(center.turnOn(id, includingExistingItems: false))
+        try await eventuallyOnMain(timeout: .seconds(20)) { services.watchedFolders.count == 1 }
+        for count in 1...RuleRateGuard.sameItemLimit {
+            try write(fixture, "Downloads/vase.3mf")
+            services.signalChange()
+            try await eventuallyOnMain(timeout: .seconds(20), "round \(count)") { center.activities.count == count }
+            await center.waitUntilIdle()
+        }
+        try write(fixture, "Downloads/vase.3mf")
+        services.signalChange()
+        try await eventuallyOnMain(timeout: .seconds(20), "the rule pauses") { center.rule(id)?.isEnabled == false }
+        let rule = try #require(center.rule(id))
+        guard case .paused(let pause) = center.status(of: rule) else {
+            Issue.record("the status is \(center.status(of: rule))")
+            return
+        }
+        #expect(pause.reason == .sameItem)
+        #expect(pause.itemName == "vase.3mf")
+        #expect(!pause.message.isEmpty)
+        #expect(exists(fixture, "Downloads/vase.3mf"), "the item stays")
+        #expect(center.activities.count == RuleRateGuard.sameItemLimit)
+        #expect(center.turnOn(id, includingExistingItems: false))
+        #expect(center.rule(id)?.pause == nil, "turning it on again clears the reason")
+    }
+
     @Test func nothingIsWatchedWithoutAnActiveRuleOrBeforeTheStart() async throws {
         let (fixture, services, center) = try await makeFixture(starts: false)
         let id = center.add(modelRule(fixture))

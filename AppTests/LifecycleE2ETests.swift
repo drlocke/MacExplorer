@@ -129,7 +129,9 @@ extension AppE2E {
             let window = try await fixture.openWindow(at: fixture.home)
             let nsWindow = try #require(try fixture.assembly(of: window).window)
             let screens = FixedScreens(frame: NSRect(x: 0, y: 0, width: 1440, height: 900))
-            nsWindow.setFrame(NSRect(x: 5000, y: 3000, width: 800, height: 500), display: false)
+            // A third of the width stays visible. 900 gives a whole number: a real 1x display rounds the
+            // half points that the 2x display of the test allows, and the window would never settle.
+            nsWindow.setFrame(NSRect(x: 5000, y: 3000, width: 900, height: 500), display: false)
             let scheduler = ManualScheduler()
             let coordinator = WindowPlacementCoordinator(windows: { [nsWindow] }, screens: screens, session: fixture.app.stores.session, scheduler: scheduler)
             coordinator.screenParametersChanged()
@@ -138,7 +140,9 @@ extension AppE2E {
             scheduler.advance(by: WindowPlacementCoordinator.settleDelay + 0.1)
             #expect(coordinator.handledCount == 1, "a burst is handled once")
             #expect(NSRect(x: 0, y: 0, width: 1440, height: 900).intersects(nsWindow.frame))
-            #expect(!WindowPlacementCoordinator.moveOntoScreenIfNeeded(nsWindow, screens: screens, session: fixture.app.stores.session))
+            let settled = nsWindow.frame
+            #expect(!WindowPlacementCoordinator.moveOntoScreenIfNeeded(nsWindow, screens: screens, session: fixture.app.stores.session),
+                    "the window stays where it was put: \(settled) → \(nsWindow.frame), minimum \(nsWindow.minSize), screen \(String(describing: nsWindow.screen?.frame))")
         }
 
         @Test func theFactoryRoutesActivationRequests() async throws {

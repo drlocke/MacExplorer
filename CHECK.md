@@ -8082,66 +8082,66 @@ Unless stated otherwise, every criterion is checked in English and German (`-App
 ## 12. Automatic rules
 
 ### RULE-001 · Automatic Rules window with the list of rules (P1)
-- [ ] The command opens one window; without rules it shows the templates.
-- [ ] Rules are added, duplicated, deleted after a question and moved; a restart keeps them and their order.
-- [ ] A rule that cannot be read does not take the others along; unknown parts of a newer version are kept and keep the rule off.
-- [ ] Verified by: ExplorerDialogsUITests/RulesWindowTests, ExplorerStoresTests/RulesStoreTests, ExplorerCoreTests/RuleModelTests, ExplorerCommandsTests/RuleCommandsTests.
+- [x] The command opens one window; without rules it shows the templates.
+- [x] Rules are added, duplicated, deleted after a question and moved; a restart keeps them and their order.
+- [x] A rule that cannot be read does not take the others along; unknown parts of a newer version are kept and keep the rule off.
+- [x] Verified by: ExplorerDialogsUITests/RulesWindowTests, ExplorerStoresTests/RulesStoreTests, ExplorerCoreTests/RuleModelTests, ExplorerCommandsTests/RuleCommandsTests.
 
 ### RULE-002 · What starts a rule (P1)
-- [ ] A new item in the folder starts the rule; changes in subfolders only when they are included.
-- [ ] A schedule runs when its time has come, without a watcher, and catches up a missed time once.
-- [ ] Run Now works for a rule that is off.
-- [ ] Verified by: ExplorerModelTests/RulesCenterTests, ExplorerFileSystemTests/DirectoryWatcherTests, ExplorerCoreTests/RuleModelTests.
+- [x] A new item in the folder starts the rule; changes in subfolders only when they are included.
+- [x] A schedule runs when its time has come, without a watcher, and catches up a missed time once.
+- [x] Run Now works for a rule that is off.
+- [x] Verified by: ExplorerModelTests/RulesCenterTests, ExplorerFileSystemTests/DirectoryWatcherTests, ExplorerCoreTests/RuleModelTests.
 
 ### RULE-003 · A rule as a sentence, with templates (P1)
-- [ ] Every template except the empty one is complete and uses the folder of Create Rule for This Folder….
-- [ ] A rule that is off is saved with each change; a rule that is on changes only with Apply Changes.
-- [ ] Every page lays out at the smallest window size in English and German.
-- [ ] Verified by: ExplorerDialogsUITests/RulesWindowTests, ExplorerCoreTests/RuleModelTests, ExplorerCommandsTests/RuleCommandsTests, AppTests/AutomaticRulesE2ETests.
+- [x] Every template except the empty one is complete and uses the folder of Create Rule for This Folder….
+- [x] A rule that is off is saved with each change; a rule that is on changes only with Apply Changes.
+- [x] Every page lays out at the smallest window size in English and German.
+- [x] Verified by: ExplorerDialogsUITests/RulesWindowTests, ExplorerCoreTests/RuleModelTests, ExplorerCommandsTests/RuleCommandsTests, AppTests/AutomaticRulesE2ETests.
 
 ### RULE-004 · Conditions (P1)
-- [ ] Kind, size, dates and ages, names without extension, several extensions and search text match like the search.
-- [ ] All, any and none combine; no condition means every item; an unfinished condition matches nothing.
-- [ ] Verified by: ExplorerCoreTests/RuleModelTests.
+- [x] Kind, size, dates and ages, names without extension, several extensions and search text match like the search.
+- [x] All, any and none combine; no condition means every item; an unfinished condition matches nothing.
+- [x] Verified by: ExplorerCoreTests/RuleModelTests.
 
 ### RULE-005 · Actions (P1)
-- [ ] Actions run in order, each on the result of the one before; the rest does not run after a failure.
-- [ ] A script gets the path of the item as an argument; shortcuts and scripts have a time limit.
-- [ ] Placeholders never lead out of the target folder.
-- [ ] Verified by: ExplorerModelTests/RulesCenterTests, ExplorerCoreTests/RuleModelTests, ExplorerSystemTests/QuickActionServiceTests.
+- [x] Actions run in order, each on the result of the one before; the rest does not run after a failure.
+- [x] A script gets the path of the item as an argument; shortcuts and scripts have a time limit.
+- [x] Placeholders never lead out of the target folder.
+- [x] Verified by: ExplorerModelTests/RulesCenterTests, ExplorerCoreTests/RuleModelTests, ExplorerSystemTests/QuickActionServiceTests.
 
 ### RULE-006 · Taken names and no permanent deletion (P1)
-- [ ] Keep both, skip and replace do what they say without a question; a replaced item is in the Trash.
-- [ ] A failure is part of the outcome.
-- [ ] Verified by: ExplorerOperationsTests/UnattendedJobTests, ExplorerModelTests/RulesCenterTests.
+- [x] Keep both, skip and replace do what they say without a question; a replaced item is in the Trash.
+- [x] A failure is part of the outcome.
+- [x] Verified by: ExplorerOperationsTests/UnattendedJobTests, ExplorerModelTests/RulesCenterTests.
 
 ### RULE-007 · Live preview, activity list and Undo (P1)
-- [ ] The preview lists the matching items and the name an item would get, and changes nothing.
-- [ ] Undo brings the item back, and the rule leaves it alone afterwards; the Undo of the app is not touched.
-- [ ] Clearing the activity keeps the rules.
-- [ ] Verified by: ExplorerModelTests/RulesCenterTests, ExplorerStoresTests/RulesStoreTests, AppTests/AutomaticRulesE2ETests.
+- [x] The preview lists the matching items and the name an item would get, and changes nothing.
+- [x] Undo brings the item back, and the rule leaves it alone afterwards; the Undo of the app is not touched.
+- [x] Clearing the activity keeps the rules.
+- [x] Verified by: ExplorerModelTests/RulesCenterTests, ExplorerStoresTests/RulesStoreTests, AppTests/AutomaticRulesE2ETests.
 
 ### RULE-008 · New rules are off, existing items only on request (P1)
-- [ ] New, duplicated and imported rules are off.
-- [ ] Existing items stay unless the user includes them.
-- [ ] System folders, the Library and Trash folders are refused; cloud folders inside the Library are not.
-- [ ] Verified by: ExplorerModelTests/RulesCenterTests, ExplorerCoreTests/RuleModelTests, AppTests/AutomaticRulesE2ETests.
+- [x] New, duplicated and imported rules are off.
+- [x] Existing items stay unless the user includes them.
+- [x] System folders, the Library and Trash folders are refused; cloud folders inside the Library are not.
+- [x] Verified by: ExplorerModelTests/RulesCenterTests, ExplorerCoreTests/RuleModelTests, AppTests/AutomaticRulesE2ETests.
 
 ### RULE-009 · Protection against loops (P1)
-- [ ] Two rules that push an item back and forth stop after one round.
-- [ ] A rule that acts far too often pauses itself with a reason.
-- [ ] The memory of handled items has a limit.
-- [ ] Verified by: ExplorerModelTests/RulesCenterTests, ExplorerCoreTests/RuleModelTests.
+- [x] Two rules that push an item back and forth stop after one round.
+- [x] A rule that acts far too often pauses itself with a reason.
+- [x] The memory of handled items has a limit.
+- [x] Verified by: ExplorerModelTests/RulesCenterTests, ExplorerCoreTests/RuleModelTests.
 
 ### RULE-010 · Complete files, missing folders and running (P1)
-- [ ] Unfinished downloads are left out; a new item waits until it stops changing.
-- [ ] A missing folder pauses the rule, and it goes on when the folder is back.
+- [x] Unfinished downloads are left out; a new item waits until it stops changing.
+- [x] A missing folder pauses the rule, and it goes on when the folder is back.
 - [ ] Nothing is watched before the start or without a rule that is on; tests and snapshots never start the rules.
 - [ ] Verified by: ExplorerModelTests/RulesCenterTests, ExplorerCoreTests/RuleModelTests, AppTests/AutomaticRulesE2ETests.
 
 ### RULE-011 · Export and import (P2)
-- [ ] Rules survive the way into a file and back and are off afterwards; a file without rules is explained.
-- [ ] Verified by: ExplorerModelTests/RulesCenterTests, ExplorerDialogsUITests/RulesWindowTests.
+- [x] Rules survive the way into a file and back and are off afterwards; a file without rules is explained.
+- [x] Verified by: ExplorerModelTests/RulesCenterTests, ExplorerDialogsUITests/RulesWindowTests.
 
 ### RULE-012 · Rules by keyboard and with VoiceOver (P1)
 - [ ] Every control has a label; new, duplicate, delete, move and apply have keys.
@@ -8150,44 +8150,45 @@ Unless stated otherwise, every criterion is checked in English and German (`-App
 ## 13. Finding commands and folders
 
 ### PAL-001 · One field for commands, folders and settings (P1)
-- [ ] `⌥⌘P` and Go ▸ Find Command or Folder… open the panel over the active window; the same command closes it.
-- [ ] `⎋`, `⌘W`, a click outside and another app close it; the focus is where it was.
+- [x] `⌥⌘P` and Go ▸ Find Command or Folder… open the panel over the active window; the same command closes it.
+- [x] `⎋`, `⌘W`, a click outside and another app close it; the focus is where it was.
 - [x] The groups are ordered by their best match and the line of keys fits the marked entry.
-- [ ] Verified by: ExplorerChromeUITests/CommandFinderPanelTests, ExplorerCommandsTests/CommandFinderCommandsTests, AppTests/CommandFinderE2ETests.
+- [x] Verified by: ExplorerChromeUITests/CommandFinderPanelTests, ExplorerCommandsTests/CommandFinderCommandsTests, AppTests/CommandFinderE2ETests.
 
 ### PAL-002 · Entries and where they come from (P1)
-- [ ] Every action and toggle of the menu bar is listed once, with its menu, in both presets and languages.
-- [ ] Entries of filled menus run with their payload.
-- [ ] Folders, tabs, workspaces and settings are listed; the shown tab is not.
-- [ ] Verified by: ExplorerCoreTests/CommandFinderCatalogTests, ExplorerModelTests/CommandFinderModelTests, ExplorerCommandsTests/CommandFinderCommandsTests.
+- [x] Every action and toggle of the menu bar is listed once, with its menu, in both presets and languages.
+- [x] Entries of filled menus run with their payload.
+- [x] Folders, tabs, workspaces and settings are listed; the shown tab is not.
+- [x] Verified by: ExplorerCoreTests/CommandFinderCatalogTests, ExplorerModelTests/CommandFinderModelTests, ExplorerCommandsTests/CommandFinderCommandsTests.
 
 ### PAL-003 · Tolerant matching in both languages (P1)
-- [ ] Word starts, initials, inner matches and single slips are found and rated in this order.
+- [x] Word starts, initials, inner matches and single slips are found and rated in this order.
 - [x] German and English names and Windows terms find a command in either language of the app.
-- [ ] The matched letters are marked, also after characters outside the BMP.
-- [ ] A key press over all entries stays within the budget.
-- [ ] Verified by: ExplorerCoreTests/CommandFinderMatcherTests, ExplorerCoreTests/CommandFinderRankingTests, ExplorerCoreTests/CommandFinderCatalogTests.
+- [x] The matched letters are marked, also after characters outside the BMP.
+- [x] A key press over all entries stays within the budget.
+- *Verification 2026-12-23:* the optimised code takes 0.4–2.8 ms per key press; the bound of the test only catches a wrong order of growth in Debug.
+- [x] Verified by: ExplorerCoreTests/CommandFinderMatcherTests, ExplorerCoreTests/CommandFinderRankingTests, ExplorerCoreTests/CommandFinderCatalogTests.
 
 ### PAL-004 · Running a command from the panel (P1)
-- [ ] A command gets the selection and the folder of the moment before the panel opened.
-- [ ] Unavailable commands come last with their reason and cannot be run.
-- [ ] Verified by: ExplorerModelTests/CommandFinderModelTests, ExplorerCoreTests/CommandFinderRankingTests, ExplorerChromeUITests/CommandFinderPanelTests.
+- [x] A command gets the selection and the folder of the moment before the panel opened.
+- [x] Unavailable commands come last with their reason and cannot be run.
+- [x] Verified by: ExplorerModelTests/CommandFinderModelTests, ExplorerCoreTests/CommandFinderRankingTests, ExplorerChromeUITests/CommandFinderPanelTests.
 
 ### PAL-005 · Folders, tabs, settings and typed paths (P1)
-- [ ] Folders open in the tab or in a new one, tabs in their window, favorites with their app.
-- [ ] Every setting of the window has an entry that leads to its row.
-- [ ] Typed paths complete like in the address bar and open through the address resolution.
-- [ ] The last entry hands the text to the search.
-- [ ] Verified by: ExplorerCommandsTests/CommandFinderCommandsTests, ExplorerModelTests/CommandFinderModelTests, ExplorerDialogsUITests/SettingsWindowTests, AppTests/CommandFinderE2ETests.
+- [x] Folders open in the tab or in a new one, tabs in their window, favorites with their app.
+- [x] Every setting of the window has an entry that leads to its row.
+- [x] Typed paths complete like in the address bar and open through the address resolution.
+- [x] The last entry hands the text to the search.
+- [x] Verified by: ExplorerCommandsTests/CommandFinderCommandsTests, ExplorerModelTests/CommandFinderModelTests, ExplorerDialogsUITests/SettingsWindowTests, AppTests/CommandFinderE2ETests.
 
 ### PAL-006 · Recently and often used entries (P1)
-- [ ] Used entries are offered in the empty field and win against equally good matches only.
-- [ ] Nothing is recorded or offered while Save search history is off; the typed text is never stored.
-- [ ] Clear MacExplorer History removes the entries.
-- [ ] Verified by: ExplorerStoresTests/CommandUsageStoreTests, ExplorerStoresTests/SettingsTransferTests, ExplorerModelTests/CommandFinderModelTests.
+- [x] Used entries are offered in the empty field and win against equally good matches only.
+- [x] Nothing is recorded or offered while Save search history is off; the typed text is never stored.
+- [x] Clear MacExplorer History removes the entries.
+- [x] Verified by: ExplorerStoresTests/CommandUsageStoreTests, ExplorerStoresTests/SettingsTransferTests, ExplorerModelTests/CommandFinderModelTests.
 
 ### PAL-007 · Keyboard and VoiceOver in the panel (P1)
-- [ ] Arrow and Page keys move the mark, Return runs, the editing keys stay with the text.
-- [ ] `⌘⌫` and other shortcuts of the browser window do not pass through.
-- [ ] Each row reads as one sentence.
-- [ ] Verified by: ExplorerChromeUITests/CommandFinderPanelTests.
+- [x] Arrow and Page keys move the mark, Return runs, the editing keys stay with the text.
+- [x] `⌘⌫` and other shortcuts of the browser window do not pass through.
+- [x] Each row reads as one sentence.
+- [x] Verified by: ExplorerChromeUITests/CommandFinderPanelTests.
