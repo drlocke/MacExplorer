@@ -90,6 +90,9 @@ final class FolderSession: LocationSession {
     private var accumulator: ChangeAccumulator
     private var needsReloadOnPromotion = false
     private var hasLoadedOnce = false
+    /// The folder is only in the cloud and its tab is in the background: the listing is loaded
+    /// when the user comes to the tab (DEV-067).
+    private var isWaitingForCloudListing = false
     private var pollTimer: RepeatingTimer?
 
     init(url: URL, configuration: LocationLoadConfiguration, dependencies: FolderLocationProvider.Dependencies) {
@@ -137,6 +140,7 @@ final class FolderSession: LocationSession {
     func stopLoading() {
         generation += 1
         isListing = false
+        isWaitingForCloudListing = false
         listingTask?.cancel()
         listingTask = nil
         slowWork?.cancel()
@@ -155,7 +159,11 @@ final class FolderSession: LocationSession {
         switch newActivity.tier {
         case .foreground:
             if content == nil, hasLoadedOnce { startContentWatch(tier: .foreground) } else { setContentTier(.foreground) }
-            if old.tier < .foreground { catchUp(fromTier: old.tier) }
+            if isWaitingForCloudListing {
+                beginListing(isReload: hasLoadedOnce, isCatchUp: hasLoadedOnce, loadsCloudOnlyFolder: true)
+            } else if old.tier < .foreground {
+                catchUp(fromTier: old.tier)
+            }
         case .warm:
             if content == nil, hasLoadedOnce { startContentWatch(tier: .warm) } else { setContentTier(.warm) }
         case .cold:
@@ -172,13 +180,16 @@ final class FolderSession: LocationSession {
         handler?(event)
     }
 
-    private var listingOptions: ListingOptions {
+    private func listingOptions(loadsCloudOnlyFolder: Bool) -> ListingOptions {
         ListingOptions(includesHiddenItems: true, firstBatchSize: configuration.firstBatchSize, batchSize: configuration.batchSize,
-                       extraProperties: configuration.extraProperties)
+                       extraProperties: configuration.extraProperties, loadsCloudOnlyFolder: loadsCloudOnlyFolder)
     }
 
-    private func beginListing(isReload: Bool, isCatchUp: Bool) {
+    /// Lists the folder. Every listing starts without permission to load a cloud-only folder; one
+    /// that fails for that reason is repeated with it while the user is looking at the tab.
+    private func beginListing(isReload: Bool, isCatchUp: Bool, loadsCloudOnlyFolder: Bool = false) {
         generation += 1
+        isWaitingForCloudListing = false
         let current = generation
         listingTask?.cancel()
         receivedFirstResponse = false
@@ -186,7 +197,7 @@ final class FolderSession: LocationSession {
         armWatchdogs(generation: current)
         let lister = dependencies.lister
         let folder = url
-        let options = listingOptions
+        let options = listingOptions(loadsCloudOnlyFolder: loadsCloudOnlyFolder)
         if !isReload { emit(.status(.loading)) }
         let signpost = ModelSignposts.begin(.enumerate, isReload ? "reload" : "load")
         listingTask = Task { [weak self] in
@@ -222,6 +233,13 @@ final class FolderSession: LocationSession {
                 self.didFinishListing()
             } catch {
                 guard let self, self.generation == current, !(error is CancellationError), !Task.isCancelled else { return }
+                if !loadsCloudOnlyFolder, (error as? ExplorerError)?.kind == .notDownloaded {
+                    if self.activity.tier == .foreground {
+                        self.beginListing(isReload: isReload, isCatchUp: isCatchUp, loadsCloudOnlyFolder: true)
+                        return
+                    }
+                    self.isWaitingForCloudListing = true
+                }
                 self.noteFirstResponse()
                 self.isListing = false
                 let failure = await self.classify(error)

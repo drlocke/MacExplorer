@@ -75,9 +75,9 @@ public struct FolderItemCounter: Sendable {
         }
     }
 
-    /// Whether `folder` contains a visible subfolder (packages count as files); `false` for a
-    /// dataless folder. When the time budget runs out first the answer is `true`: the chevron is
-    /// shown and expanding reveals the truth.
+    /// Whether `folder` contains a visible subfolder (packages count as files). For a dataless
+    /// folder, which is not read, and when the time budget runs out first the answer is `true`:
+    /// the chevron is shown and expanding reveals the truth.
     public func hasSubfolders(_ folder: URL, visibility: Visibility = Visibility()) async throws -> Bool {
         if isAutomountMapRoot(folder) { return false }
         let counter = self
@@ -109,7 +109,7 @@ public struct FolderItemCounter: Sendable {
 
     func hasSubfoldersSynchronously(path: String, visibility: Visibility) throws(ExplorerError) -> Bool {
         BlockingCallGuard.check()
-        guard try Self.checkFolder(path) else { return false }
+        guard try Self.checkFolder(path) else { return true }
         var found = false
         let outcome = try scan(path: path) { record in
             guard record.objectType == .directory, isVisible(record, parentPath: path, visibility: visibility) else { return true }

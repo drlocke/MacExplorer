@@ -537,7 +537,7 @@ public final class FolderPickerSheet: NSObject, NSOutlineViewDataSource, NSOutli
             var path = rootPath == "/" ? "" : rootPath
             for component in relative.split(separator: "/") {
                 guard let key = current.key else { break }
-                tree.expand(key)
+                tree.expand(key, loadsCloudOnly: true)
                 await tree.waitUntilLoaded(key)
                 outlineView.reloadItem(current, reloadChildren: true)
                 outlineView.expandItem(current)
@@ -656,7 +656,7 @@ public final class FolderPickerSheet: NSObject, NSOutlineViewDataSource, NSOutli
 
     public func outlineViewItemWillExpand(_ notification: Notification) {
         guard let node = notification.userInfo?["NSObject"] as? FolderPickerNode, let key = node.key else { return }
-        tree.expand(key)
+        tree.expand(key, loadsCloudOnly: true)
     }
 
     public func outlineViewItemDidCollapse(_ notification: Notification) {

@@ -130,6 +130,31 @@ private final class VolumeLookupBox: @unchecked Sendable {
         #expect(harness.events.prefix(4) == ["loading", "batch 2 first", "batch 2", "batch 1 final"])
     }
 
+    // MARK: Folders that are only in the cloud (DEV-067)
+
+    @Test func aCloudOnlyFolderIsLoadedForTheTabTheUserLooksAt() async throws {
+        let harness = FolderHarness()
+        harness.fileSystem.addCloudOnlyFolder(harness.folder)
+        harness.fileSystem.addFile(harness.folder + "/a.txt")
+        await harness.start()
+        try await harness.waitForEvent("batch 1 first final")
+        #expect(!harness.events.contains("failed other"))
+        #expect(harness.fileSystem.loadedCloudFolderPaths == [harness.folder])
+    }
+
+    @Test func aCloudOnlyFolderInABackgroundTabWaitsUntilTheTabIsShown() async throws {
+        let harness = FolderHarness()
+        harness.fileSystem.addCloudOnlyFolder(harness.folder)
+        harness.fileSystem.addFile(harness.folder + "/a.txt")
+        await harness.start(tier: .warm)
+        try await harness.waitForEvent("failed other")
+        await harness.settle()
+        #expect(harness.fileSystem.isCloudOnly(harness.folder))
+        harness.setActivity(.foreground)
+        try await harness.waitForEvent("batch 1 first final")
+        #expect(harness.fileSystem.loadedCloudFolderPaths == [harness.folder])
+    }
+
     // MARK: Watching from the listing (no gap between listing and watch)
 
     @Test func theContentWatchStartsFromTheListingsEventAnchor() async throws {

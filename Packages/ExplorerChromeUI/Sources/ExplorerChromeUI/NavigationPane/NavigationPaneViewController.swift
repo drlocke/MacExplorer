@@ -239,7 +239,7 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         case .loading(let showsPlaceholder): return showsPlaceholder ? [placeholder(for: node.id, content: .loading)] : []
         case .accessDenied: return [placeholder(for: node.id, content: .accessDenied)]
         case .failed(let message): return [placeholder(for: node.id, content: .failed(message))]
-        case .loaded, .notLoaded: return []
+        case .loaded, .notLoaded, .cloudOnly: return []
         }
     }
 

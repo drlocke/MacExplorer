@@ -229,6 +229,20 @@ import Testing
         #expect(!fixture.dialogs.callNames.contains("showLocationUnavailable"))
     }
 
+    @Test func aCloudOnlyFolderInABackgroundTabLoadsWhenTheTabIsShown() async throws {
+        let fixture = try await ModelFixture.make()
+        fixture.fileSystem.addCloudOnlyFolder(fixture.home + "/Cloud")
+        fixture.fileSystem.addFile(fixture.home + "/Cloud/a.txt")
+        let window = try await fixture.openWindow(at: "Documents")
+        let tab = window.openTab(at: fixture.location("Cloud"), activate: false)
+        try await eventuallyOnMain("the tab says where the folder is") { tab.placeholder?.isFailure == true }
+        #expect(fixture.fileSystem.isCloudOnly(fixture.home + "/Cloud"))
+        window.select(tab)
+        try await eventuallyOnMain("the listing is loaded") { tab.contents.snapshot.count == 1 }
+        #expect(tab.placeholder == nil)
+        #expect(fixture.fileSystem.loadedCloudFolderPaths == [fixture.home + "/Cloud"])
+    }
+
     // MARK: Missing history entries (NAV-084)
 
     @Test func backSkipsDeletedEntriesWithABanner() async throws {

@@ -59,6 +59,9 @@ public nonisolated enum DirectoryTreeChildState: Hashable, Sendable {
     case accessDenied
     /// Listing failed with a message.
     case failed(String)
+    /// The folder is only in the cloud and nobody asked to open it: it was not listed, and
+    /// expanding it by hand loads its listing (DEV-067).
+    case cloudOnly
 }
 
 /// What changed in a ``DirectoryTree``.
@@ -140,11 +143,14 @@ public nonisolated struct DirectoryTreeExpansion: Hashable, Sendable {
 /// The lazily loaded hierarchy of folders under any number of roots (PANE-018, PANE-037,
 /// VIEWS-G232, VIEWS-G233), shared by the navigation tree and the inline expansion of Details.
 ///
-/// - Children load on ``expand(_:)`` off the main actor (listing, filtering, natural sorting),
+/// - Children load on ``expand(_:loadsCloudOnly:)`` off the main actor (listing, filtering, natural sorting),
 ///   show a "Loading…" state after 150 ms and an access-denied state for unreadable folders.
 /// - Expanded folders are watched (at most ``DirectoryTreeOptions/watchLimit`` watchers; the
 ///   oldest collapsed folders are released first); network folders are polled every 10 s while
 ///   the tree is active. Changes re-list the folder and report renames.
+/// - A folder that is only in the cloud is listed only when the user expands it
+///   (``expand(_:loadsCloudOnly:)``); probes, restored expansions, refreshes and the levels below
+///   a recursive expansion leave it in the cloud and keep its triangle (DEV-067).
 /// - ``probe(_:)`` finds out whether rows have subfolders (the disclosure triangles).
 /// - ``expandRecursively(from:rowLimit:depthLimit:)`` expands breadth-first within limits,
 ///   skipping packages, symbolic links and other volumes.
@@ -253,12 +259,14 @@ public final class DirectoryTree {
     // MARK: Expanding
 
     /// Expands a node: lists its children (again when they were dropped) and watches it.
-    public func expand(_ key: DirectoryTreeKey) {
+    /// `loadsCloudOnly` says that the user expanded it: the listing of a folder that is only in
+    /// the cloud is loaded for that, never for a restored or revealed expansion (DEV-067).
+    public func expand(_ key: DirectoryTreeKey, loadsCloudOnly: Bool = false) {
         let node = state(for: key)
         clock += 1
         node.lastUse = clock
         node.isExpanded = true
-        if node.children == nil, node.listTask == nil { list(key) }
+        if node.children == nil, node.listTask == nil { list(key, loadsCloudOnly: loadsCloudOnly) }
         if node.watch == nil { startWatching(key) }
         enforceWatchLimit()
         updatePolling()
@@ -374,7 +382,7 @@ public final class DirectoryTree {
 
     // MARK: Listing
 
-    private func list(_ key: DirectoryTreeKey) {
+    private func list(_ key: DirectoryTreeKey, loadsCloudOnly: Bool = false) {
         let node = state(for: key)
         node.generation += 1
         let generation = node.generation
@@ -396,7 +404,7 @@ public final class DirectoryTree {
         let triggers = automountTriggers
         let signpost = ModelSignposts.begin(.expandFolder, wasLoaded ? "relist" : "expand")
         node.listTask = Task { [weak self, weak node] in
-            let result = await Self.load(key, options: options, lister: lister, archives: archives, triggers: triggers)
+            let result = await Self.load(key, options: options, lister: lister, archives: archives, triggers: triggers, loadsCloudOnly: loadsCloudOnly)
             if case .children(let entries) = result { ModelSignposts.end(signpost, "\(entries.count) children") } else { ModelSignposts.end(signpost, "failed") }
             guard let self, let node, node.generation == generation else { return }
             node.listTask = nil
@@ -409,6 +417,8 @@ public final class DirectoryTree {
         case children([DirectoryTreeEntry])
         case denied
         case failed(String)
+        /// The folder is only in the cloud and was not expanded by the user.
+        case cloudOnly
         /// The node is an automounter trigger: it has no children here and is not watched.
         case automountTrigger
     }
@@ -437,6 +447,12 @@ public final class DirectoryTree {
         case .failed(let message):
             node.children = []
             node.state = .failed(message)
+            observers.send(.children(key, renamed: []))
+        case .cloudOnly:
+            // Without children the next expansion lists the folder; the triangle stays.
+            node.children = nil
+            node.state = .cloudOnly
+            probes[key] = true
             observers.send(.children(key, renamed: []))
         case .automountTrigger:
             node.watch?.cancel()
@@ -476,7 +492,7 @@ public final class DirectoryTree {
     }
 
     private nonisolated static func load(_ key: DirectoryTreeKey, options: DirectoryTreeOptions, lister: any FolderListing,
-                                         archives: ArchiveTreeCache?, triggers: AutomountTriggers) async -> LoadResult {
+                                         archives: ArchiveTreeCache?, triggers: AutomountTriggers, loadsCloudOnly: Bool = false) async -> LoadResult {
         switch key {
         case .folder(let path):
             let mountTable = triggers.snapshot()
@@ -484,12 +500,13 @@ public final class DirectoryTree {
             let folder = URL(filePath: path, directoryHint: .isDirectory)
             var items: [FileItem] = []
             do {
-                let listing = ListingOptions(includesHiddenItems: options.showsHiddenItems)
+                let listing = ListingOptions(includesHiddenItems: options.showsHiddenItems, loadsCloudOnlyFolder: loadsCloudOnly)
                 for try await batch in lister.list(folder, options: listing) { items += batch.items }
             } catch {
                 let kind = error.asExplorerError.kind
                 if case .accessDenied = kind { return .denied }
                 if case .privacyDenied = kind { return .denied }
+                if kind == .notDownloaded, !loadsCloudOnly { return .cloudOnly }
                 return .failed(error.asExplorerError.message)
             }
             if Task.isCancelled { return .children([]) }
@@ -669,7 +686,9 @@ public final class DirectoryTree {
                     if !entries(for: batch.items, options: options).isEmpty { return true }
                 }
             } catch {
-                return false
+                // The triangle of a folder that is only in the cloud stays: expanding it by hand
+                // loads its listing.
+                return error.asExplorerError.kind == .notDownloaded
             }
             return false
         case .archive:
@@ -682,7 +701,8 @@ public final class DirectoryTree {
 
     /// Expands a node and its descendants breadth-first (⌥→, keypad `*`): at most `rowLimit`
     /// new rows and `depthLimit` levels; packages, symbolic links, archives and folders on other
-    /// volumes (mount points) are not expanded. Cancelling the calling task stops within one
+    /// volumes (mount points) are not expanded, nor are folders below the starting node that are
+    /// only in the cloud (DEV-067). Cancelling the calling task stops within one
     /// listing. Only rows that become visible count; `rootIsNew` counts the children of the
     /// starting node too when its caller expanded it just before (it was collapsed).
     public func expandRecursively(from key: DirectoryTreeKey, rowLimit: Int = 10_000, depthLimit: Int = 16,
@@ -701,8 +721,10 @@ public final class DirectoryTree {
                 // partly expanded tree continues where the last expansion stopped (VIEWS-G232).
                 let wasExpanded = isExpanded(current) && !(rootIsNew && current == key)
                 if !wasExpanded {
-                    if !isExpanded(current) { expand(current) }
+                    if !isExpanded(current) { expand(current, loadsCloudOnly: current == key) }
                     result.expanded.append(current)
+                } else if current == key, state(of: current) == .cloudOnly {
+                    expand(current, loadsCloudOnly: true)
                 }
                 await waitUntilLoadedOrCancelled(current)
                 if Task.isCancelled {
@@ -716,7 +738,8 @@ public final class DirectoryTree {
                     return result
                 }
                 for child in children where child.isExpandable {
-                    guard case .folder = child.key, child.item.kind != .symlink, !child.item.flags.contains(.mountPoint), child.item.kind != .volume else { continue }
+                    guard case .folder = child.key, child.item.kind != .symlink, !child.item.flags.contains(.mountPoint), child.item.kind != .volume,
+                          !child.item.flags.contains(.dataless) else { continue }
                     next.append(child.key)
                 }
             }

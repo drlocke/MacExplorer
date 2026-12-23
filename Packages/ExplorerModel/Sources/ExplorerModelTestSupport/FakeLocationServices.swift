@@ -248,6 +248,8 @@ public nonisolated final class FakeSubfolderProbe: SubfolderProbing, @unchecked 
 
     public func hasSubfolders(_ folder: URL, showsHiddenItems: Bool) async -> Bool? {
         lock.withLock { probed.append(folder.supportPath) }
+        // Like the real probe, which does not read a folder that is only in the cloud.
+        if fileSystem.isCloudOnly(folder.supportPath) { return true }
         return fileSystem.children(of: folder.supportPath).contains { $0.isFolderLike && (showsHiddenItems || !$0.isHiddenByFlagOrName) }
     }
 }

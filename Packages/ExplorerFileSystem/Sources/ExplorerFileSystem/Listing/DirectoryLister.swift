@@ -13,7 +13,8 @@ import Synchronization
 /// ``ListingOptions/firstBatchSize`` items (fast first paint), the following
 /// ``ListingOptions/batchSize`` (§4.4). The work runs on the listing lane of the
 /// ``IOScheduler`` (never on the cooperative pool) with the dataless policy off, and stops
-/// promptly when the consumer cancels.
+/// promptly when the consumer cancels. A folder that is only in the cloud therefore fails with
+/// `notDownloaded`; ``ListingOptions/loadsCloudOnlyFolder`` loads its listing first (DEV-067).
 ///
 /// Special folders:
 /// - A folder with read but without search permission (list-only, `dr--------`) is listed by
@@ -41,7 +42,7 @@ public final class DirectoryLister: DirectoryEnumerating, Sendable {
 
     /// Streams the items of `directory` in batches. The stream finishes after the batch with
     /// ``ListingBatch/isFinal`` set, or throws an ``ExplorerError`` (access denied, not found,
-    /// privacy denied).
+    /// privacy denied, not downloaded).
     public func list(_ directory: URL, options: ListingOptions = ListingOptions()) -> AsyncThrowingStream<ListingBatch, any Error> {
         let (stream, continuation) = AsyncThrowingStream.makeStream(of: ListingBatch.self, throwing: (any Error).self)
         let cancelled = CancellationFlag()
@@ -54,10 +55,36 @@ public final class DirectoryLister: DirectoryEnumerating, Sendable {
                 }
                 continuation.finish()
             } catch {
-                continuation.finish(throwing: error)
+                guard options.loadsCloudOnlyFolder, (error as? ExplorerError)?.kind == .notDownloaded else { return continuation.finish(throwing: error) }
+                self.listCloudOnlyFolder(directory, path: path, options: options, cancelled: cancelled, continuation: continuation)
             }
         }
         return stream
+    }
+
+    /// Lists a folder that is only in the cloud: the provider delivers its entries first, on a
+    /// lane of its own because that can take long. The files in it stay in the cloud, and
+    /// everything after the entries arrived runs with the policy off again.
+    private func listCloudOnlyFolder(_ directory: URL, path: String, options: ListingOptions, cancelled: CancellationFlag,
+                                     continuation: AsyncThrowingStream<ListingBatch, any Error>.Continuation) {
+        scheduler.perform(.cloudListing, for: directory, policy: .doNotMaterialize) { [self] in
+            guard !cancelled.isCancelled else { return continuation.finish() }
+            do {
+                try Self.loadCloudOnlyEntries(path: path)
+                try self.listSynchronously(path: path, options: options, cancelled: cancelled) { batch in
+                    continuation.yield(batch)
+                }
+                continuation.finish()
+            } catch {
+                continuation.finish(throwing: error)
+            }
+        }
+    }
+
+    /// Reads the names in a folder with the dataless policy on, which makes the provider deliver
+    /// the listing of the folder (and of cloud-only folders on the way to it).
+    static func loadCloudOnlyEntries(path: String) throws(ExplorerError) {
+        try withIOPolicy(.materialize) { () throws(ExplorerError) -> Void in _ = try POSIX.directoryEntries(path) }
     }
 
     /// Lists a folder completely (convenience for small folders, tests and single refreshes).
@@ -362,11 +389,16 @@ public struct ListingOptions: Sendable, Hashable {
     public var volumePolicy: VolumePolicy
     /// The `getattrlistbulk` buffer size.
     public var bufferSize: Int
+    /// The user opened or expanded this folder: when it is only in the cloud, the provider
+    /// delivers its listing (never the contents of its files, DEV-067). Off for everything that
+    /// runs by itself (probes, searches, sizes, background tabs): such a listing fails with
+    /// `notDownloaded`.
+    public var loadsCloudOnlyFolder: Bool
 
     public init(
         includesHiddenItems: Bool = true, firstBatchSize: Int = 500, batchSize: Int = 2_000, extraProperties: Set<PropertyKey> = [],
         resolvesLinkTargetKinds: Bool = true, presentsLegacyCloudPlaceholders: Bool = true, volumePolicy: VolumePolicy = .automatic,
-        bufferSize: Int = 256 * 1024
+        bufferSize: Int = 256 * 1024, loadsCloudOnlyFolder: Bool = false
     ) {
         self.includesHiddenItems = includesHiddenItems
         self.firstBatchSize = max(1, firstBatchSize)
@@ -376,6 +408,7 @@ public struct ListingOptions: Sendable, Hashable {
         self.presentsLegacyCloudPlaceholders = presentsLegacyCloudPlaceholders
         self.volumePolicy = volumePolicy
         self.bufferSize = bufferSize
+        self.loadsCloudOnlyFolder = loadsCloudOnlyFolder
     }
 }
 

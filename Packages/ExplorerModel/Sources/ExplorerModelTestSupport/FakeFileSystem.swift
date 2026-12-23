@@ -56,6 +56,8 @@ public nonisolated final class FakeFileSystem: FileSystemAccess, FolderListing, 
     private var unreadable: Set<String> = []
     private var counters: [String: Int] = [:]
     private var listedFolders: [String] = []
+    private var cloudOnlyFolders: Set<String> = []
+    private var loadedCloudFolders: [String] = []
     private var nextEventID: UInt64 = 1_000
     private var listingAnchors: [String: UInt64] = [:]
     private var contents: [String: Data] = [:]
@@ -207,6 +209,22 @@ public nonisolated final class FakeFileSystem: FileSystemAccess, FolderListing, 
         lock.withLock { volumes[Self.path(volume.mountPoint)] = volume }
     }
 
+    /// Adds a folder that is only in the cloud (DEV-067): its listing fails with `notDownloaded`
+    /// until one is requested with `ListingOptions.loadsCloudOnlyFolder`. Its children are added
+    /// like any others.
+    @discardableResult
+    public func addCloudOnlyFolder(_ path: String) -> FileItem {
+        let item = addFolder(path, flags: .dataless)
+        lock.withLock { _ = cloudOnlyFolders.insert(Location.normalizedPath(path)) }
+        return item
+    }
+
+    /// Whether a folder is still only in the cloud.
+    public func isCloudOnly(_ folder: String) -> Bool { lock.withLock { cloudOnlyFolders.contains(Location.normalizedPath(folder)) } }
+
+    /// The cloud-only folders whose listing was loaded, in order.
+    public var loadedCloudFolderPaths: [String] { lock.withLock { loadedCloudFolders } }
+
     /// Sets the access class of a folder (drop boxes, NAV-G022).
     public func setAccessClass(_ accessClass: FolderAccessClass?, for folder: String) {
         lock.withLock { accessClasses[Location.normalizedPath(folder)] = accessClass }
@@ -267,10 +285,20 @@ public nonisolated final class FakeFileSystem: FileSystemAccess, FolderListing, 
         // The tree as it is now (copy-on-write: nothing is copied while the lock is held).
         let (gate, error, folderExists, accessClass, children, tree, volume, anchor): (ListingGate?, ExplorerError?, Bool, FolderAccessClass?, Set<String>, [String: FileItem], VolumeInfo?, UInt64) = lock.withLock {
             listedFolders.append(path)
+            var error = listingErrors[path]
+            if cloudOnlyFolders.contains(path) {
+                if options.loadsCloudOnlyFolder, error == nil {
+                    cloudOnlyFolders.remove(path)
+                    loadedCloudFolders.append(path)
+                    items[path]?.flags.remove(.dataless)
+                } else if !options.loadsCloudOnlyFolder {
+                    error = ExplorerError(.notDownloaded, url: directory)
+                }
+            }
             // Like FSEvents' current event ID taken before a real listing reads the folder.
             nextEventID += 1
             listingAnchors[path] = nextEventID
-            return (gates[path], listingErrors[path], items[path] != nil || path == "/", accessClasses[path], childPaths[path] ?? [], items,
+            return (gates[path], error, items[path] != nil || path == "/", accessClasses[path], childPaths[path] ?? [], items,
                     volumeLocked(for: path), nextEventID)
         }
         let networkPolicy = volume.map { $0.volumeClass.usesNetworkPolicy } ?? false

@@ -827,7 +827,15 @@ public final class NavigationTreeModel {
                     node.isExpandable = !tree.children(of: key).isEmpty || tree.state(of: key) == .accessDenied
                     nodes[id] = node
                 }
+                let isInCloud = tree.state(of: key) == .cloudOnly
+                if isInCloud { nodes[id]?.isExpandable = true }
                 send(.children(parentID: id, renamed: renames))
+                // A restored expansion of a folder that is only in the cloud: the row collapses
+                // again, and expanding it by hand loads the listing (DEV-067).
+                if isInCloud, expandedIDs.remove(id) != nil {
+                    tree.collapse(key)
+                    send(.expansion)
+                }
             }
         case .state(let key):
             send(.nodes(Array(nodesForTreeKey[key] ?? [])))
@@ -863,13 +871,15 @@ public final class NavigationTreeModel {
     // MARK: Expanding (PANE-018, NAV-G012)
 
     /// Expands a node: folder children load lazily; This Mac, Network (discovery starts), hosts
-    /// (share lists), Libraries, Tags and the Quick access group compute theirs.
-    public func expand(_ id: String) {
+    /// (share lists), Libraries, Tags and the Quick access group compute theirs. `byUser` is
+    /// `false` for restored and revealed expansions, which never load a folder that is only in
+    /// the cloud (DEV-067).
+    public func expand(_ id: String, byUser: Bool = true) {
         guard let node = nodes[id], node.isExpandable || node.kind == .network || treeKeys[id] != nil else { return }
         expandedIDs.insert(id)
         collapsedHeadings.remove(id)
         if let key = treeKeys[id] {
-            tree.expand(key)
+            tree.expand(key, loadsCloudOnly: byUser)
         }
         switch node.kind {
         case .network:
@@ -898,7 +908,7 @@ public final class NavigationTreeModel {
 
     /// Expands a node and waits until its children are loaded (reveal, restore, tests).
     public func expandAndWait(_ id: String) async {
-        expand(id)
+        expand(id, byUser: false)
         if let key = treeKeys[id] {
             await tree.waitUntilLoaded(key)
             // The tree's change already computed them unless the node went away meanwhile.

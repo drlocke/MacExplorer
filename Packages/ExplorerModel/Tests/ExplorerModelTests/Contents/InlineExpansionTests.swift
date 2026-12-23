@@ -160,6 +160,25 @@ import Testing
         #expect(text == DirectoryTree.accessDeniedText)
     }
 
+    @Test func aRestoredExpansionLeavesACloudOnlyFolderInTheCloud() async throws {
+        let fixture = try await ModelFixture.make()
+        let path = fixture.home + "/Documents/Cloud"
+        fixture.fileSystem.addCloudOnlyFolder(path)
+        fixture.fileSystem.addFile(path + "/a.txt")
+        let window = try await fixture.openWindow(at: "Documents")
+        let tab = try #require(window.activeTab)
+        let expansion = tab.inlineExpansion
+        let cloud = fixture.id("Documents/Cloud")
+        tab.expandedFolders = [cloud]
+        let message = ExplorerError(.notDownloaded).message
+        try await eventuallyOnMain("the row says where the folder is") { names(expansion.children(of: cloud)) == ["  <\(message)>"] }
+        #expect(fixture.fileSystem.isCloudOnly(path))
+        // Collapsing and expanding it by hand loads the listing.
+        expansion.collapse([cloud])
+        try await expandAndWait(expansion, [cloud]) { names(expansion.children(of: cloud)) == ["  a.txt"] }
+        #expect(fixture.fileSystem.loadedCloudFolderPaths == [path])
+    }
+
     @Test func filtersKeepParentsWithMatchingChildrenDimmed() async throws {
         let (fixture, tab) = try await setup()
         let expansion = tab.inlineExpansion

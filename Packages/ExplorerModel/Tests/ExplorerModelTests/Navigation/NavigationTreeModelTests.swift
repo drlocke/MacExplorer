@@ -380,6 +380,26 @@ struct NavigationTreeModelTests {
         token.cancel()
     }
 
+    @Test func aCloudOnlyFolderIsLoadedOnlyWhenItIsExpandedByHand() async throws {
+        let fixture = try await makeFixture()
+        let path = fixture.home + "/Documents/Cloud"
+        fixture.fileSystem.addCloudOnlyFolder(path)
+        fixture.fileSystem.addFolder(path + "/Inner")
+        let (_, tree) = try await tree(fixture)
+        let documents = try pin(tree, named: "Documents")
+        await tree.expandAndWait(documents.id)
+        let cloud = documents.id + "/Cloud"
+        // The way a tab's saved expansion and Expand to Open Folder expand: the row collapses again.
+        await tree.expandAndWait(cloud)
+        #expect(!tree.isExpanded(cloud))
+        #expect(tree.node(cloud)?.isExpandable == true)
+        #expect(fixture.fileSystem.isCloudOnly(path))
+        tree.expand(cloud)
+        try await eventuallyOnMain("the listing is loaded") { tree.children(of: cloud).map(\.title) == ["Inner"] }
+        #expect(tree.isExpanded(cloud))
+        #expect(fixture.fileSystem.loadedCloudFolderPaths == [path])
+    }
+
     @Test func pinsAddedInOneWindowAppearInEveryWindow() async throws {
         let fixture = try await makeFixture()
         let (_, first) = try await tree(fixture)

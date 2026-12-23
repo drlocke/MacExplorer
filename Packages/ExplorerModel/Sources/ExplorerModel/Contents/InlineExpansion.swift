@@ -164,7 +164,11 @@ public final class InlineExpansion: SelectionRowSource {
             guard let item = item(withID: id), isExpandable(item) else { continue }
             expanded.append(id)
         }
-        if expanded != tab.expandedFolders { tab.expandedFolders = expanded }
+        guard expanded != tab.expandedFolders else { return }
+        // The tab mirrors the change into the tree at once (`syncExpandedFolders`).
+        isExpandingByUser = true
+        tab.expandedFolders = expanded
+        isExpandingByUser = false
     }
 
     /// ← : collapses folder rows; their descendants keep their expansion (expanding again shows
@@ -282,6 +286,8 @@ public final class InlineExpansion: SelectionRowSource {
             return [InlineRow(kind: .message(DirectoryTree.accessDeniedText), depth: depth, parentID: id)]
         case .failed:
             return [InlineRow(kind: .message(DirectoryTree.unavailableText), depth: depth, parentID: id)]
+        case .cloudOnly:
+            return [InlineRow(kind: .message(ExplorerError(.notDownloaded).message), depth: depth, parentID: id)]
         }
     }
 
@@ -345,6 +351,10 @@ public final class InlineExpansion: SelectionRowSource {
     // MARK: Internals
 
     @ObservationIgnored private var isPollingAllowed = true
+    /// Whether the running change of the tab's expanded folders is the user expanding rows: only
+    /// that loads the listing of a folder that is only in the cloud, a restored expansion never
+    /// does (DEV-067).
+    @ObservationIgnored private var isExpandingByUser = false
 
     private var tree: DirectoryTree {
         if let storageTree { return storageTree }
@@ -467,7 +477,7 @@ public final class InlineExpansion: SelectionRowSource {
             let tree = self.tree
             for id in expanded {
                 guard let item = item(withID: id), let key = key(for: item), !tree.isExpanded(key) else { continue }
-                tree.expand(key)
+                tree.expand(key, loadsCloudOnly: isExpandingByUser)
             }
             for (id, key) in keys where !expanded.contains(id) && tree.isExpanded(key) {
                 tree.collapse(key)

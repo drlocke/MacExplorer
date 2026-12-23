@@ -265,6 +265,66 @@ struct DirectoryTreeTests {
         harness.tree.tearDown()
     }
 
+    // MARK: Folders that are only in the cloud (DEV-067)
+
+    @Test func onlyAnExpansionByTheUserLoadsACloudOnlyFolder() async throws {
+        await Task.yield()
+        let harness = Harness()
+        let fileSystem = harness.fileSystem
+        fileSystem.addCloudOnlyFolder("/data/Cloud")
+        fileSystem.addCloudOnlyFolder("/data/Cloud/Deep")
+        let tree = harness.tree
+        defer { tree.tearDown() }
+        let root = DirectoryTreeKey.folder(URL(filePath: "/data"))
+        let cloud = DirectoryTreeKey.folder(URL(filePath: "/data/Cloud"))
+        tree.expand(root)
+        await tree.waitUntilLoaded(root)
+        tree.probe([cloud])
+        try await eventuallyOnMain("the probe answers") { tree.hasChildren(cloud) != nil }
+        #expect(tree.hasChildren(cloud) == true, "the triangle offers to load the folder")
+
+        // A restored or revealed expansion.
+        tree.expand(cloud)
+        await tree.waitUntilLoaded(cloud)
+        #expect(tree.state(of: cloud) == .cloudOnly)
+        #expect(!tree.isLoaded(cloud) && tree.hasChildren(cloud) == true)
+        #expect(fileSystem.loadedCloudFolderPaths.isEmpty)
+
+        tree.collapse(cloud)
+        tree.expand(cloud, loadsCloudOnly: true)
+        await tree.waitUntilLoaded(cloud)
+        #expect(tree.state(of: cloud) == .loaded)
+        #expect(tree.children(of: cloud).map(\.item.name) == ["Deep"])
+        #expect(fileSystem.loadedCloudFolderPaths == ["/data/Cloud"])
+    }
+
+    @Test func aListingProbeKeepsTheTriangleOfACloudOnlyFolder() async throws {
+        await Task.yield()
+        let fileSystem = FakeFileSystem()
+        fileSystem.addCloudOnlyFolder("/data/Cloud")
+        let tree = DirectoryTree(lister: fileSystem, watcher: FakeFolderWatcher(), subfolders: nil, archives: nil, scheduler: ManualScheduler())
+        defer { tree.tearDown() }
+        let cloud = DirectoryTreeKey.folder(URL(filePath: "/data/Cloud"))
+        tree.probe([cloud])
+        try await eventuallyOnMain("the probe answers") { tree.hasChildren(cloud) != nil }
+        #expect(tree.hasChildren(cloud) == true)
+        #expect(fileSystem.isCloudOnly("/data/Cloud"))
+    }
+
+    @Test func recursiveExpansionLoadsOnlyTheFolderItStartsAt() async throws {
+        await Task.yield()
+        let harness = Harness()
+        harness.fileSystem.addCloudOnlyFolder("/data/Cloud")
+        harness.fileSystem.addFolder("/data/Cloud/Here")
+        harness.fileSystem.addCloudOnlyFolder("/data/Cloud/Deep")
+        harness.fileSystem.addFolder("/data/Cloud/Deep/Deeper")
+        let cloud = DirectoryTreeKey.folder(URL(filePath: "/data/Cloud"))
+        let result = await harness.tree.expandRecursively(from: cloud)
+        #expect(Set(result.expanded) == [cloud, .folder(URL(filePath: "/data/Cloud/Here"))])
+        #expect(harness.fileSystem.loadedCloudFolderPaths == ["/data/Cloud"])
+        harness.tree.tearDown()
+    }
+
     @Test func cancellingARecursiveExpansionStopsIt() async throws {
         await Task.yield()
         let harness = Harness()

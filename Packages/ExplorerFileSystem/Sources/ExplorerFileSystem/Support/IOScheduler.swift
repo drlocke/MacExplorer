@@ -28,6 +28,9 @@ public final class IOScheduler: Sendable {
     public enum Lane: String, Sendable, Hashable, CaseIterable {
         /// Directory enumeration for views and the crawler.
         case listing
+        /// Listings of cloud-only folders the user opened (DEV-067): the provider may take long to
+        /// answer, so they never occupy a queue of ``listing``.
+        case cloudListing
         /// Single-item reads: stat, extended attributes, T2 details, link resolution.
         case metadata
         /// Folder size walks (low priority, VIEW-029, PANE-135).
@@ -44,7 +47,7 @@ public final class IOScheduler: Sendable {
 
         var qos: DispatchQoS {
             switch self {
-            case .listing, .metadata, .watching: .userInitiated
+            case .listing, .cloudListing, .metadata, .watching: .userInitiated
             case .trash, .archives, .analysis: .utility
             case .sizes: .utility
             }
@@ -53,7 +56,7 @@ public final class IOScheduler: Sendable {
         /// Serial queues per volume: local volumes allow some parallelism, network servers less.
         func width(isNetworkVolume: Bool) -> Int {
             switch self {
-            case .listing, .metadata: isNetworkVolume ? 2 : 4
+            case .listing, .cloudListing, .metadata: isNetworkVolume ? 2 : 4
             case .analysis: isNetworkVolume ? 1 : 4
             case .sizes: isNetworkVolume ? 1 : 2
             case .watching, .trash, .archives: isNetworkVolume ? 1 : 2

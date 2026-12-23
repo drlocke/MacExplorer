@@ -56,6 +56,9 @@ public final class TabModel: Identifiable {
     @ObservationIgnored var requestedView: Workspace.FolderView?
     /// A placeholder instead of the items.
     public private(set) var placeholder: TabPlaceholder?
+    /// Whether ``placeholder`` says that the folder is only in the cloud: the folder loads when
+    /// its background tab is shown, and the placeholder goes then (DEV-067).
+    @ObservationIgnored private var isCloudOnlyPlaceholder = false
     /// The non-blocking banner under the address bar.
     public private(set) var banner: NavigationBanner?
     /// Whether a navigation waits for its first response.
@@ -373,6 +376,8 @@ public final class TabModel: Identifiable {
         let state = history.current.viewState
         // A new tab's first navigation (external requests, new tabs and windows, restoration).
         reportNavigationRequest(history.current.location)
+        // Before the page is shown, which starts the comparison.
+        if origin == .user { comparison?.openedByUser() }
         Task { _ = await self.load(kind: .restore, historyBefore: nil, restoring: state, origin: origin) }
     }
 
@@ -546,8 +551,10 @@ public final class TabModel: Identifiable {
         } else if location == .thisMac {
             for volume in app.volumes.volumes { app.capacities.refresh(volume, reason: .userRefresh) }
         }
+        // Read before the reload, which clears the placeholder of a folder that is only in the cloud.
+        let showedFailure = placeholder?.isFailure == true
         directory?.reload(invalidatingCaches: true)
-        if let placeholder, placeholder.isFailure {
+        if showedFailure {
             let state = captureViewState()
             Task { _ = await self.load(kind: .replace, historyBefore: nil, restoring: state, origin: .user) }
         }
@@ -587,6 +594,7 @@ public final class TabModel: Identifiable {
         pendingLease = nil
         rename.cancel()
         let target = location
+        if origin == .user { comparison?.openedByUser() }
         placeholder = nil
         notConnectedRemountURL = nil
         updateTitle()
@@ -629,7 +637,7 @@ public final class TabModel: Identifiable {
                 return .rolledBack(failure)
             }
             commit(lease: lease, origin: origin, target: target, restoring: state)
-            placeholder = placeholder(for: failure, target: target)
+            showFailure(failure, target: target)
             return .failed(failure)
         }
     }
@@ -701,6 +709,11 @@ public final class TabModel: Identifiable {
         default:
             break
         }
+    }
+
+    private func showFailure(_ failure: LocationFailure, target: Location) {
+        placeholder = placeholder(for: failure, target: target)
+        isCloudOnlyPlaceholder = failure.error.kind == .notDownloaded
     }
 
     private func placeholder(for failure: LocationFailure, target: Location) -> TabPlaceholder {
@@ -802,7 +815,11 @@ public final class TabModel: Identifiable {
         case .stateChanged(let state):
             // An administrator listing (DEV-162) is read-only until the folder is listed again.
             if let model = directory, model.capabilities != capabilities { capabilities = model.capabilities }
-            if case .failed(let failure) = state, !isNavigating { placeholder = placeholder(for: failure, target: location) }
+            if case .failed(let failure) = state, !isNavigating { showFailure(failure, target: location) }
+            if state.isLoading, isCloudOnlyPlaceholder, !isNavigating {
+                isCloudOnlyPlaceholder = false
+                if placeholder?.isFailure == true { placeholder = nil }
+            }
             // The last batch was shown before the load state changed (VIEWS-G281).
             if !state.isLoading { applyPendingScrollAnchor() }
             if case .loaded = state {

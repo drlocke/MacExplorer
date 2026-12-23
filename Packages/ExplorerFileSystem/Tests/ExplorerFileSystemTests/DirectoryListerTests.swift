@@ -196,6 +196,24 @@ struct DirectoryListerTests {
         #expect(label.hasPrefix("test.lister.listing"))
     }
 
+    // MARK: Folders that are only in the cloud (DEV-067)
+
+    /// `SF_DATALESS` cannot be set on a fixture, so the loading step is tested on a normal folder.
+    @Test func loadingTheEntriesReadsTheFolderWithThePolicyOnAndRestoresIt() async throws {
+        #expect(!ListingOptions().loadsCloudOnlyFolder)
+        let directory = try TemporaryDirectory()
+        try directory.createFile("a.txt")
+        let path = directory.url.path(percentEncoded: false)
+        let policy = try await IOScheduler(labelPrefix: "test.cloud").run(.cloudListing) {
+            try DirectoryLister.loadCloudOnlyEntries(path: path)
+            return DatalessIOPolicy.currentThread
+        }
+        #expect(policy == .doNotMaterialize)
+        await #expect(throws: ExplorerError.self) {
+            try await IOScheduler(labelPrefix: "test.cloud").run(.cloudListing) { try DirectoryLister.loadCloudOnlyEntries(path: path + "/missing") }
+        }
+    }
+
     @Test func mountPointsAreVolumes() async throws {
         let items = try await DirectoryLister().items(in: URL(filePath: "/System/Volumes"))
         let data = items.first { $0.name == "Data" }
