@@ -43,6 +43,9 @@ every folder.
 | **Tiles** | ⌃⇧7 | Medium icons with the name and two lines of information, such as the type and the size |
 | **Content** | ⌃⇧8 | One row per item with an icon or thumbnail, details on the left and dates and sizes on the right |
 
+Pictures, videos, PDFs, documents and 3D models (3MF, STL, USDZ) show their content as the
+thumbnail; other files show the icon of their type.
+
 The shortcuts use the ⌃ Control key, like Ctrl+Shift+1 to 8 on Windows. They work by key
 position, also on keyboards where the number row types other characters.
 

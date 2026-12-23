@@ -1090,3 +1090,31 @@ platform integration. Newest entries at the top of each section.
 - Tests that post mouse events for a real tracking loop (`NSTableHeaderView.mouseDown`) share one
   event queue with every other test of the process. A stray `leftMouseUp` ends the tracking at
   once; drain the mouse events before posting.
+
+## Findings (3D models)
+
+- macOS 27.2 cannot read 3MF anywhere: `QLThumbnailGenerator` fails with error 102, Model I/O and
+  RealityKit have no importer. Quick Look's STL thumbnail is a flat grey front view, so a cube is a
+  grey square; Quick Look's preview generator is no alternative in the pane. `qlmanage -t` hangs in
+  a sandboxed shell, use `QLThumbnailGenerator` from a small program for probes.
+- The type of `.3mf` depends on the installed slicer (`com.bambulab.3mf`, plain `public.data`) or is
+  dynamic, and never conforms to `public.3d-content`. Decide by the file name extension.
+- Many binary STL files start with "solid" like ASCII files. Only the size tells: 84 + 50 × the
+  triangle count at offset 80.
+- Bambu Studio and OrcaSlicer store each object in its own model part (`p:path`, Production
+  Extension) and mark modifiers and negative volumes as `type="other"`; a `.gcode.3mf` has an empty
+  model and only pictures.
+- Sizes and offsets of a ZIP64 archive are untrusted 64-bit values: `offset + size` traps on
+  overflow. `EmbeddedZip` compares with subtraction and checks the inflated size per output chunk,
+  because one input step can inflate to a thousand times its size.
+- `realityViewCameraControls(.orbit)` can neither pan nor be driven from the keyboard, and a reset
+  needs a new view. The model preview moves its own `PerspectiveCamera` instead; the lights are
+  children of the camera, so the visible side is always lit, and an own image-based light keeps
+  undersides from turning black.
+- An `NSHostingView` with a `RealityView` reports a small intrinsic height, so the bar above it in a
+  stack view grew to fill the pane. `sizingOptions = []` leaves the size to the container.
+- A `RealityView` with an async `make` closure shows a spinner in its corner; pass a clear
+  `placeholder`.
+- Snapshots (`WindowSnapshot`, `cacheDisplay`) leave a `RealityView` blank. To look at a scene, render
+  its root entity with `RealityRenderer` into a texture. Snapshots also wait only 600 ms, so
+  thumbnails of large models can be missing in them.

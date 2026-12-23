@@ -361,6 +361,9 @@ flowchart LR
   audio and video, 3D models, archives, plain text and source code with syntax highlighting, and
   finally Quick Look (which also covers installed Quick Look extensions). With rich previews off,
   a thumbnail fallback is used.
+- STL and 3MF models have own readers in `Models/` (macOS has none for 3MF), shared by the
+  thumbnails, which a small CPU rasterizer draws on background queues, and the preview, which shows
+  the mesh with RealityKit. The readers treat files as untrusted and enforce `ModelLimits`.
 - Before a renderer runs, the registry handles folders, aliases and symbolic links, cloud files
   that are not downloaded (nothing is read; *Download Now* is offered), missing permissions,
   quarantined active formats (*Preview Anyway*) and large files on network volumes

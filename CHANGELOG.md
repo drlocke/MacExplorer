@@ -13,6 +13,11 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   when it is resized. By default the Name column takes all of it; *Settings ▸ View ▸ Details view*
   chooses the columns and their weights, or turns this off. Columns only get wider, never narrower
   than their own width.
+- 3D models: `.3mf` and `.stl` files show the model as their thumbnail in every layout and in the
+  details pane; a 3MF file shows the picture its slicer stored in it. The preview pane shows 3MF
+  files, too: rotate, move and zoom the model with the mouse, the trackpad or the keyboard, and see
+  its size in millimeters and the number of triangles and objects. Damaged and very large models
+  say why there is no preview.
 
 ### Changed
 

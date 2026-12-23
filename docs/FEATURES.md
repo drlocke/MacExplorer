@@ -89,7 +89,7 @@ Each area has a page with every feature of that area.
 |---|---|---|---|---|
 | [Navigation, address bar and history](features/navigation.md) | 110 | 94 | 13 | 3 |
 | [Tabs, windows and session](features/tabs-and-windows.md) | 74 | 67 | 6 | 1 |
-| [Views, layouts, columns, sorting, grouping, filtering, selection and visual states](features/views.md) | 170 | 158 | 8 | 4 |
+| [Views, layouts, columns, sorting, grouping, filtering, selection and visual states](features/views.md) | 171 | 159 | 8 | 4 |
 | [File operations, clipboard, drag and drop, rename, delete, new items, undo](features/file-operations.md) | 150 | 130 | 18 | 2 |
 | [Navigation pane, Home, Gallery, details pane, preview pane, status bar, Properties](features/panes-and-properties.md) | 155 | 120 | 25 | 10 |
 | [Search and filtering](features/search.md) | 123 | 93 | 28 | 2 |
@@ -97,7 +97,7 @@ Each area has a page with every feature of that area.
 | [Drives, devices, network, cloud, archives, Trash, libraries, special folders and integrations](features/drives-network-and-cloud.md) | 202 | 140 | 52 | 10 |
 | [Mac-specific must-haves of a Finder replacement](features/mac-integration.md) | 52 | 42 | 10 | 0 |
 | [Accessibility, keyboard-only use, performance and robustness](features/accessibility-and-performance.md) | 76 | 69 | 7 | 0 |
-| **All areas** | **1,210** | **989** | **176** | **45** |
+| **All areas** | **1,211** | **990** | **176** | **45** |
 
 The counts include 22 engineering and quality items (tests, audits, performance budgets), which each page lists in a table of its own. Another 369 entries of the specification only point to a feature that is specified in another place, mostly the Windows 10 ribbon commands; each page lists them in one line at its end, with a link to the feature that covers them.
 

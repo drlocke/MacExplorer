@@ -4,7 +4,7 @@
 
 [Features](../FEATURES.md) › Views, layouts, columns, sorting, grouping, filtering, selection and visual states
 
-170 features: 158 full, 8 partial, 4 not applicable. The status and the columns are explained in [How to read the tables](../FEATURES.md#how-to-read-the-tables).
+171 features: 159 full, 8 partial, 4 not applicable. The status and the columns are explained in [How to read the tables](../FEATURES.md#how-to-read-the-tables).
 
 **Sections:** [Layouts and zoom](#layouts-and-zoom) · [Inline folder expansion in Details (Mac addition)](#inline-folder-expansion-in-details-mac-addition) · [Details view columns](#details-view-columns) · [Sorting](#sorting) · [Grouping](#grouping) · [Column filters](#column-filters) · [Per-folder view memory and folder type templates](#per-folder-view-memory-and-folder-type-templates) · [View Options panel (⌘J)](#view-options-panel-j) · [Show/hide toggles](#showhide-toggles) · [Folder Options, General tab (Settings ▸ General and Privacy)](#folder-options-general-tab-settings--general-and-privacy) · [Folder Options, View tab (Settings ▸ View ▸ Advanced settings)](#folder-options-view-tab-settings--view--advanced-settings) · [Visual states](#visual-states) · [Thumbnails and icons](#thumbnails-and-icons) · [Overlays](#overlays) · [Info tips](#info-tips) · [Selection mechanics](#selection-mechanics) · [Empty states, loading and refresh](#empty-states-loading-and-refresh) · [Mac additions](#mac-additions) · [Window preloading and launch performance](#window-preloading-and-launch-performance) · [Sleeping disks and idle network shares](#sleeping-disks-and-idle-network-shares) · [Metadata cost budget on network and slow volumes](#metadata-cost-budget-on-network-and-slow-volumes) · [Memory budget and instrumentation](#memory-budget-and-instrumentation) · [Engineering and quality items](#engineering-and-quality-items) · [Covered by other entries](#covered-by-other-entries)
 
@@ -186,6 +186,7 @@
 | <a id="view-155"></a>VIEW-155 | Folder thumbnails with contents preview | Full | With "Show folder contents on folder icons" on (default; network volumes: separate setting, default off), folders in Medium and larger icons show up to two thumbnails of contained images, PDFs or documents (non-hidden, first by natural … |
 | <a id="view-157"></a>VIEW-157 | Thumbnail pipeline, cache and placeholders | Full | Thumbnails are generated asynchronously and never block scrolling or the main thread. |
 | <a id="view-158"></a>VIEW-158 | Thumbnails on network, removable and cloud locations | Partial | Depends on providers supplying thumbnails for evicted files. |
+| <a id="view-159"></a>VIEW-159 | 3D model thumbnails (STL, 3MF) | Full | `.3mf` and `.stl` files show the model as their thumbnail wherever thumbnails appear (icon layouts, Tiles, Content, details pane, Properties, conflict dialog), without a page border and on a transparent background. |
 
 ## Overlays
 
