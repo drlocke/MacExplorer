@@ -114,8 +114,8 @@ struct CommandCatalogTests {
         // dynamic list and a submenu, DEV-206 Analyze Disk Space, CMP-001 to CMP-012 eight actions,
         // four toggles, a dynamic list and two submenus, PAL-001 Find Command or
         // Folder…, RULE-001 and RULE-003 two actions, SRV-001 to SRV-009 seventeen actions, a toggle
-        // and two submenus.
-        #expect(kinds[.action] == 370)
+        // and two submenus, DEV-212 Free Up Space in a whole cloud.
+        #expect(kinds[.action] == 371)
         #expect(kinds[.toggle] == 92)
         #expect(kinds[.dynamicList] == 44)
         #expect(kinds[.submenu] == 36)
