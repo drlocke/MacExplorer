@@ -1039,6 +1039,9 @@ public protocol DialogPresenting: AnyObject {
     /// Edit ▸ Show Clipboard (CMD-502): shows the clipboard window with the pasteboard's contents
     /// (like Finder). Default: nothing (``canShowClipboard`` is `false`).
     func showClipboard()
+    /// Tools ▸ Automatic Rules (RULE-001): shows the window with the rules. With a folder it
+    /// offers a new rule for it (Create Rule for This Folder…, RULE-003). Default: nothing.
+    func showAutomaticRules(newRuleFor folder: URL?)
 
     // Additions of wave 4 round 4 (with defaults, like the round-3 additions).
 
@@ -1175,6 +1178,8 @@ public extension DialogPresenting {
     var canShowClipboard: Bool { false }
 
     func showClipboard() {}
+
+    func showAutomaticRules(newRuleFor folder: URL?) {}
 
     func showSettings(tab: SettingsTab?, section: String?) {
         showSettings(tab: tab)

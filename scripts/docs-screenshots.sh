@@ -58,6 +58,15 @@ shot() {
   COUNT=$((COUNT + 1))
 }
 
+# panel NAME WINDOW LANGUAGE APPEARANCE LOCATION [options…]: another window of a snapshot state.
+panel() {
+  wanted "$1" || return 0
+  local NAME=$1 WINDOW=$2
+  render "$NAME" "${@:3}" || return 0
+  cp "$WORK/$NAME-$WINDOW.png" "$OUT/$NAME.png"
+  COUNT=$((COUNT + 1))
+}
+
 # chrome NAME LANGUAGE APPEARANCE LOCATION [--snapshot-* options…]: only the top of the window
 # (tabs, address bar and command bar).
 chrome() {
@@ -117,6 +126,9 @@ shot   comparison-text-dark      en dark  Documents --snapshot-state comparison-
 shot   disk-space-light          en light "~" --snapshot-state disk-space
 shot   disk-space-dark           en dark  "~" --snapshot-state disk-space
 shot   duplicates-light          en light "~" --snapshot-state duplicates
+# The Automatic Rules window: the editor with its preview.
+panel  automatic-rules-light     rules_editor en light Downloads --snapshot-state automatic-rules
+panel  automatic-rules-dark      rules_editor en dark  Downloads --snapshot-state automatic-rules
 # A German example (the UI follows the system language).
 shot   window-details-light-de   de light Documents --snapshot-layout details
 shot   home-light-de             de light home

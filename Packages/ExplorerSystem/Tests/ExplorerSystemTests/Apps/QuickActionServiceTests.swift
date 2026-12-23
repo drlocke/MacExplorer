@@ -125,6 +125,9 @@ struct QuickActionServiceTests {
         #expect(request.arguments == ["run", "Resize Images", "--input-path", first.path, "--input-path", second.path])
         #expect(request.timeout == nil)
         #expect(request.environment?["HOME"] == "/fake/home")
+        // Automatic rules set a limit (RULE-005).
+        try await service.runShortcut(named: "Resize Images", with: [first], timeout: .seconds(5))
+        #expect(script.requests.last?.timeout == .seconds(5))
     }
 
     @Test func enabledShortcutsKeepTheUserOrderAndMissingOnesAreHidden() async throws {

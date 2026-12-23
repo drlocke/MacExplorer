@@ -74,6 +74,8 @@ time.
 - **ZIP, 7z and TAR archives**, the **Trash with Restore**, disk images and aliases.
 - **Compare** two folders or two files: see what is different, newer or missing, down to the changed
   lines of a text, and copy the differences to the other side after a preview.
+- **Automatic rules** move, rename, tag, sort or extract new files while MacExplorer is open. A rule
+  reads like a sentence, shows beforehand what it would do, and never deletes anything permanently.
 
 **Navigation**
 
@@ -86,6 +88,8 @@ time.
   selection to the other side.
 - **Workspaces** save all tabs of a window with their folders and views. A click in the navigation
   pane, or ⌥⇧⌘1 to ⌥⇧⌘9, brings them back.
+- **Find Command or Folder…** (⌥⌘P): one search field for every command, folder, open tab and setting,
+  also with the words you know from Windows.
 - **Home, Gallery, This Mac and Network** pages and a navigation pane tree with Quick access.
 
 **Views and panes**

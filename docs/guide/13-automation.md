@@ -2,13 +2,14 @@
 
 [User Guide](../USER_GUIDE.md) › Automation
 
-MacExplorer can be opened and controlled from other apps, scripts and launchers. This chapter describes every way in. Ready-to-use recipes for Alfred, Raycast, Keyboard Maestro and Terminal are in [docs/integrations](../integrations/README.md).
+MacExplorer can tidy up folders by itself with [automatic rules](#automatic-rules), and it can be opened and controlled from other apps, scripts and launchers. This chapter describes the rules and every way in. Ready-to-use recipes for Alfred, Raycast, Keyboard Maestro and Terminal are in [docs/integrations](../integrations/README.md).
 
 > **Keys in this guide.** ⌘ Command, ⌥ Option, ⌃ Control, ⇧ Shift, ↩ Return. Shortcuts are those of the
 > default **Windows** keyboard preset; see [Conventions](../USER_GUIDE.md#conventions).
 
 | Building block | Good for | Section |
 |---|---|---|
+| Automatic rules | Moving, renaming and tagging new files without any script | [Automatic rules](#automatic-rules) |
 | `mxopen` command | Opening folders and revealing files from Terminal and scripts | [The mxopen command](#the-mxopen-command) |
 | `open -a MacExplorer` | The same without installing anything | [open -a](#open--a-and-the-dock) |
 | `macexplorer://` links | Tools that can only open URLs; searches | [The URL scheme](#the-url-scheme) |
@@ -18,6 +19,85 @@ MacExplorer can be opened and controlled from other apps, scripts and launchers.
 | Global shortcuts | Opening or searching MacExplorer from any app | [Global shortcuts](#global-shortcuts) |
 | The pasteboard | Handing files to other apps | [Copying files and paths](#copying-files-and-paths) |
 | Quick Actions | Running Automator workflows on the selection | [Quick Actions and custom actions](#quick-actions-and-custom-actions) |
+
+## Automatic rules
+
+A rule watches a folder and does something with the items in it, for example: *When an item appears in Downloads and its kind is 3D Model, move it to Projects and add the tag 3D.*
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../images/automatic-rules-dark.png">
+  <img src="../images/automatic-rules-light.png" alt="The Automatic Rules window: four rules with switches on the left, on the right the rule Tidy up 3D models as a sentence, and below it the preview with the three items that match">
+</picture>
+
+> **Rules work only while MacExplorer is open.** What appears in the meantime is handled the next time you open it.
+
+### Create your first rule
+
+1. Choose **Tools ▸ Automatic Rules**. To start with a certain folder, right-click it (or the background of the open folder) and choose **More Options ▸ Create Rule for This Folder…**.
+2. Pick an example, such as **Sort PDFs** or **Extract archives**, or start empty.
+3. Read the rule like a sentence and change the parts: click a menu, choose a folder, type a name. **+** adds a condition or an action, **−** removes it.
+4. Look at the **preview** below. It lists the items that match right now and what would happen to each. The preview never changes anything.
+5. Turn on the switch next to the rule. If items match already, MacExplorer asks whether to apply the rule to them, too. Otherwise it handles only what appears from now on.
+
+A rule that is on keeps working in its old form while you edit it, until you choose **Apply Changes** (⌘S).
+
+### What starts a rule
+
+| Choice | The rule looks at |
+|---|---|
+| an item appears | New items in the folder, on request also in its subfolders |
+| an item changes | Items that were there and changed |
+| it is time | All matching items, every hour, day or week. A time that passed while the Mac slept or MacExplorer was closed is caught up once. |
+| the drive is connected | The matching items in a folder of that drive |
+| I click "Run Now" | Nothing until you choose **Run Now** |
+
+**Run Now** (in the **…** menu and the context menu of a rule) works for every rule, on or off. It says first how many items it will handle.
+
+### Conditions
+
+Name, extension, kind, size, dates (also as an age, such as *older than 30 days*), tags, text inside the file, the web address a file was downloaded from, and the folder. *Search* accepts everything the search box understands, for example `author:Alex pages:>10`; see [Search](07-search.md#search-syntax).
+
+Choose whether **all**, **any** or **none** of the conditions must be true. A group inside the rule can have its own choice, for example *Kind is PDF* and *any of: name contains "invoice", name contains "receipt"*.
+
+### Actions
+
+Actions run from top to bottom, each on the result of the one before.
+
+| Action | Good to know |
+|---|---|
+| Move, copy, create an alias | A folder that doesn't exist is created |
+| Sort into subfolders | By year and month, kind, extension, website and more, for example `{Year}/{Month}` |
+| Rename | With a pattern, by replacing or adding text, or by changing upper and lower case |
+| Add or remove tags | |
+| Compress, extract | The original stays. To remove it, add **move to the Trash** as the next action. |
+| Open with an app, show a notification | |
+| Run a shortcut, a shell script or an AppleScript | The path of the item is passed as an argument (`$1` in a shell script). A script is stopped after five minutes. |
+| Move to Trash | Rules never delete anything permanently |
+
+If an item with the same name is there already, both are kept and the new one gets a number. You can also skip the item, or replace the old one, which then moves to the Trash.
+
+### Activity and Undo
+
+**Activity** at the top of the list shows what the rules did and what went wrong. **Undo** in a line takes that change back, and the rules leave the item alone from then on. ⌘Z in a folder window does not undo rules, only what you did yourself. Changes made by a script, a shortcut or another app cannot be undone here.
+
+### When a rule waits
+
+- **Downloads**: MacExplorer waits until a file is complete.
+- **Folder or drive missing**: the rule waits and goes on as soon as the folder is back.
+- **The rule pauses itself** when it handles the same item again and again, or thousands of items within minutes. The list says why; check the rule and turn it on again.
+- **System folders**, the Library, Applications and your whole home folder can't be watched; choose a folder such as Downloads instead.
+
+### Keys in the window
+
+| Key | Action |
+|---|---|
+| ⌘N | New rule |
+| ⌘D | Duplicate the rule |
+| ⌥⌘↑, ⌥⌘↓ | Move the rule up or down; the first rule gets an item first |
+| ⌫ | Delete the rule |
+| ⌘S | Apply changes |
+
+The **…** menu also exports rules into a file and imports them on another Mac. Imported rules are off until you turn them on.
 
 ## The mxopen command
 

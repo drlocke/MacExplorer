@@ -147,6 +147,9 @@ nonisolated struct LaunchArguments: Hashable, Sendable {
         case comparisonText = "comparison-text"
         /// Find Command or Folder… with a typed text (PAL-001).
         case commandFinder = "command-finder"
+        /// The Automatic Rules window with sample rules, reviewed as the windows `rules.editor`,
+        /// `rules.gallery` and `rules.activity` (RULE-001).
+        case automaticRules = "automatic-rules"
     }
 
     /// What `--snapshot` renders.

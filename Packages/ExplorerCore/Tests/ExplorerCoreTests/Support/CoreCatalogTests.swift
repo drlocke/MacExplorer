@@ -15,7 +15,7 @@ struct CoreCatalogTests {
     /// Keys with integer placeholders that are not counts.
     static let nonCountKeys: Set<String> = [
         "bucket.header %@ %lld", "a11y.item.position %lld %lld", "a11y.item.cloud.syncingPercent %lld",
-        "error.technicalDetails %lld %@ %@", "error.processFailed.message %@ %lld",
+        "error.technicalDetails %lld %@ %@", "error.processFailed.message %@ %lld", "rules.pause.tooManyItems %lld",
     ]
 
     @Test(.enabled(if: CoreCatalogTests.catalogExists))

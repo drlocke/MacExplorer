@@ -8,7 +8,7 @@ extension KeyBindingPreset {
     /// The complete Windows preset: an entry for every command, `[]` = explicitly unbound.
     static func makeWindowsTable() -> [CommandID: [KeyShortcut]] {
         var table: [CommandID: [KeyShortcut]] = [:]
-        table.reserveCapacity(520)
+        table.reserveCapacity(522)
         table[.appAbout] = []
         table[.appCheckForUpdates] = []
         table[.appSettings] = [KeyShortcut(KeyChord(",", [.command]))]
@@ -482,6 +482,8 @@ extension KeyBindingPreset {
         table[.toolsCustomActions] = []
         table[.toolsEditCustomActions] = []
         table[.toolsFolderActionsSetup] = []
+        table[.toolsAutomaticRules] = []
+        table[.toolsCreateRuleForFolder] = []
         table[.toolsLibrariesMenu] = []
         table[.toolsNewLibrary] = []
         table[.toolsManageLibrary] = []

@@ -940,6 +940,10 @@ public extension CommandID {
     static let toolsEditCustomActions = CommandID("tools.editCustomActions")
     /// Folder Actions Setup…
     static let toolsFolderActionsSetup = CommandID("tools.folderActionsSetup")
+    /// `tools.automaticRules`
+    static let toolsAutomaticRules = CommandID("tools.automaticRules")
+    /// `tools.createRuleForFolder`
+    static let toolsCreateRuleForFolder = CommandID("tools.createRuleForFolder")
     /// Libraries
     static let toolsLibrariesMenu = CommandID("tools.librariesMenu")
     /// New Library…

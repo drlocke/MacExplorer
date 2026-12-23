@@ -20,4 +20,4 @@
 
 ---
 
-Previous: [Comparing folders and files](comparing.md) · [All areas](../FEATURES.md)
+Previous: [Automatic rules](automatic-rules.md) · [All areas](../FEATURES.md)

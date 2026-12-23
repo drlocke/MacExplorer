@@ -26,4 +26,4 @@
 
 ---
 
-Previous: [Accessibility, keyboard-only use, performance and robustness](accessibility-and-performance.md) · Next: [Finding commands and folders](finding-commands-and-folders.md) · [All areas](../FEATURES.md)
+Previous: [Accessibility, keyboard-only use, performance and robustness](accessibility-and-performance.md) · Next: [Automatic rules](automatic-rules.md) · [All areas](../FEATURES.md)

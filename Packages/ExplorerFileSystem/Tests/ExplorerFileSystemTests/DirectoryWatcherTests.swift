@@ -33,6 +33,26 @@ final class ChangeRecorder: Sendable {
 /// DirectoryWatcher: VIEW-204 automatic refresh (FSEvents, vnode events, polling).
 @Suite(.timeLimit(.minutes(3)))
 struct DirectoryWatcherTests {
+    /// Automatic rules watch a folder with or without its subfolders (RULE-002).
+    @Test(arguments: [true, false]) func changeSignalsIncludeSubfoldersOnlyWhenAsked(_ includesSubfolders: Bool) async throws {
+        let directory = try TemporaryDirectory()
+        try directory.createFolder("inner")
+        let signals = Collector<Bool>()
+        let task = Task.detached {
+            for await _ in DirectoryWatcher.changeSignals(in: directory.url, includesSubfolders: includesSubfolders) { signals.append(true) }
+        }
+        defer { task.cancel() }
+        try await Task.sleep(for: .seconds(1))
+        let before = signals.values.count
+        try directory.createFile("inner/deep.txt", contents: "a")
+        if includesSubfolders {
+            try await eventually(timeout: .seconds(10)) { signals.values.count > before }
+        }
+        let middle = signals.values.count
+        try directory.createFile("top.txt", contents: "a")
+        try await eventually(timeout: .seconds(10)) { signals.values.count > middle }
+    }
+
     @Test func createRenameDeleteAppearWithin300Milliseconds() async throws {
         let directory = try TemporaryDirectory()
         try directory.createFile("existing.txt", contents: "a")

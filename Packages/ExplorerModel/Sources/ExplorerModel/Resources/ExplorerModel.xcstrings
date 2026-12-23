@@ -5605,6 +5605,258 @@
         }
       }
     },
+    "rules.failure.needsAnswer" : {
+      "comment" : "Automatic rules (RULE-007, RULE-010).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hier ist eine Antwort von dir nötig, zum Beispiel weil das Objekt geschützt oder freigegeben ist. Erledige diesen Schritt selbst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS or the drive needs an answer from you here, for example because the item is locked or shared. Do this step yourself."
+          }
+        }
+      }
+    },
+    "rules.failure.noTrash" : {
+      "comment" : "Automatic rules (RULE-007, RULE-010).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Laufwerk hat keinen Papierkorb, und Regeln löschen nie etwas endgültig. Das Objekt bleibt, wo es ist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This drive has no Trash, and rules never delete anything permanently. The item stays where it is."
+          }
+        }
+      }
+    },
+    "rules.failure.stopped" : {
+      "comment" : "Automatic rules (RULE-007, RULE-010).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MacExplorer wurde beendet, bevor das erledigt war."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "MacExplorer quit before this was done."
+          }
+        }
+      }
+    },
+    "rules.script.appleScript" : {
+      "comment" : "Automatic rules (RULE-007, RULE-010).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AppleScript"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AppleScript"
+          }
+        }
+      }
+    },
+    "rules.script.shell" : {
+      "comment" : "Automatic rules (RULE-007, RULE-010).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shell-Skript"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Shell Script"
+          }
+        }
+      }
+    },
+    "rules.status.driveMissing %@" : {
+      "comment" : "Automatic rules (RULE-007, RULE-010).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wartet auf das Laufwerk „%@“"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for the drive “%@”"
+          }
+        }
+      }
+    },
+    "rules.status.failed %@" : {
+      "comment" : "Automatic rules (RULE-007, RULE-010).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„%@“ konnte nicht bearbeitet werden. Die Aktivitätsliste nennt den Grund."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“%@” could not be handled. The activity list says why."
+          }
+        }
+      }
+    },
+    "rules.status.folderMissing %@" : {
+      "comment" : "Automatic rules (RULE-007, RULE-010).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Ordner „%@“ fehlt. Die Regel läuft weiter, sobald er wieder da ist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The folder “%@” is missing. The rule goes on when it is back."
+          }
+        }
+      }
+    },
+    "rules.status.noPermission %@" : {
+      "comment" : "Automatic rules (RULE-007, RULE-010).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS lässt MacExplorer „%@“ nicht lesen. Erlaube es in den Systemeinstellungen unter „Datenschutz & Sicherheit“."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "macOS does not let MacExplorer read “%@”. Allow it in System Settings under Privacy & Security."
+          }
+        }
+      }
+    },
+    "rules.status.running" : {
+      "comment" : "Automatic rules (RULE-007, RULE-010).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arbeitet …"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Working…"
+          }
+        }
+      }
+    },
+    "rules.status.tooManyItems %lld" : {
+      "comment" : "Automatic rules (RULE-007, RULE-010).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der Ordner enthält mehr als %lld Objekte. Wähle einen kleineren Ordner oder schalte die Unterordner aus."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The folder has more than %lld items. Choose a smaller folder or turn off subfolders."
+          }
+        }
+      }
+    },
+    "rules.undo.changed" : {
+      "comment" : "Automatic rules (RULE-007, RULE-010).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Objekt wurde inzwischen geändert und bleibt deshalb, wie es ist."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The item was changed in the meantime, so it stays as it is."
+          }
+        }
+      }
+    },
+    "rules.undo.impossible" : {
+      "comment" : "Automatic rules (RULE-007, RULE-010).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das kann nicht mehr rückgängig gemacht werden."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "This can no longer be undone."
+          }
+        }
+      }
+    },
+    "rules.undo.notInTrash" : {
+      "comment" : "Automatic rules (RULE-007, RULE-010).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Objekt ist nicht mehr im Papierkorb."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The item is no longer in the Trash."
+          }
+        }
+      }
+    },
     "search.cleared.message" : {
       "extractionState" : "manual",
       "localizations" : {

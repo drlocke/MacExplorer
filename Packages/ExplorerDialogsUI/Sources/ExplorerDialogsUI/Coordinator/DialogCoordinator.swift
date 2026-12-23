@@ -466,6 +466,25 @@ public final class DialogCoordinator: DialogPresenting {
         controller.show()
     }
 
+    /// Tools ▸ Automatic Rules (created when first shown).
+    public private(set) var rulesWindow: RulesWindowController?
+
+    /// Tools ▸ Automatic Rules and Create Rule for This Folder… (RULE-001, RULE-003).
+    public func showAutomaticRules(newRuleFor folder: URL?) {
+        makeRulesWindow().show(newRuleFor: folder)
+    }
+
+    /// The window of the automatic rules (created on first use).
+    @discardableResult
+    public func makeRulesWindow() -> RulesWindowController {
+        if let rulesWindow { return rulesWindow }
+        let controller = RulesWindowController(app: app, environment: environment, host: host, folderChooser: services.folderChooser,
+                                               openPanels: services.openPanels, presenter: services.windowPresenter)
+        if autosavesWindowFrames { controller.enableFrameAutosave() }
+        rulesWindow = controller
+        return controller
+    }
+
     public func showAlert(_ request: AlertRequest, anchor: DialogAnchor) async -> AlertResponse {
         await confirmations.showAlert(request, anchor: anchor)
     }

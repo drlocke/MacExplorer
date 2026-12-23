@@ -196,9 +196,15 @@ public final class QuickActionService: Sendable {
     /// Runs a shortcut with the items as input:
     /// `/usr/bin/shortcuts run <name> --input-path <item> --input-path <item> …`.
     public func runShortcut(named name: String, with inputs: [URL]) async throws(ExplorerError) {
+        try await runShortcut(named: name, with: inputs, timeout: nil)
+    }
+
+    /// The same with a time limit (automatic rules, RULE-005: a shortcut that waits must not block
+    /// the other rules); `nil` = none.
+    public func runShortcut(named name: String, with inputs: [URL], timeout: Duration?) async throws(ExplorerError) {
         var arguments = ["run", name]
         for input in inputs { arguments += ["--input-path", input.path] }
-        try await run(ProcessRequest(executable: shortcutsTool, arguments: arguments, environment: environment, timeout: nil),
+        try await run(ProcessRequest(executable: shortcutsTool, arguments: arguments, environment: environment, timeout: timeout),
                       actionName: name)
     }
 
@@ -318,8 +324,14 @@ public final class QuickActionService: Sendable {
     /// first lines of the error output as the underlying description (see
     /// ``failureText(for:actionName:)``).
     public func runCustomCommand(named actionName: String, executable: URL, arguments: [String], workingDirectory: URL) async throws(ExplorerError) {
+        try await runCustomCommand(named: actionName, executable: executable, arguments: arguments, workingDirectory: workingDirectory, timeout: nil)
+    }
+
+    /// The same with a time limit (automatic rules, RULE-005); `nil` = none.
+    public func runCustomCommand(named actionName: String, executable: URL, arguments: [String], workingDirectory: URL,
+                                 timeout: Duration?) async throws(ExplorerError) {
         let request = ProcessRequest(executable: executable, arguments: arguments, environment: environment,
-                                     currentDirectory: workingDirectory, timeout: nil)
+                                     currentDirectory: workingDirectory, timeout: timeout)
         try await run(request, actionName: actionName)
     }
 

@@ -25,6 +25,7 @@ and, above all, the code. Where this document and the code disagree, the code is
 - [Comparing](#comparing)
 - [Disk space and duplicates](#disk-space-and-duplicates)
 - [Finding commands and folders](#finding-commands-and-folders)
+- [Automatic rules](#automatic-rules)
 - [Persistence](#persistence)
 - [Localization](#localization)
 - [System integration](#system-integration)
@@ -419,6 +420,23 @@ flowchart LR
   `go.goToFolder`, settings through `DialogPresenting.showSettings(_:)`. The app connects the lists of
   the menus that are filled when they open (`CommandFinder.menuItems`).
 
+## Automatic rules
+
+- `FileRule` (ExplorerCore) is a pure value: trigger, folder, conditions, actions. `RuleQueryCompiler`
+  turns the conditions into a `SearchQuery`, so the evaluator of the search does the matching;
+  `RulePlanner` turns the actions into concrete steps. The preview and the run use the same plan.
+- `RulesCenter` (ExplorerModel, `AppModel.rules`) owns watching, schedule, running and the activity
+  list. It does nothing before `start()`, which only the production composition calls, and it holds no
+  watcher and no timer without a rule that is on. Folder changes, shortcuts and scripts come in through
+  `RuleServicing`; the default implementation is inactive.
+- `RuleRunner` runs each step as a normal job of the operations engine, wrapped in `UnattendedJob`
+  (ExplorerOperations): it answers name conflicts from the rule's policy, never shows a question and
+  marks its outcome as automatic, so it opens no window and stays off the Undo stack.
+- `RuleLedger` remembers handled item versions together with every rule that had a part in them, before
+  the first step runs. That ends loops between rules and prevents a second run after a crash.
+  `RuleRateGuard` pauses a rule that acts far too often.
+- The window is in ExplorerDialogsUI (`RulesWindowController`, `RulesWindowModel`).
+
 ## Persistence
 
 | Data | Location | Owner |
@@ -430,6 +448,7 @@ flowchart LR
 | Libraries, network locations, tags, custom actions, search connectors | `libraries.json`, `mappedDrives.json`, `tags.json`, `custom-actions.json`, `search-connectors.json` | ExplorerStores |
 | Session (windows, tabs, history heads) | `session.json` | `SessionStore` |
 | Workspaces (saved sets of tabs) | `workspaces.json` | `WorkspaceStore` |
+| Automatic rules; activity list and handled items | `rules.json`; `rule-history.json` | `RulesStore` |
 | Address and search history | `address-history.json`, `search-history.json` | ExplorerStores |
 | Entries used in Find Command or Folder… | `command-usage.json` | `CommandUsageStore` |
 | Trash ledger | `trash-ledger.json` | ExplorerOperations `TrashLedger` |

@@ -127,6 +127,7 @@ public enum ExplorerCommandHandlers {
             TrashCommands(environment: environment),
             DriveCommands(environment: environment),
             StorageCommands(),
+            RuleCommands(),
             NetworkCommands(environment: environment),
             CloudCommands(environment: environment),
             ImageCommands(environment: environment),

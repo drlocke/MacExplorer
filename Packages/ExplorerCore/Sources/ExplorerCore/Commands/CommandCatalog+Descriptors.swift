@@ -10,7 +10,7 @@ extension CommandCatalog {
     /// Every command of Appendix A §2 plus the D-56 additions, in catalog order.
     static func makeDescriptors() -> [CommandDescriptor] {
         var list: [CommandDescriptor] = []
-        list.reserveCapacity(520)
+        list.reserveCapacity(522)
         appendAppCommands(to: &list)
         appendFileCommands(to: &list)
         appendEditCommands(to: &list)
@@ -3706,6 +3706,20 @@ extension CommandCatalog {
             symbolName: "folder.badge.gearshape",
             featureIDs: ["MAC-G090"],
             titleKeys: [.standard: locKey("command.tools.folderActionsSetup.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .toolsAutomaticRules,
+            kind: .action,
+            symbolName: "wand.and.sparkles",
+            featureIDs: ["RULE-001"],
+            titleKeys: [.standard: locKey("command.tools.automaticRules.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .toolsCreateRuleForFolder,
+            kind: .action,
+            symbolName: "wand.and.sparkles",
+            featureIDs: ["RULE-003"],
+            titleKeys: [.standard: locKey("command.tools.createRuleForFolder.title")]
         ))
         list.append(CommandDescriptor(
             id: .toolsLibrariesMenu,

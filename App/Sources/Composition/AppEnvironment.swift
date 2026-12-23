@@ -445,8 +445,10 @@ final class AppEnvironment {
     /// of an eject (DEVICES-G10), the reconnection of mapped drives (DEV-045), AutoPlay
     /// (DEV-025), the recovery of journals that wait for a volume (OPS-G010) and MetricKit
     /// (MAC-G071), and prepares the entries of Find Command or Folder… (PAL-002). The app model
-    /// runs the name index itself (SRCH-106).
+    /// runs the name index itself (SRCH-106). The automatic rules start only in the production app,
+    /// never in tests, snapshots or headless modes (RULE-010).
     func startBackgroundServices() {
+        if configuration.purpose == .production { app.rules.start() }
         autoPlay.start()
         recovery?.start()
         if let monitor = app.services.volumes as? VolumeMonitor {

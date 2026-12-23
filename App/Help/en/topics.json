@@ -284,6 +284,17 @@
   ]
  },
  {
+  "id": "command-finder",
+  "title": "Find a command, folder or setting",
+  "page": "keyboard",
+  "anchor": "command-finder",
+  "keywords": [
+   "command palette",
+   "quick open",
+   "launcher"
+  ]
+ },
+ {
   "id": "ribbon",
   "title": "Where did the ribbon commands go?",
   "page": "windows",
@@ -367,6 +378,19 @@
    "dock",
    "open panel",
    "save panel"
+  ]
+ },
+ {
+  "id": "automatic-rules",
+  "title": "Automatic rules",
+  "page": "files",
+  "anchor": "automatic-rules",
+  "keywords": [
+   "rules",
+   "automatic",
+   "sort downloads",
+   "watch folder",
+   "tidy up"
   ]
  },
  {

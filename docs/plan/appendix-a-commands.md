@@ -632,6 +632,8 @@ Every command of the app, grouped by category in the fixed category order. Colum
 | tools.customActions | Custom Actions | Eigene Aktionen | hammer | — |  | — | dynamic list | CMD-195 |
 | tools.editCustomActions | Edit Custom Actions… | Eigene Aktionen bearbeiten … | hammer.circle | — |  | — | action | CMD-195, CMD-194 |
 | tools.folderActionsSetup | Folder Actions Setup… | Ordneraktionen konfigurieren … | folder.badge.gearshape | — |  | — | action | MAC-G090 |
+| tools.automaticRules | Automatic Rules | Automatische Regeln | wand.and.sparkles | — |  | — | action | RULE-001 |
+| tools.createRuleForFolder | Create Rule for This Folder… | Regel für diesen Ordner erstellen … | wand.and.sparkles | — |  | — | action | RULE-003 |
 | tools.librariesMenu | Libraries | Bibliotheken | books.vertical | — |  | — | submenu | CMD-506 |
 | tools.newLibrary | New Library… | Neue Bibliothek … | books.vertical.fill | — |  | — (New ▸ Library) | action | CMD-002, CMD-214, DEV-111 |
 | tools.manageLibrary | Manage Library… | Bibliothek verwalten … | slider.horizontal.3 | — |  | — | action | CMD-166, PANE-164, DEV-108 |
@@ -1376,6 +1378,7 @@ Rules:
 - ---
 - `tools.customActions` ▸ ⟨dynamic: custom actions; --- `tools.editCustomActions`⟩
 - `tools.folderActionsSetup`
+- `tools.automaticRules`
 - ---
 - `tools.systemMenu` ▸
   - `tools.systemSettings`
@@ -1549,6 +1552,7 @@ Shared blocks referenced below (expanded in place):
   - `file.customizeFolder`
   - `drive.newDiskImageFromFolder`
   - `tools.folderActionsSetup`
+  - `tools.createRuleForFolder`
   - ---
   - `file.showInFinder`
 - ---
@@ -1594,7 +1598,7 @@ Items are the intersection of what every target supports; count-aware titles.
 - `compare.withTab` ▸ *(folders of the other tabs)*
 - `image.importFromDevice` ▸ *(Continuity Camera)*
 - ---
-- `file.moreOptionsMenu` ▸ = `file.pinToQuickAccess` *(current folder)* · `share.giveAccessMenu` ▸ · `address.copyAddress` · `tools.folderActionsSetup` · --- · `file.showInFinder`
+- `file.moreOptionsMenu` ▸ = `file.pinToQuickAccess` *(current folder)* · `share.giveAccessMenu` ▸ · `address.copyAddress` · `tools.folderActionsSetup` · `tools.createRuleForFolder` · --- · `file.showInFinder`
 - ---
 - `file.customizeFolder` · `view.viewOptions`
 - `file.properties` *(of the current folder)*

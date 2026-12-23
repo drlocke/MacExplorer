@@ -95,6 +95,8 @@ public final class StoreSet: Sendable {
     public let session: SessionStore
     /// Saved sets of tabs (TAB-085).
     public let workspaces: WorkspaceStore
+    /// Automatic rules and their activity (RULE-001).
+    public let rules: RulesStore
     /// Mapped drives, network locations and servers (DEV-044, DEV-049).
     public let networkLocations: NetworkLocationStore
     /// The tag registry (MAC-G022).
@@ -121,6 +123,7 @@ public final class StoreSet: Sendable {
         libraries: LibraryStore,
         session: SessionStore,
         workspaces: WorkspaceStore,
+        rules: RulesStore,
         networkLocations: NetworkLocationStore,
         tags: TagRegistryStore,
         customActions: CustomActionsStore,
@@ -142,6 +145,7 @@ public final class StoreSet: Sendable {
         self.libraries = libraries
         self.session = session
         self.workspaces = workspaces
+        self.rules = rules
         self.networkLocations = networkLocations
         self.tags = tags
         self.customActions = customActions
@@ -166,6 +170,7 @@ public final class StoreSet: Sendable {
         async let libraries = LibraryStore.open(environment)
         async let session = SessionStore.open(environment, options: options.session)
         async let workspaces = WorkspaceStore.open(environment)
+        async let rules = RulesStore.open(environment)
         async let networkLocations = NetworkLocationStore.open(environment)
         async let tags = TagRegistryStore.open(environment, colorResolver: options.tagColorResolver)
         async let customActions = CustomActionsStore.open(environment)
@@ -190,6 +195,7 @@ public final class StoreSet: Sendable {
             libraries: libraries,
             session: session,
             workspaces: workspaces,
+            rules: rules,
             networkLocations: networkLocations,
             tags: tags,
             customActions: customActions,
@@ -200,7 +206,7 @@ public final class StoreSet: Sendable {
     /// Every store with a file.
     public var persistentStores: [any PersistentStore] {
         [settings, keyBindings, commandBar, quickAccess, favorites, recentItems, recentDestinations, addressHistory, searchHistory,
-         commandUsage, viewSettings, libraries, session, workspaces, networkLocations, tags, customActions, searchConnectors]
+         commandUsage, viewSettings, libraries, session, workspaces, rules, networkLocations, tags, customActions, searchConnectors]
     }
 
     /// Export and import of settings (MAC-G075).
@@ -231,7 +237,8 @@ public final class StoreSet: Sendable {
 
     /// Clear MacExplorer History (Appendix B §B.1.4, NAV-064): the recent-files baseline, frequent
     /// folders and their exclusions, the typed address history, the search history, the use of Find
-    /// Command or Folder…, Go ▸ Recent Folders, the recent Move To / Copy To / Extract To destinations and the reopen stack.
+    /// Command or Folder…, Go ▸ Recent Folders, the recent Move To / Copy To / Extract To
+    /// destinations, the reopen stack and the activity list of the automatic rules (the rules stay).
     /// Pins, favorites, tags, saved searches and the history of open tabs are kept. (The Dock
     /// recents are cleared by the app with `NSDocumentController.clearRecentDocuments`.)
     public func clearHistory() {
@@ -241,6 +248,7 @@ public final class StoreSet: Sendable {
         commandUsage.removeAll()
         recentDestinations.removeAll()
         session.clearClosedItems()
+        rules.clearActivity()
     }
 
     /// Reset All Settings (MAC-G074): writes backups of the selected data into `Backups/` first,

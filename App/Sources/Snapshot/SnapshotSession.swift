@@ -400,7 +400,7 @@ final class SnapshotSession {
             texts.launchMilliseconds = launchMilliseconds
             var review = SnapshotReview(window: nsWindow, controller: assembly.controller)
             if let state = request.state {
-                review.dialogs.merge(await Self.reviewStateWindows(state, besides: nsWindow)) { _, new in new }
+                review.dialogs.merge(await Self.reviewStateWindows(state, besides: nsWindow, environment: environment)) { _, new in new }
             }
             if let dialog = request.dialog {
                 review.dialogs.merge(await SnapshotDialogs.review(dialog, tab: tab, window: window, home: home, environment: environment)) { _, new in new }
@@ -511,6 +511,8 @@ final class SnapshotSession {
             await showComparison(in: window, innerPath: state == .comparisonText ? "Texts/Offer.md" : "")
         case .commandFinder:
             await showCommandFinder(typing: "new", controller: controller, environment: environment)
+        case .automaticRules:
+            await prepareRules(environment: environment)
         }
     }
 
@@ -615,9 +617,58 @@ final class SnapshotSession {
         try? await Task.sleep(for: .milliseconds(300))
     }
 
+    /// Puts sample files into Downloads of the fixture home, adds sample rules and runs one of
+    /// them, so that the activity list has lines (RULE-001, RULE-007). The rules themselves
+    /// never start in a snapshot (RULE-010).
+    private static func prepareRules(environment: AppEnvironment) async {
+        let home = environment.app.homeDirectory
+        let downloads = home.appending(component: "Downloads", directoryHint: .isDirectory) // posix-name: standard folder name of the fixture
+        let names = ["Vase.3mf", "Bracket.stl", "Phone Stand.3mf", "Invoice 1001.pdf", "Invoice 1002.pdf", "Manual.pdf"]
+        for name in names {
+            let url = downloads.appending(component: name) // posix-name: fixture file names
+            try? Data(name.utf8).write(to: url)
+            try? FileManager.default.setAttributes([.modificationDate: Date(timeIntervalSinceReferenceDate: 812_000_000)], ofItemAtPath: url.path)
+        }
+        let rules = environment.app.rules
+        let folders = RuleTemplate.Folders(homeDirectory: home.path(percentEncoded: false))
+        let models = rules.add(RuleTemplate.tidyModels.makeRule(folders: folders))
+        let invoices = rules.add(FileRule(
+            name: "Invoices", folderPath: folders.downloads, // lint:allow a sample name a user types, not a text of the app
+            conditions: RuleConditionGroup(.all, [RuleCondition(.kind, .is, kind: .pdf), RuleCondition(.name, .contains, text: "Invoice")]),
+            actions: [RuleAction(.move, folderPath: folders.documents + "/Invoices"), RuleAction(.addTags, tags: [FinderTag(name: "Invoice", color: .green)])]
+        ))
+        rules.add(RuleTemplate.archiveOldDownloads.makeRule(folders: folders))
+        rules.add(RuleTemplate.screenshotsByMonth.makeRule(folders: folders))
+        await rules.runNow(invoices)
+        for id in [models, invoices] { rules.turnOn(id, includingExistingItems: false) }
+        await rules.waitUntilIdle()
+    }
+
+    /// Renders the Automatic Rules window with the editor, the templates and the activity list.
+    private static func reviewRules(environment: AppEnvironment) async -> [String: SnapshotReview.DialogReview] {
+        guard let coordinator = environment.app.dialogs as? DialogCoordinator else { return [:] }
+        let controller = coordinator.makeRulesWindow()
+        var reviews: [String: SnapshotReview.DialogReview] = [:]
+        controller.model.select(environment.app.rules.rules.first.map { .rule($0.id) } ?? .gallery)
+        await controller.model.waitForPreview()
+        reviews["rules.editor"] = await SnapshotDialogs.review(controller.window, as: "rules.editor")
+        controller.model.startNewRule()
+        reviews["rules.gallery"] = await SnapshotDialogs.review(controller.window, as: "rules.gallery")
+        controller.model.select(.activity)
+        reviews["rules.activity"] = await SnapshotDialogs.review(controller.window, as: "rules.activity")
+        controller.window.setContentSize(RulesWindowController.minimumSize)
+        controller.model.select(environment.app.rules.rules.last.map { .rule($0.id) } ?? .gallery)
+        await controller.model.waitForPreview()
+        reviews["rules.narrow"] = await SnapshotDialogs.review(controller.window, as: "rules.narrow")
+        return reviews
+    }
+
     /// The windows a transient state opens besides the browser window, rendered and reviewed
-    /// (the rename balloon of ``LaunchArguments/SnapshotState/renameInvalid``).
-    static func reviewStateWindows(_ state: LaunchArguments.SnapshotState, besides window: NSWindow) async -> [String: SnapshotReview.DialogReview] {
+    /// (the rename balloon of ``LaunchArguments/SnapshotState/renameInvalid``, the window of
+    /// ``LaunchArguments/SnapshotState/automaticRules``).
+    static func reviewStateWindows(_ state: LaunchArguments.SnapshotState, besides window: NSWindow,
+                                   environment: AppEnvironment) async -> [String: SnapshotReview.DialogReview] {
+        if state == .automaticRules { return await reviewRules(environment: environment) }
         guard state == .renameInvalid else { return [:] }
         let deadline = ContinuousClock.now.advanced(by: loadTimeout)
         var balloon: NSWindow?
