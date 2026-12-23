@@ -22,6 +22,31 @@
   ]
  },
  {
+  "id": "two-folders",
+  "title": "Two folders in one tab",
+  "page": "index",
+  "anchor": "two-folders",
+  "keywords": [
+   "split",
+   "side by side",
+   "dual pane",
+   "second folder",
+   "other side"
+  ]
+ },
+ {
+  "id": "workspaces",
+  "title": "Workspaces",
+  "page": "index",
+  "anchor": "workspaces",
+  "keywords": [
+   "workspace",
+   "save tabs",
+   "tab group",
+   "session"
+  ]
+ },
+ {
   "id": "search-syntax",
   "title": "Search syntax",
   "page": "index",
@@ -111,6 +136,32 @@
   ]
  },
  {
+  "id": "compare",
+  "title": "Comparing folders and files",
+  "page": "files",
+  "anchor": "compare",
+  "keywords": [
+   "compare",
+   "difference",
+   "diff",
+   "synchronize",
+   "newer"
+  ]
+ },
+ {
+  "id": "disk-space",
+  "title": "Disk space and duplicates",
+  "page": "files",
+  "anchor": "disk-space",
+  "keywords": [
+   "storage",
+   "largest files",
+   "duplicates",
+   "disk usage",
+   "clean up"
+  ]
+ },
+ {
   "id": "quick-look",
   "title": "Quick Look and the preview pane",
   "page": "quick-look",
@@ -143,6 +194,18 @@
    "rotate",
    "trim",
    "quick actions"
+  ]
+ },
+ {
+  "id": "models",
+  "title": "3D models",
+  "page": "quick-look",
+  "anchor": "models",
+  "keywords": [
+   "3d",
+   "3mf",
+   "stl",
+   "3d print"
   ]
  },
  {
