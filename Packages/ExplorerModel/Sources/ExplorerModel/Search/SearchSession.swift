@@ -214,6 +214,8 @@ public final class SearchSession {
     /// tab's location (the placeholder is read on every tab switch, and building a breadcrumb
     /// for it each time showed in the chrome profile, TABS-G16), else the title provider's.
     private func title(of location: Location, in tab: TabModel) -> String {
+        // A search inside a disk space analysis searches the folder: "Search Movies".
+        if case .storage(let view) = location { return app.displayName(ofFolder: view.folder) }
         if location.isSameLocation(as: tab.location), tab.titleLanguage == LocalizationOverride.effectiveLanguage { return tab.titleInfo.baseTitle }
         return app.titles.info(for: location, cachedTitle: nil).baseTitle
     }

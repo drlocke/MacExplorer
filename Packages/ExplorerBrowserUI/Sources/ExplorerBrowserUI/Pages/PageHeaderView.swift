@@ -3,6 +3,18 @@ import ExplorerCore
 import ExplorerDesign
 import Foundation
 
+/// The segmented control of a ``PageHeaderView``.
+struct PageHeaderPicker {
+    /// The segments in order.
+    var titles: [String]
+    /// The chosen segment.
+    var selectedIndex: Int
+    /// What the control chooses, for VoiceOver.
+    var accessibilityLabel: String
+    /// Another segment was chosen.
+    var handler: @MainActor (Int) -> Void
+}
+
 /// What a ``PageHeaderView`` shows.
 struct PageHeaderContent {
     /// The identity (the header is reused while it stays).
@@ -15,8 +27,13 @@ struct PageHeaderContent {
     var subtitle: String?
     /// A link after the subtitle ("Includes: 2 locations", DEV-110).
     var link: InfoBarAction?
+    /// A segmented control before the trailing buttons (the lists of a disk space analysis).
+    var picker: PageHeaderPicker?
     /// The trailing buttons in order.
     var actions: [InfoBarAction] = []
+    /// The status line changes its length all the time (progress): it is cut instead of moving the
+    /// buttons below the text.
+    var isSubtitleFlexible = false
     /// The accessibility label of the group (defaults to title and subtitle).
     var accessibilityLabel: String?
 }
@@ -40,6 +57,10 @@ final class PageHeaderView: NSView {
     private let subtitleLabel = NSTextField(labelWithString: "")
     private(set) var linkButton: NSButton?
     private(set) var buttons: [NSButton] = []
+    /// The segmented control, when the header has one.
+    private(set) var picker: NSSegmentedControl?
+    /// The segmented control and the buttons, in layout and Tab order.
+    var controls: [NSControl] { (picker.map { [$0] } ?? []) + buttons }
     private var handlers: [@MainActor () -> Void] = []
     private var linkHandler: (@MainActor () -> Void)?
     private var palette = Theme.Palette()
@@ -56,6 +77,8 @@ final class PageHeaderView: NSView {
     static let buttonSpacing: CGFloat = 8
     /// The vertical padding of a header whose buttons are below the text.
     static let stackedVerticalPadding: CGFloat = 10
+    /// The room a flexible status line needs beside the buttons.
+    static let flexibleSubtitleWidth: CGFloat = 260
     /// The edge of the symbol.
     static let iconSide: CGFloat = 32
 
@@ -138,6 +161,7 @@ final class PageHeaderView: NSView {
             button.toolTip = action.toolTip
             button.setAccessibilityLabel(action.accessibilityLabel ?? action.title)
         }
+        applyPicker(content.picker)
         handlers = content.actions.map(\.handler)
         setAccessibilityLabel(content.accessibilityLabel ?? ([content.title] + (content.subtitle.map { [$0] } ?? [])).joined(separator: ", "))
         needsLayout = true
@@ -150,6 +174,28 @@ final class PageHeaderView: NSView {
         self.palette = palette
         subtitleLabel.textColor = palette.secondaryText
         needsDisplay = true
+    }
+
+    private func applyPicker(_ content: PageHeaderPicker?) {
+        guard let content else {
+            picker?.removeFromSuperview()
+            picker = nil
+            return
+        }
+        let control = picker ?? {
+            let control = NSSegmentedControl(labels: content.titles, trackingMode: .selectOne, target: self, action: #selector(segmentChosen(_:)))
+            addSubview(control)
+            picker = control
+            return control
+        }()
+        for (index, title) in content.titles.enumerated() where control.label(forSegment: index) != title { control.setLabel(title, forSegment: index) }
+        control.font = typography.font(.body)
+        control.selectedSegment = content.selectedIndex
+        control.setAccessibilityLabel(content.accessibilityLabel)
+    }
+
+    @objc private func segmentChosen(_ sender: NSSegmentedControl) {
+        content.picker?.handler(sender.selectedSegment)
     }
 
     @objc private func buttonPressed(_ sender: NSButton) {
@@ -192,16 +238,17 @@ final class PageHeaderView: NSView {
         let padding = self.padding
         let iconSide = Self.iconSide
         let textX = padding + iconSide + 12
-        let sizes = buttons.map { NSSize(width: ceil($0.intrinsicContentSize.width), height: ceil($0.intrinsicContentSize.height)) }
+        let controls = self.controls
+        let sizes = controls.map { NSSize(width: ceil($0.intrinsicContentSize.width), height: ceil($0.intrinsicContentSize.height)) }
         let buttonsWidth = sizes.reduce(CGFloat(0)) { $0 + $1.width + Self.buttonSpacing }
         let titleSize = NSSize(width: ceil(titleLabel.intrinsicContentSize.width), height: ceil(titleLabel.intrinsicContentSize.height))
         let subtitleSize = content.subtitle == nil ? NSSize.zero
             : NSSize(width: ceil(subtitleLabel.intrinsicContentSize.width) + 4, height: ceil(subtitleLabel.intrinsicContentSize.height))
         let linkSize = linkButton.map { NSSize(width: ceil($0.intrinsicContentSize.width), height: ceil($0.intrinsicContentSize.height)) } ?? .zero
         let secondLineWidth = subtitleSize.width + (linkButton == nil ? 0 : (content.subtitle == nil ? 0 : 6) + linkSize.width)
-        let textNeeded = max(titleSize.width, secondLineWidth)
+        let textNeeded = max(titleSize.width, content.isSubtitleFlexible ? min(secondLineWidth, Self.flexibleSubtitleWidth) : secondLineWidth)
         let inlineTextWidth = width - textX - 8 - buttonsWidth - padding
-        let isStacked = !buttons.isEmpty && inlineTextWidth < textNeeded
+        let isStacked = !controls.isEmpty && inlineTextWidth < textNeeded
         let secondLineHeight = content.subtitle == nil && linkButton == nil ? 0 : max(subtitleSize.height, linkSize.height)
         let textHeight = titleSize.height + secondLineHeight
         let textWidth = max(60, isStacked ? width - textX - padding : inlineTextWidth)
@@ -271,7 +318,7 @@ final class PageHeaderView: NSView {
         titleLabel.frame = arrangement.title
         if content.subtitle != nil { subtitleLabel.frame = arrangement.subtitle }
         linkButton?.frame = arrangement.link
-        for (button, frame) in zip(buttons, arrangement.buttons) { button.frame = frame }
+        for (control, frame) in zip(controls, arrangement.buttons) { control.frame = frame }
     }
 
     override func draw(_ dirtyRect: NSRect) {
@@ -284,7 +331,7 @@ final class PageHeaderView: NSView {
     override func accessibilityChildren() -> [Any]? {
         var children: [Any] = []
         if let linkButton { children.append(linkButton) }
-        children += buttons
+        children += controls
         return children
     }
 }

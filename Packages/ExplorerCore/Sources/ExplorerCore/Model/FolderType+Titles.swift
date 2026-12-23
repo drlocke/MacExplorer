@@ -23,6 +23,9 @@ public extension FolderType {
         case .archive: locKey("folderType.archive")
         case .device: locKey("folderType.device")
         case .allTags: locKey("folderType.allTags")
+        case .storage: locKey("folderType.storage")
+        case .largestFiles: locKey("folderType.largestFiles")
+        case .duplicates: locKey("folderType.duplicates")
         }
     }
 

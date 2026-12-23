@@ -83,7 +83,7 @@ final class SelectionController {
         case .item(let id, let part):
             context.surface?.focusedGroupID = nil
             if part == .checkBox {
-                model.toggleCheckBox(id)
+                context.toggleCheckBox(id)
                 return .none
             }
             if part == .disclosure {
@@ -349,9 +349,14 @@ final class SelectionController {
         return true
     }
 
-    /// ⌥Space (Finder preset ⇧Space): toggles the focused item (VIEW-186).
+    /// ⌥Space (Finder preset ⇧Space): toggles the focused item (VIEW-186); in the list of
+    /// duplicates, the mark of the focused file (DEV-209).
     func toggleFocused() {
         context.surface?.showsKeyboardFocus = true
+        if context.storagePage.duplicates != nil {
+            if let focused = model.focusedID { context.storagePage.toggleMark(focused) }
+            return
+        }
         model.toggleFocused()
     }
 

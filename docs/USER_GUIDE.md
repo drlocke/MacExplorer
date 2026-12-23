@@ -66,6 +66,7 @@ This guide is for two kinds of readers:
 | See file extensions or hidden files | [Views](guide/04-views.md) |
 | Preview a file without opening it | [Panes, preview and Quick Look](guide/06-panes-and-preview.md) |
 | Find a file | [Search](guide/07-search.md) |
+| Find out what fills a drive, or remove duplicates | [What uses the space](guide/08-locations-and-devices.md#what-uses-the-space) |
 | Eject a USB drive or connect to a server | [Locations, drives and devices](guide/08-locations-and-devices.md) |
 | Open folders from other apps in MacExplorer instead of Finder | [Using MacExplorer instead of Finder](guide/11-mac-and-finder.md#using-macexplorer-instead-of-finder) |
 | Look up a shortcut | [Keyboard shortcuts](KEYBOARD_SHORTCUTS.md) |

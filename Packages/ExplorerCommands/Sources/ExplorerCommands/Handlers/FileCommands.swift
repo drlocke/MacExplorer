@@ -266,7 +266,7 @@ final class FileCommands: CommandHandler {
     /// whose items can be created beside (not the Trash, not archives, not read-only volumes).
     private func canWriteBesideItems(_ context: CommandContext) -> Bool {
         guard !context.fileItems.isEmpty, !context.isInTrash, context.archiveFree else { return false }
-        if context.isSearchResults || context.isTagView || context.location == .home { return !context.itemsOnReadOnlyVolume }
+        if context.isSearchResults || context.isTagView || context.isStoragePage || context.location == .home { return !context.itemsOnReadOnlyVolume }
         return context.capabilities.canCreateItems
     }
 
@@ -546,7 +546,7 @@ final class FileCommands: CommandHandler {
         guard let location = context.location else { return nil }
         switch location {
         case .folder(let url): return [.folder(url)]
-        case .home, .search, .archive, .device: return nil
+        case .home, .search, .archive, .device, .storage: return nil
         default: return [.location(location)]
         }
     }

@@ -73,6 +73,11 @@ public final class ItemProgressBarView: NSView {
         didSet { if fraction != oldValue { needsLayout = true } }
     }
 
+    /// The fill colour; `nil` is the accent colour.
+    public var fillColor: NSColor? {
+        didSet { if fillColor != oldValue { updateColors() } }
+    }
+
     /// Motion is reduced (the indeterminate segment stands still).
     public var reducesMotion = false {
         didSet { if reducesMotion != oldValue { needsLayout = true } }
@@ -144,7 +149,7 @@ public final class ItemProgressBarView: NSView {
             trackLayer.backgroundColor = NSColor.quaternaryLabelColor.cgColor
             trackLayer.borderColor = NSColor.separatorColor.cgColor
             trackLayer.borderWidth = 0.5
-            fillLayer.backgroundColor = NSColor.controlAccentColor.cgColor
+            fillLayer.backgroundColor = (fillColor ?? .controlAccentColor).cgColor
         }
     }
 }

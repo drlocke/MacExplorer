@@ -7099,6 +7099,31 @@ Hardware-dependent items are verified with disk images created by the tests (`hd
 - [x] A configured app that is not installed falls back to the system default with the inline note.
 - [x] Verified by: ExplorerStoresTests/SettingsStoreTests, ExplorerDialogsUITests/SettingsWindowTests
 
+### DEV-206 · Disk space analysis (P2)
+- [x] Analyze Disk Space in the File menu, in the context menu of a folder, a drive and a folder's background, and in the command bar while one drive is selected opens the page in the current tab and starts the analysis.
+- [x] Nothing is analysed before the user asks: a page restored with the session shows [Analyze] and reads nothing.
+- [x] The chart and the list show the same folders in the same colours, largest first; clicking a segment or double-clicking a row goes deeper, the centre, Up and Back lead out.
+- [x] The analysis shows live progress and stops with [Cancel], and when no tab shows it any more.
+- [x] The size is the allocated size; hard links count once, other volumes are not entered, cloud-only files are not downloaded, and unreadable folders are listed in the note bar.
+- [x] In a narrow window or half of a split tab the chart sits above the list.
+- [x] Verified by: ExplorerFileSystemTests/StorageAnalyzerTests, ExplorerModelTests/StorageCenterTests, ExplorerCommandsTests/StorageCommandsTests, ExplorerBrowserUITests/StoragePageTests, AppTests/DiskSpaceE2ETests
+
+### DEV-207 · Largest files (P2)
+- [x] Largest Files lists the largest files of the shown folder and its subfolders with their folder, without another scan.
+- [x] Verified by: ExplorerFileSystemTests/StorageAnalyzerTests, ExplorerModelTests/StorageCenterTests
+
+### DEV-208 · Find duplicates (P2)
+- [x] The search starts only when the Duplicates list is opened from the page; it shows progress and can be cancelled.
+- [x] Only files with identical contents form a group; files of the same size with other contents and hard links to one file do not.
+- [x] Cloud-only files are not opened, and packages, hidden folders and the user's Library are not searched.
+- [x] Verified by: ExplorerFileSystemTests/DuplicateFinderTests, ExplorerModelTests/StorageCenterTests
+
+### DEV-209 · Remove duplicates safely (P2)
+- [x] Every group keeps at least one file: the suggestion leaves one unmarked, and the last unmarked file of a group cannot be marked.
+- [x] Move to Trash moves the marked files to the Trash, never deletes them, and Undo brings them back.
+- [x] A file that changed after it was compared is not moved.
+- [x] Verified by: ExplorerModelTests/StorageCenterTests, ExplorerBrowserUITests/StoragePageTests, AppTests/DiskSpaceE2ETests
+
 ### Open issues
 
 1. **DEV-186 catalog entry still uses three buttons.** The DEV-186 checks follow the CMD-202 model: [Just Once] as the default button, [Always] for the type, and the per-file default through Always Open With ▸. The DEV-186 entry in features/08-devices.md still specifies [Always for This File] and [Always for All “.ext” Files] as the default button, plus the undocumented `com.apple.LaunchServices.OpenWith` xattr. It must be aligned with CMD-202 and CMD-203, as features/07-menus.md open issue 2 requires, or become a cross-reference to CMD-202.

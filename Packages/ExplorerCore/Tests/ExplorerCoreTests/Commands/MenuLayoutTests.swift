@@ -48,7 +48,7 @@ struct MenuLayoutTests {
         let groups = text.components(separatedBy: " | ")
         #expect(groups.count == 8)
         #expect(groups[0] == "file.newWindow tab.new file.newFolder file.newFolderWithSelection file.newMenu image.importFromDevice")
-        #expect(groups[1] == "file.open file.openInNewTab file.openInNewWindow file.openWith file.edit file.quickLook file.previewAnyway file.openFileLocation file.fixAlias file.showPackageContents file.showInFinder tools.openInTerminal")
+        #expect(groups[1] == "file.open file.openInNewTab file.openInNewWindow file.openWith file.edit file.quickLook file.previewAnyway file.openFileLocation file.fixAlias file.showPackageContents file.showInFinder tools.openInTerminal tools.analyzeDiskSpace")
         #expect(groups[2] == "tab.close window.closeWindow")
         #expect(groups[3].hasPrefix("file.properties file.rename file.batchRename file.duplicate file.resumeCopy file.resumeInFinder file.createAlias"))
         #expect(groups[3].hasSuffix("file.includeInLibrary file.tags file.editTags file.removeAllTags"))

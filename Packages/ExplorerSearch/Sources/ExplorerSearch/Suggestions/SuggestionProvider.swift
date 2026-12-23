@@ -133,12 +133,14 @@ public final class SuggestionProvider: Sendable {
 
     static func roots(of scope: SearchScope) -> [URL] {
         if case .folder(let url) = scope.location { return [url] }
+        if case .storage(let view) = scope.location { return [view.folder] }
         return [URL(fileURLWithPath: "/", isDirectory: true)]
     }
 
     static func spotlightScopes(for scope: SearchScope) -> [SpotlightScope]? {
         switch scope.location {
         case .folder(let url): [.folder(url)]
+        case .storage(let view): [.folder(view.folder)]
         case .thisMac: [.localComputer]
         case .home, .search, .library, .special, .gallery, .tag: [.indexedLocalComputer]
         case .network: [.indexedNetwork]

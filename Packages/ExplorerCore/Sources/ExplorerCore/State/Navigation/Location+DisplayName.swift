@@ -17,7 +17,7 @@ extension Location {
         case .allTags: loc("location.allTags.title")
         case .special(let id): Self.specialFolderName(id)
         case .library(let id): Self.wellKnownLibraryName(id)
-        case .folder, .networkHost, .search, .archive, .tag, .device: nil
+        case .folder, .networkHost, .search, .archive, .tag, .device, .storage: nil
         }
     }
 
@@ -55,8 +55,14 @@ extension Location {
         case .allTags, .tag: "tag"
         case .search: "magnifyingglass"
         case .device: "camera"
+        case .storage: "chart.pie"
         case .folder, .archive, .special: nil
         }
+    }
+
+    /// The title of a disk space analysis: "Disk Space: Documents" (DEV-206).
+    public static func storageTitle(folderName: String) -> String {
+        loc("location.storage.title \(folderName)")
     }
 
     /// The title of a search location: "<query> – Search Results in <scope>" (SRCH-007).

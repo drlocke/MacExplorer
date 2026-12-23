@@ -207,5 +207,9 @@ extension AQSKeywordTable {
         // Supplementary properties (PropertyCatalog+Supplementary): no AQS keyword; tags are
         // searched with `tag:` (MAC-G020).
         PropertyRow(key: .tagColor, valueType: .enumeration, english: [], german: [], canonicalName: nil, derivedEnglish: nil, derivedGerman: nil),
+        PropertyRow(key: .storageSize, valueType: .size, english: [], german: [], canonicalName: nil, derivedEnglish: nil, derivedGerman: nil),
+        PropertyRow(key: .storageShare, valueType: .number, english: [], german: [], canonicalName: nil, derivedEnglish: nil, derivedGerman: nil),
+        PropertyRow(key: .duplicateGroup, valueType: .string, english: [], german: [], canonicalName: nil, derivedEnglish: nil, derivedGerman: nil),
+        PropertyRow(key: .duplicateStatus, valueType: .string, english: [], german: [], canonicalName: nil, derivedEnglish: nil, derivedGerman: nil),
     ]
 }

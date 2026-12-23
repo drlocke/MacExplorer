@@ -37,7 +37,7 @@ enum PageBar {
 ///   Read-only." until it is listed as the user again (DEV-162).
 @MainActor
 final class PageBarsController {
-    private unowned let context: BrowserContext
+    unowned let context: BrowserContext
     /// The bars above the items, in order.
     private(set) var topBars: [PageBar] = []
     /// The bars below the items, in order.
@@ -57,8 +57,8 @@ final class PageBarsController {
         self.context = context
     }
 
-    private var tab: TabModel { context.tab }
-    private var app: AppModel { context.app }
+    var tab: TabModel { context.tab }
+    var app: AppModel { context.app }
 
     // MARK: Computing
 
@@ -103,6 +103,8 @@ final class PageBarsController {
             return tagCoverageNotice().map { [.info($0)] } ?? []
         case .folder:
             return administratorListingNotice().map { [.info($0)] } ?? []
+        case .storage(let view):
+            return [.header(storageHeader(view))]
         default:
             return []
         }
@@ -116,6 +118,8 @@ final class PageBarsController {
             return trashFooters().map(PageBar.info)
         case .search:
             return skippedFoldersFootnote().map { [.info($0)] } ?? []
+        case .storage(let view):
+            return storageFooters(view).map(PageBar.info)
         default:
             return []
         }

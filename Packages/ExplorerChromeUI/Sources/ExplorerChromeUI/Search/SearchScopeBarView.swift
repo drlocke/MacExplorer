@@ -201,7 +201,8 @@ public final class SearchScopeBarView: NSView {
 
     /// The segments of a tab's search (SRCH-074, SEARCH-G005).
     func segments(for tab: TabModel) -> [SearchScopeResolver.Segment] {
-        let base = Self.baseLocation(of: tab)
+        var base = Self.baseLocation(of: tab)
+        if case .storage(let view) = base { base = .folder(view.folder) }
         let name = app.titles.info(for: base, cachedTitle: nil).baseTitle
         let context = SearchScopeResolver.Context(locationName: name, hasSharedVolumes: !app.volumes.networkVolumes.isEmpty)
         return SearchScopeResolver.segments(for: base, context: context)

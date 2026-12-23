@@ -900,6 +900,8 @@ public extension CommandID {
     static let cloudOpenProviderApp = CommandID("cloud.openProviderApp")
     /// iCloud Settings…
     static let cloudICloudSettings = CommandID("cloud.iCloudSettings")
+    /// Analyze Disk Space
+    static let toolsAnalyzeDiskSpace = CommandID("tools.analyzeDiskSpace")
     /// Open in Terminal
     static let toolsOpenInTerminal = CommandID("tools.openInTerminal")
     /// Open in Terminal (New Tab)

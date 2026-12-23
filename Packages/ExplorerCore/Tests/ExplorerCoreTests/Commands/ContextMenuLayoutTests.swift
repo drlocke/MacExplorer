@@ -105,7 +105,7 @@ struct ContextMenuLayoutTests {
     }
 
     @Test func folder() throws {
-        #expect(text(.folder) == "file.open file.openInNewTab file.openInNewWindow | edit.cut edit.copy file.rename file.duplicate | file.pinToQuickAccess share.shareMenu archive.compressToMenu edit.copyAsPath | tools.openInTerminal | file.tags file.editTags | tools.quickActions | file.moreOptionsMenu | file.moveToTrash | file.properties | app.services")
+        #expect(text(.folder) == "file.open file.openInNewTab file.openInNewWindow | edit.cut edit.copy file.rename file.duplicate | file.pinToQuickAccess share.shareMenu archive.compressToMenu edit.copyAsPath | tools.openInTerminal tools.analyzeDiskSpace | file.tags file.editTags | tools.quickActions | file.moreOptionsMenu | file.moveToTrash | file.properties | app.services")
         let withFiles = resolved(.folder, facts: [.pasteboardHasFiles])
         #expect(MenuText.render(withFiles).contains("edit.cut edit.copy edit.paste file.rename"))
         #expect(MenuText.topLevelItem(.editPaste, in: withFiles)?.title == .variant(.pasteIntoFolder))
@@ -137,8 +137,8 @@ struct ContextMenuLayoutTests {
     }
 
     @Test func folderBackground() throws {
-        #expect(text(.folderBackground) == "view.layoutMenu sort.menu group.menu view.refresh | edit.paste edit.pasteAlias | file.newMenu file.newFolder | tools.openInTerminal | file.moreOptionsMenu | file.customizeFolder view.viewOptions | file.properties")
-        #expect(text(.folderBackground, facts: [.pasteboardHasTextOrImage, .canUndo, .canRedo, .continuityCameraAvailable]) == "view.layoutMenu sort.menu group.menu view.refresh | edit.paste edit.pasteAlias edit.pasteAsNewFile | edit.undo edit.redo | file.newMenu file.newFolder | tools.openInTerminal | image.importFromDevice | file.moreOptionsMenu | file.customizeFolder view.viewOptions | file.properties")
+        #expect(text(.folderBackground) == "view.layoutMenu sort.menu group.menu view.refresh | edit.paste edit.pasteAlias | file.newMenu file.newFolder | tools.openInTerminal tools.analyzeDiskSpace | file.moreOptionsMenu | file.customizeFolder view.viewOptions | file.properties")
+        #expect(text(.folderBackground, facts: [.pasteboardHasTextOrImage, .canUndo, .canRedo, .continuityCameraAvailable]) == "view.layoutMenu sort.menu group.menu view.refresh | edit.paste edit.pasteAlias edit.pasteAsNewFile | edit.undo edit.redo | file.newMenu file.newFolder | tools.openInTerminal tools.analyzeDiskSpace | image.importFromDevice | file.moreOptionsMenu | file.customizeFolder view.viewOptions | file.properties")
         let layout = try #require(MenuText.item(.viewLayoutMenu, in: resolved(.folderBackground)))
         #expect(MenuText.render(layout.children) == "view.layoutExtraLargeIcons view.layoutLargeIcons view.layoutMediumIcons view.layoutSmallIcons view.layoutList view.layoutDetails view.layoutTiles view.layoutContent | view.compact")
         let more = try #require(MenuText.item(.fileMoreOptionsMenu, in: resolved(.folderBackground)))
@@ -193,7 +193,7 @@ struct ContextMenuLayoutTests {
     // MARK: Volumes and network (DEV-010, PANE-031…PANE-033)
 
     @Test func internalVolume() throws {
-        #expect(text(.internalVolume, facts: [.volumeRenamable, .supportsEncryption]) == "file.open file.openInNewTab file.openInNewWindow | file.pinToQuickAccess file.rename | drive.format drive.encrypt drive.firstAid | tools.openInTerminal edit.copyAsPath share.sendToDesktop | file.moreOptionsMenu | file.properties")
+        #expect(text(.internalVolume, facts: [.volumeRenamable, .supportsEncryption]) == "file.open file.openInNewTab file.openInNewWindow | file.pinToQuickAccess file.rename | drive.format drive.encrypt drive.firstAid | tools.openInTerminal tools.analyzeDiskSpace edit.copyAsPath share.sendToDesktop | file.moreOptionsMenu | file.properties")
         let boot = text(.internalVolume, facts: [.bootVolume, .volumeRenamable, .supportsEncryption, .encrypted])
         #expect(!boot.contains("drive.format") && !boot.contains("drive.encrypt") && !boot.contains("drive.decrypt") && !boot.contains("drive.eject"))
         #expect(boot.contains("drive.changePassword drive.firstAid"))
@@ -205,7 +205,7 @@ struct ContextMenuLayoutTests {
     }
 
     @Test func removableVolume() {
-        #expect(text(.removableVolume, facts: [.supportsEncryption]) == "file.open file.openInNewTab file.openInNewWindow drive.eject | file.pinToQuickAccess file.rename | drive.openAutoPlay | drive.format drive.encrypt drive.firstAid | tools.openInTerminal edit.copyAsPath share.sendToDesktop | file.moreOptionsMenu | file.properties")
+        #expect(text(.removableVolume, facts: [.supportsEncryption]) == "file.open file.openInNewTab file.openInNewWindow drive.eject | file.pinToQuickAccess file.rename | drive.openAutoPlay | drive.format drive.encrypt drive.firstAid | tools.openInTerminal tools.analyzeDiskSpace edit.copyAsPath share.sendToDesktop | file.moreOptionsMenu | file.properties")
         let optical = text(.removableVolume, facts: [.optical, .hasDCIM, .mountedDiskImage, .encrypted, .locked])
         #expect(optical.contains("drive.openAutoPlay drive.importPictures drive.burnToDisc drive.finishBurning drive.eraseDisc file.openFileLocation |"))
         #expect(optical.contains("drive.format drive.decrypt drive.unlock drive.firstAid"))
@@ -221,7 +221,7 @@ struct ContextMenuLayoutTests {
     }
 
     @Test func networkVolumeAndHost() {
-        #expect(text(.networkVolume, facts: [.smb, .passwordSaved]) == "file.open file.openInNewTab file.openInNewWindow | file.pinToQuickAccess network.reconnectAtLogin network.forgetPassword | network.copyServerAddress edit.copyAsUNCPath edit.copyAsPath | tools.openInTerminal | network.disconnect | file.properties")
+        #expect(text(.networkVolume, facts: [.smb, .passwordSaved]) == "file.open file.openInNewTab file.openInNewWindow | file.pinToQuickAccess network.reconnectAtLogin network.forgetPassword | network.copyServerAddress edit.copyAsUNCPath edit.copyAsPath | tools.openInTerminal tools.analyzeDiskSpace | network.disconnect | file.properties")
         #expect(text(.networkHost) == "file.open file.openInNewTab file.openInNewWindow | network.connectAs network.mapNetworkDrive | file.pinToQuickAccess network.copyServerAddress | file.properties")
         #expect(text(.networkHost, facts: [.offersScreenSharing, .offersRemoteDesktop, .offersSSH, .offersWebpage, .connected]) == "file.open file.openInNewTab file.openInNewWindow | network.connectAs network.mapNetworkDrive network.shareScreen network.remoteDesktop network.connectSSH network.openDeviceWebpage | file.pinToQuickAccess network.copyServerAddress | network.disconnect | file.properties")
         #expect(text(.savedNetworkLocation) == "file.open file.openInNewTab file.openInNewWindow | file.rename network.removeNetworkLocation | network.copyServerAddress | file.properties")
@@ -251,7 +251,7 @@ struct ContextMenuLayoutTests {
     }
 
     @Test func thisMac() {
-        #expect(text(.thisMacStandardFolder) == "file.open file.openInNewTab file.openInNewWindow | edit.copy edit.paste | file.pinToQuickAccess share.shareMenu archive.compressToMenu edit.copyAsPath | tools.openInTerminal | file.moreOptionsMenu | file.properties")
+        #expect(text(.thisMacStandardFolder) == "file.open file.openInNewTab file.openInNewWindow | edit.copy edit.paste | file.pinToQuickAccess share.shareMenu archive.compressToMenu edit.copyAsPath | tools.openInTerminal tools.analyzeDiskSpace | file.moreOptionsMenu | file.properties")
         #expect(text(.thisMacBackground) == "view.layoutMenu sort.menu group.menu view.refresh | network.connectToServer network.mapNetworkDrive network.disconnectNetworkDrive network.addNetworkLocation | drive.ejectAll | tools.diskUtility tools.aboutThisMac")
     }
 
@@ -277,7 +277,7 @@ struct ContextMenuLayoutTests {
 
     /// PANE-029: the folder node.
     @Test func navigationFolder() throws {
-        #expect(text(.navigationFolder) == "nav.expand | file.open file.openInNewTab file.openInNewWindow | edit.cut edit.copy edit.paste file.rename | file.pinToQuickAccess share.shareMenu archive.compressToMenu edit.copyAsPath | tools.openInTerminal | file.newFolder | file.tags file.editTags | file.moreOptionsMenu | file.moveToTrash | file.properties")
+        #expect(text(.navigationFolder) == "nav.expand | file.open file.openInNewTab file.openInNewWindow | edit.cut edit.copy edit.paste file.rename | file.pinToQuickAccess share.shareMenu archive.compressToMenu edit.copyAsPath | tools.openInTerminal tools.analyzeDiskSpace | file.newFolder | file.tags file.editTags | file.moreOptionsMenu | file.moveToTrash | file.properties")
         let commands = MenuLayout.commandIDs(in: resolved(.navigationFolder))
         #expect(commands.last == .fileProperties)
         #expect(!commands.contains(.toolsAddToDock))
@@ -290,7 +290,7 @@ struct ContextMenuLayoutTests {
     /// PANE-030: pinned folder, and a pin whose target is missing.
     @Test func navigationPins() {
         let pin = text(.navigationPin)
-        #expect(pin == "file.open file.openInNewTab file.openInNewWindow | file.pinToQuickAccess nav.movePinUp nav.movePinDown | edit.copy edit.paste file.rename | share.shareMenu archive.compressToMenu edit.copyAsPath tools.openInTerminal | file.tags file.editTags | file.moreOptionsMenu | file.moveToTrash | file.properties")
+        #expect(pin == "file.open file.openInNewTab file.openInNewWindow | file.pinToQuickAccess nav.movePinUp nav.movePinDown | edit.copy edit.paste file.rename | share.shareMenu archive.compressToMenu edit.copyAsPath tools.openInTerminal tools.analyzeDiskSpace | file.tags file.editTags | file.moreOptionsMenu | file.moveToTrash | file.properties")
         #expect(!pin.contains("edit.cut"))
         LocalizationOverride.withLanguage("de") {
             #expect(CommandCatalog.descriptor(for: .filePinToQuickAccess)?.title(for: MenuText.topLevelItem(.filePinToQuickAccess, in: resolved(.navigationPin))?.title ?? .standard) == "Von Schnellzugriff lösen")

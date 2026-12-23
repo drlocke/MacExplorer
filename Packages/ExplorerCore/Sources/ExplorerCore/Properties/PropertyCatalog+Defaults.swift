@@ -32,6 +32,9 @@ public extension PropertyCatalog {
         case gallery
         case archiveSearch
         case allTags
+        case storage
+        case largestFiles
+        case duplicates
 
         /// The template of a folder type. `FolderType.home` maps to the Recent section,
         /// `FolderType.device` (browsed like an archive folder) to General items.
@@ -55,6 +58,9 @@ public extension PropertyCatalog {
             case .archive: self = .archive
             case .device: self = .generalItems
             case .allTags: self = .allTags
+            case .storage: self = .storage
+            case .largestFiles: self = .largestFiles
+            case .duplicates: self = .duplicates
             }
         }
 
@@ -80,6 +86,9 @@ public extension PropertyCatalog {
             case .homeQuickAccess, .homeFavorites, .homeRecent, .homeShared: .home
             case .gallery: .gallery
             case .allTags: .allTags
+            case .storage: .storage
+            case .largestFiles: .largestFiles
+            case .duplicates: .duplicates
             }
         }
 
@@ -241,6 +250,15 @@ public extension PropertyCatalog {
         case .allTags:
             // MAC-G020: Name, Colour, Items.
             return view(.details, [.init(.name, 250), .init(.tagColor, 110), .init(.itemCount, 70)])
+        case .storage:
+            return view(.details, [.init(.name, 240), .init(.storageShare, 150), .init(.storageSize, 100)],
+                        sort: [SortDescriptor(key: .storageSize, ascending: false)])
+        case .largestFiles:
+            return view(.details, [.init(.name, 280), .init(.storageSize, 100), .init(.folder, 240), .init(.dateModified, 130)],
+                        sort: [SortDescriptor(key: .storageSize, ascending: false)])
+        case .duplicates:
+            return view(.details, [.init(.name, 280), .init(.folder, 260), .init(.dateModified, 130), .init(.duplicateStatus, 130)],
+                        group: .duplicateGroup, groupAscending: true)
         }
     }
 

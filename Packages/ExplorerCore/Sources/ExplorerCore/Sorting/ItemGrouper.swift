@@ -185,6 +185,34 @@ extension GroupBucket.OrderKey {
     }
 }
 
+/// A group whose label does not order it: groups of duplicates read "84 GB each …" and are
+/// ordered by the space they can free (DEV-208). Stored as one string value.
+public struct RankedLabel: Hashable, Sendable {
+    /// The position of the group.
+    public var rank: Int
+    /// The stable identity of the group.
+    public var id: String
+    /// The localized label.
+    public var label: String
+
+    private static let separator: Character = "\u{1F}"
+
+    public init(rank: Int, id: String, label: String) {
+        self.rank = rank
+        self.id = id
+        self.label = label
+    }
+
+    init?(encoded: String) {
+        let parts = encoded.split(separator: Self.separator, maxSplits: 2, omittingEmptySubsequences: false)
+        guard parts.count == 3, let rank = Int(parts[0]) else { return nil }
+        self.init(rank: rank, id: String(parts[1]), label: String(parts[2]))
+    }
+
+    /// The property value that carries the group.
+    public var value: PropertyValue { .string("\(rank)\(Self.separator)\(id)\(Self.separator)\(label)") }
+}
+
 // MARK: - Bucket computation
 
 extension ItemGrouper {
@@ -262,6 +290,11 @@ extension ItemGrouper {
         func buckets(for item: FileItem) -> [Assignment] {
             var value = context.value(of: item, key: key)
             if descriptor?.bucketValueTransform == .hostOfFirstURL { value = Self.hostOfFirstURL(value) }
+            if descriptor?.bucketValueTransform == .rankedLabel {
+                guard case .string(let text) = value, let ranked = RankedLabel(encoded: text) else { return [unspecified] }
+                return [Assignment(bucket: GroupBucket(id: "value:" + ranked.id, kind: kind, label: ranked.label, orderKey: .index(ranked.rank)),
+                                   spelling: nil)]
+            }
             switch kind {
             case .alphabetic:
                 guard case .string(let name) = value else {

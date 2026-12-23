@@ -129,6 +129,12 @@ nonisolated struct LaunchArguments: Hashable, Sendable {
         case twoFolders = "two-folders"
         /// Three workspaces, the first one open with a split tab and a second tab (TAB-085).
         case workspaces
+        /// The finished disk space analysis of the folder: chart and folders (DEV-206).
+        case diskSpace = "disk-space"
+        /// The largest files of the folder (DEV-207).
+        case largestFiles = "largest-files"
+        /// The duplicates of the folder with their marks (DEV-208, DEV-209).
+        case duplicates
     }
 
     /// What `--snapshot` renders.

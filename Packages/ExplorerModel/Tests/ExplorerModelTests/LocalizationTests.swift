@@ -17,7 +17,7 @@ nonisolated struct LocalizationTests {
     static let prefixes = [
         "accessibility.", "clipboard.", "dialog.", "drop.", "dropBox.", "gallery.", "home.", "link.", "loading.", "location.", "metadata.",
         "navigation.", "navigationPane.", "open.", "operation.", "paste.", "quickLook.", "redo.", "rename.", "search.", "selection.",
-        "shortcuts.", "status.", "tab.", "trash.", "tree.", "undo.", "volumePolicy.",
+        "shortcuts.", "status.", "storage.", "tab.", "trash.", "tree.", "undo.", "volumePolicy.",
     ]
 
     @Test func resourceBundleIsAvailable() {

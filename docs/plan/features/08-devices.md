@@ -214,6 +214,10 @@ Cross-cutting services introduced or refined here (see 6.8.20): `ProcessRunning`
 | DEV-203 | Show in Finder | P1 | full | ExplorerSystem |
 | DEV-204 | Privileged operations | P1 | full | ExplorerOperations |
 | DEV-205 | Preferred external apps | P2 | full | ExplorerStores + ExplorerSystem |
+| DEV-206 | Disk space analysis | P2 | full | ExplorerModel + ExplorerFileSystem + ExplorerBrowserUI |
+| DEV-207 | Largest files | P2 | full | ExplorerModel |
+| DEV-208 | Find duplicates | P2 | full | ExplorerFileSystem + ExplorerModel |
+| DEV-209 | Remove duplicates safely | P2 | full | ExplorerModel + ExplorerBrowserUI |
 
 Cross-referenced IDs (specified by their owning area, one line each at their position below): DEV-019, DEV-022, DEV-061, DEV-096, DEV-097, DEV-104, DEV-105, DEV-117, DEV-118, DEV-121, DEV-122, DEV-173, DEV-174, DEV-175, DEV-182, DEV-183, DEV-186, DEV-197.
 
@@ -1296,6 +1300,27 @@ Engine summary (DEV-092): ZIP is handled in-process by MacExplorer's own ZIP imp
 - Behaviour: Settings ▸ Integrations ▸ Apps: Terminal app (`integrations.terminalApp`, DEV-128), Edit with per type (`integrations.editors`, DEV-150), Compare files with (`integrations.diffTool`, default none; used by the conflict dialog's compare action and Git), Share Screen opens (`integrations.screenSharingApp`, DEVICES-G2); archives use Archive Utility when `files.archives.open` = archiveUtility. Pop-ups list installed apps that fit; a missing app falls back to the system default with an inline note.
 - Mac implementation: bundle identifiers resolved with `NSWorkspace.urlForApplication(withBundleIdentifier:)`.
 - Notes: —
+
+**DEV-206 · Disk space analysis** — `P2` · `full` · owner: ExplorerModel(StorageCenter) + ExplorerFileSystem(StorageAnalyzer) + ExplorerBrowserUI(StorageChartView)
+- Behaviour: `tools.analyzeDiskSpace` ("Analyze Disk Space" / „Speicherplatz analysieren“; File menu, context menus of folders, drives and the folder background, command bar while one drive is selected) opens the page "Disk Space: <name>" in the current tab and starts the analysis. Nothing is ever analysed before the user asks: a page that a restored session, Back or a workspace opens without a result shows [Analyze]. The header names the space used, the number of items and the time of the analysis, switches between *Folders*, *Largest Files* and *Duplicates*, and offers [Analyze Again], or [Cancel] with live progress. *Folders* shows a ring chart (three levels) beside the list, or above it in a narrow window or half of a split tab. Rows and segments share their colour; pointing at one highlights the other. Double-clicking a folder or clicking a segment goes into it; the centre of the chart, the breadcrumbs, Up and Back lead out again. The list has the columns Name, Share (bar relative to the largest item) and Used, largest first, folders and files together. All normal commands work on the items: open, open file location, Quick Look, Properties, Move to Trash with undo. The numbers follow what MacExplorer itself moves, copies or deletes.
+- Sizes: allocated size. A file with several hard links counts once. Other volumes mounted inside are left out and named in the note bar. Folders that cannot be read are counted and listed there; so are files that are only in the cloud (they use no space here and are never downloaded) and, when it matters, space that APFS clones share.
+- Mac implementation: `StorageAnalyzer` reads with the bulk lister on the `IOScheduler` lane for background work; `StorageCenter` keeps the two latest results in memory and stops work that no tab shows. The location is `Location.storage(StorageView)`.
+- Notes: changes by other apps appear after Refresh or Analyze Again; after more than 200 changed folders the page is marked as out of date. A hard link that was counted in a folder that disappears is attributed to its other folder by the next analysis. Without Full Disk Access macOS may ask for access to protected folders.
+
+**DEV-207 · Largest files** — `P2` · `full` · owner: ExplorerModel(StorageAnalysis)
+- Behaviour: *Largest Files* on the page of DEV-206 lists the largest files of the shown folder and everything inside it with Name, Used, Folder and Date modified, from the same analysis without another scan. Open file location (⌥⌘R) shows a file in its folder.
+- Mac implementation: `StorageTree` keeps the largest files while it scans.
+- Notes: —
+
+**DEV-208 · Find duplicates** — `P2` · `full` · owner: ExplorerFileSystem(DuplicateFinder) + ExplorerModel(DuplicateSearch)
+- Behaviour: *Duplicates* on the page of DEV-206 searches the folder for files with identical contents. The search starts when the list is opened from the page, shows its progress and can be cancelled. The groups are sorted by the space they could free; each header names the size of one file and what can be freed.
+- Mac implementation: files of the same size are compared by a digest of three samples and then by the SHA-256 digest of the whole contents. Hard links to one file count as one file. Files that are only in the cloud are never opened.
+- Notes: files below 100 KB, packages, hidden folders, system folders, applications and `~/Library` are not searched (unless the searched folder lies inside them). At most 1,000 groups with 5,000 files are shown, those with the most space first.
+
+**DEV-209 · Remove duplicates safely** — `P2` · `full` · owner: ExplorerModel(DuplicateSearch, StorageCenter) + ExplorerBrowserUI(StoragePageBars)
+- Behaviour: every group suggests one file to keep; the check boxes of the others are on. *Keep* chooses the rule: the original (recommended: not in Downloads, no "copy" or "(2)" in the name, the older one), the newest or the oldest file. The marks are independent of the selection; a click on the box and ⌥Space change them, and the last unmarked file of a group cannot be marked. [Move to Trash] moves the marked files to the Trash as one operation with undo; the footer says how much space that is and that it becomes free when the Trash is emptied. There is no way to delete permanently from the footer.
+- Mac implementation: right before the operation, `DuplicateFinder.changedFiles(among:)` leaves out files that changed since they were compared.
+- Notes: files that share their contents through APFS clones or hard links free less than their size; the numbers account for it.
 
 #### 6.8.20 Cross-cutting implementation rules for this area
 

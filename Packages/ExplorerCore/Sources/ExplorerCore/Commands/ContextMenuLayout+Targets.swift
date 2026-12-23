@@ -237,6 +237,7 @@ extension ContextMenuLayout {
             .command(.filePinToQuickAccess), shareMenu, compressTo, .command(.editCopyAsPath),
             .separator,
             .command(.toolsOpenInTerminal),
+            .command(.toolsAnalyzeDiskSpace),
             cloudProvider,
             .separator,
         ] + tags + [.separator] + extensions + [.separator, moreFolder, .separator] + tail
@@ -274,6 +275,7 @@ extension ContextMenuLayout {
             .submenu(.fileNewMenu, MenuLayout.newMenuChildren), .command(.fileNewFolder),
             .separator,
             .command(.toolsOpenInTerminal),
+            .command(.toolsAnalyzeDiskSpace),
             .separator,
             .dynamicSubmenu(.imageImportFromDevice, .continuityCamera, when: .has(.continuityCameraAvailable)),
             .separator,
@@ -406,6 +408,7 @@ extension ContextMenuLayout {
         ] + driveMaintenance + [
             .separator,
             .command(.toolsOpenInTerminal),
+            .command(.toolsAnalyzeDiskSpace),
             .command(.editCopyAsPath), .command(.shareSendToDesktop, title: .variant(.createAliasOnDesktop)),
             .separator, moreVolume, .separator,
             .command(.fileProperties),
@@ -429,6 +432,7 @@ extension ContextMenuLayout {
         ] + driveMaintenance + [
             .separator,
             .command(.toolsOpenInTerminal),
+            .command(.toolsAnalyzeDiskSpace),
             .command(.editCopyAsPath), .command(.shareSendToDesktop, title: .variant(.createAliasOnDesktop)),
             .separator, moreVolume, .separator,
             .command(.fileProperties),
@@ -458,6 +462,7 @@ extension ContextMenuLayout {
             .command(.networkCopyServerAddress), .command(.editCopyAsUNCPath, when: .has(.smb)), .command(.editCopyAsPath),
             .separator,
             .command(.toolsOpenInTerminal),
+            .command(.toolsAnalyzeDiskSpace),
             .separator,
             .command(.networkDisconnect),
             .separator,
@@ -588,6 +593,7 @@ extension ContextMenuLayout {
             .command(.filePinToQuickAccess), shareMenu, compressTo, .command(.editCopyAsPath),
             .separator,
             .command(.toolsOpenInTerminal),
+            .command(.toolsAnalyzeDiskSpace),
             .separator,
             .submenu(.fileMoreOptionsMenu, [sendTo, .command(.fileCreateAlias), includeInLibrary, .command(.fileShowInFinder)]),
             .separator,
@@ -635,7 +641,7 @@ extension ContextMenuLayout {
             .separator,
             .command(.editCopy), .command(.editPaste, title: .variant(.pasteIntoFolder)), .command(.fileRename),
             .separator,
-            shareMenu, compressTo, .command(.editCopyAsPath), .command(.toolsOpenInTerminal),
+            shareMenu, compressTo, .command(.editCopyAsPath), .command(.toolsOpenInTerminal), .command(.toolsAnalyzeDiskSpace),
             .separator,
         ] + tags + [.separator, moreFolder, .separator, .command(.fileMoveToTrash), .separator, .command(.fileProperties)]
     }
@@ -648,6 +654,7 @@ extension ContextMenuLayout {
             .command(.filePinToQuickAccess), shareMenu, compressTo, .command(.editCopyAsPath),
             .separator,
             .command(.toolsOpenInTerminal),
+            .command(.toolsAnalyzeDiskSpace),
             .separator,
             .command(.fileNewFolder),
             .separator,

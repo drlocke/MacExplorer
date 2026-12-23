@@ -4,7 +4,7 @@
 
 [Features](../FEATURES.md) › Drives, devices, network, cloud, archives, Trash, libraries, special folders and integrations
 
-202 features: 140 full, 52 partial, 10 not applicable. The status and the columns are explained in [How to read the tables](../FEATURES.md#how-to-read-the-tables).
+206 features: 144 full, 52 partial, 10 not applicable. The status and the columns are explained in [How to read the tables](../FEATURES.md#how-to-read-the-tables).
 
 **Sections:** [This Mac and drive presentation](#this-mac-and-drive-presentation) · [Drive operations](#drive-operations) · [Removable media, phones and cameras](#removable-media-phones-and-cameras) · [Disk images and optical media](#disk-images-and-optical-media) · [Network](#network) · [Cloud storage (iCloud Drive and File Provider)](#cloud-storage-icloud-drive-and-file-provider) · [Compressed folders and archives](#compressed-folders-and-archives) · [Trash (Windows Recycle Bin)](#trash-windows-recycle-bin) · [Eject, removable drives and the Trash](#eject-removable-drives-and-the-trash) · [Libraries](#libraries) · [Special folders](#special-folders) · [Developer integrations](#developer-integrations) · [AI actions](#ai-actions) · [Share, send, media and image actions](#share-send-media-and-image-actions) · [Versions and backup](#versions-and-backup) · [Security, permissions and file attributes](#security-permissions-and-file-attributes) · [Aliases, symbolic links and shortcuts](#aliases-symbolic-links-and-shortcuts) · [File associations and default apps](#file-associations-and-default-apps) · [Finder replacement and macOS integration](#finder-replacement-and-macos-integration) · [Covered by other entries](#covered-by-other-entries)
 
@@ -304,6 +304,10 @@
 | <a id="dev-203"></a>DEV-203 | Show in Finder | Full | File ▸ Show in Finder |
 | <a id="dev-204"></a>DEV-204 | Privileged operations | Full | Administrator operations run only after the user chooses *Continue as Administrator* (or the equivalent button of the feature) and approves the system authentication prompt; there is no privileged helper to install. |
 | <a id="dev-205"></a>DEV-205 | Preferred external apps | Full | File ▸ Edit |
+| <a id="dev-206"></a>DEV-206 | Disk space analysis | Full | File ▸ Analyze Disk Space |
+| <a id="dev-207"></a>DEV-207 | Largest files | Full | File ▸ Analyze Disk Space |
+| <a id="dev-208"></a>DEV-208 | Find duplicates | Full | File ▸ Analyze Disk Space |
+| <a id="dev-209"></a>DEV-209 | Remove duplicates safely | Full | Every group suggests one file to keep; the check boxes of the others are on. |
 
 ## Covered by other entries
 

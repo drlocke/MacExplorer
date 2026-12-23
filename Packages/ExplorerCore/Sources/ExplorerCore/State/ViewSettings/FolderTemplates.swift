@@ -48,12 +48,15 @@ public enum FolderTemplates {
         /// The All Tags folder (MAC-G020).
         public static let allTags = TemplateID.folderType(.allTags)
 
-        /// Every template that has a built-in view, in B.4.2 order (plus devices, DEV-028, and
-        /// All Tags, MAC-G020).
+        /// The three lists of a disk space analysis (DEV-206 … DEV-208).
+        public static let storageLists: [TemplateID] = [.folderType(.storage), .folderType(.largestFiles), .folderType(.duplicates)]
+
+        /// Every template that has a built-in view, in B.4.2 order (plus devices, DEV-028, All
+        /// Tags, MAC-G020, and the disk space analysis, DEV-206).
         public static let allWithViews: [TemplateID] = [
             .generalItems, .documents, .pictures, .music, .videos, .downloads, .searchResults, .tagResults,
             .trash, .thisMac, .network, .networkHost, .archive, .libraries, .device, .allTags,
-        ]
+        ] + storageLists
 
         /// The five types a user can choose in Properties ▸ Customize (VIEW-071).
         public static let userSelectable: [TemplateID] = FolderType.userSelectable.map(TemplateID.folderType)
@@ -99,7 +102,7 @@ public enum FolderTemplates {
             switch folderType {
             case .generalItems, .documents, .pictures, .music, .videos, .downloads: false
             case .home, .thisMac, .network, .networkHost, .trash, .libraries, .gallery, .searchResults, .tagView,
-                 .archive, .device, .allTags: true
+                 .archive, .device, .allTags, .storage, .largestFiles, .duplicates: true
             }
         }
 
@@ -128,6 +131,7 @@ public enum FolderTemplates {
         case .archive: .archive
         case .tag: .tagResults
         case .allTags: .allTags
+        case .storage(let view): .folderType(view.mode.folderType)
         case .device: .device
         }
     }
@@ -233,6 +237,21 @@ public enum FolderTemplates {
                 layout: .details, sort: nameAscending,
                 columns: columns([(.name, 250), (.tagColor, 110), (.itemCount, 70)])
             )
+        case .storage:
+            return ViewSettings.Preset(
+                layout: .details, sort: [SortDescriptor(key: .storageSize, ascending: false)],
+                columns: columns([(.name, 240), (.storageShare, 150), (.storageSize, 100)])
+            )
+        case .largestFiles:
+            return ViewSettings.Preset(
+                layout: .details, sort: [SortDescriptor(key: .storageSize, ascending: false)],
+                columns: columns([(.name, 280), (.storageSize, 100), (.folder, 240), (.dateModified, 130)])
+            )
+        case .duplicates:
+            return ViewSettings.Preset(
+                layout: .details, sort: nameAscending, groupBy: .duplicateGroup, groupAscending: true,
+                columns: columns([(.name, 280), (.folder, 260), (.dateModified, 130), (.duplicateStatus, 130)])
+            )
         case .home, .gallery:
             return nil
         }
@@ -277,7 +296,7 @@ public enum FolderTemplates {
         case .network: extras = [.discoveryMethod, .ipAddress, .model, .services]
         case .searchResults: extras = [.path, .folderPath, .searchRank]
         case .archive: extras = [.compressionMethod, .path]
-        case .generalItems, .documents, .home, .networkHost, .trash, .libraries, .gallery, .tagView, .device, .allTags: extras = []
+        case .generalItems, .documents, .home, .networkHost, .trash, .libraries, .gallery, .tagView, .device, .allTags, .storage, .largestFiles, .duplicates: extras = []
         }
         if isCloudFolder { extras += [.cloudStatus, .availabilityStatus] }
         if isInRepository { extras += [.gitStatus, .gitLastCommitMessage, .gitLastCommitDate] }

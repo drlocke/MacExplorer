@@ -49,6 +49,24 @@ final class NameCellView: NSTableCellView, RenameEditorHost, AXCustomContentProv
     let tagDots = TagDotsView(frame: .zero)
     /// The check box (created when check boxes are on).
     private(set) var checkBox: CheckboxOverlay?
+    /// The mark of a duplicate that the check box shows instead of the selection (DEV-209).
+    private(set) var mark: CheckMark?
+    /// The colour of the item's segment in the disk space chart (DEV-206).
+    let colorDot = ColorDotView(frame: .zero)
+    /// The edge of the colour dot.
+    static let colorDotSide: CGFloat = 9
+
+    /// A check box that means something else than the selection.
+    struct CheckMark: Equatable {
+        /// Whether it is on.
+        var check: MenuItemState.Check
+        /// Whether it can be changed now.
+        var canToggle: Bool
+        /// What it does, for VoiceOver.
+        var label: String
+        /// Why it cannot be changed.
+        var toolTip: String?
+    }
     /// The item shown.
     private(set) var item: FileItem?
     /// The presentation.
@@ -133,6 +151,7 @@ final class NameCellView: NSTableCellView, RenameEditorHost, AXCustomContentProv
         tagDots.setAccessibilityElement(false)
         disclosureView.isHidden = true
         addSubview(disclosureView)
+        addSubview(colorDot)
         addSubview(iconView)
         addSubview(nameLabel)
         addSubview(tagDots)
@@ -147,7 +166,7 @@ final class NameCellView: NSTableCellView, RenameEditorHost, AXCustomContentProv
     /// Shows an item.
     func configure(item: FileItem, displayName: String, presentation: DetailsRowPresentation, iconContent: ItemIconContent, state: ItemVisualState,
                    environment: ItemStyle.Environment, imageProvider: (any ItemImageProviding)?, accessibility: AccessibilityEnvironment,
-                   highlights: [NSRange] = [], disclosure: DetailsDisclosure = .none, depth: Int = 0) {
+                   highlights: [NSRange] = [], disclosure: DetailsDisclosure = .none, depth: Int = 0, mark: CheckMark? = nil, dotColor: NSColor? = nil) {
         highlightRanges = highlights
         setDisclosure(disclosure, depth: depth, color: environment.increasesTextContrast ? Theme.primaryText : Theme.secondaryText)
         let changedItem = self.item?.id != item.id || self.item != item
@@ -166,9 +185,17 @@ final class NameCellView: NSTableCellView, RenameEditorHost, AXCustomContentProv
         tagDots.tags = presentation.showsTagDots ? item.tags : []
         tagDots.diameter = Metrics.tagDotDiameter(forFontSize: presentation.fontSize)
         tagDots.differentiatesWithoutColor = accessibility.differentiatesWithoutColor
+        self.mark = mark
+        if colorDot.color != dotColor {
+            colorDot.color = dotColor
+            colorDot.isHidden = dotColor == nil
+        }
         if presentation.showsCheckBoxes {
             let box = checkBox ?? makeCheckBox()
-            box.check = state.isSelected ? .on : .off
+            box.check = mark?.check ?? (state.isSelected ? .on : .off)
+            box.isEnabled = mark?.canToggle ?? true
+            box.toolTip = mark?.toolTip
+            box.setAccessibilityLabel(mark?.label ?? box.kind.label)
         } else {
             checkBox?.removeFromSuperview()
             checkBox = nil
@@ -181,7 +208,7 @@ final class NameCellView: NSTableCellView, RenameEditorHost, AXCustomContentProv
     func update(state: ItemVisualState) {
         guard state != visualState else { return }
         visualState = state
-        checkBox?.check = state.isSelected ? .on : .off
+        checkBox?.check = mark?.check ?? (state.isSelected ? .on : .off)
         applyName()
     }
 
@@ -290,6 +317,7 @@ final class NameCellView: NSTableCellView, RenameEditorHost, AXCustomContentProv
     var iconFrame: NSRect {
         let size = presentation?.iconSize ?? 16
         var x = contentStart
+        if !colorDot.isHidden { x += Self.colorDotSide + 6 }
         if checkBox != nil { x += CheckboxOverlay.edge + 4 }
         return NSRect(x: x, y: ((bounds.height - size) / 2).rounded(), width: size, height: size)
     }
@@ -315,6 +343,11 @@ final class NameCellView: NSTableCellView, RenameEditorHost, AXCustomContentProv
             disclosureView.frame = NSRect(x: (slot.midX - side / 2).rounded(), y: ((height - side) / 2).rounded(), width: side, height: side)
         }
         var x = contentStart
+        if !colorDot.isHidden {
+            let side = Self.colorDotSide
+            colorDot.frame = NSRect(x: x, y: ((height - side) / 2).rounded(), width: side, height: side)
+            x += side + 6
+        }
         if let checkBox {
             let edge = CheckboxOverlay.edge
             checkBox.frame = Metrics.hitRect(for: NSRect(x: x, y: ((height - edge) / 2).rounded(), width: edge, height: edge))
@@ -497,6 +530,10 @@ final class ValueCellView: NSTableCellView {
         var fraction: Double?
         /// The indeterminate segment stands still.
         var reducesMotion = false
+        /// The fill colour; `nil` is the accent colour.
+        var color: NSColor?
+        /// The width of the bar.
+        var width = ValueCellView.barWidth
     }
 
     /// The value label.
@@ -506,7 +543,8 @@ final class ValueCellView: NSTableCellView {
     /// The progress bar, when shown.
     private(set) var progressBar: ItemProgressBarView?
     /// The width of the progress bar.
-    static let barWidth: CGFloat = 40
+    nonisolated static let barWidth: CGFloat = 40
+    private var shownBarWidth = ValueCellView.barWidth
 
     override init(frame frameRect: NSRect) {
         super.init(frame: frameRect)
@@ -536,6 +574,8 @@ final class ValueCellView: NSTableCellView {
             }
             view.fraction = bar.fraction
             view.reducesMotion = bar.reducesMotion
+            view.fillColor = bar.color
+            shownBarWidth = bar.width
         } else if let progressBar {
             progressBar.removeFromSuperview()
             self.progressBar = nil
@@ -574,7 +614,7 @@ final class ValueCellView: NSTableCellView {
         let height = ceil(label.intrinsicContentSize.height)
         var leading: CGFloat = 4
         if let progressBar {
-            let width = min(Self.barWidth, max(0, bounds.width - 8))
+            let width = min(shownBarWidth, max(0, bounds.width - 8))
             progressBar.frame = NSRect(x: leading, y: ((bounds.height - 4) / 2).rounded(), width: width, height: 4)
             leading += width + 6
         }

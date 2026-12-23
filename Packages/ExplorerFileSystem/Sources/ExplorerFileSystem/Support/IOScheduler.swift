@@ -32,6 +32,9 @@ public final class IOScheduler: Sendable {
         case metadata
         /// Folder size walks (low priority, VIEW-029, PANE-135).
         case sizes
+        /// Disk space analysis and duplicate search (user-started, long; own queues so folder
+        /// sizes keep working meanwhile, DEV-206, DEV-208).
+        case analysis
         /// Watcher bookkeeping: opening descriptors, re-stat of changed paths.
         case watching
         /// Trash scans.
@@ -42,7 +45,7 @@ public final class IOScheduler: Sendable {
         var qos: DispatchQoS {
             switch self {
             case .listing, .metadata, .watching: .userInitiated
-            case .trash, .archives: .utility
+            case .trash, .archives, .analysis: .utility
             case .sizes: .utility
             }
         }
@@ -51,6 +54,7 @@ public final class IOScheduler: Sendable {
         func width(isNetworkVolume: Bool) -> Int {
             switch self {
             case .listing, .metadata: isNetworkVolume ? 2 : 4
+            case .analysis: isNetworkVolume ? 1 : 4
             case .sizes: isNetworkVolume ? 1 : 2
             case .watching, .trash, .archives: isNetworkVolume ? 1 : 2
             }

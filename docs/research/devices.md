@@ -1738,6 +1738,38 @@ Target platform assumptions: macOS 26 or later (deployment target 26.0), Swift 6
 - **Feasibility:** full
 - **Priority:** P2
 
+#### DEV-206 — Disk space analysis
+- **Windows:** Explorer has none. Settings ▸ System ▸ Storage shows categories only; users install tools such as WinDirStat, TreeSize or SquirrelDisk (a sunburst chart next to a sorted list).
+- **Shortcut:** none
+- **Mac:** `getattrlistbulk` with `ATTR_FILE_ALLOCSIZE`, link count and file identity; hard links counted once; no crossing of mount points (`ATTR_DIR_MOUNTSTATUS`); dataless files are never materialized. Clones share blocks (`ATTR_CMNEXT_PRIVATESIZE` tells what a removal frees).
+- **Design:** A page in the tab, started only by the user, with the chart, the sorted list and the normal file commands.
+- **Feasibility:** full
+- **Priority:** P2
+
+#### DEV-207 — Largest files
+- **Windows:** Settings ▸ System ▸ Storage ▸ Cleanup recommendations lists large files; Explorer offers the search `size:gigantic`.
+- **Shortcut:** none
+- **Mac:** The result of DEV-206, without a second scan.
+- **Design:** A flat list on the page of DEV-206.
+- **Feasibility:** full
+- **Priority:** P2
+
+#### DEV-208 — Find duplicates
+- **Windows:** Not in Explorer; third-party tools.
+- **Shortcut:** none
+- **Mac:** Group by size, then by a digest of samples, then by the SHA-256 digest of the contents (CryptoKit). Hard links to one file are not duplicates; dataless files are not opened.
+- **Design:** The third list on the page of DEV-206; the search starts when the list is opened.
+- **Feasibility:** full
+- **Priority:** P2
+
+#### DEV-209 — Remove duplicates safely
+- **Windows:** Not in Explorer.
+- **Shortcut:** none
+- **Mac:** The app's own Trash operation with undo.
+- **Design:** Check boxes separate from the selection, a suggestion that keeps one file of every group, the Trash only.
+- **Feasibility:** full
+- **Priority:** P2
+
 ---
 
 ### Cross-cutting implementation notes

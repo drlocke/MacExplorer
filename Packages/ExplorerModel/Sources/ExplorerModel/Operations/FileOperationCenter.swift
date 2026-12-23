@@ -308,9 +308,13 @@ public final class FileOperationCenter {
 
     /// Move to Trash with the one confirmation of the operation (OPS-075, OPS-077, MAC-G041);
     /// items on volumes without a Trash are deleted after the confirmation (DEVICES-G6).
+    ///
+    /// With `neverDeletes`, and always from the page of a disk space analysis (DEV-206, DEV-209),
+    /// items on such volumes stay where they are and the status bar says why.
     @discardableResult
-    public func moveToTrash(_ items: [URL], origin: OperationOrigin = .none) async -> UUID? {
-        await delete(items, permanently: false, origin: origin)
+    public func moveToTrash(_ items: [URL], origin: OperationOrigin = .none, neverDeletes: Bool = false) async -> UUID? {
+        let isStoragePage = origin.tabID.flatMap(app.tab(withID:))?.storageView != nil
+        return await delete(items, permanently: false, origin: origin, neverDeletes: neverDeletes || isStoragePage)
     }
 
     /// Delete Permanently (⌥⌘⌫) with its confirmation (OPS-076).
@@ -319,9 +323,13 @@ public final class FileOperationCenter {
         await delete(items, permanently: true, origin: origin)
     }
 
-    private func delete(_ items: [URL], permanently: Bool, origin: OperationOrigin) async -> UUID? {
+    private func delete(_ items: [URL], permanently: Bool, origin: OperationOrigin, neverDeletes: Bool = false) async -> UUID? {
         guard !items.isEmpty else { return nil }
         let plan = await factory.planDelete(items, permanently: permanently, settings: app.settings)
+        if neverDeletes, plan.confirmation?.kind == .deletePermanently {
+            app.feedback.report(loc("storage.trash.unavailable"), category: .operation, kind: .error, windowID: origin.windowID, beep: true)
+            return nil
+        }
         if let confirmation = plan.confirmation {
             guard let dialogs = app.dialogs else { return nil }
             let response = await dialogs.confirmDelete(confirmation, items: items, anchor: .window(origin.windowID))
@@ -433,6 +441,7 @@ public final class FileOperationCenter {
             playSounds(outcome, kind: progress.kind)
             followCloudUploads(outcome, state: state)
             refreshCapacities(outcome, state: state)
+            app.storage.operationFinished(outcome, destination: state.destinationFolder, kind: progress.kind)
             announcer.finished(state, outcome: outcome)
         } else if let failure {
             announcer.failed(state, failure: failure)

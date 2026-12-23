@@ -196,6 +196,11 @@ extension Location {
             case .applications: return Self.folder(path: "/")
             case .utilities: return .special(.applications)
             }
+        case .storage(let view):
+            // Above the analysed folder, Up leaves the analysis.
+            guard !view.isAtRoot else { return Self.folder(path: view.rootPath) }
+            let parent = URL(filePath: (view.folderPath as NSString).deletingLastPathComponent, directoryHint: .isDirectory)
+            return .storage(view.showing(parent))
         }
     }
 
@@ -276,6 +281,8 @@ extension Location {
         case .allTags: "allTags"
         case .device(let id, let inner): "device:" + id.rawValue + "#" + Self.normalizedInnerPath(inner)
         case .special(let id): "special:" + id.rawValue
+        case .storage(let view):
+            "storage:" + view.mode.rawValue + ":" + Self.canonicalPath(view.rootPath) + "#" + Self.canonicalPath(view.folderPath)
         }
     }
 

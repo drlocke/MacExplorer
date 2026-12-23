@@ -390,8 +390,11 @@ public struct PropertyScope: OptionSet, Hashable, Sendable {
     /// The All Tags folder (MAC-G020): one item per tag.
     public static let allTags = PropertyScope(rawValue: 1 << 10)
 
+    /// The lists of a disk space analysis (DEV-206).
+    public static let storage = PropertyScope(rawValue: 1 << 11)
+
     /// Every scope.
-    public static let all: PropertyScope = [.fileItems, .home, .cloud, .git, .volumes, .trash, .search, .archive, .network, .library, .allTags]
+    public static let all: PropertyScope = [.fileItems, .home, .cloud, .git, .volumes, .trash, .search, .archive, .network, .library, .allTags, .storage]
 }
 
 /// Column alignment (Appendix C `W·Al`).
@@ -438,6 +441,8 @@ public enum BucketKind: String, Hashable, Sendable, CaseIterable, Codable {
 public enum BucketValueTransform: String, Hashable, Sendable {
     /// The host of the first URL of a list (`whereFrom`).
     case hostOfFirstURL
+    /// A ``RankedLabel``: the label is shown, the rank orders the groups (`duplicateGroup`).
+    case rankedLabel
 }
 
 /// Surfaces that use a different title for some properties.

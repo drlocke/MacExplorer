@@ -24,6 +24,11 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   files, too: rotate, move and zoom the model with the mouse, the trackpad or the keyboard, and see
   its size in millimeters and the number of triangles and objects. Damaged and very large models
   say why there is no preview.
+- **Analyze Disk Space** (context menu of folders and drives, File menu, and command bar for a
+  selected drive) shows what uses the space: a ring chart next to the list of folders, largest first,
+  and the largest files. It runs only when you start it. All file commands work on the results.
+- **Duplicates** on the same page finds files with identical contents and suggests which copies can
+  go. They move to the Trash with undo, and one file of every group always stays.
 
 ### Changed
 
