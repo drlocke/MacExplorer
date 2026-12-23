@@ -49,6 +49,9 @@ struct ContrastTokenTests {
     @Test func compressedAndEncryptedNamesReachTextContrastInLightMode() throws {
         #expect(try #require(Theme.contrast(of: Theme.compressedName, in: .light)) >= 4.5)
         #expect(try #require(Theme.contrast(of: Theme.encryptedName, in: .light)) >= 4.5)
+        for kind in Theme.AppearanceKind.allCases {
+            #expect(try #require(Theme.contrast(of: Theme.comparisonDifferent, in: kind)) >= 4.5)
+        }
         // Dark mode uses the system colours, which keep both states distinguishable.
         let darkBlue = Theme.resolve(Theme.compressedName, in: .dark)
         let systemBlue = Theme.resolve(.systemBlue, in: .dark)

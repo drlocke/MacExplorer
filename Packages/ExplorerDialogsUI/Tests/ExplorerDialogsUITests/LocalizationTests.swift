@@ -14,7 +14,7 @@ struct LocalizationTests {
 
     /// The key prefixes this package owns.
     static let prefixes = ["about.", "aboutMac.", "accessibility.", "ask.", "blur.", "bulkRename.", "burnDisc.", "chooseApp.", "chooseDetails.", "cleanUp.",
-                           "clipboard.", "cloudConflicts.", "commandBar.", "confirm.", "connect.", "createArchive.", "defaultApps.", "diagnostics.",
+                           "clipboard.", "cloudConflicts.", "commandBar.", "comparisonCopy.", "confirm.", "connect.", "createArchive.", "defaultApps.", "diagnostics.",
                            "dialog.", "disconnect.", "diskImagePassword.", "extract.", "folderPicker.", "formatSheet.", "goToFolder.",
                            "importPictures.", "item.", "manageCollection.", "moreInfo.", "navigation.", "networkLocation.", "newAlias.",
                            "newDiskImage.", "newFromTemplate.", "onboarding.", "ops.", "personalData.", "properties.", "saveSearch.", "setting.",
@@ -23,7 +23,7 @@ struct LocalizationTests {
     /// specification.
     static let thirdPersonKeys: Set<String> = ["manageCollection.explanation"]
     /// Integer placeholders that are not counts.
-    static let nonCountKeys: Set<String> = ["accessibility.fileOperations.percent %lld"]
+    static let nonCountKeys: Set<String> = ["accessibility.fileOperations.percent %lld", "comparisonCopy.summary.newAndReplaced %lld %lld"]
 
     @Test func resourceBundleIsAvailable() {
         #expect(ExplorerDialogsUIResources.bundle.bundleURL.pathExtension == "bundle")

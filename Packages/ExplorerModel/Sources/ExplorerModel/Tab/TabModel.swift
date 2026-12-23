@@ -103,6 +103,15 @@ public final class TabModel: Identifiable {
     }
     @ObservationIgnored private var storageInlineExpansion: InlineExpansion?
 
+    /// The comparisons this tab shows and can go back to (CMP-001).
+    @ObservationIgnored public private(set) lazy var comparisons = TabComparisons(tab: self)
+
+    /// The comparison shown, `nil` at every other location.
+    public var comparison: ComparisonModel? {
+        guard case .comparison(let request) = location else { return nil }
+        return comparisons.model(for: request)
+    }
+
     /// Releases the cached children of collapsed Details tree rows (VIEWS-G284).
     func releaseCollapsedExpansionNodes() {
         storageInlineExpansion?.releaseCollapsedNodes()
@@ -124,7 +133,10 @@ public final class TabModel: Identifiable {
     public private(set) var hasStarted = false
     /// Why the tab closed, `nil` while it is open (a closed window gives its tabs its reason).
     public internal(set) var closeReason: CloseReason? {
-        didSet { split?.companion.closeReason = closeReason }
+        didSet {
+            split?.companion.closeReason = closeReason
+            if closeReason != nil { comparisons.stopAll() }
+        }
     }
     /// The sync state of a cloud folder (the address bar's cloud indicator, NAV-021); `nil`
     /// outside iCloud Drive and File Provider domains.
@@ -522,6 +534,10 @@ public final class TabModel: Identifiable {
             search.rerun()
             return
         }
+        if let comparison {
+            comparison.refresh()
+            return
+        }
         folderSizes.invalidateAll()
         if let url = folderURL {
             app.services.metadata.invalidate(url)
@@ -552,6 +568,10 @@ public final class TabModel: Identifiable {
         storageInlineExpansion?.cancelRecursiveExpansion()
         if case .search = location, search.isRunning {
             search.stop()
+            return
+        }
+        if let comparison, comparison.isWorking {
+            comparison.cancel()
             return
         }
         directory?.stopLoading()

@@ -32,6 +32,8 @@ public struct BreadcrumbSegment: Hashable, Sendable, Identifiable {
         case specialFolder
         /// The final "Search Results in …" crumb.
         case searchResults
+        /// Two compared folders or files, and the items inside them.
+        case comparison
     }
 
     /// Stable within one model: the segment's position and location identity.
@@ -59,7 +61,7 @@ public struct BreadcrumbSegment: Hashable, Sendable, Identifiable {
         case .volume, .folder, .cloudRoot, .networkShare: true
         case .virtualRoot: location == .trash
         case .specialFolder: location == .special(.applications)
-        case .networkHost, .archive, .archiveFolder, .device, .deviceFolder, .library, .tag, .searchResults: false
+        case .networkHost, .archive, .archiveFolder, .device, .deviceFolder, .library, .tag, .searchResults, .comparison: false
         }
     }
 
@@ -194,6 +196,8 @@ public struct BreadcrumbModel: Hashable, Sendable {
         if case .search(let request) = location {
             let scopeTitle = request.connector?.shortName ?? (built.count >= 2 ? built[built.count - 2].title : "")
             title = Location.searchTitle(query: request.query, scopeName: scopeTitle)
+        } else if case .comparison(let request) = location {
+            title = request.title
         } else {
             title = built.last?.title ?? ""
         }
@@ -284,6 +288,8 @@ public struct BreadcrumbModel: Hashable, Sendable {
             return make(context.deviceName(id), .device)
         case .special(let id):
             return make(Location.specialFolderName(id), .specialFolder)
+        case .comparison(let request):
+            return make(request.innerPath.isEmpty ? loc("breadcrumb.comparison.title \(request.title)") : request.title, .comparison)
         }
     }
 
@@ -327,6 +333,8 @@ public struct BreadcrumbModel: Hashable, Sendable {
         case .device(let id, let inner):
             let innerPath = Location.normalizedInnerPath(inner)
             return innerPath.isEmpty ? context.deviceName(id) : context.deviceName(id) + "/" + innerPath
+        case .comparison(let request):
+            return BreadcrumbModel(location: .comparison(request), context: context).displayPath
         }
     }
 

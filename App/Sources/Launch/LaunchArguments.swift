@@ -129,6 +129,10 @@ nonisolated struct LaunchArguments: Hashable, Sendable {
         case twoFolders = "two-folders"
         /// Three workspaces, the first one open with a split tab and a second tab (TAB-085).
         case workspaces
+        /// Two project folders compared in the tab (CMP-002).
+        case comparison
+        /// A text of those folders compared line by line (CMP-006).
+        case comparisonText = "comparison-text"
     }
 
     /// What `--snapshot` renders.

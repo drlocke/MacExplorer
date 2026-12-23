@@ -97,6 +97,21 @@ nonisolated enum CommandTexts {
     /// "The other side cannot take files."
     static var otherSideTakesNoFiles: String { loc("otherSide.noDestination") }
 
+    // MARK: Comparing (CMP-008, CMP-011)
+
+    /// "Compare with “Offer.md”".
+    static func compareWith(_ name: String) -> String { loc("compare.with \(name)") }
+    /// "“Offer.md” remembered. Choose Compare with “Offer.md” on another item."
+    static func compareRemembered(_ name: String) -> String { loc("compare.remembered \(name)") }
+    /// "Select two items to compare them."
+    static var compareSelectTwo: String { loc("compare.selectTwo") }
+    /// "Two folders or two files can be compared, not a folder with a file."
+    static var compareSameKind: String { loc("compare.sameKind") }
+    /// "Select the items to copy first."
+    static var compareSelectPairs: String { loc("otherSide.selectToCopy") }
+    /// "Nothing to copy: the items are the same or missing on this side."
+    static var compareNothingToCopy: String { loc("compare.nothingToCopy") }
+
     // MARK: Workspaces (TAB-085, TAB-086)
 
     /// "Update “Taxes” with Current Tabs".

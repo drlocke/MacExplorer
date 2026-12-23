@@ -166,6 +166,24 @@ public nonisolated enum Theme {
     /// The border of tabs with Increase Contrast (TAB-076): `labelColor` at 45 %.
     public static let tabBorder = dynamic(.tabBorder)
 
+    /// Names, dates and symbols of items that differ in a comparison (CMP-003).
+    public static let comparisonDifferent = dynamic(.comparisonDifferent)
+
+    /// Names and symbols of items on one side of a comparison only: the accent colour, readable as text.
+    public static let comparisonOneSided = dynamic(.comparisonOneSided)
+
+    /// The row of a changed line.
+    public static let comparisonDifferentFill = dynamic(.comparisonDifferentFill)
+
+    /// The changed part of a line.
+    public static let comparisonInlineFill = dynamic(.comparisonInlineFill)
+
+    /// The row of a line on one side only.
+    public static let comparisonOneSidedFill = dynamic(.comparisonOneSidedFill)
+
+    /// The place without a counterpart.
+    public static let comparisonGapFill = dynamic(.comparisonGapFill)
+
     /// The plate of the video duration badge on thumbnails (VIEW-152), the same in every appearance.
     public static let mediaBadgeBackground = NSColor(white: 0, alpha: 0.65)
 
@@ -232,6 +250,10 @@ public nonisolated enum Theme {
         case tabHoverFill
         /// Tab borders with Increase Contrast (TAB-076).
         case tabBorder
+        /// Different items of a comparison, and items on one side only (CMP-003).
+        case comparisonDifferent, comparisonOneSided
+        /// The row fills of a text or byte comparison (CMP-006).
+        case comparisonDifferentFill, comparisonInlineFill, comparisonOneSidedFill, comparisonGapFill
     }
 
     /// The value of a custom token in an appearance kind (thread-safe; the dynamic colours call it
@@ -273,6 +295,19 @@ public nonisolated enum Theme {
             return kind.isDark ? NSColor(white: 1, alpha: 0.07) : NSColor(white: 0, alpha: 0.045)
         case .tabBorder:
             return resolve(.labelColor, in: kind).withAlphaComponent(0.45)
+        case .comparisonDifferent:
+            return kind.isDark ? resolve(.systemOrange, in: kind) : NSColor(srgbRed: 0xA0 / 255, green: 0x48 / 255, blue: 0x00 / 255, alpha: 1)
+        case .comparisonOneSided:
+            let accent = resolve(.controlAccentColor, in: kind)
+            return accent.blended(withFraction: kind.isDark ? 0.45 : 0.4, of: kind.isDark ? .white : .black) ?? accent
+        case .comparisonDifferentFill:
+            return resolve(.systemOrange, in: kind).withAlphaComponent(kind.isDark ? 0.16 : 0.12)
+        case .comparisonInlineFill:
+            return resolve(.systemOrange, in: kind).withAlphaComponent(kind.isDark ? 0.42 : 0.36)
+        case .comparisonOneSidedFill:
+            return resolve(.controlAccentColor, in: kind).withAlphaComponent(kind.isDark ? 0.24 : 0.14)
+        case .comparisonGapFill:
+            return resolve(.labelColor, in: kind).withAlphaComponent(kind.isHighContrast ? 0.12 : 0.05)
         }
     }
 

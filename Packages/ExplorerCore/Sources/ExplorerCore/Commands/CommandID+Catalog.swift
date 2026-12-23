@@ -976,6 +976,36 @@ public extension CommandID {
     static let toolsDefaultApps = CommandID("tools.defaultApps")
     /// Clear History…
     static let toolsClearHistory = CommandID("tools.clearHistory")
+    /// Compare
+    static let compareMenu = CommandID("compare.menu")
+    /// Compare Selected Items / Compare (context menu)
+    static let compareSelection = CommandID("compare.selection")
+    /// Compare with Remembered Item (the title names it)
+    static let compareWithRemembered = CommandID("compare.withRemembered")
+    /// Remember for Comparison
+    static let compareRemember = CommandID("compare.remember")
+    /// Compare with Tab
+    static let compareWithTab = CommandID("compare.withTab")
+    /// Copy to Left
+    static let compareCopyToLeft = CommandID("compare.copyToLeft")
+    /// Copy to Right
+    static let compareCopyToRight = CommandID("compare.copyToRight")
+    /// Previous Difference
+    static let comparePreviousDifference = CommandID("compare.previousDifference")
+    /// Next Difference
+    static let compareNextDifference = CommandID("compare.nextDifference")
+    /// Swap Compared Sides
+    static let compareSwapSides = CommandID("compare.swapSides")
+    /// Comparison Options
+    static let compareOptionsMenu = CommandID("compare.optionsMenu")
+    /// Ignore White Space
+    static let compareIgnoreWhitespace = CommandID("compare.ignoreWhitespace")
+    /// Ignore Case
+    static let compareIgnoreCase = CommandID("compare.ignoreCase")
+    /// Ignore Line Endings
+    static let compareIgnoreLineEndings = CommandID("compare.ignoreLineEndings")
+    /// Compare Hidden Items
+    static let compareIncludeHiddenItems = CommandID("compare.includeHiddenItems")
     /// MacExplorer Help
     static let helpMacExplorerHelp = CommandID("help.macExplorerHelp")
     /// Keyboard Shortcuts

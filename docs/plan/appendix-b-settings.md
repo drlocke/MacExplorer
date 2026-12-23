@@ -442,6 +442,10 @@ UI state is remembered but never shown in the Settings window. Restore Defaults 
 | `ui.batchRename.lastRules` | List<RenameRule> | [] | PowerRename remembers its last rules | Batch Rename sheet | global | OPS-094, OPS-091 |
 | `ui.onboarding.completedSteps` | List<String> | [] | none | onboarding | global | DEV-199, MAC-G030, SEARCH-G006 |
 | `ui.dismissedTips` | List<String> | [] | none | "Don't show again" on one-time tips | global | DEVICES-G6, MAC-G032 |
+| `ui.comparison.ignoresWhitespace` | Bool | false | none | Tools ▸ Compare ▸ Comparison Options ▸ Ignore White Space (`compare.ignoreWhitespace`); Options ▾ of the command bar in a comparison | global: open text comparisons align again at once | CMP-007 |
+| `ui.comparison.ignoresCase` | Bool | false | none | Tools ▸ Compare ▸ Comparison Options ▸ Ignore Case (`compare.ignoreCase`) | global, as above | CMP-007 |
+| `ui.comparison.ignoresLineEndings` | Bool | true | none | Tools ▸ Compare ▸ Comparison Options ▸ Ignore Line Endings (`compare.ignoreLineEndings`) | global, as above | CMP-007 |
+| `ui.comparison.includesHiddenItems` | Bool | true | none | Tools ▸ Compare ▸ Comparison Options ▸ Compare Hidden Items (`compare.includeHiddenItems`) | global: the shown folder comparison runs again | CMP-002 |
 
 ### B.3.2 Per window (`session.json`, `WindowState`)
 

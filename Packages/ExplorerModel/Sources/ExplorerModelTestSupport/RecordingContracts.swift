@@ -52,6 +52,7 @@ public enum DialogCall {
     case chooseNetworkDrivesToDisconnect(DisconnectNetworkDrivesRequest)
     case showClipboard
     case askArchivePassword(ArchivePasswordRequest)
+    case confirmComparisonCopy(ComparisonCopyRequest)
 
     /// A short name of the call ("confirmDelete", "showAlert" …) for assertions.
     public var name: String {
@@ -97,6 +98,7 @@ public enum DialogCall {
         case .chooseNetworkDrivesToDisconnect: "chooseNetworkDrivesToDisconnect"
         case .showClipboard: "showClipboard"
         case .askArchivePassword: "askArchivePassword"
+        case .confirmComparisonCopy: "confirmComparisonCopy"
         }
     }
 }
@@ -193,6 +195,9 @@ public final class RecordingDialogPresenter: DialogPresenting {
     public var canShowClipboard = true
     /// Answers "Password needed" of archives (default: cancelled).
     public var archivePasswordAnswer: (ArchivePasswordRequest) -> ArchivePasswordAnswer? = { _ in nil }
+
+    /// Answers the copy preview of a comparison (default: copy).
+    public var comparisonCopyConfirmed = true
 
     /// A presenter with the default answers.
     public init() {}
@@ -364,6 +369,11 @@ public final class RecordingDialogPresenter: DialogPresenting {
     public func askArchivePassword(_ request: ArchivePasswordRequest, anchor: DialogAnchor) async -> ArchivePasswordAnswer? {
         calls.append(.askArchivePassword(request))
         return archivePasswordAnswer(request)
+    }
+
+    public func confirmComparisonCopy(_ request: ComparisonCopyRequest, anchor: DialogAnchor) async -> Bool {
+        calls.append(.confirmComparisonCopy(request))
+        return comparisonCopyConfirmed
     }
 
     public func newFromTemplate(_ request: NewFromTemplateRequest, anchor: DialogAnchor) async -> NewFromTemplateResult? {

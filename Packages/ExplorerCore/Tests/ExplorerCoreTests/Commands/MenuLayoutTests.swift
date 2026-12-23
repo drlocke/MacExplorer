@@ -166,7 +166,7 @@ struct MenuLayoutTests {
         #expect(go.hasPrefix("go.back go.forward go.up go.enclosingInNewTab | go.home go.gallery go.thisMac go.network go.libraries go.tags go.trash |"))
         #expect(go.hasSuffix("| go.goToFolder address.edit address.showHistory address.menu | network.connectToServer"))
         let tools = MenuText.render(MenuLayout.menu(.tools).elements)
-        #expect(tools.hasPrefix("network.mapNetworkDrive network.disconnectNetworkDrive network.addNetworkLocation network.removeNetworkLocation network.menu | drive.menu drive.diskImageMenu cloud.menu tools.librariesMenu |"))
+        #expect(tools.hasPrefix("compare.menu | network.mapNetworkDrive network.disconnectNetworkDrive network.addNetworkLocation network.removeNetworkLocation network.menu | drive.menu drive.diskImageMenu cloud.menu tools.librariesMenu |"))
         #expect(tools.hasSuffix("| nav.importFinderFavorites tools.clearHistory app.settings"))
         let settings = MenuLayout.menu(.tools).elements.last
         if case .item(let item) = settings {

@@ -38,7 +38,7 @@ struct ContextMenuLayoutTests {
     // MARK: Item menus (§5.2–§5.10), compact style
 
     @Test func singleFile() {
-        #expect(text(.file) == "file.open file.openWith file.quickLook | edit.cut edit.copy file.rename file.duplicate | share.shareMenu archive.compressToMenu edit.copyAsPath file.addToFavorites | file.tags file.editTags | tools.quickActions | file.moreOptionsMenu | file.moveToTrash | file.properties | app.services")
+        #expect(text(.file) == "file.open file.openWith file.quickLook | edit.cut edit.copy file.rename file.duplicate | share.shareMenu archive.compressToMenu edit.copyAsPath file.addToFavorites | compare.withRemembered compare.remember | file.tags file.editTags | tools.quickActions | file.moreOptionsMenu | file.moveToTrash | file.properties | app.services")
         #expect(text(.file, facts: [.editorConfigured]).hasPrefix("file.open file.openWith file.edit file.quickLook |"))
         let open = MenuText.topLevelItem(.fileOpen, in: resolved(.file))
         #expect(open?.isDefault == true)
@@ -53,13 +53,13 @@ struct ContextMenuLayoutTests {
     ])
     func typeSpecificGroupOfFiles(fact: MenuLayout.Fact, group: String) {
         let menu = text(.file, facts: [fact])
-        #expect(menu.contains("file.addToFavorites | \(group) | file.tags"), "\(menu)")
+        #expect(menu.contains("compare.withRemembered compare.remember | \(group) | file.tags"), "\(menu)")
         #expect(!text(.file).contains(group))
     }
 
     @Test func aiActionsNeedAvailabilityAndAnEligibleType() {
         #expect(!text(.file, facts: [.appleIntelligenceAvailable]).contains("tools.intelligenceMenu"))
-        #expect(text(.file, facts: [.appleIntelligenceAvailable, .aiEligibleType]).contains("file.addToFavorites | tools.intelligenceMenu | file.tags"))
+        #expect(text(.file, facts: [.appleIntelligenceAvailable, .aiEligibleType]).contains("compare.withRemembered compare.remember | tools.intelligenceMenu | file.tags"))
         let ai = MenuText.item(.toolsIntelligenceMenu, in: resolved(.file, facts: [.appleIntelligenceAvailable, .aiEligibleType]))
         #expect(MenuText.render(ai?.children ?? []) == "tools.summarize tools.createFAQ tools.askAboutFile")
         LocalizationOverride.withLanguage("en") { #expect(CommandCatalog.title(of: .toolsIntelligenceMenu) == "AI Actions") }
@@ -105,7 +105,7 @@ struct ContextMenuLayoutTests {
     }
 
     @Test func folder() throws {
-        #expect(text(.folder) == "file.open file.openInNewTab file.openInNewWindow | edit.cut edit.copy file.rename file.duplicate | file.pinToQuickAccess share.shareMenu archive.compressToMenu edit.copyAsPath | tools.openInTerminal | file.tags file.editTags | tools.quickActions | file.moreOptionsMenu | file.moveToTrash | file.properties | app.services")
+        #expect(text(.folder) == "file.open file.openInNewTab file.openInNewWindow | edit.cut edit.copy file.rename file.duplicate | file.pinToQuickAccess share.shareMenu archive.compressToMenu edit.copyAsPath | compare.withRemembered compare.remember | tools.openInTerminal | file.tags file.editTags | tools.quickActions | file.moreOptionsMenu | file.moveToTrash | file.properties | app.services")
         let withFiles = resolved(.folder, facts: [.pasteboardHasFiles])
         #expect(MenuText.render(withFiles).contains("edit.cut edit.copy edit.paste file.rename"))
         #expect(MenuText.topLevelItem(.editPaste, in: withFiles)?.title == .variant(.pasteIntoFolder))
@@ -115,10 +115,10 @@ struct ContextMenuLayoutTests {
     }
 
     @Test func multipleItems() {
-        #expect(text(.multipleItems, count: 3) == "file.open file.quickLook | edit.cut edit.copy file.rename file.batchRename file.duplicate | share.shareMenu archive.compressToMenu edit.copyAsPath file.newFolderWithSelection | file.tags file.editTags | tools.quickActions | file.moreOptionsMenu | file.moveToTrash | file.properties | app.services")
+        #expect(text(.multipleItems, count: 3) == "file.open file.quickLook | edit.cut edit.copy file.rename file.batchRename file.duplicate | share.shareMenu archive.compressToMenu edit.copyAsPath file.newFolderWithSelection | compare.selection | file.tags file.editTags | tools.quickActions | file.moreOptionsMenu | file.moveToTrash | file.properties | app.services")
         let folders = text(.multipleItems, count: 3, facts: [.allFolders])
         #expect(folders.hasPrefix("file.open file.openInNewTab file.quickLook |"))
-        #expect(folders.contains("file.newFolderWithSelection | file.pinToQuickAccess |"))
+        #expect(folders.contains("file.newFolderWithSelection | compare.selection | file.pinToQuickAccess |"))
         let files = text(.multipleItems, count: 2, facts: [.allFiles, .allFilesShareAnApp, .allImages])
         #expect(files.hasPrefix("file.open file.openWith file.quickLook |"))
         #expect(files.contains("| file.addToFavorites | image.rotateLeft image.rotateRight image.setDesktopPicture | file.tags"))
@@ -137,8 +137,8 @@ struct ContextMenuLayoutTests {
     }
 
     @Test func folderBackground() throws {
-        #expect(text(.folderBackground) == "view.layoutMenu sort.menu group.menu view.refresh | edit.paste edit.pasteAlias | file.newMenu file.newFolder | tools.openInTerminal | file.moreOptionsMenu | file.customizeFolder view.viewOptions | file.properties")
-        #expect(text(.folderBackground, facts: [.pasteboardHasTextOrImage, .canUndo, .canRedo, .continuityCameraAvailable]) == "view.layoutMenu sort.menu group.menu view.refresh | edit.paste edit.pasteAlias edit.pasteAsNewFile | edit.undo edit.redo | file.newMenu file.newFolder | tools.openInTerminal | image.importFromDevice | file.moreOptionsMenu | file.customizeFolder view.viewOptions | file.properties")
+        #expect(text(.folderBackground) == "view.layoutMenu sort.menu group.menu view.refresh | edit.paste edit.pasteAlias | file.newMenu file.newFolder | tools.openInTerminal compare.withTab | file.moreOptionsMenu | file.customizeFolder view.viewOptions | file.properties")
+        #expect(text(.folderBackground, facts: [.pasteboardHasTextOrImage, .canUndo, .canRedo, .continuityCameraAvailable]) == "view.layoutMenu sort.menu group.menu view.refresh | edit.paste edit.pasteAlias edit.pasteAsNewFile | edit.undo edit.redo | file.newMenu file.newFolder | tools.openInTerminal compare.withTab | image.importFromDevice | file.moreOptionsMenu | file.customizeFolder view.viewOptions | file.properties")
         let layout = try #require(MenuText.item(.viewLayoutMenu, in: resolved(.folderBackground)))
         #expect(MenuText.render(layout.children) == "view.layoutExtraLargeIcons view.layoutLargeIcons view.layoutMediumIcons view.layoutSmallIcons view.layoutList view.layoutDetails view.layoutTiles view.layoutContent | view.compact")
         let more = try #require(MenuText.item(.fileMoreOptionsMenu, in: resolved(.folderBackground)))
@@ -163,13 +163,13 @@ struct ContextMenuLayoutTests {
     }
 
     @Test func image() {
-        #expect(text(.image) == "file.open file.openWith file.edit file.quickLook | image.rotateLeft image.rotateRight image.setDesktopPicture | edit.cut edit.copy file.rename file.duplicate | share.shareMenu archive.compressToMenu edit.copyAsPath file.addToFavorites | image.convert image.createPDF | file.tags file.editTags | tools.quickActions | file.moreOptionsMenu | file.moveToTrash | file.properties | app.services")
+        #expect(text(.image) == "file.open file.openWith file.edit file.quickLook | image.rotateLeft image.rotateRight image.setDesktopPicture | edit.cut edit.copy file.rename file.duplicate | share.shareMenu archive.compressToMenu edit.copyAsPath file.addToFavorites | compare.withRemembered compare.remember | image.convert image.createPDF | file.tags file.editTags | tools.quickActions | file.moreOptionsMenu | file.moveToTrash | file.properties | app.services")
         let ai = MenuText.item(.toolsIntelligenceMenu, in: resolved(.image, facts: [.appleIntelligenceAvailable, .aiEligibleType]))
         #expect(MenuText.render(ai?.children ?? []) == "image.removeBackground image.blurBackground image.visualLookUp")
     }
 
     @Test func archive() {
-        #expect(text(.archive) == "file.open file.openInNewTab archive.extractAll archive.extractToMenu | file.openWith file.quickLook | edit.cut edit.copy file.rename file.duplicate | share.shareMenu archive.compressToMenu edit.copyAsPath file.addToFavorites | file.tags file.editTags | tools.quickActions | file.moreOptionsMenu | file.moveToTrash | file.properties | app.services")
+        #expect(text(.archive) == "file.open file.openInNewTab archive.extractAll archive.extractToMenu | file.openWith file.quickLook | edit.cut edit.copy file.rename file.duplicate | share.shareMenu archive.compressToMenu edit.copyAsPath file.addToFavorites | compare.withRemembered compare.remember | file.tags file.editTags | tools.quickActions | file.moreOptionsMenu | file.moveToTrash | file.properties | app.services")
         #expect(text(.archive, facts: [.extraExtractCommands]).hasPrefix("file.open file.openInNewTab archive.extractAll archive.extractHere archive.extractToFolderNamed archive.extractToMenu |"))
         #expect(text(.archiveEntry) == "file.open file.quickLook archive.extractToMenu | edit.copy | archive.deleteFromArchive | file.properties")
     }
@@ -322,7 +322,7 @@ struct ContextMenuLayoutTests {
         #expect(!text(.breadcrumbSegment, facts: [.currentSegment]).contains("file.openFileLocation"))
         #expect(MenuText.topLevelItem(.fileOpenFileLocation, in: resolved(.breadcrumbSegment))?.title == .variant(.folderLocation))
         #expect(text(.addressField) == "[textEditing] | address.pasteAndGo")
-        #expect(text(.tab) == "tab.duplicate | tab.close tab.closeOthers tab.closeToRight | tab.moveToNewWindow tab.moveLeft tab.moveRight | address.copyAddress file.pinToQuickAccess | tab.new tab.reopenClosed")
+        #expect(text(.tab) == "tab.duplicate | tab.close tab.closeOthers tab.closeToRight | tab.moveToNewWindow tab.moveLeft tab.moveRight | address.copyAddress file.pinToQuickAccess compare.withTab | tab.new tab.reopenClosed")
         #expect(text(.tabStripBackground) == "tab.new tab.reopenClosed | tab.mergeAllWindows | view.alwaysShowTabBar")
         #expect(text(.columnHeader) == "column.sizeToFit column.sizeAllToFit | column.toggle | column.chooseDetails column.resetToDefault | column.moveLeft column.moveRight column.filter")
         #expect(MenuText.topLevelItem(.columnChooseDetails, in: resolved(.columnHeader))?.title == .variant(.headerMenu))
@@ -353,7 +353,7 @@ struct ContextMenuLayoutTests {
 
     /// CMD-191: the full style inlines More Options framed by separators.
     @Test func fullStyleInlinesMoreOptions() {
-        #expect(text(.file, options: .init(style: .full)) == "file.open file.openWith file.quickLook | edit.cut edit.copy file.rename file.duplicate | share.shareMenu archive.compressToMenu edit.copyAsPath file.addToFavorites | file.tags file.editTags | tools.quickActions | file.print share.sendToMenu file.createAlias edit.copyPathAsMenu | share.giveAccessMenu file.restorePreviousVersions tools.checkSecurity | file.showInFinder | file.moveToTrash | file.properties | app.services")
+        #expect(text(.file, options: .init(style: .full)) == "file.open file.openWith file.quickLook | edit.cut edit.copy file.rename file.duplicate | share.shareMenu archive.compressToMenu edit.copyAsPath file.addToFavorites | compare.withRemembered compare.remember | file.tags file.editTags | tools.quickActions | file.print share.sendToMenu file.createAlias edit.copyPathAsMenu | share.giveAccessMenu file.restorePreviousVersions tools.checkSecurity | file.showInFinder | file.moveToTrash | file.properties | app.services")
     }
 
     /// CMD-205: Manage File grouping.
@@ -374,7 +374,7 @@ struct ContextMenuLayoutTests {
     @Test func iconRow() {
         let file = ContextMenuLayout.resolve(ContextMenuLayout.Target(kind: .file), options: .init(clipboardCommands: .iconRow))
         #expect(file.iconRow == [.editCut, .editCopy, .fileRename, .shareShare, .fileMoveToTrash])
-        #expect(MenuText.render(file.elements) == "file.open file.openWith file.quickLook | file.duplicate | archive.compressToMenu edit.copyAsPath file.addToFavorites | file.tags file.editTags | tools.quickActions | file.moreOptionsMenu | file.properties | app.services")
+        #expect(MenuText.render(file.elements) == "file.open file.openWith file.quickLook | file.duplicate | archive.compressToMenu edit.copyAsPath file.addToFavorites | compare.withRemembered compare.remember | file.tags file.editTags | tools.quickActions | file.moreOptionsMenu | file.properties | app.services")
         let folder = ContextMenuLayout.resolve(ContextMenuLayout.Target(kind: .folder, facts: [.pasteboardHasFiles]), options: .init(clipboardCommands: .iconRow))
         #expect(folder.iconRow == [.editCut, .editCopy, .editPaste, .fileRename, .shareShare, .fileMoveToTrash])
         let background = ContextMenuLayout.resolve(ContextMenuLayout.Target(kind: .folderBackground), options: .init(clipboardCommands: .iconRow))
@@ -443,7 +443,7 @@ struct ContextMenuLayoutTests {
     /// CMD-257: Mac additions off removes Quick Look, Tags, Show in Finder and Services.
     @Test func macAdditionsOff() {
         let menu = text(.file, options: .init(macAdditions: false))
-        #expect(menu == "file.open file.openWith | edit.cut edit.copy file.rename file.duplicate | share.shareMenu archive.compressToMenu edit.copyAsPath file.addToFavorites | tools.quickActions | file.moreOptionsMenu | file.moveToTrash | file.properties")
+        #expect(menu == "file.open file.openWith | edit.cut edit.copy file.rename file.duplicate | share.shareMenu archive.compressToMenu edit.copyAsPath file.addToFavorites | compare.withRemembered compare.remember | tools.quickActions | file.moreOptionsMenu | file.moveToTrash | file.properties")
         let more = MenuText.item(.fileMoreOptionsMenu, in: resolved(.file, options: .init(macAdditions: false)))
         let children = MenuText.commands(more?.children ?? [])
         #expect(!children.contains(.fileShowInFinder))

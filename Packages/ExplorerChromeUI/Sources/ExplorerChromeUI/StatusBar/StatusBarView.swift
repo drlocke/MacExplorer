@@ -117,6 +117,8 @@ public final class StatusBarView: NSView {
     let syncIssuesButton: StatusBarButton
     let gitButton: AccessibleButton
     let activityButton = StatusActivityButton()
+    /// ⨂ beside the progress of a comparison (CMP-005).
+    let cancelComparisonButton: AccessibleButton
     let iconSizeSlider = NSSlider(value: 48, minValue: 16, maxValue: 256, target: nil, action: nil)
     let viewButtons = StatusLayoutControl()
     private let topSeparator = NSBox()
@@ -184,6 +186,7 @@ public final class StatusBarView: NSView {
         clearFiltersButton = StatusBarButton(symbolName: SymbolCatalog.symbolName(for: .viewClearFilters), label: AccessibleControlLabel(command: .viewClearFilters))
         gitButton = StatusBarButton(symbolName: "arrow.triangle.branch", title: "", label: AccessibleControlLabel(label: ""))
         syncIssuesButton = StatusBarButton(symbolName: Self.syncIssuesSymbol, title: "", label: AccessibleControlLabel(label: ""))
+        cancelComparisonButton = StatusBarButton(symbolName: "xmark.circle", label: AccessibleControlLabel(label: loc("statusBar.comparison.cancel")))
         super.init(frame: NSRect(x: 0, y: 0, width: 900, height: Self.height))
         topSeparator.boxType = .separator
         addSubview(topSeparator)
@@ -230,6 +233,14 @@ public final class StatusBarView: NSView {
         (clearFiltersButton.cell as? NSButtonCell)?.imageScaling = .scaleProportionallyDown
         clearFiltersButton.image = SymbolCatalog.image(SymbolCatalog.symbolName(for: .viewClearFilters), accessibilityDescription: nil, pointSize: 11)
         addSubview(clearFiltersButton)
+
+        cancelComparisonButton.environment = dependencies.environment
+        cancelComparisonButton.target = self
+        cancelComparisonButton.action = #selector(cancelComparison(_:))
+        cancelComparisonButton.toolTip = loc("statusBar.comparison.cancel")
+        cancelComparisonButton.setAccessibilityIdentifier("statusBar.cancelComparison")
+        cancelComparisonButton.isHidden = true
+        addSubview(cancelComparisonButton)
 
         gitButton.environment = dependencies.environment
         gitButton.font = Typography().font(.statusBar)
@@ -295,6 +306,8 @@ public final class StatusBarView: NSView {
         // the button that clears the filters.
         let sidesShowCounts = windowModel.isSplit
         itemCountLabel.stringValue = tab == nil || (sidesShowCounts && (!counts.isFiltered || access != nil)) ? "" : access ?? counts.itemsText
+        // A comparison counts its pairs or differences itself (CMP-005).
+        if let comparison = tab?.comparison { itemCountLabel.stringValue = comparison.statusText }
         clearFiltersButton.isHidden = !counts.isFiltered || access != nil
         let clearTitle = AccessibleControlLabel.removingEllipsis(CommandCatalog.title(of: .viewClearFilters))
         clearFiltersButton.controlLabel = AccessibleControlLabel(label: clearTitle, help: commands.shortcutText(for: .viewClearFilters, formatter: dependencies.functionKeys))
@@ -685,14 +698,21 @@ public final class StatusBarView: NSView {
         guard settings[AppSettings.Keys.viewStatusBarBackgroundActivity] else {
             activityText = nil
             activityButton.isHidden = true
+            cancelComparisonButton.isHidden = true
             return
         }
         let operations = app.operations.activeJobs
         var text: String?
         var fraction: Double?
+        var cancelsComparison = false
         if !operations.isEmpty {
             text = loc("statusBar.activity.operations \(operations.count)")
             fraction = app.operations.overallFraction
+        } else if let comparison = tab?.comparison, let progress = comparison.progressText {
+            // "Comparing contents: 84 of 119" with ⨂ (CMP-005).
+            text = progress
+            fraction = comparison.progressFraction
+            cancelsComparison = true
         } else if let tab, tab.search.isRunning {
             // "Searching network location…" while a share is crawled (SRCH-016).
             text = tab.directory?.progress?.text ?? loc("statusBar.activity.searching")
@@ -709,6 +729,7 @@ public final class StatusBarView: NSView {
             text = loc("statusBar.activity.calculating")
         }
         activityText = text
+        cancelComparisonButton.isHidden = !cancelsComparison
         guard let text else {
             activityButton.isHidden = true
             return
@@ -819,6 +840,10 @@ public final class StatusBarView: NSView {
         layoutButtonChanged(viewButtons)
     }
 
+    @objc private func cancelComparison(_ sender: Any?) {
+        tab?.comparison?.cancel()
+    }
+
     @objc private func clearFilters(_ sender: Any?) {
         commands.start(.viewClearFilters, surface: .statusBar)
     }
@@ -842,6 +867,10 @@ public final class StatusBarView: NSView {
             let size = NSSize(width: 110, height: 16)
             iconSizeSlider.frame = mirroredIfNeeded(centered(size, x: trailing - size.width))
             trailing -= size.width + 10
+        }
+        if !cancelComparisonButton.isHidden {
+            cancelComparisonButton.frame = mirroredIfNeeded(centered(NSSize(width: 20, height: 20), x: trailing - 20))
+            trailing -= 22
         }
         if !activityButton.isHidden {
             let size = activityButton.intrinsicContentSize
@@ -911,7 +940,7 @@ public final class StatusBarView: NSView {
 
     /// The focusable controls in order (the window's key-view loop).
     var keyViews: [NSView] {
-        [clearFiltersButton, syncIssuesButton, gitButton, activityButton, iconSizeSlider, viewButtons].filter { !$0.isHidden }
+        [clearFiltersButton, syncIssuesButton, gitButton, activityButton, cancelComparisonButton, iconSizeSlider, viewButtons].filter { !$0.isHidden }
     }
 
     /// ⇥ and ⇧⇥ that reach the bar from its controls (A11Y-G047, A11Y-G133): the window's ⇥

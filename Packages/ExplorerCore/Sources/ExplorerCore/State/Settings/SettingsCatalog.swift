@@ -1689,6 +1689,34 @@ enum SettingsCatalog {
             resetByRestoreDefaults: false,
             featureIDs: ["DEVICES-G6", "MAC-G032"]
         ),
+        SettingDescriptor(
+            key: Keys.uiComparisonIgnoresWhitespace.name,
+            valueType: .bool,
+            defaultValue: Keys.uiComparisonIgnoresWhitespace.defaultValue.settingValue,
+            resetByRestoreDefaults: false,
+            featureIDs: ["CMP-007"]
+        ),
+        SettingDescriptor(
+            key: Keys.uiComparisonIgnoresCase.name,
+            valueType: .bool,
+            defaultValue: Keys.uiComparisonIgnoresCase.defaultValue.settingValue,
+            resetByRestoreDefaults: false,
+            featureIDs: ["CMP-007"]
+        ),
+        SettingDescriptor(
+            key: Keys.uiComparisonIgnoresLineEndings.name,
+            valueType: .bool,
+            defaultValue: Keys.uiComparisonIgnoresLineEndings.defaultValue.settingValue,
+            resetByRestoreDefaults: false,
+            featureIDs: ["CMP-007"]
+        ),
+        SettingDescriptor(
+            key: Keys.uiComparisonIncludesHiddenItems.name,
+            valueType: .bool,
+            defaultValue: Keys.uiComparisonIncludesHiddenItems.defaultValue.settingValue,
+            resetByRestoreDefaults: false,
+            featureIDs: ["CMP-002"]
+        ),
     ]
 
     /// Rows that Appendix B does not list yet but that the app stores in `settings.v1`: they

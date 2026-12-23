@@ -142,7 +142,7 @@ public final class SuggestionProvider: Sendable {
         case .thisMac: [.localComputer]
         case .home, .search, .library, .special, .gallery, .tag: [.indexedLocalComputer]
         case .network: [.indexedNetwork]
-        case .trash, .archive, .networkHost, .libraries, .allTags, .device: nil
+        case .trash, .archive, .networkHost, .libraries, .allTags, .device, .comparison: nil
         }
     }
 

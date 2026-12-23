@@ -2077,6 +2077,23 @@
       },
       "comment": "Help and tooltip of the status bar's sync-issue button (DEV-068)."
     },
+    "statusBar.comparison.cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergleich abbrechen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stop Comparing"
+          }
+        }
+      }
+    },
     "statusBar.freeSpace %@": {
       "extractionState": "manual",
       "localizations": {

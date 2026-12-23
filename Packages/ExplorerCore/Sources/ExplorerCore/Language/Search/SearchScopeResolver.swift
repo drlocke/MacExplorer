@@ -87,7 +87,7 @@ extension Location {
         switch self {
         case .folder, .library, .special, .device:
             return .followsSetting
-        case .thisMac:
+        case .thisMac, .comparison:
             return .fixed(.thisMac)
         case .home:
             return .fixed(SearchScope(location: .home))
@@ -252,7 +252,7 @@ public enum SearchScopeResolver {
     /// "Search <scope>" for a scope (SRCH-001).
     public static func placeholder(for scope: SearchScope, context: Context) -> String {
         switch scope.location {
-        case .thisMac: return loc("search.ui.placeholder.thisMac")
+        case .thisMac, .comparison: return loc("search.ui.placeholder.thisMac")
         case .home: return loc("search.ui.placeholder.home")
         case .trash: return loc("search.ui.placeholder.trash")
         case .gallery: return loc("search.ui.placeholder.gallery")
@@ -283,7 +283,7 @@ public enum SearchScopeResolver {
         let shared = Segment(kind: .shared, title: loc("search.ui.scope.shared"), toolTip: loc("search.ui.scope.shared.tooltip"), scope: .shared)
         let name = context.locationName
         switch location {
-        case .thisMac, .network, .networkHost, .libraries, .allTags:
+        case .thisMac, .network, .networkHost, .libraries, .allTags, .comparison:
             return []
         case .folder, .special:
             var segments = [

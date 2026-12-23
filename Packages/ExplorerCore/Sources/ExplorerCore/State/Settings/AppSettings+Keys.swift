@@ -572,5 +572,13 @@ extension AppSettings {
         public static let uiOnboardingCompletedSteps = SettingKey<[String]>("ui.onboarding.completedSteps", default: [])
         /// `ui.dismissedTips`
         public static let uiDismissedTips = SettingKey<[String]>("ui.dismissedTips", default: [])
+        /// `ui.comparison.ignoresWhitespace`
+        public static let uiComparisonIgnoresWhitespace = SettingKey<Bool>("ui.comparison.ignoresWhitespace", default: false)
+        /// `ui.comparison.ignoresCase`
+        public static let uiComparisonIgnoresCase = SettingKey<Bool>("ui.comparison.ignoresCase", default: false)
+        /// `ui.comparison.ignoresLineEndings`
+        public static let uiComparisonIgnoresLineEndings = SettingKey<Bool>("ui.comparison.ignoresLineEndings", default: true)
+        /// `ui.comparison.includesHiddenItems`
+        public static let uiComparisonIncludesHiddenItems = SettingKey<Bool>("ui.comparison.includesHiddenItems", default: true)
     }
 }

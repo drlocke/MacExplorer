@@ -281,7 +281,7 @@ public final class ForeignProgressCenter {
         switch intent {
         case .copy(let sources, let destination), .move(let sources, let destination):
             for source in sources { urls += [source, destination.appending(component: source.lastPathComponent)] } // posix-name: the source's name
-        case .transfer(_, let items):
+        case .transfer(_, let items), .comparisonCopy(let items, _):
             for item in items {
                 let name = item.destinationName.map { FileNameCodec.posix(fromDisplay: $0) } ?? item.source.lastPathComponent
                 urls += [item.source, item.destinationFolder.appending(component: name)] // posix-name: the final name

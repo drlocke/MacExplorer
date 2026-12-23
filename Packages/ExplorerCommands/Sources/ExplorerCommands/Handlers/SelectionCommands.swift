@@ -10,6 +10,7 @@ final class SelectionCommands: CommandHandler {
 
     func state(for command: CommandID, in context: CommandContext) -> CommandState {
         guard let tab = context.tab else { return .disabled }
+        if let comparison = tab.comparison { return comparisonState(for: command, comparison) }
         let count = tab.contents.counts.visible
         switch command {
         case .selectAll:
@@ -26,6 +27,14 @@ final class SelectionCommands: CommandHandler {
     }
 
     func perform(_ command: CommandID, in context: CommandContext) async -> CommandResult {
+        if let comparison = context.tab?.comparison {
+            switch command {
+            case .selectAll: comparison.selectAll()
+            case .selectNone: comparison.select([])
+            default: return .unavailable
+            }
+            return .performed
+        }
         guard let selection = context.tab?.selection else { return .unavailable }
         switch command {
         case .selectAll: selection.selectAll()
@@ -35,5 +44,14 @@ final class SelectionCommands: CommandHandler {
         default: return .unhandled
         }
         return .performed
+    }
+
+    /// The pairs of a comparison are selected in its model (CMP-012).
+    private func comparisonState(for command: CommandID, _ comparison: ComparisonModel) -> CommandState {
+        switch command {
+        case .selectAll: .enabledIf(!comparison.rows.isEmpty && comparison.selection.count < comparison.rows.count)
+        case .selectNone: .enabledIf(!comparison.selection.isEmpty)
+        default: .disabled
+        }
     }
 }

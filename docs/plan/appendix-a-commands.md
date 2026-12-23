@@ -145,7 +145,7 @@ Responder-level keys, field keys, dialog keys, mouse buttons and gestures are sp
 
 ### 1.8 Catalog integrity tests (ExplorerCore tests, plan §9)
 
-- Command IDs are unique, match `^(app|file|edit|select|view|sort|group|column|go|tab|window|address|search|nav|share|archive|image|media|drive|network|trash|cloud|tools|help|debug)\.[a-z][A-Za-z0-9]*$`, and every ID in §4, §5 and §6 exists in §2.
+- Command IDs are unique, match `^(app|file|edit|select|view|sort|group|column|go|tab|window|address|search|nav|share|archive|image|media|drive|network|trash|cloud|tools|compare|help|debug)\.[a-z][A-Za-z0-9]*$`, and every ID in §4, §5 and §6 exists in §2.
 - Every command has an English and a German title, an SF Symbol that resolves with `NSImage(systemSymbolName:accessibilityDescription:)` on macOS 26, a kind, and at least one feature ID or an explicit "plan" reference.
 - Per preset and per scope, no two commands share an effective chord on the CI layout (US) and on German (probe tables checked in, MENUS-G14); no binding equals a static reserved chord (whitelist: `⌘?` of `help.macExplorerHelp`, the standard Help item, which equals the reserved `⇧⌘/` on US layouts); rules 5–8 and 11–13 hold (including: no default plain `⌃`+digit binding, D-19; no `⌥⌘⇥` / `⌥⇧⌘⇥` binding, D-20).
 - A command whose only key binding is an F-key must appear in the menu bar (rule 8; today only `file.rename`, reachable through File ▸ Rename, the context menu, the command bar and slow click); every `[⌥]` alternate has the same key character as its base item, checked per preset (the alternate relation is preset-specific where the catalog says so: `file.quickLookFullScreen` is an alternate only in the Finder preset, `edit.copyAsPathUnquoted` only in the Windows preset).
@@ -650,6 +650,21 @@ Every command of the app, grouped by category in the fixed category order. Colum
 | tools.storageSettings | Storage Settings… | Speichereinstellungen … | internaldrive | — |  | — (Storage Sense) | action | CMD-159, DEV-021, DEV-077 |
 | tools.defaultApps | Default Apps… | Standard-Apps … | app.badge | — |  | — (Settings ▸ Apps ▸ Default apps) | action | DEV-188 |
 | tools.clearHistory | Clear History… | Verlauf löschen … | clock.badge.xmark | — |  | — (Clear File Explorer history) | action | CMD-044, VIEW-093, VIEW-094, VIEW-096, PANE-050, PANE-051 |
+| compare.menu | Compare | Vergleichen | square.split.2x1 | — |  | — | submenu | CMP-011 |
+| compare.selection | Compare Selected Items / Compare (context menu) | Ausgewählte Objekte vergleichen / Vergleichen (Kontextmenü) | square.split.2x1 | — |  | — | action | CMP-011 |
+| compare.withRemembered | Compare with Remembered Item (Compare with “%@”) | Mit gemerktem Objekt vergleichen (Mit „%@“ vergleichen) | square.split.2x1 | — |  | — | action | CMP-011 |
+| compare.remember | Remember for Comparison | Für Vergleich merken | pin.square | — |  | — | action | CMP-011 |
+| compare.withTab | Compare with Tab | Mit Tab vergleichen | rectangle.split.2x1.fill | — |  | — | dynamic list | CMP-011 |
+| compare.copyToLeft | Copy to Left Side / Copy to Left (command bar) | Auf die linke Seite kopieren / Nach links kopieren (Befehlsleiste) | arrow.left.square | ⌥⌘←[L] |  | — | action | CMP-008, CMP-012 |
+| compare.copyToRight | Copy to Right Side / Copy to Right (command bar) | Auf die rechte Seite kopieren / Nach rechts kopieren (Befehlsleiste) | arrow.right.square | ⌥⌘→[L] |  | — | action | CMP-008, CMP-012 |
+| compare.previousDifference | Previous Difference | Vorheriger Unterschied | arrow.up | ⌥⌘↑[L] |  | — | action | CMP-012 |
+| compare.nextDifference | Next Difference / Difference (command bar) | Nächster Unterschied / Unterschied (Befehlsleiste) | arrow.down | ⌥⌘↓[L] |  | — | action | CMP-012 |
+| compare.swapSides | Swap Compared Sides | Verglichene Seiten tauschen | arrow.left.arrow.right | — |  | — | action | CMP-001 |
+| compare.optionsMenu | Comparison Options / Options (command bar) | Vergleichsoptionen / Optionen (Befehlsleiste) | slider.horizontal.3 | — |  | — | submenu | CMP-007 |
+| compare.ignoreWhitespace | Ignore White Space | Leerraum ignorieren | space | — |  | — | toggle | CMP-007 |
+| compare.ignoreCase | Ignore Case | Groß-/Kleinschreibung ignorieren | textformat | — |  | — | toggle | CMP-007 |
+| compare.ignoreLineEndings | Ignore Line Endings | Zeilenenden ignorieren | return | — |  | — | toggle | CMP-007 |
+| compare.includeHiddenItems | Compare Hidden Items | Ausgeblendete Objekte vergleichen | eye | — |  | — | toggle | CMP-007 |
 | help.macExplorerHelp | MacExplorer Help | MacExplorer-Hilfe | questionmark.circle | ⌘? · F1[H] |  | F1 | action | CMD-043, CMD-356, CMD-508, MAC-G084, MENUS-G6, A11Y-G141 |
 | help.keyboardShortcuts | Keyboard Shortcuts | Tastaturkurzbefehle | keyboard | — |  | — | action | CMD-508, NAV-090, MENUS-G2, MENUS-G12 |
 | help.shortcutDiagnostics | Shortcut Diagnostics… | Kurzbefehl-Diagnose … | keyboard.badge.ellipsis | — |  | — | action | MENUS-G3, MENUS-G14, MENUS-G15 |
@@ -695,6 +710,7 @@ Scope abbreviations: **I** item list (all layouts, Home, This Mac, Network, Gall
 | `⌘↓` | Open (both presets). | I, N | file.open | NAV-094, NAV-102 |
 | `⌘↑` | Up; the folder we came from is selected. | I, N, TS, BC | go.up | CMD-307, NAV-072 |
 | `⌘←` / `⌘→` | Back / Forward. | I, N, TS, BC | go.back / go.forward | CMD-302, CMD-305 |
+| `⌥⌘↑` / `⌥⌘↓`, `⌥⌘←` / `⌥⌘→` | In a comparison: previous / next difference, copy to the left / right side. | I | compare.previousDifference / compare.nextDifference, compare.copyToLeft / compare.copyToRight | CMP-012 |
 | `⌫` | Back (Windows preset; setting `keyboard.deleteKeyAction`: Back / Do nothing). Finder preset: nothing. Never deletes: *Move to Trash* is not offered for plain `⌫` (D-07). | I, N | go.back | NAV-091, CMD-302 |
 | `⌦` | Move to Trash (in Trash, Windows preset: Delete Permanently… with confirmation). | I, N | file.moveToTrash / file.deletePermanently | CMD-008, CMD-309, OPS-075, CMD-284 |
 | `⇧⌦` | Delete Permanently… (always confirms). | I, N | file.deletePermanently | CMD-335, OPS-076 |
@@ -1255,6 +1271,26 @@ Rules:
 
 ### Tools (Extras)
 
+- `compare.menu` ▸
+  - `compare.selection`
+  - `compare.remember`
+  - `compare.withRemembered`
+  - `compare.withTab` ▸
+  - ---
+  - `compare.copyToLeft`
+  - `compare.copyToRight`
+  - ---
+  - `compare.previousDifference`
+  - `compare.nextDifference`
+  - ---
+  - `compare.swapSides`
+  - `compare.optionsMenu` ▸
+    - `compare.ignoreWhitespace`
+    - `compare.ignoreCase`
+    - `compare.ignoreLineEndings`
+    - ---
+    - `compare.includeHiddenItems`
+- ---
 - `network.mapNetworkDrive`
 - `network.disconnectNetworkDrive`
 - `network.addNetworkLocation`
@@ -1449,7 +1485,7 @@ Shared blocks referenced below (expanded in place):
 - **[OPEN-FILE]**: **`file.open`** · `file.openWith` ▸ · `file.edit` *(when an editor is configured for the type)* · `file.quickLook`
 - **[OPEN-FOLDER]**: **`file.open`** · `file.openInNewTab` · `file.openInNewWindow`
 - **[CLIP]**: `edit.cut` · `edit.copy` · `file.rename` · `file.duplicate`
-- **[ORGANIZE-FILE]**: `share.shareMenu` ▸ · `archive.compressToMenu` ▸ · `edit.copyAsPath` · `file.addToFavorites`
+- **[ORGANIZE-FILE]**: `share.shareMenu` ▸ · `archive.compressToMenu` ▸ · `edit.copyAsPath` · `file.addToFavorites` · --- · `compare.withRemembered` *(after another item was remembered)* · `compare.remember`
 - **[TAGS]**: `file.tags` (colour row) · `file.editTags`
 - **[EXTENSIONS]**: `tools.quickActions` ▸ · `app.services` ▸
 - **[MORE-FILE]**: `file.moreOptionsMenu` ▸ = `file.print` · `share.sendToMenu` ▸ · `file.createAlias` · `edit.copyPathAsMenu` ▸ · --- · `share.giveAccessMenu` ▸ · `file.restorePreviousVersions` · `tools.checkSecurity` · --- · `file.showInFinder`
@@ -1484,6 +1520,8 @@ Shared blocks referenced below (expanded in place):
 - ---
 - `file.pinToQuickAccess` · `share.shareMenu` ▸ · `archive.compressToMenu` ▸ · `edit.copyAsPath`
 - ---
+- `compare.withRemembered` *(after another item was remembered)* · `compare.remember`
+- ---
 - `tools.openInTerminal`
 - `cloud.providerMenu` ▸ *(cloud folders)*
 - ---
@@ -1516,6 +1554,9 @@ Items are the intersection of what every target supports; count-aware titles.
 - `edit.cut` · `edit.copy` · `file.rename` *(Windows numbered rename "Base (n)")* · `file.batchRename` · `file.duplicate`
 - ---
 - `share.shareMenu` ▸ · `archive.compressToMenu` ▸ *(archive named after the clicked item)* · `edit.copyAsPath` *(all paths, one per line)* · `file.newFolderWithSelection`
+- ---
+- `compare.selection` *(title "Compare"; exactly two items)*
+- ---
 - `file.pinToQuickAccess` *(all folders)* · `file.addToFavorites` *(all files)*
 - `image.menu` items inline *(all images: rotate, set as desktop picture)*
 - ---
@@ -1540,6 +1581,7 @@ Items are the intersection of what every target supports; count-aware titles.
 - `file.newMenu` ▸ · `file.newFolder`
 - ---
 - `tools.openInTerminal`
+- `compare.withTab` ▸ *(folders of the other tabs)*
 - `image.importFromDevice` ▸ *(Continuity Camera)*
 - ---
 - `file.moreOptionsMenu` ▸ = `file.pinToQuickAccess` *(current folder)* · `share.giveAccessMenu` ▸ · `address.copyAddress` · `tools.folderActionsSetup` · --- · `file.showInFinder`
@@ -1830,6 +1872,7 @@ The boot volume shows no Format, Encrypt/Decrypt or Eject.
 - ---
 - `address.copyAddress`
 - `file.pinToQuickAccess`
+- `compare.withTab` ▸ *(folders of the other tabs)*
 - ---
 - `tab.new`
 - `tab.reopenClosed`
@@ -1935,6 +1978,7 @@ Row 3 of the window (plan §5.2), a custom `CommandBarView` on the Liquid Glass 
 | Condition | Group (in this order) | Feature IDs |
 |---|---|---|
 | The tab shows **two folders** (before every other group) | `edit.copyToOtherSide` "Copy →" · `edit.moveToOtherSide` "Move →" *(the arrow points to the other side)* · `view.swapSides` | TAB-083, TAB-084 |
+| The tab shows a **comparison** | `compare.copyToLeft` "Copy to Left" · `compare.copyToRight` "Copy to Right" · `compare.previousDifference` · `compare.nextDifference` "Difference 1 of 3" · `compare.swapSides` · `compare.optionsMenu` "Options ▾" | CMP-007, CMP-008, CMP-012 |
 | Location = **Home** | — (New disabled; Filter shows the Home kind filters) | CMD-011, PANE-040 |
 | Location = **This Mac** | `network.connectToServer` · `network.disconnectNetworkDrive` | CMD-031, DEV-008 |
 | Location = **Network** | `network.connectToServer`; host selected: + `network.connectAs` · `network.shareScreen` *(if offered)*; mounted share selected: + `network.disconnect` | CMD-031, CMD-156, DEVICES-G1, DEVICES-G2 |
@@ -1948,7 +1992,7 @@ Row 3 of the window (plan §5.2), a custom `CommandBarView` on the Liquid Glass 
 | Selection = **ejectable volume(s)** (This Mac, navigation pane focus) | `drive.eject` | CMD-027, CMD-162 |
 | Location = **folder** (default) | — | CMD-001 |
 
-Location groups come first, then selection groups. The labels of `edit.copyToOtherSide` and `edit.moveToOtherSide` collapse last, together with Details; `view.swapSides` shows its icon only. Contextual buttons always show a label while space allows (Windows).
+Location groups come first, then selection groups. The labels of `edit.copyToOtherSide` and `edit.moveToOtherSide` collapse last, together with Details, and so do those of `compare.copyToLeft`, `compare.copyToRight` and `compare.nextDifference`; `view.swapSides`, `compare.previousDifference` and `compare.swapSides` show their icon only. Contextual buttons always show a label while space allows (Windows).
 
 ### 6.3 "See more (…)" overflow menu
 

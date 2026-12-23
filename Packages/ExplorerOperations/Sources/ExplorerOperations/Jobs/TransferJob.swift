@@ -59,10 +59,14 @@ public struct TransferJob: OperationJob {
         public var restoredLedgerRecords: [URL: UUID]
         /// For restores: the items' current places in the Trash for the undo record.
         public var restoresFromTrash: Bool
+        /// Existing files the user already agreed to replace, by path (the copy preview of a
+        /// comparison, CMP-008). A file that changed since then is asked about like any conflict.
+        public var approvedReplacements: [String: ApprovedReplacement]
 
         public init(
             isUndoStep: Bool = false, skipsWarnings: Bool = false, createsMissingFolders: Bool = false, kind: FileOperationKind? = nil,
-            resumedOperationID: UUID? = nil, restoredLedgerRecords: [URL: UUID] = [:], restoresFromTrash: Bool = false
+            resumedOperationID: UUID? = nil, restoredLedgerRecords: [URL: UUID] = [:], restoresFromTrash: Bool = false,
+            approvedReplacements: [String: ApprovedReplacement] = [:]
         ) {
             self.isUndoStep = isUndoStep
             self.skipsWarnings = skipsWarnings
@@ -71,6 +75,21 @@ public struct TransferJob: OperationJob {
             self.resumedOperationID = resumedOperationID
             self.restoredLedgerRecords = restoredLedgerRecords
             self.restoresFromTrash = restoresFromTrash
+            self.approvedReplacements = approvedReplacements
+        }
+    }
+
+    /// The state of an existing file when the user agreed to replace it.
+    public struct ApprovedReplacement: Hashable, Sendable {
+        /// The size in bytes; `nil` for symbolic links.
+        public var size: Int64?
+        /// The modification date.
+        public var modified: Date
+
+        /// The state the user saw.
+        public init(size: Int64?, modified: Date) {
+            self.size = size
+            self.modified = modified
         }
     }
 

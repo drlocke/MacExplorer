@@ -45,6 +45,7 @@ struct LocationTemplatesTests {
             .library(.documents), .gallery, .search(SearchRequest(query: "x", scope: .thisMac)),
             .archive(archiveURL: URL(filePath: fixture.home + "/a.zip"), innerPath: "sub"), .tag(TagRef(name: "Red")), .allTags,
             .device(DeviceID(rawValue: "CAM"), innerPath: ""), .special(.applications), .special(.utilities),
+            .comparison(ComparisonRequest(left: URL(filePath: fixture.home + "/A"), right: URL(filePath: fixture.home + "/B"))),
         ]
         for location in locations {
             let provider = try #require(fixture.app.locationProviders.provider(for: location), "\(location)")
@@ -52,7 +53,7 @@ struct LocationTemplatesTests {
             #expect(fixture.app.locationProviders.capabilities(for: location) != .none, "\(location)")
         }
         #expect(Set(fixture.app.locationProviders.providers.map(\.identifier)) == [
-            "folder", "search", "home", "thisMac", "network", "networkHost", "trash", "library", "gallery", "archive", "tag", "special", "device",
+            "folder", "search", "home", "thisMac", "network", "networkHost", "trash", "library", "gallery", "archive", "tag", "special", "device", "comparison",
         ])
     }
 
@@ -67,6 +68,7 @@ struct LocationTemplatesTests {
             .gallery, .archive(archiveURL: URL(filePath: fixture.home + "/Downloads/a.zip"), innerPath: "sub"), .tag(TagRef(name: "Rot", color: .red)),
             .allTags, .device(DeviceID(rawValue: "CAM"), innerPath: "DCIM"), .special(.applications),
             .search(SearchRequest(query: "invoice", scope: .trash)),
+            .comparison(ComparisonRequest(left: URL(filePath: fixture.home + "/A"), right: URL(filePath: fixture.home + "/B"), innerPath: "Texts/Offer.md")),
         ]
         for location in locations {
             let model = BreadcrumbModel(location: location, context: fixture.app.breadcrumbContext)

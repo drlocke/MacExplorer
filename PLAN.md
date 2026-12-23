@@ -490,7 +490,7 @@ Decisions taken while consolidating the research and the catalogs. They override
 
 ## 6. Feature specification
 
-The complete Windows File Explorer inventory (1 579 research IDs, see `docs/research/`) is specified in ten areas. Each area has a detailed specification file in `docs/plan/features/` with, for every feature: priority (P0 core / P1 standard / P2 extended), feasibility on macOS (full / partial / n/a with the Mac alternative), owner package and component, exact behaviour, Mac implementation and notes. Features whose topic belongs to another area are listed as cross-references. The tables below are the index; the Definition of Done of every ID is in `CHECK.md`.
+The complete Windows File Explorer inventory (1 579 research IDs, see `docs/research/`) is specified in ten areas; an eleventh area specifies comparing, which Windows does not have. Each area has a detailed specification file in `docs/plan/features/` with, for every feature: priority (P0 core / P1 standard / P2 extended), feasibility on macOS (full / partial / n/a with the Mac alternative), owner package and component, exact behaviour, Mac implementation and notes. Features whose topic belongs to another area are listed as cross-references. The tables below are the index; the Definition of Done of every ID is in `CHECK.md`.
 
 ### 6.1 Navigation, address bar and history
 
@@ -2153,6 +2153,26 @@ Detailed specification: [`docs/plan/features/10-a11y.md`](docs/plan/features/10-
 | A11Y-G136 | Accessibility unit and UI tests in CI | P0 | full | App |
 | A11Y-G140 | Settings ▸ Accessibility tab | P1 | full | ExplorerDialogsUI |
 | A11Y-G141 | Accessibility chapter in the help and documentation | P1 | full | App |
+
+### 6.11 Comparing folders and files
+
+Detailed specification: [`docs/plan/features/11-compare.md`](docs/plan/features/11-compare.md) · acceptance: `CHECK.md` §11
+
+| ID | Feature | Priority | Feasibility | Owner |
+|---|---|---|---|---|
+| CMP-001 | Comparison tab for two folders or two files | P1 | full | ExplorerModel |
+| CMP-002 | Folder comparison: two trees side by side | P1 | full | ExplorerBrowserUI |
+| CMP-003 | States of a pair | P1 | full | ExplorerCore |
+| CMP-004 | Filters with counts | P1 | full | ExplorerBrowserUI |
+| CMP-005 | Content comparison with progress and cancel | P1 | full | ExplorerFileSystem |
+| CMP-006 | Text comparison with aligned lines | P1 | full | ExplorerBrowserUI |
+| CMP-007 | Comparison options | P1 | full | ExplorerCommands |
+| CMP-008 | Copy to the other side with a preview | P1 | full | ExplorerDialogsUI |
+| CMP-009 | Image comparison | P1 | full | ExplorerBrowserUI |
+| CMP-010 | Byte comparison of other files | P1 | full | ExplorerBrowserUI |
+| CMP-011 | Ways to start a comparison | P1 | full | ExplorerCommands |
+| CMP-012 | Differences and copying by keyboard | P1 | full | ExplorerCommands |
+| CMP-013 | Comparisons with VoiceOver | P1 | full | ExplorerBrowserUI |
 
 
 ## 7. Finder replacement integration

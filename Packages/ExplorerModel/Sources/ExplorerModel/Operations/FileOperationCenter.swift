@@ -433,6 +433,7 @@ public final class FileOperationCenter {
             playSounds(outcome, kind: progress.kind)
             followCloudUploads(outcome, state: state)
             refreshCapacities(outcome, state: state)
+            for tab in app.allTabs { tab.comparisons.operationFinished(outcome) }
             announcer.finished(state, outcome: outcome)
         } else if let failure {
             announcer.failed(state, failure: failure)

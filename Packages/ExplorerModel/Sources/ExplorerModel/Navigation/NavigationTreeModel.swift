@@ -1060,6 +1060,8 @@ public final class NavigationTreeModel {
             return id
         case .home:
             return nodes[RootID.home] != nil ? RootID.home : (nodes[RootID.quickAccess] != nil ? RootID.quickAccess : nil)
+        case .comparison:
+            return nil
         case .gallery, .thisMac, .network, .trash, .libraries:
             return visibleNodeID(for: location) ?? rootNodes.first { $0.location == location }?.id
         case .library:

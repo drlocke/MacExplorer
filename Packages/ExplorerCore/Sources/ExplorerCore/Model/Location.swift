@@ -39,6 +39,8 @@ public indirect enum Location: Hashable, Codable, Sendable {
     /// A camera, phone or scanner (ImageCaptureCore); `innerPath` is "" for the device root,
     /// otherwise a folder path such as "DCIM/100APPLE" (browsable like an archive).
     case device(DeviceID, innerPath: String)
+    /// Two folders or two files next to each other with their differences (CMP-001).
+    case comparison(ComparisonRequest)
 
     /// The file system folder behind the location, if it is a real folder.
     public var folderURL: URL? {

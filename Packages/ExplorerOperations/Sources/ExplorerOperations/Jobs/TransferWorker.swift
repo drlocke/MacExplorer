@@ -769,6 +769,8 @@ final class TransferWorker {
                 } else {
                     folderConflicts.append((plan, "", conflict))
                 }
+            } else if conflict.kind == .fileOntoFile, isApproved(destination, existing: existing) {
+                plan.decision = .replace
             } else {
                 fileConflicts.append((plan, "", conflict))
             }
@@ -816,6 +818,13 @@ final class TransferWorker {
                 markSkipped(plan, relative)
             }
         }
+    }
+
+    /// Whether the user already agreed to replace this file and it did not change since (CMP-008).
+    private func isApproved(_ destination: URL, existing: stat) -> Bool {
+        guard let approved = job.options.approvedReplacements[destination.path] else { return false }
+        if let size = approved.size, size != Int64(existing.st_size) { return false }
+        return abs(existing.modificationDate.timeIntervalSince(approved.modified)) < 0.001
     }
 
     private func setDecision(_ plan: Planned, _ relative: String, _ decision: Decision) {
