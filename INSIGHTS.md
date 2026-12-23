@@ -1140,8 +1140,7 @@ platform integration. Newest entries at the top of each section.
 - A `RealityView` with an async `make` closure shows a spinner in its corner; pass a clear
   `placeholder`.
 - Snapshots (`WindowSnapshot`, `cacheDisplay`) leave a `RealityView` blank. To look at a scene, render
-  its root entity with `RealityRenderer` into a texture. Snapshots also wait only 600 ms, so
-  thumbnails of large models can be missing in them.
+  its root entity with `RealityRenderer` into a texture.
 
 ## Findings (comparing)
 
@@ -1160,3 +1159,22 @@ platform integration. Newest entries at the top of each section.
 - An `ObservationTracker` only follows what its closure reads through observable properties. A view
   that stores the shown model in a plain property needs one tracker that first reads the current
   model from the tab and then updates; a second tracker keeps watching the old model.
+
+## Findings (documentation screenshots)
+
+- `NSWindow.center()` always centers on the main display. With a 1x monitor as the main display every
+  snapshot came out at half the resolution; `--snapshot-scale 2` places the window on a Retina
+  display itself and does not call `center()`.
+- A `WKWebView` draws in another process, so `CALayer.render(in:)` can leave it empty.
+  `WindowSnapshot.webPictures(in:)` waits for the page and asks WebKit (`takeSnapshot`). On a busy
+  Mac the web process needs more than ten seconds.
+- A fixed delay is not enough for thumbnails under load either: the snapshot waits until
+  `ThumbnailService.pendingJobCount` is 0.
+- Large sample files need no written data: `fcntl(F_PREALLOCATE)` plus `ftruncate` allocates the
+  blocks, so the disk space analysis counts them (`SnapshotFixture.addLargeFiles`).
+- Home shows the parent folder of each pin. For the fixture's home folder that is the temporary
+  folder of the Mac that renders, so the Home pictures leave this pin out.
+- Open bug: `SplitContentViewController.show(_:)` calls `update()` outside its tracker when it already
+  shows a tab with two folders. After a switch to another such tab, or to a workspace with one, both
+  status lines keep reading "0 items" until a side is clicked. `tracker?.updateNow()` in the `else`
+  branch corrected it in a trial build. `SnapshotSession.showWorkspaces` works around it.
