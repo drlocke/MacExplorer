@@ -80,10 +80,14 @@ import Testing
 
     @Test func aCloudThatRefusesIsLeftAloneAndSaidOnce() {
         var queue = queue(["/c/a"])
-        #expect(!queue.recordRefusal(in: cloud, problem: .refused))
-        #expect(!queue.recordRefusal(in: cloud, problem: .refused))
-        #expect(queue.recordRefusal(in: cloud, problem: .refused), "the third refusal in a row is one too many")
-        #expect(!queue.recordRefusal(in: cloud, problem: .refused), "the user hears it only once")
+        let first = queue.recordRefusal(in: cloud, problem: .refused)
+        #expect(!first)
+        let second = queue.recordRefusal(in: cloud, problem: .refused)
+        #expect(!second)
+        let third = queue.recordRefusal(in: cloud, problem: .refused)
+        #expect(third, "the third refusal in a row is one too many")
+        let fourth = queue.recordRefusal(in: cloud, problem: .refused)
+        #expect(!fourth, "the user hears it only once")
         #expect(queue.isSuspended(cloud))
         #expect(queue.nextLook == nil, "no timer runs for it")
         #expect(queue.due(at: .distantFuture).isEmpty)
@@ -98,7 +102,8 @@ import Testing
         _ = queue.recordRefusal(in: cloud, problem: .refused)
         _ = queue.recordRefusal(in: cloud, problem: .refused)
         queue.recordSuccess(in: cloud)
-        #expect(!queue.recordRefusal(in: cloud, problem: .refused))
+        let again = queue.recordRefusal(in: cloud, problem: .refused)
+        #expect(!again)
         #expect(!queue.isSuspended(cloud))
     }
 

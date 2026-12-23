@@ -187,21 +187,24 @@ struct CloudSpaceReclaimerTests {
         #expect(access.evicted.isEmpty)
     }
 
+    /// ``CloudSpaceReclaimer/free(_:)`` reads the kind, then looks twice and compares: a change
+    /// after this many reads falls between the two looks.
+    private static let firstLook = 2
+
     @Test func aFileThatChangesDuringTheCheckStays() async {
-        access.change(Self.file.path, afterReads: 1) { $0.size += 1 }
+        access.change(Self.file.path, afterReads: Self.firstLook) { $0.size += 1 }
         #expect(await reclaimer.free(Self.file) == .skipped(.justChanged))
-        access.set(CloudSpaceFacts(), at: Self.file.path)
         #expect(access.evicted.isEmpty)
     }
 
     @Test func aDateThatChangesDuringTheCheckCounts() async {
-        access.change(Self.file.path, afterReads: 1) { $0.modified = Date(timeIntervalSince1970: 1_000) }
+        access.change(Self.file.path, afterReads: Self.firstLook) { $0.modified = Date(timeIntervalSince1970: 1_000) }
         #expect(await reclaimer.free(Self.file) == .skipped(.justChanged))
         #expect(access.evicted.isEmpty)
     }
 
     @Test func aPinSetDuringTheCheckCounts() async {
-        access.change(Self.file.path, afterReads: 1) { $0.isPinned = true }
+        access.change(Self.file.path, afterReads: Self.firstLook) { $0.isPinned = true }
         #expect(await reclaimer.free(Self.file) == .skipped(.keptOnDevice))
         #expect(access.evicted.isEmpty)
     }

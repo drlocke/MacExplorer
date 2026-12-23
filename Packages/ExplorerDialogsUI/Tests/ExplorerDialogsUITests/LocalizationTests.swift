@@ -14,7 +14,7 @@ struct LocalizationTests {
 
     /// The key prefixes this package owns.
     static let prefixes = ["about.", "aboutMac.", "accessibility.", "ask.", "blur.", "bulkRename.", "burnDisc.", "chooseApp.", "chooseDetails.", "cleanUp.",
-                           "clipboard.", "cloudConflicts.", "commandBar.", "comparisonCopy.", "confirm.", "connect.", "createArchive.", "defaultApps.", "diagnostics.",
+                           "clipboard.", "cloudConflicts.", "cloudSpace.", "commandBar.", "comparisonCopy.", "confirm.", "connect.", "createArchive.", "defaultApps.", "diagnostics.",
                            "dialog.", "disconnect.", "diskImagePassword.", "extract.", "folderPicker.", "formatSheet.", "goToFolder.",
                            "importPictures.", "item.", "manageCollection.", "moreInfo.", "navigation.", "networkLocation.", "newAlias.",
                            "newDiskImage.", "newFromTemplate.", "onboarding.", "ops.", "personalData.", "properties.", "rules.", "saveSearch.", "serverEditor.",

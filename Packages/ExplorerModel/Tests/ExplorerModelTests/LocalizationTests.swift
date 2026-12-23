@@ -18,7 +18,7 @@ nonisolated struct LocalizationTests {
 
     /// The key prefixes this package owns.
     static let prefixes = [
-        "accessibility.", "clipboard.", "commandFinder.", "comparison.", "dialog.", "drop.", "dropBox.", "gallery.", "home.", "link.", "loading.", "location.", "metadata.",
+        "accessibility.", "clipboard.", "cloudSpace.", "commandFinder.", "comparison.", "dialog.", "drop.", "dropBox.", "gallery.", "home.", "link.", "loading.", "location.", "metadata.",
         "navigation.", "navigationPane.", "open.", "operation.", "paste.", "quickLook.", "redo.", "rename.", "rules.", "search.", "selection.", "servers.",
         "shortcuts.", "status.", "storage.", "tab.", "trash.", "tree.", "undo.", "volumePolicy.",
     ]
