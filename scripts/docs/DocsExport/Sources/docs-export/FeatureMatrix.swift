@@ -62,6 +62,7 @@ struct FeatureMatrix {
         "11-compare": "comparing",
         "12-rules": "automatic-rules",
         "13-command-finder": "finding-commands-and-folders",
+        "14-servers": "servers",
     ]
 
     /// Entries that describe how MacExplorer is built, tested and measured rather than a feature

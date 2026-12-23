@@ -117,6 +117,9 @@ shot   two-folders-light         en light Downloads --snapshot-layout details --
 shot   two-folders-dark          en dark  Downloads --snapshot-layout details --snapshot-state two-folders --snapshot-width 1320
 shot   workspaces-light          en light Downloads --snapshot-layout details --snapshot-state workspaces --snapshot-width 1320
 shot   workspaces-dark           en dark  Downloads --snapshot-layout details --snapshot-state workspaces --snapshot-width 1320
+# The overview of all servers with their status.
+shot   servers-light             en light Documents --snapshot-state servers
+shot   servers-dark              en dark  Documents --snapshot-state servers
 # Two versions of a folder, and of a text inside them.
 shot   comparison-light          en light Documents --snapshot-state comparison
 shot   comparison-dark           en dark  Documents --snapshot-state comparison

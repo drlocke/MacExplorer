@@ -1232,3 +1232,21 @@ entitlements, because macOS refuses to launch an app that has them without a mat
   build it before; leave the import out.
 - `#expect(items.allSatisfy(\.isOn))` does not compile (the key path becomes a throwing closure in the
   macro); write `{ $0.isOn }`. Mutating calls cannot stand inside `#expect` either.
+
+## Findings (servers)
+
+- `NWConnection` reports a closed port as `.waiting(.posix(.ECONNREFUSED))`, not as `.failed`. It proves
+  that the computer is there, so "Remote Desktop doesn't answer" and "not reachable" are different
+  results (`ServerStatus`). A name that cannot be resolved arrives as `.waiting(.dns(…))`.
+- A name that only `ssh` knows is an alias of `~/.ssh/config`: DNS does not find it, and "not reachable"
+  would be wrong. Imported hosts keep the alias (`ServerWay.sshAlias`) and are never probed; a typed name
+  that DNS does not know and that has only a Terminal way shows Unknown.
+- `ssh://-oProxyCommand=…` is an option for `ssh`, and a line break in a host or user name adds a setting
+  to an `.rdp` file. `ServerValidation` checks the fields and `RemoteAccessLauncher` checks again, because
+  addresses also come from imports, discovered hosts and `servers.json`.
+- `Match exec` in `~/.ssh/config` runs a command. `SSHConfigParser` skips `Match` blocks completely.
+- AppKit dims the `textField` outlet of an `NSTableCellView` in a group row when the row is inserted after
+  the first load. Headings that must look alike leave the outlet empty (`NavigationHeadingView`).
+- "Files doesn't answer" is wrong in both languages: names of buttons do not work as subjects of a
+  sentence. `ServerEntry.subject(of:)` says "File access".
+- `lldb` in the `PATH` can be the one of the Android NDK; use `/usr/bin/xcrun lldb`.

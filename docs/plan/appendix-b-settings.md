@@ -264,6 +264,7 @@ The first six rows are the Windows FO ▸ View ▸ Navigation pane group, in Win
 | `navigation.pane.showCloudProviders` | Bool | true | none | Show iCloud Drive and cloud providers | iCloud Drive und Cloud-Anbieter anzeigen | Navigation › Navigation pane | — | PANE-005, DEV-061 |
 | `navigation.pane.showQuickAccess` | Bool | true | none | Show pinned folders (Quick access) | Angeheftete Ordner anzeigen (Schnellzugriff) | Navigation › Navigation pane | — | PANE-006, PANE-017 |
 | `navigation.pane.removableDrivesAtTopLevel` | Bool | true | none (Windows 11 shows removable drives as roots, verify) | Show removable drives at the top level | Wechseldatenträger auf oberster Ebene anzeigen | Navigation › Navigation pane | — | PANE-008, DEV-009 |
+| `navigation.pane.showServers` | Bool | true | none | Show servers | Server anzeigen | Navigation › Navigation pane | navigation pane background menu (`nav.showServers`) | SRV-001 |
 | `navigation.pane.showWorkspaces` | Bool | true | none | Show workspaces | Arbeitsbereiche anzeigen | Navigation › Navigation pane | navigation pane background menu (`nav.showWorkspaces`) | TAB-085 |
 | `navigation.pane.showTags` | Bool | true | none | Show tags | Tags anzeigen | Navigation › Navigation pane | navigation pane background menu (`nav.showTags`) | MAC-G020 |
 | `navigation.pane.showRecentTags` | Bool | true (Finder default, verify) | none | Show recent tags | Zuletzt verwendete Tags anzeigen | Navigation › Navigation pane | — | MAC-G020 |

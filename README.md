@@ -90,6 +90,8 @@ time.
   pane, or ⌥⇧⌘1 to ⌥⇧⌘9, brings them back.
 - **Find Command or Folder…** (⌥⌘P): one search field for every command, folder, open tab and setting,
   also with the words you know from Windows.
+- **Servers**: your servers in groups, with their status and every way in. Files open in MacExplorer,
+  the rest opens Terminal, the Windows App or Screen Sharing.
 - **Home, Gallery, This Mac and Network** pages and a navigation pane tree with Quick access.
 
 **Views and panes**

@@ -91,6 +91,7 @@ tccutil reset All de.macexplorer.MacExplorer
 
 | Problem | What to do |
 |---|---|
+| A server shows *Not reachable* or *Unknown* | *Not reachable*: turn the computer on, check the network or VPN and the address, then choose **Check Again**. *Unknown* with a note about the local network: allow MacExplorer under **System Settings ▸ Privacy & Security ▸ Local Network**. Hosts from your SSH configuration can't be checked; connect anyway. |
 | The Network view shows no computers | Check **System Settings ▸ Privacy & Security ▸ Local Network** for MacExplorer. Computers that don't announce themselves never appear; connect by address instead. |
 | Connecting by address | **Go ▸ Connect to Server…** (⌘K) or **Tools ▸ Map Network Drive…**. Both accept `smb://server/share` and `\\server\share`. |
 | "*server* doesn't answer." | The computer is off, asleep or on another network. Check the name or use its IP address. |

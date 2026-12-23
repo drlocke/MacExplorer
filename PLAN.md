@@ -221,6 +221,7 @@ Consequences: every command is reachable from the menu bar (Mac rule), has exact
 | Per-folder view settings | `~/Library/Application Support/MacExplorer/view-settings.json` | LRU-bounded (10 000 folders) |
 | Session (windows, tabs, history heads) | `~/Library/Application Support/MacExplorer/session.json` | Saved on change (debounced) and on quit |
 | Workspaces (saved sets of tabs, TAB-085) | `~/Library/Application Support/MacExplorer/workspaces.json` | Saved on change |
+| Servers and server groups (SRV-001), without passwords | `~/Library/Application Support/MacExplorer/servers.json` | Saved on change; unknown fields and kinds of a newer version are kept |
 | Trash ledger (original locations of items we trashed) | `~/Library/Application Support/MacExplorer/trash-ledger.json` | Pruned when items leave the trash |
 | New item templates | `~/Library/Application Support/MacExplorer/Templates/` | Plain files; the user can add their own |
 | Thumbnails | Memory cache (Quick Look keeps its own disk cache) | — |
@@ -486,11 +487,12 @@ Decisions taken while consolidating the research and the catalogs. They override
 | D-129 | Test infrastructure out of release builds, and unused code | Test doubles live in separate library targets that only test targets depend on (`ExplorerModelTestSupport`, `ExplorerDialogsUITestSupport`, `ExplorerDesignTestSupport`); the hosted test bundle compiles their sources. The snapshot mode with its own doubles, `AppConfiguration.snapshot` and the `--snapshot…`, `-MXTestForceNOFILE` and `-MXTestScreens` arguments are compiled only without the `DISTRIBUTION` compilation condition. Removed as unused after checking: `PopoverMenuButton`, `VirtualAccessibilityContainer`, `NetworkVolumeInspector`/`NetworkVolumeDetails`, `NetBIOSClient`, Unix owner IDs in ZIP files, `unmountAllSnapshots` and other duplicates; PANE-153 shows only the protocol family, DEV-041 has no NetBIOS fallback, and Quick Look previews encrypted archive entries only with a password remembered for the session (DEV-085: extract, update and open ask through a password sheet). Package tests check time budgets with `expectWithinBudget` (budget plus hard limit); AppKit event-loop tests run exclusively behind their package's gate. Also built in the round: DEV-154 (the explanation before Time Machine opens) and DEV-079 (drops onto non-ZIP archives refused with a message). The last five `Recording…` doubles of ExplorerDialogsUI and `SpyPasteboard` of ExplorerModel moved into their test-support targets later (D-132). |
 | D-132 | Test doubles and view order (2026-11-04) | The last six test doubles moved into ExplorerDialogsUITestSupport and ExplorerModelTestSupport; the cut-items rotor and *Select Git changes* follow the view order instead of an unordered set; the main-thread budget of the slow-volume tests applies to blocking the scheduler does not explain (reference probe). |
 | D-133 | AutoPlay off by default (2026-12-01) | `integrations.autoPlay.enabled` defaults to false, unlike Windows: on a Mac the chooser appeared for every drive the user connected, and every drive of a session queued another one. The user turns AutoPlay on in Settings ▸ Integrations ▸ AutoPlay; `drive.openAutoPlay` works either way. With AutoPlay on, one in-app chooser is shown at a time and the chooser, the waiting prompt and the notification of a drive that is unmounted, ejected or disconnected go away without an action (DEV-025). |
+| D-134 | Server list (2026-12-23) | MacExplorer is a connection manager, not a remote client: files open inside MacExplorer through the file systems of macOS (SMB, NFS, WebDAV, FTP read-only), everything else opens the app that does it best (Terminal, Windows App, Screen Sharing). SFTP is not offered as long as macOS cannot mount it; the model keeps ways in it does not know. No password is ever stored, asked for or taken over from an address: they stay in the keychain, in the SSH keys or in the other app. Whether a server answers is checked only when it is opened, when its overview is shown or on request, never in the background, and a connection never waits for the check (SRV-008). `~/.ssh/config` is only read, on request (SRV-009). |
 
 
 ## 6. Feature specification
 
-The complete Windows File Explorer inventory (1 579 research IDs, see `docs/research/`) is specified in ten areas; further areas specify what Windows does not have, such as comparing (§6.11), automatic rules (§6.12) and finding commands and folders (§6.13). Each area has a detailed specification file in `docs/plan/features/` with, for every feature: priority (P0 core / P1 standard / P2 extended), feasibility on macOS (full / partial / n/a with the Mac alternative), owner package and component, exact behaviour, Mac implementation and notes. Features whose topic belongs to another area are listed as cross-references. The tables below are the index; the Definition of Done of every ID is in `CHECK.md`.
+The complete Windows File Explorer inventory (1 579 research IDs, see `docs/research/`) is specified in ten areas; further areas specify what Windows does not have, such as comparing (§6.11), automatic rules (§6.12), finding commands and folders (§6.13) and the server list (§6.14). Each area has a detailed specification file in `docs/plan/features/` with, for every feature: priority (P0 core / P1 standard / P2 extended), feasibility on macOS (full / partial / n/a with the Mac alternative), owner package and component, exact behaviour, Mac implementation and notes. Features whose topic belongs to another area are listed as cross-references. The tables below are the index; the Definition of Done of every ID is in `CHECK.md`.
 
 ### 6.1 Navigation, address bar and history
 
@@ -2211,6 +2213,23 @@ Detailed specification: [`docs/plan/features/13-command-finder.md`](docs/plan/fe
 | PAL-005 | Folders, tabs, settings and typed paths | P1 | full | ExplorerCommands |
 | PAL-006 | Recently and often used entries | P1 | full | ExplorerStores |
 | PAL-007 | Keyboard and VoiceOver in the panel | P1 | full | ExplorerChromeUI |
+
+### 6.14 Servers
+
+Detailed specification: [`docs/plan/features/14-servers.md`](docs/plan/features/14-servers.md) · acceptance: `CHECK.md` §14
+
+| ID | Feature | Priority | Feasibility | Owner |
+|---|---|---|---|---|
+| SRV-001 | Servers in the navigation pane | P1 | full | ExplorerModel |
+| SRV-002 | Order, groups, names and removing | P1 | full | ExplorerModel |
+| SRV-003 | Connecting | P1 | full | ExplorerCommands |
+| SRV-004 | Overview of a group and of all servers | P1 | full | ExplorerBrowserUI |
+| SRV-005 | Ways in | P1 | partial | ExplorerCore |
+| SRV-006 | Editor for a server | P1 | full | ExplorerDialogsUI |
+| SRV-007 | Addresses fill in the fields | P1 | full | ExplorerCore |
+| SRV-008 | Whether a server answers | P1 | full | ExplorerModel |
+| SRV-009 | Taking over servers | P1 | full | ExplorerCommands |
+| SRV-010 | Undo, saving and transfer | P1 | full | ExplorerStores |
 
 
 ## 7. Finder replacement integration

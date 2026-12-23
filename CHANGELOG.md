@@ -9,6 +9,12 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- **Servers** in the navigation pane keep your servers in groups, with every way into them. Files over
+  SMB, WebDAV, NFS and FTP open in MacExplorer; Terminal, Remote Desktop and Screen Sharing open their
+  app. A group shows all its servers with their status and a button for each way in. Paste a link to
+  fill in a new server, add computers from the Network page, or import hosts from your SSH
+  configuration. MacExplorer checks whether a server answers only when you open it, and never stores a
+  password.
 - **Find Command or Folder…** (⌥⌘P, Go menu) is one search field for everything MacExplorer can do or
   open. Type a few letters of a command, folder, open tab, workspace, saved search or setting and press
   Return. German, English and Windows names work, commands act on your selection, and the shortcut of

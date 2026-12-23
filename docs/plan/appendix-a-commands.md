@@ -145,7 +145,7 @@ Responder-level keys, field keys, dialog keys, mouse buttons and gestures are sp
 
 ### 1.8 Catalog integrity tests (ExplorerCore tests, plan §9)
 
-- Command IDs are unique, match `^(app|file|edit|select|view|sort|group|column|go|tab|window|address|search|nav|share|archive|image|media|drive|network|trash|cloud|tools|compare|help|debug)\.[a-z][A-Za-z0-9]*$`, and every ID in §4, §5 and §6 exists in §2.
+- Command IDs are unique, match `^(app|file|edit|select|view|sort|group|column|go|tab|window|address|search|nav|share|archive|image|media|drive|network|server|trash|cloud|tools|compare|help|debug)\.[a-z][A-Za-z0-9]*$`, and every ID in §4, §5 and §6 exists in §2.
 - Every command has an English and a German title, an SF Symbol that resolves with `NSImage(systemSymbolName:accessibilityDescription:)` on macOS 26, a kind, and at least one feature ID or an explicit "plan" reference.
 - Per preset and per scope, no two commands share an effective chord on the CI layout (US) and on German (probe tables checked in, MENUS-G14); no binding equals a static reserved chord (whitelist: `⌘?` of `help.macExplorerHelp`, the standard Help item, which equals the reserved `⇧⌘/` on US layouts); rules 5–8 and 11–13 hold (including: no default plain `⌃`+digit binding, D-19; no `⌥⌘⇥` / `⌥⇧⌘⇥` binding, D-20).
 - A command whose only key binding is an F-key must appear in the menu bar (rule 8; today only `file.rename`, reachable through File ▸ Rename, the context menu, the command bar and slow click); every `[⌥]` alternate has the same key character as its base item, checked per preset (the alternate relation is preset-specific where the catalog says so: `file.quickLookFullScreen` is an alternate only in the Finder preset, `edit.copyAsPathUnquoted` only in the Windows preset).
@@ -498,6 +498,7 @@ Every command of the app, grouped by category in the fixed category order. Colum
 | nav.showGallery | Show Gallery | Katalog anzeigen | photo.on.rectangle | — |  | — | toggle | CMD-281, PANE-017 |
 | nav.showThisMac | Show This Mac | „Dieser Mac“ anzeigen | desktopcomputer | — |  | — | toggle | PANE-017, VIEW-127 |
 | nav.showNetwork | Show Network | Netzwerk anzeigen | network | — |  | — | toggle | CMD-281, PANE-017, VIEW-126 |
+| nav.showServers | Show Servers | Server anzeigen | server.rack | — |  | — | toggle | SRV-001 |
 | nav.showWorkspaces | Show Workspaces | Arbeitsbereiche anzeigen | rectangle.stack | — |  | — | toggle | TAB-085 |
 | nav.showTags | Show Tags | Tags anzeigen | tag | — |  | — | toggle | MAC-G020 |
 | nav.showTrash | Show Trash | Papierkorb anzeigen | trash | — |  | — | toggle | CMD-281, PANE-017 |
@@ -596,6 +597,25 @@ Every command of the app, grouped by category in the fixed category order. Colum
 | network.copyServerAddress | Copy Server Address | Serveradresse kopieren | doc.on.doc | — |  | — | action | CMD-276 |
 | network.reconnectAtLogin | Reconnect at Login | Verbindung bei Anmeldung wiederherstellen | arrow.clockwise.circle | — |  | — | toggle | CMD-150, CMD-276, DEV-045 |
 | network.settings | Network Settings… | Netzwerkeinstellungen … | network | — |  | — (Network and Sharing Center) | action | CMD-156, CMD-276, PANE-163, DEV-042, DEV-201 |
+| server.menu | Servers | Server | server.rack | — |  | — | submenu | SRV-001 |
+| server.showAll | Show All Servers | Alle Server zeigen | list.bullet.rectangle | — |  | — | action | SRV-004 |
+| server.new | New Server… | Neuer Server … | plus | — |  | — | action | SRV-006 |
+| server.newGroup | New Server Group… | Neue Servergruppe … | folder.badge.plus | — |  | — | action | SRV-002 |
+| server.add | Add to Servers… | Zu den Servern hinzufügen … | plus.square.on.square | — |  | — | action | SRV-009 |
+| server.importSSH | Import from SSH Configuration… | Aus SSH-Konfiguration importieren … | square.and.arrow.down | — |  | — | action | SRV-009 |
+| server.open | Connect / Open | Verbinden / Öffnen | arrow.up.forward.app | — |  | — | action | SRV-003 |
+| server.connect | Connect Using | Verbinden über | point.3.connected.trianglepath.dotted | — |  | — | submenu | SRV-003, SRV-005 |
+| server.openInNewTab | Connect in New Tab / Open in New Tab | In neuem Tab verbinden / In neuem Tab öffnen | plus.rectangle.on.rectangle | — |  | — | action | SRV-003 |
+| server.checkAgain | Check Again | Erneut prüfen | arrow.clockwise | — |  | — | action | SRV-008 |
+| server.disconnect | Disconnect | Trennen | eject | — |  | — | action | SRV-003 |
+| server.copyAddress | Copy Address | Adresse kopieren | doc.on.doc | — |  | — | action | SRV-003 |
+| server.edit | Edit Server… | Server bearbeiten … | pencil | — |  | — | action | SRV-006 |
+| server.duplicate | Duplicate Server | Server duplizieren | plus.square.on.square | — |  | — | action | SRV-006 |
+| server.rename | Rename | Umbenennen | character.cursor.ibeam | — |  | — | action | SRV-002 |
+| server.makeDefault | Use as Default | Als Standard verwenden | star | — |  | — | action | SRV-005 |
+| server.moveUp | Move Up | Nach oben bewegen | arrow.up | — |  | — | action | SRV-002 |
+| server.moveDown | Move Down | Nach unten bewegen | arrow.down | — |  | — | action | SRV-002 |
+| server.remove | Remove… | Entfernen … | trash | — |  | — | action | SRV-002 |
 | trash.empty | Empty Trash… | Papierkorb entleeren … | xmark.bin | ⇧⌘⌫ |  | — | action | CMD-023, CMD-165, CMD-247, PANE-012, PANE-034, DEV-100, DEV-106 |
 | trash.emptyVolume | Empty Trash on This Volume… / Empty Trash on “%@”… | Papierkorb auf diesem Volume entleeren … / Papierkorb auf „%@“ entleeren … | xmark.bin.circle | — |  | — | action | DEV-100, DEVICES-G7 |
 | trash.restore | Restore / Restore Selected Items / Restore %lld Items | Wiederherstellen / Ausgewählte Objekte wiederherstellen / %lld Objekte wiederherstellen | arrow.uturn.left.circle | — | ⌘⌫ [Tr] | — | action | CMD-024, CMD-165, CMD-248, CMD-284, DEV-099, DEVICES-G8, DEVICES-G11 |
@@ -1172,6 +1192,7 @@ Rules:
   - `nav.showGallery`
   - `nav.showThisMac`
   - `nav.showNetwork`
+  - `nav.showServers`
   - `nav.showWorkspaces`
   - `nav.showTags`
   - `nav.showTrash`
@@ -1278,6 +1299,29 @@ Rules:
   - `address.clearHistory`
 - ---
 - `network.connectToServer`
+- `server.menu` ▸
+  - `server.showAll`
+  - ---
+  - `server.new`
+  - `server.newGroup`
+  - `server.add` *(a computer, a share or a mounted network volume is selected)*
+  - `server.importSSH`
+  - ---
+  - `server.open`
+  - `server.connect` ▸ ⟨dynamic: the ways into the server⟩
+  - `server.openInNewTab`
+  - `server.checkAgain`
+  - `server.disconnect`
+  - ---
+  - `server.edit`
+  - `server.duplicate`
+  - `server.rename`
+  - `server.makeDefault`
+  - `server.moveUp`
+  - `server.moveDown`
+  - `server.copyAddress`
+  - ---
+  - `server.remove`
 
 ### Tools (Extras)
 
@@ -1753,6 +1797,7 @@ The boot volume shows no Format, Encrypt/Decrypt or Eject.
 - [OPEN-FOLDER]
 - ---
 - `file.pinToQuickAccess`
+- `server.add`
 - `network.reconnectAtLogin` *(Windows "Map network drive" state)*
 - `network.forgetPassword` *(a password is saved in the keychain)*
 - ---
@@ -1772,6 +1817,7 @@ The boot volume shows no Format, Encrypt/Decrypt or Eject.
 - `network.connectAs` · `network.mapNetworkDrive`
 - `network.shareScreen` *(host offers `_rfb._tcp`)* · `network.remoteDesktop` *(host is RDP-capable)* · `network.connectSSH` *(host offers `_ssh._tcp` or `_sftp-ssh._tcp`)* · `network.openDeviceWebpage` *(presentation URL or `_http._tcp`)*
 - ---
+- `server.add`
 - `file.pinToQuickAccess`
 - `network.copyServerAddress`
 - ---
@@ -1847,10 +1893,11 @@ The boot volume shows no Format, Encrypt/Decrypt or Eject.
 | Library | [OPEN-FOLDER] \| `tools.manageLibrary` · `tools.setSaveLocation` ▸ · `tools.optimizeLibraryFor` ▸ \| `edit.paste` *(into the save location)* \| `tools.libraryShowInNavigationPane` · `tools.changeLibraryIcon` · `tools.restoreLibrarySettings` \| `file.rename` · `tools.deleteLibrary` \| `file.properties` |
 | Workspaces section header, "Save Current Tabs" row | `workspace.saveTabs` \| `nav.showWorkspaces` \| `nav.settings` |
 | Workspace | `workspace.open` · `workspace.openInNewWindow` \| `workspace.update` \| `workspace.rename` · `workspace.symbol` ▸ \| `workspace.moveUp` · `workspace.moveDown` \| `workspace.delete` |
+| Servers section header, "New Server…" row; server; group; way in | §5.30 |
 | Tags section header | `nav.showTags` \| `nav.settings` |
 | Tag | [OPEN-FOLDER] *(opens the tag view)* \| `nav.renameTag` · `nav.tagColor` ▸ · `nav.deleteTag` \| `nav.removeFromNavigationPane` \| `search.save` *(save the tag view)* |
 | Trash | [OPEN-FOLDER] \| `file.pinToQuickAccess` \| `trash.empty` \| `trash.settings` \| `nav.showTrash` |
-| Pane background | `nav.showLibraries` · `nav.showAllFolders` · `nav.expandToOpenFolder` \| `nav.showHome` · `nav.showGallery` · `nav.showThisMac` · `nav.showNetwork` · `nav.showWorkspaces` · `nav.showTags` · `nav.showTrash` \| `nav.resetDefaultPins` · `nav.importFinderFavorites` \| `nav.settings` |
+| Pane background | `nav.showLibraries` · `nav.showAllFolders` · `nav.expandToOpenFolder` \| `nav.showHome` · `nav.showGallery` · `nav.showThisMac` · `nav.showNetwork` · `nav.showServers` · `nav.showWorkspaces` · `nav.showTags` · `nav.showTrash` \| `nav.resetDefaultPins` · `nav.importFinderFavorites` \| `nav.settings` |
 
 ### 5.20 Breadcrumb segment and address bar
 
@@ -1962,6 +2009,16 @@ Same list as the Library node in §5.19.
 - ---
 - `view.commandBar` *(title "Hide Command Bar")*
 
+### 5.30 Servers (navigation pane and overview)
+
+**Server**: `server.open` · `server.connect` ▸ *(more than one way in)* · `server.openInNewTab` *(files)* | `server.checkAgain` · `server.disconnect` *(mounted)* | `server.edit` · `server.rename` · `server.duplicate` · `server.copyAddress` | `server.moveUp` · `server.moveDown` | `server.remove`.
+
+**Group**: `server.open` "Open" · `server.openInNewTab` "Open in New Tab" | `server.new` *(in this group)* · `server.checkAgain` | `server.rename` · `server.moveUp` · `server.moveDown` | `server.remove`.
+
+**Way in**: `server.open` · `server.openInNewTab` *(files)* | `server.makeDefault` · `server.checkAgain` · `server.disconnect` *(mounted)* | `server.edit` · `server.copyAddress`.
+
+**Section header, background of the overview, "New Server…" row**: `server.showAll` · `server.checkAgain` | `server.new` · `server.newGroup` · `server.importSSH` | `nav.showServers` | `nav.settings`.
+
 ---
 
 ## 6. Command bar
@@ -2000,6 +2057,7 @@ Row 3 of the window (plan §5.2), a custom `CommandBarView` on the Liquid Glass 
 | Location = **Home** | — (New disabled; Filter shows the Home kind filters) | CMD-011, PANE-040 |
 | Location = **This Mac** | `network.connectToServer` · `network.disconnectNetworkDrive` | CMD-031, DEV-008 |
 | Location = **Network** | `network.connectToServer`; host selected: + `network.connectAs` · `network.shareScreen` *(if offered)*; mounted share selected: + `network.disconnect` | CMD-031, CMD-156, DEVICES-G1, DEVICES-G2 |
+| Location = **Servers** (a group or all of them) | `server.new` "New Server…" · `server.checkAgain` | SRV-004, SRV-008 |
 | Location = **Trash** | `trash.empty` · `trash.restoreAll` *(no selection)* or `trash.restore` *(title "Restore Selected Items", with a selection)* | CMD-023, CMD-024 |
 | Location = **Gallery** | `view.galleryCollection` "Collection ▾" · `image.addPhonePhotos` | CMD-032, PANE-058, PANE-064 |
 | Location = **search results** or a tag view | `search.optionsMenu` "Search Options ▾" · `search.save` · `search.close` | CMD-029, SRCH-082, SRCH-083 |
