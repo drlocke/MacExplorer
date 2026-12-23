@@ -202,6 +202,8 @@ These commands have different default shortcuts in the two presets. Every other 
 | Paste and Match Style | <kbd>⌥⇧⌘V</kbd> (Address Field, Search Field, Rename Field) | Same | — |
 | Copy as Path | <kbd>⇧⌘C</kbd>, <kbd>⌥⌘C</kbd> | <kbd>⌥⌘C</kbd> | Ctrl+Shift+C |
 | Copy as Pathname (Unquoted) | <kbd>⌥⇧⌘C</kbd> | Same | — |
+| Copy to Other Side | <kbd>⌥⇧⌘K</kbd> | Same | — |
+| Move to Other Side | <kbd>⌥⇧⌘M</kbd> | Same | — |
 | Select All | <kbd>⌘A</kbd> | Same | Ctrl+A |
 | Select None | <kbd>⌥⌘A</kbd> | Same | — |
 | Invert Selection | <kbd>⌥⇧⌘A</kbd> | Same | — |
@@ -263,6 +265,8 @@ These commands have different default shortcuts in the two presets. Every other 
 | Navigation Pane ▸ Collapse All Below | <kbd>⌥←</kbd> (Navigation Pane) | Same | — |
 | Details Pane | <kbd>⌥⌘I</kbd>, <kbd>⌥⇧⌘P</kbd> | Same | Alt+Shift+P |
 | Preview Pane | <kbd>⇧⌘P</kbd> | Same | Alt+P |
+| Two Folders | <kbd>⌥⇧⌘S</kbd> | Same | — |
+| Go to Other Side | <kbd>⌥⇧⌘O</kbd> | Same | — |
 | Show ▸ Hidden Items | <kbd>⇧⌘.</kbd> | Same | — |
 | Refresh | <kbd>⌘R</kbd>, <kbd>F5</kbd> | <kbd>⌥⌘R</kbd>, <kbd>F5</kbd> | F5, Ctrl+R |
 | Stop | <kbd>⌘.</kbd>, <kbd>⎋</kbd> (File List and Navigation Pane) | Same | Esc |
@@ -319,6 +323,15 @@ These commands have different default shortcuts in the two presets. Every other 
 | Move Tab Left | <kbd>⌃⇧⇞</kbd> | Same | — |
 | Move Tab Right | <kbd>⌃⇧⇟</kbd> | Same | — |
 | Reopen Closed Tab | <kbd>⇧⌘T</kbd> | — | — |
+| Workspaces ▸ Workspace 1 | <kbd>⌥⇧⌘1</kbd> | Same | — |
+| Workspaces ▸ Workspace 2 | <kbd>⌥⇧⌘2</kbd> | Same | — |
+| Workspaces ▸ Workspace 3 | <kbd>⌥⇧⌘3</kbd> | Same | — |
+| Workspaces ▸ Workspace 4 | <kbd>⌥⇧⌘4</kbd> | Same | — |
+| Workspaces ▸ Workspace 5 | <kbd>⌥⇧⌘5</kbd> | Same | — |
+| Workspaces ▸ Workspace 6 | <kbd>⌥⇧⌘6</kbd> | Same | — |
+| Workspaces ▸ Workspace 7 | <kbd>⌥⇧⌘7</kbd> | Same | — |
+| Workspaces ▸ Workspace 8 | <kbd>⌥⇧⌘8</kbd> | Same | — |
+| Workspaces ▸ Workspace 9 | <kbd>⌥⇧⌘9</kbd> | Same | — |
 | Move Focus to Next Pane | <kbd>F6</kbd>; <kbd>⇥</kbd> (File List and Navigation Pane) | Same | F6, Tab |
 | Move Focus to Previous Pane | <kbd>⇧F6</kbd>; <kbd>⇧⇥</kbd> (File List and Navigation Pane) | Same | Shift+F6, Shift+Tab |
 | Show Context Menu | <kbd>⇧⌘M</kbd>, <kbd>⇧F10</kbd>; <kbd>⌃↩</kbd>, <kbd>Menu</kbd> (File List and Navigation Pane) | Same | Shift+F10, Menu key |

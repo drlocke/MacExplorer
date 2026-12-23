@@ -359,6 +359,7 @@ The navigation pane on the left lists the places you need most. From top to bott
 |---|---|
 | **Home** and **Gallery** | The start page and your photo timeline |
 | **Cloud** | iCloud Drive, then other cloud storage (OneDrive, Dropbox, Google Drive…) when installed |
+| **Workspaces** | Your saved sets of tabs and **Save Current Tabs**; see [Workspaces](03-tabs-and-windows.md#workspaces-save-sets-of-tabs) |
 | **Quick access** | Your pinned folders. At first: your home folder, Desktop, Downloads, Documents, Pictures, Music, Movies |
 | **Locations** | **This Mac** (standard folders and drives), USB drives and memory cards, connected iPhones and cameras, **Network**, and **Libraries** when you turn them on |
 | **Tags** and **Trash** | Your Finder tags (with **All Tags…**) and the Trash |
@@ -411,14 +412,14 @@ Files cannot be pinned; add them to **Favorites** on [Home](#home) instead.
 - Make it wider or narrower: drag its edge, or use **View ▸ Navigation Pane ▸ Make Navigation
   Pane Wider** / **Narrower**.
 - Show or hide sections: **View ▸ Navigation Pane** ▸ Show Home, Show Gallery, Show This Mac, Show
-  Network, Show Tags, Show Trash, Show Libraries, or right-click the empty area of the pane.
+  Network, Show Workspaces, Show Tags, Show Trash, Show Libraries, or right-click the empty area of the pane.
 
 **Settings ▸ Navigation ▸ Navigation pane** has every option (**View ▸ Navigation Pane ▸
 Navigation Pane Settings…** opens it):
 
 | Setting | Default | What it does |
 |---|---|---|
-| Show Home, Show Gallery, Show This Mac, Show network, Show tags, Show Trash | On | Show these entries |
+| Show Home, Show Gallery, Show This Mac, Show network, Show workspaces, Show tags, Show Trash | On | Show these entries |
 | Show iCloud Drive and cloud providers | On | The Cloud section |
 | Show pinned folders (Quick access) | On | The Quick access section |
 | Show removable drives at the top level | On | USB drives also appear directly in the pane, not only under This Mac |

@@ -380,6 +380,7 @@ flowchart LR
 | Per-folder view settings (LRU-bounded) | `view-settings.json` | `ViewSettingsStore` |
 | Libraries, network locations, tags, custom actions, search connectors | `libraries.json`, `mappedDrives.json`, `tags.json`, `custom-actions.json`, `search-connectors.json` | ExplorerStores |
 | Session (windows, tabs, history heads) | `session.json` | `SessionStore` |
+| Workspaces (saved sets of tabs) | `workspaces.json` | `WorkspaceStore` |
 | Address and search history | `address-history.json`, `search-history.json` | ExplorerStores |
 | Trash ledger | `trash-ledger.json` | ExplorerOperations `TrashLedger` |
 | Operation journals | `Operations/` | ExplorerOperations |

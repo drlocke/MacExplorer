@@ -20,6 +20,8 @@ all of them.
 - [Duplicate, reorder and move tabs](#duplicate-reorder-and-move-tabs)
 - [Drop files on a tab](#drop-files-on-a-tab)
 - [Tab titles and many tabs](#tab-titles-and-many-tabs)
+- [Two folders side by side](#two-folders-side-by-side)
+- [Workspaces: save sets of tabs](#workspaces-save-sets-of-tabs)
 - [Windows](#windows)
 - [Folders from other apps](#folders-from-other-apps)
 - [When you quit: session restore](#when-you-quit-session-restore)
@@ -47,6 +49,8 @@ columns) belongs to the folder, not to the tab, so a folder looks the same in ev
 | Reopen the closed tab | ⇧⌘T | Right-click the tab bar ▸ **Reopen Closed Tab** |
 | Move the tab left or right | ⌃⇧⇞, ⌃⇧⇟ | Drag the tab |
 | Move the tab to a new window | – | Drag the tab out of the tab bar |
+| Two folders in this tab | ⌥⇧⌘S | **Two Folders** in the command bar |
+| Workspace 1 to 9 | ⌥⇧⌘1 … ⌥⇧⌘9 | Click it in the navigation pane |
 
 ## Open a tab
 
@@ -202,6 +206,48 @@ The tab bar is always visible, even with one tab, because Windows does it that w
 while a window has only one tab, turn off **View ▸ Always Show Tab Bar** (or **Settings ▸
 General ▸ Tabs ▸ Always show the tab bar**). The address bar then moves up next to the window
 buttons, and the tab bar reappears as soon as you open a second tab.
+
+## Two folders side by side
+
+To sort files from one folder into another, show both in the same tab: click **Two Folders** in the
+command bar, press **⌥⇧⌘S**, or choose **View ▸ Two Folders**. The tab is then titled
+"Downloads | Documents".
+
+Each side is a browser of its own, with its path at the top and its status line at the bottom. The
+side with the tinted header is the **active side**: the navigation pane, the address bar, the search
+box and the details pane act on it. Click in the other side to make it active.
+
+| Task | Keys | Mouse |
+|---|---|---|
+| Copy the selection to the other side | ⌥⇧⌘K | **Copy →** in the command bar, or drag with ⌥ |
+| Move the selection to the other side | ⌥⇧⌘M | **Move →** in the command bar, or drag |
+| Go to the other side | ⌥⇧⌘O | Click in it |
+| Swap the sides | – | The ⇄ button in the command bar |
+| Change the widths | – | Drag the divider; double-click it for two equal halves |
+| Back to one folder | ⌥⇧⌘S | **Two Folders** again |
+
+The arrow on **Copy** and **Move** points to the other side. When you switch back to one folder,
+the active side stays. The tab keeps both folders when you move it to another window, reopen it, or
+quit and start MacExplorer again.
+
+## Workspaces: save sets of tabs
+
+A workspace is a named set of tabs, for example everything you need for your taxes. It remembers
+the folders, also the second folder of a split tab, and how each folder looks: layout, sorting,
+grouping and columns.
+
+- **Save**: open the tabs you want, then click **Save Current Tabs** under **Workspaces** in the
+  navigation pane. Type a name and press ↩.
+- **Switch**: click the workspace, press **⌥⇧⌘1** to **⌥⇧⌘9**, or use **Window ▸ Workspaces**. Its tabs
+  take the place of the tabs in the window. **⇧⌘T** brings the previous tabs back if they were not
+  saved. ⌘-click opens the workspace in a new window.
+- **Change what is saved**: opening more tabs or other folders never changes the workspace. When you
+  want to keep the changes, right-click it and choose **Update with Current Tabs**.
+- **Manage**: the context menu also has **Rename Workspace**, **Symbol**, **Move Workspace Up** and
+  **Down**, and **Delete Workspace…**. Deleting never touches your folders and files.
+
+The workspace you are in is shown in bold. To hide the section, turn off **Settings ▸ Navigation ▸
+Navigation pane ▸ Show workspaces**.
 
 ## Windows
 

@@ -4,7 +4,7 @@
 
 [Features](../FEATURES.md) › Tabs, windows and session
 
-74 features: 67 full, 6 partial, 1 not applicable. The status and the columns are explained in [How to read the tables](../FEATURES.md#how-to-read-the-tables).
+78 features: 71 full, 6 partial, 1 not applicable. The status and the columns are explained in [How to read the tables](../FEATURES.md#how-to-read-the-tables).
 
 **Sections:** [Tab strip and tab presentation](#tab-strip-and-tab-presentation) · [Tab lifecycle, selection and per-tab state](#tab-lifecycle-selection-and-per-tab-state) · [Moving tabs: reorder, tear-out, merge and drops](#moving-tabs-reorder-tear-out-merge-and-drops) · [Opening locations in tabs and windows](#opening-locations-in-tabs-and-windows) · [Windows](#windows) · [Window placement across displays](#window-placement-across-displays) · [Session, login and recovery](#session-login-and-recovery) · [Resource policy for many tabs and windows](#resource-policy-for-many-tabs-and-windows) · [Covered by other entries](#covered-by-other-entries)
 
@@ -55,6 +55,10 @@
 | <a id="tab-018"></a>TAB-018 | Drag tabs between windows (merge) | Full | Window ▸ Merge All Windows |
 | <a id="tab-081"></a>TAB-081 | Move Tab to New Window / Merge All Windows | Full | Window ▸ Move Tab to New Window<br>Window ▸ Merge All Windows |
 | <a id="tab-082"></a>TAB-082 | Drag a tab to other apps | Full | Pressing a tab's icon for 0.5 s and then dragging starts a folder-reference drag (the window proxy-icon convention): dropping on Terminal, Mail or another app passes the tab's folder as a file URL. A drag started anywhere else on the tab … |
+| <a id="tab-083"></a>TAB-083 | Two folders side by side in one tab | Full | View ▸ Two Folders <kbd>⌥⇧⌘S</kbd><br>View ▸ Swap Sides<br>View ▸ Go to Other Side <kbd>⌥⇧⌘O</kbd> |
+| <a id="tab-084"></a>TAB-084 | Copy and move to the other side | Full | Edit ▸ Copy to Other Side <kbd>⌥⇧⌘K</kbd><br>Edit ▸ Move to Other Side <kbd>⌥⇧⌘M</kbd> |
+| <a id="tab-085"></a>TAB-085 | Workspaces: saved sets of tabs | Full | Window ▸ Workspaces<br>Window ▸ Workspaces ▸ Save Current Tabs<br>Window ▸ Workspaces ▸ Workspace 1 <kbd>⌥⇧⌘1</kbd><br>… |
+| <a id="tab-086"></a>TAB-086 | Manage workspaces | Full | Window ▸ Workspaces ▸ Update with Current Tabs<br>Window ▸ Workspaces ▸ Rename Workspace<br>Window ▸ Workspaces ▸ Symbol<br>… |
 | <a id="tab-029"></a>TAB-029 | Drag files onto a tab | Full | While files are dragged over an inactive tab, the tab highlights and switches to itself after the system spring-loading delay (Force Click or `Space` during MacExplorer's own drags spring at once); the user then drops into the content. Tab … |
 
 ## Opening locations in tabs and windows

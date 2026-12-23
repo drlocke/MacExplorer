@@ -96,6 +96,9 @@ These work in the Windows preset; the menus always show the keys of your current
 | Refresh | ⌘R or F5 | F5 |
 | New window, new tab, close tab | ⌘N, ⌘T, ⌘W | Ctrl+N, Ctrl+T, Ctrl+W |
 | Next, previous tab | ⌃⇥, ⌃⇧⇥ (also ⇧⌘], ⇧⌘[) | Ctrl+Tab, Ctrl+Shift+Tab |
+| Two folders side by side | ⌥⇧⌘S | none |
+| Copy, move to the other side | ⌥⇧⌘K, ⌥⇧⌘M | none |
+| Workspace 1 to 9 | ⌥⇧⌘1 … ⌥⇧⌘9 | none |
 | Views | ⌃⇧1 … ⌃⇧8 | Ctrl+Shift+1 … 8 |
 | Navigation pane, preview pane, details pane | ⌃⌘S, ⇧⌘P, ⌥⌘I | Alt+P (preview), Alt+Shift+P (details) |
 | Quick Look | Space | none |

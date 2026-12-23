@@ -13,6 +13,12 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   when it is resized. By default the Name column takes all of it; *Settings ▸ View ▸ Details view*
   chooses the columns and their weights, or turns this off. Columns only get wider, never narrower
   than their own width.
+- **Two Folders** (⌥⇧⌘S, or the button in the command bar) shows two folders side by side in one tab.
+  Each side has its own path, history, selection and status line. **Copy →** and **Move →** send the
+  selection to the other side (⌥⇧⌘K, ⌥⇧⌘M).
+- **Workspaces** in the navigation pane save all tabs of a window with their folders and views. A
+  click, or ⌥⇧⌘1 to ⌥⇧⌘9, replaces the tabs of the window with the saved ones; ⇧⌘T brings back the
+  previous tabs. A workspace changes only when you choose **Update with Current Tabs**.
 
 ### Changed
 

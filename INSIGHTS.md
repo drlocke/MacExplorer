@@ -1090,3 +1090,14 @@ platform integration. Newest entries at the top of each section.
 - Tests that post mouse events for a real tracking loop (`NSTableHeaderView.mouseDown`) share one
   event queue with every other test of the process. A stray `leftMouseUp` ends the tracking at
   once; drain the mouse events before posting.
+- `WindowModel.activeTab` is the focused side of a split tab, `activeStripTab` the tab in the strip,
+  and `activeTabID` the identity of the strip tab. Code that looks up tabs by identity (view cache,
+  announcements, dispatcher) must search `allTabs`, not `tabs`, or the second side is missing.
+- Replacing every tab of a window (`replaceTabs`) must assign the new list before it closes the old
+  tabs: `closeTab` on the last tab closes the window.
+- A view that a workspace saved is applied when the folder's own view is resolved
+  (`TabModel.requestedView`), not right after the tab was created: the resolution would overwrite it.
+- Default shortcuts never use ⌃⌥ with letters or digits (VoiceOver keys); ⌥⇧⌘ with digits was free in
+  both presets.
+- `NSTextField.intrinsicContentSize` is 2 to 3 pt too narrow for modifier glyphs (`⌥⇧⌘1`); size such
+  labels with `fittingTextWidth`. The snapshot report lists them under `clippedTexts`.
