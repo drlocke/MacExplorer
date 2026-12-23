@@ -305,6 +305,7 @@ position, expanded folders and column filters.
 | Recents | ⇧⌘F | Home, at the Recent section |
 | AirDrop | ⇧⌘R | AirDrop |
 | Pinned Folders ▸, Frequent Folders ▸, Recent Folders ▸, History ▸ | – | Lists of folders |
+| Find Command or Folder… | ⌥⌘P | A folder, command or setting by a few letters of its name ([Find a command or folder](10-keyboard.md#find-a-command-or-folder)) |
 | Go to Folder… | ⇧⌘G | A folder you type |
 | Edit Address, Show Address History | ⌘L, F4 | The address bar |
 | Connect to Server… | ⌘K | A server you name |

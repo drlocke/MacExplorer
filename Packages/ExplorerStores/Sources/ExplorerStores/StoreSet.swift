@@ -5,7 +5,7 @@ import Foundation
 /// `AppEnvironment` and of ExplorerModel's `AppModel`).
 ///
 /// The set keeps the stores consistent with the settings: the privacy switches reach
-/// ``RecentItemsStore``, ``SearchHistoryStore`` and ``AddressHistoryStore``, and the folder-view
+/// ``RecentItemsStore``, ``SearchHistoryStore``, ``CommandUsageStore`` and ``AddressHistoryStore``, and the folder-view
 /// settings reach ``ViewSettingsStore`` whenever they change (managed values included). It also
 /// implements the cross-store maintenance actions: Clear MacExplorer History (Appendix B §B.1.4)
 /// and Reset All Settings (MAC-G074).
@@ -83,6 +83,8 @@ public final class StoreSet: Sendable {
     public let addressHistory: AddressHistoryStore
     /// Search history (SRCH-084).
     public let searchHistory: SearchHistoryStore
+    /// What was used in Find Command or Folder… (PAL-006).
+    public let commandUsage: CommandUsageStore
     /// `.savedSearch` files (SRCH-089).
     public let savedSearches: SavedSearchStore
     /// Per-folder view settings (VIEW-070).
@@ -113,6 +115,7 @@ public final class StoreSet: Sendable {
         recentDestinations: RecentDestinationsStore,
         addressHistory: AddressHistoryStore,
         searchHistory: SearchHistoryStore,
+        commandUsage: CommandUsageStore,
         savedSearches: SavedSearchStore,
         viewSettings: ViewSettingsStore,
         libraries: LibraryStore,
@@ -133,6 +136,7 @@ public final class StoreSet: Sendable {
         self.recentDestinations = recentDestinations
         self.addressHistory = addressHistory
         self.searchHistory = searchHistory
+        self.commandUsage = commandUsage
         self.savedSearches = savedSearches
         self.viewSettings = viewSettings
         self.libraries = libraries
@@ -157,6 +161,7 @@ public final class StoreSet: Sendable {
         async let recentDestinations = RecentDestinationsStore.open(environment)
         async let addressHistory = AddressHistoryStore.open(environment)
         async let searchHistory = SearchHistoryStore.open(environment)
+        async let commandUsage = CommandUsageStore.open(environment)
         async let viewSettings = ViewSettingsStore.open(environment)
         async let libraries = LibraryStore.open(environment)
         async let session = SessionStore.open(environment, options: options.session)
@@ -179,6 +184,7 @@ public final class StoreSet: Sendable {
             recentDestinations: recentDestinations,
             addressHistory: addressHistory,
             searchHistory: searchHistory,
+            commandUsage: commandUsage,
             savedSearches: SavedSearchStore(environment: environment, directory: options.savedSearchDirectory),
             viewSettings: viewSettings,
             libraries: libraries,
@@ -194,7 +200,7 @@ public final class StoreSet: Sendable {
     /// Every store with a file.
     public var persistentStores: [any PersistentStore] {
         [settings, keyBindings, commandBar, quickAccess, favorites, recentItems, recentDestinations, addressHistory, searchHistory,
-         viewSettings, libraries, session, workspaces, networkLocations, tags, customActions, searchConnectors]
+         commandUsage, viewSettings, libraries, session, workspaces, networkLocations, tags, customActions, searchConnectors]
     }
 
     /// Export and import of settings (MAC-G075).
@@ -216,6 +222,7 @@ public final class StoreSet: Sendable {
     private func applySettings(_ settings: AppSettings, atLaunch: Bool) {
         recentItems.setPrivacy(RecentItemsStore.Privacy(settings: settings), isUserChange: !atLaunch)
         searchHistory.isRecordingEnabled = settings[AppSettings.Keys.privacySaveSearchHistory]
+        commandUsage.isRecordingEnabled = settings[AppSettings.Keys.privacySaveSearchHistory]
         addressHistory.isRecordingEnabled = settings[AppSettings.Keys.privacySaveAddressHistory]
         viewSettings.update(ViewSettingsStore.Configuration(settings: settings))
     }
@@ -223,14 +230,15 @@ public final class StoreSet: Sendable {
     // MARK: Maintenance
 
     /// Clear MacExplorer History (Appendix B §B.1.4, NAV-064): the recent-files baseline, frequent
-    /// folders and their exclusions, the typed address history, the search history, Go ▸ Recent
-    /// Folders, the recent Move To / Copy To / Extract To destinations and the reopen stack.
+    /// folders and their exclusions, the typed address history, the search history, the use of Find
+    /// Command or Folder…, Go ▸ Recent Folders, the recent Move To / Copy To / Extract To destinations and the reopen stack.
     /// Pins, favorites, tags, saved searches and the history of open tabs are kept. (The Dock
     /// recents are cleared by the app with `NSDocumentController.clearRecentDocuments`.)
     public func clearHistory() {
         recentItems.clearHistory()
         addressHistory.removeAll()
         searchHistory.removeAll()
+        commandUsage.removeAll()
         recentDestinations.removeAll()
         session.clearClosedItems()
     }

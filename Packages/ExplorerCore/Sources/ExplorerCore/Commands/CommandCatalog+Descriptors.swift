@@ -10,7 +10,7 @@ extension CommandCatalog {
     /// Every command of Appendix A §2 plus the D-56 additions, in catalog order.
     static func makeDescriptors() -> [CommandDescriptor] {
         var list: [CommandDescriptor] = []
-        list.reserveCapacity(518)
+        list.reserveCapacity(520)
         appendAppCommands(to: &list)
         appendFileCommands(to: &list)
         appendEditCommands(to: &list)
@@ -1832,6 +1832,13 @@ extension CommandCatalog {
             featureIDs: ["CMD-300", "CMD-378", "CMD-432", "NAV-030", "NAV-040", "NAV-041", "NAV-042", "NAV-043", "NAV-051", "DEV-050", "DEV-118"],
             titleKeys: [.standard: locKey("command.go.goToFolder.title")],
             windowsShortcuts: [WS([.alt], key: .character("D")), WS([.win], key: .character("R"))]
+        ))
+        list.append(CommandDescriptor(
+            id: .goFindCommandOrFolder,
+            kind: .action,
+            symbolName: "text.magnifyingglass",
+            featureIDs: ["PAL-001", "PAL-002", "PAL-003", "PAL-004", "PAL-005", "PAL-006", "PAL-007"],
+            titleKeys: [.standard: locKey("command.go.findCommandOrFolder.title")]
         ))
     }
 

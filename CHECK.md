@@ -8078,3 +8078,48 @@ Unless stated otherwise, every criterion is checked in English and German (`-App
 ### CMP-013 · Comparisons with VoiceOver (P1)
 - [x] A pair and a text line are read as one sentence with their state.
 - [x] Verified by: ExplorerBrowserUITests/ComparisonViewTests.
+
+## 13. Finding commands and folders
+
+### PAL-001 · One field for commands, folders and settings (P1)
+- [ ] `⌥⌘P` and Go ▸ Find Command or Folder… open the panel over the active window; the same command closes it.
+- [ ] `⎋`, `⌘W`, a click outside and another app close it; the focus is where it was.
+- [x] The groups are ordered by their best match and the line of keys fits the marked entry.
+- [ ] Verified by: ExplorerChromeUITests/CommandFinderPanelTests, ExplorerCommandsTests/CommandFinderCommandsTests, AppTests/CommandFinderE2ETests.
+
+### PAL-002 · Entries and where they come from (P1)
+- [ ] Every action and toggle of the menu bar is listed once, with its menu, in both presets and languages.
+- [ ] Entries of filled menus run with their payload.
+- [ ] Folders, tabs, workspaces and settings are listed; the shown tab is not.
+- [ ] Verified by: ExplorerCoreTests/CommandFinderCatalogTests, ExplorerModelTests/CommandFinderModelTests, ExplorerCommandsTests/CommandFinderCommandsTests.
+
+### PAL-003 · Tolerant matching in both languages (P1)
+- [ ] Word starts, initials, inner matches and single slips are found and rated in this order.
+- [x] German and English names and Windows terms find a command in either language of the app.
+- [ ] The matched letters are marked, also after characters outside the BMP.
+- [ ] A key press over all entries stays within the budget.
+- [ ] Verified by: ExplorerCoreTests/CommandFinderMatcherTests, ExplorerCoreTests/CommandFinderRankingTests, ExplorerCoreTests/CommandFinderCatalogTests.
+
+### PAL-004 · Running a command from the panel (P1)
+- [ ] A command gets the selection and the folder of the moment before the panel opened.
+- [ ] Unavailable commands come last with their reason and cannot be run.
+- [ ] Verified by: ExplorerModelTests/CommandFinderModelTests, ExplorerCoreTests/CommandFinderRankingTests, ExplorerChromeUITests/CommandFinderPanelTests.
+
+### PAL-005 · Folders, tabs, settings and typed paths (P1)
+- [ ] Folders open in the tab or in a new one, tabs in their window, favorites with their app.
+- [ ] Every setting of the window has an entry that leads to its row.
+- [ ] Typed paths complete like in the address bar and open through the address resolution.
+- [ ] The last entry hands the text to the search.
+- [ ] Verified by: ExplorerCommandsTests/CommandFinderCommandsTests, ExplorerModelTests/CommandFinderModelTests, ExplorerDialogsUITests/SettingsWindowTests, AppTests/CommandFinderE2ETests.
+
+### PAL-006 · Recently and often used entries (P1)
+- [ ] Used entries are offered in the empty field and win against equally good matches only.
+- [ ] Nothing is recorded or offered while Save search history is off; the typed text is never stored.
+- [ ] Clear MacExplorer History removes the entries.
+- [ ] Verified by: ExplorerStoresTests/CommandUsageStoreTests, ExplorerStoresTests/SettingsTransferTests, ExplorerModelTests/CommandFinderModelTests.
+
+### PAL-007 · Keyboard and VoiceOver in the panel (P1)
+- [ ] Arrow and Page keys move the mark, Return runs, the editing keys stay with the text.
+- [ ] `⌘⌫` and other shortcuts of the browser window do not pass through.
+- [ ] Each row reads as one sentence.
+- [ ] Verified by: ExplorerChromeUITests/CommandFinderPanelTests.

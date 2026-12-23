@@ -75,6 +75,8 @@ public protocol SettingsSystemServicing: AnyObject {
     func open(_ pane: SystemSettingsPane)
     /// Opens System Settings ▸ General ▸ Language & Region (MAC-G086).
     func openLanguageSettings()
+    /// Opens a page of System Settings by its address (PAL-005).
+    func openSystemSettings(_ url: URL)
     /// Activates Finder so its settings can be changed (DEV-102).
     func openFinderSettings()
     /// Finder's "Remove items from the Trash after 30 days" (`FXRemoveOldTrashItems`, DEV-102).
@@ -222,6 +224,10 @@ public final class LiveSettingsSystemServices: SettingsSystemServicing {
 
     public func openLanguageSettings() {
         guard let url = URL(string: "x-apple.systempreferences:com.apple.Localization-Settings.extension") else { return }
+        openSystemSettings(url)
+    }
+
+    public func openSystemSettings(_ url: URL) {
         NSWorkspace.shared.open(url)
     }
 

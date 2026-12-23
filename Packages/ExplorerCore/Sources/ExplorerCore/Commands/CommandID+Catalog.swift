@@ -472,6 +472,8 @@ public extension CommandID {
     static let goAirDrop = CommandID("go.airDrop")
     /// Go to Folder…
     static let goGoToFolder = CommandID("go.goToFolder")
+    /// Find Command or Folder…
+    static let goFindCommandOrFolder = CommandID("go.findCommandOrFolder")
     /// New Tab
     static let tabNew = CommandID("tab.new")
     /// Close Tab

@@ -3491,13 +3491,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cleared: recent files, frequent folders and the folders removed from that list, the address bar and Go to Folder history, the search history, Go ▸ Recent Folders, the recent items in the Dock menu, the recent Move To, Copy To and Extract To destinations, and the closed tabs and windows that Reopen Closed Tab brings back."
+            "value": "Cleared: recent files, frequent folders and the folders removed from that list, the address bar and Go to Folder history, the search history, the entries used in Find Command or Folder, Go ▸ Recent Folders, the recent items in the Dock menu, the recent Move To, Copy To and Extract To destinations, and the closed tabs and windows that Reopen Closed Tab brings back."
           }
         },
         "de": {
           "stringUnit": {
             "state": "translated",
-            "value": "Gelöscht werden: zuletzt verwendete Dateien, häufig benutzte Ordner und die daraus entfernten Ordner, der Verlauf der Adressleiste und von „Gehe zum Ordner“, der Suchverlauf, Gehe zu ▸ Benutzte Ordner, die zuletzt benutzten Objekte im Dock-Menü, die letzten Ziele von „Verschieben nach“, „Kopieren nach“ und „Extrahieren nach“ sowie die geschlossenen Tabs und Fenster, die „Geschlossenen Tab wieder öffnen“ zurückholt."
+            "value": "Gelöscht werden: zuletzt verwendete Dateien, häufig benutzte Ordner und die daraus entfernten Ordner, der Verlauf der Adressleiste und von „Gehe zum Ordner“, der Suchverlauf, die in „Befehl oder Ordner finden“ benutzten Einträge, Gehe zu ▸ Benutzte Ordner, die zuletzt benutzten Objekte im Dock-Menü, die letzten Ziele von „Verschieben nach“, „Kopieren nach“ und „Extrahieren nach“ sowie die geschlossenen Tabs und Fenster, die „Geschlossenen Tab wieder öffnen“ zurückholt."
           }
         }
       }

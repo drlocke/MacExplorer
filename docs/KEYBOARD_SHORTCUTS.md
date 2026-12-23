@@ -298,6 +298,7 @@ These commands have different default shortcuts in the two presets. Every other 
 | iCloud Drive | <kbd>⇧⌘I</kbd> | Same | — |
 | Recents | <kbd>⇧⌘F</kbd> | Same | — |
 | AirDrop | <kbd>⇧⌘R</kbd> | Same | — |
+| Find Command or Folder… | <kbd>⌥⌘P</kbd> | Same | — |
 | Go to Folder… | <kbd>⇧⌘G</kbd> | Same | Alt+D, Win+R |
 | Edit Address | <kbd>⌘L</kbd> | Same | Ctrl+L, Alt+D |
 | Show Address History | <kbd>F4</kbd>; <kbd>⌥↓</kbd> (Address Field) | Same | F4, Alt+↓ |

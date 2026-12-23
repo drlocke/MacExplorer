@@ -23,6 +23,7 @@ import Foundation
 /// | `--snapshot-dialog <dialog>` | Also reviews a dialog (a `SnapshotDialog` raw value): `properties` opens Properties of the selected item and reviews each of its tabs (MAC-G088, PANE-165). |
 /// | `--snapshot-tabs <n>` | Opens `n` tabs at the location (1–50). |
 /// | `--snapshot-state <state>` | Puts the window into a transient state before it is rendered (a `SnapshotState` raw value, A11Y-G135). |
+/// | `--snapshot-text <text>` | The text typed in the `command-finder` state (PAL-001; default "new"). |
 /// | `-MXTestForceNOFILE <n>` | Keeps the soft descriptor limit at `n` instead of raising it (OPS-G018, OPS-G022). |
 /// | `-MXTestScreens <json>` | Places windows on this display arrangement (a JSON array of `WindowPlacer.ScreenSnapshot`) instead of the real screens (TABS-G2). |
 ///
@@ -66,6 +67,8 @@ nonisolated struct LaunchArguments: Hashable, Sendable {
     static let snapshotTabs = "--snapshot-tabs"
     /// `--snapshot-state`.
     static let snapshotState = "--snapshot-state"
+    /// `--snapshot-text`.
+    static let snapshotText = "--snapshot-text"
     /// `-MXTestForceNOFILE`.
     static let forceDescriptorLimit = "-MXTestForceNOFILE"
     /// `-MXTestScreens`.
@@ -142,6 +145,8 @@ nonisolated struct LaunchArguments: Hashable, Sendable {
         case comparison
         /// A text of those folders compared line by line (CMP-006).
         case comparisonText = "comparison-text"
+        /// Find Command or Folder… with a typed text (PAL-001).
+        case commandFinder = "command-finder"
     }
 
     /// What `--snapshot` renders.
@@ -172,6 +177,8 @@ nonisolated struct LaunchArguments: Hashable, Sendable {
         var state: SnapshotState? = nil
         /// The least pixels per point of the display the window is rendered on (`nil` = any).
         var scale: Double? = nil
+        /// The text typed in the state ``SnapshotState/commandFinder`` (empty = the empty field).
+        var text: String? = nil
 
         /// The prefix of a search location (`search:<text>` searches Documents for the text).
         static let searchPrefix = "search:"
@@ -255,7 +262,8 @@ nonisolated struct LaunchArguments: Hashable, Sendable {
                 measuresSpare: arguments.contains(Self.snapshotMeasureSpare),
                 tabCount: value(after: Self.snapshotTabs).flatMap(Int.init).map { min(max($0, 1), 50) } ?? 1,
                 state: value(after: Self.snapshotState).flatMap { SnapshotState(rawValue: $0.lowercased()) },
-                scale: value(after: Self.snapshotScale).flatMap(Double.init).flatMap { $0 >= 1 ? $0 : nil }
+                scale: value(after: Self.snapshotScale).flatMap(Double.init).flatMap { $0 >= 1 ? $0 : nil },
+                text: value(after: Self.snapshotText)
             )
         } else {
             snapshot = nil

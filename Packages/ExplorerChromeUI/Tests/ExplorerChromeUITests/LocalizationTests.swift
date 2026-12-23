@@ -9,7 +9,7 @@ import Testing
 struct LocalizationTests {
     static let packageRoot = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
     static let catalogURL = packageRoot.appendingPathComponent("Sources/ExplorerChromeUI/Resources/ExplorerChromeUI.xcstrings")
-    static let prefixes = ["address.", "commandBar.", "detailsPane.", "navigation.", "navigationBar.", "navigationPane.", "search.ui.", "statusBar.", "suggestions.", "tabs.", "tag."]
+    static let prefixes = ["address.", "commandBar.", "commandFinder.", "detailsPane.", "navigation.", "navigationBar.", "navigationPane.", "search.ui.", "statusBar.", "suggestions.", "tabs.", "tag."]
 
     @Test func resourceBundleIsAvailable() {
         #expect(ExplorerChromeUIResources.bundle.bundleURL.pathExtension == "bundle")

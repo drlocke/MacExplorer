@@ -412,6 +412,15 @@ public final class RecordingDialogPresenter: DialogPresenting {
         calls.append(.showSettings(tab))
     }
 
+    /// The settings ``settingsDestinations()`` returns.
+    public var destinations: [SettingsDestination] = []
+    /// The settings that were shown (``showSettings(_:)``).
+    public private(set) var shownDestinations: [SettingsDestination] = []
+
+    public func settingsDestinations() -> [SettingsDestination] { destinations }
+
+    public func showSettings(_ destination: SettingsDestination) { shownDestinations.append(destination) }
+
     public func showShortcutDiagnostics() { calls.append(.showShortcutDiagnostics) }
 
     public func showOnboarding(_ request: OnboardingRequest) async -> OnboardingResult {
@@ -555,7 +564,7 @@ public final class RecordingChromeController: ChromeControlling {
     /// The calls in order ("focusAddressBar", "focusSearchField", "showHistoryMenu", "moveFocus",
     /// "focus", "revealTab", "showTabContextMenu", "showTabOverflowMenu", "showAddressHistory",
     /// "showContextMenuForFocusedElement", "revealInNavigationPane", "renameSelectedNavigationNode",
-    /// "beginRenamingWorkspace").
+    /// "beginRenamingWorkspace", "toggleCommandFinder").
     public private(set) var calls: [String] = []
     /// The address bar focus requests (editing, text).
     public private(set) var addressBarRequests: [(editing: Bool, text: String?)] = []
@@ -646,6 +655,14 @@ public final class RecordingChromeController: ChromeControlling {
         guard showsWorkspaceRows else { return false }
         renamedWorkspaces.append(id)
         return true
+    }
+
+    /// The texts Find Command or Folder… was shown with (``toggleCommandFinder(text:)``).
+    public private(set) var commandFinderTexts: [String] = []
+
+    public func toggleCommandFinder(text: String) {
+        calls.append("toggleCommandFinder")
+        commandFinderTexts.append(text)
     }
 }
 

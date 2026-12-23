@@ -162,6 +162,7 @@ struct StoreEnvironmentTests {
         #expect(StoreFileName.tags == "tags.json")
         #expect(StoreFileName.recentDestinations == "recent-destinations.json")
         #expect(StoreFileName.searchHistory == "search-history.json")
+        #expect(StoreFileName.commandUsage == "command-usage.json")
         #expect(StoreFileName.libraries == "libraries.json")
         #expect(StoreFileName.networkLocations == "mappedDrives.json")
     }

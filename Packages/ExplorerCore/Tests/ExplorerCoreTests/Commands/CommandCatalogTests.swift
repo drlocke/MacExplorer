@@ -13,7 +13,7 @@ struct CommandCatalogTests {
         for id in ids {
             #expect(CommandCatalog.isWellFormed(id), "\(id) does not match the category pattern")
         }
-        #expect(ids.count == 519)
+        #expect(ids.count == 520)
     }
 
     @Test func everyGeneratedConstantHasADescriptorOrIsAnAlias() throws {
@@ -112,8 +112,8 @@ struct CommandCatalogTests {
         // DEV-162 the two buttons of the access-denied page, MAC-G070 Check for Updates…, TAB-083 and
         // TAB-084 four actions and a toggle, TAB-085 and TAB-086 seventeen actions, a toggle, a
         // dynamic list and a submenu, DEV-206 Analyze Disk Space, CMP-001 to CMP-012 eight actions,
-        // four toggles, a dynamic list and two submenus.
-        #expect(kinds[.action] == 350)
+        // four toggles, a dynamic list and two submenus, PAL-001 Find Command or Folder….
+        #expect(kinds[.action] == 351)
         #expect(kinds[.toggle] == 91)
         #expect(kinds[.dynamicList] == 44)
         #expect(kinds[.submenu] == 34)
@@ -404,6 +404,7 @@ struct CommandCatalogTests {
     @Test(arguments: [
         ("address.edit", ["⌘L"]),
         ("go.goToFolder", ["⇧⌘G"]),
+        ("go.findCommandOrFolder", ["⌥⌘P"]),
         ("address.showHistory", ["F4", "⌥↓@A"]),
         ("go.back", ["⌘[", "⌘←@L", "⌫@L"]),
         ("go.forward", ["⌘]", "⌘→@L"]),

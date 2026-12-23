@@ -393,6 +393,15 @@ public final class DialogCoordinator: DialogPresenting {
         makeSettingsWindow().show(tab: tab, section: section)
     }
 
+    public func settingsDestinations() -> [SettingsDestination] { SettingsDestinations.all() }
+
+    public func showSettings(_ destination: SettingsDestination) {
+        switch destination.target {
+        case .settings(let tab, let section, let row): makeSettingsWindow().show(tab: tab, section: section, row: row)
+        case .systemSettings(let url): services.settingsSystem.openSystemSettings(url)
+        }
+    }
+
     /// The Settings window (created on first use).
     @discardableResult
     public func makeSettingsWindow() -> SettingsWindowController {

@@ -22,6 +22,16 @@ struct SettingsTabView: View {
 
     private var model: SettingsModel { models.settings }
 
+    /// Scrolls to the marked row, or to the section without one.
+    private func showHighlight(_ proxy: ScrollViewProxy) {
+        guard let section = model.highlightedSection, section.hasPrefix(tab.rawValue + ".") else { return }
+        if let row = model.highlightedRow {
+            proxy.scrollTo(SettingsRowView.scrollID(row), anchor: .center)
+        } else {
+            proxy.scrollTo(section, anchor: .top)
+        }
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             ScrollViewReader { proxy in
@@ -38,15 +48,12 @@ struct SettingsTabView: View {
                     }
                 }
                 .formStyle(.grouped)
-                .onChange(of: model.highlightedSection) { _, section in
-                    guard let section, section.hasPrefix(tab.rawValue + ".") else { return }
-                    withAnimation(model.reducesMotion ? nil : .default) { proxy.scrollTo(section, anchor: .top) }
+                .onChange(of: [model.highlightedSection, model.highlightedRow]) { old, new in
+                    // The mark of a row that fades must not scroll the form again.
+                    guard new[0] != nil, old[0] != new[0] || new[1] != nil else { return }
+                    withAnimation(model.reducesMotion ? nil : .default) { showHighlight(proxy) }
                 }
-                .onAppear {
-                    if let section = model.highlightedSection, section.hasPrefix(tab.rawValue + ".") {
-                        proxy.scrollTo(section, anchor: .top)
-                    }
-                }
+                .onAppear { showHighlight(proxy) }
             }
             Divider()
             HStack {
@@ -91,6 +98,7 @@ struct SettingsSectionView: View {
             }
             ForEach(section.rows.filter(model.isVisible)) { row in
                 SettingsRowView(models: models, row: row)
+                    .id(SettingsRowView.scrollID(row.id))
             }
         } header: {
             if let title = section.title {
@@ -118,8 +126,19 @@ struct SettingsRowView: View {
 
     private var model: SettingsModel { models.settings }
 
+    /// The identity the form scrolls to.
+    static func scrollID(_ row: String) -> String { "row." + row }
+
     var body: some View {
         control
+            .background {
+                RoundedRectangle(cornerRadius: 6)
+                    .fill(Color.accentColor.opacity(0.2))
+                    .padding(.horizontal, -8)
+                    .padding(.vertical, -6)
+                    .opacity(model.highlightedRow == row.id ? 1 : 0)
+                    .animation(model.reducesMotion ? nil : .easeInOut(duration: 0.3), value: model.highlightedRow)
+            }
             .disabled(!model.isEnabled(row))
             .help(row.key.flatMap(SettingsStrings.help(for:)) ?? "")
             .accessibilityHint(accessibilityHelp)

@@ -24,6 +24,7 @@ and, above all, the code. Where this document and the code disagree, the code is
 - [Preview](#preview)
 - [Comparing](#comparing)
 - [Disk space and duplicates](#disk-space-and-duplicates)
+- [Finding commands and folders](#finding-commands-and-folders)
 - [Persistence](#persistence)
 - [Localization](#localization)
 - [System integration](#system-integration)
@@ -405,6 +406,19 @@ flowchart LR
 - `DuplicateFinder` narrows files down by size and by samples of their contents before it compares
   SHA-256 checksums. The marked files go to the Trash as a normal, undoable operation.
 
+## Finding commands and folders
+
+- `CommandFinderCatalog` (ExplorerCore) derives the commands from `MenuLayout` and `CommandCatalog`, so
+  a new menu item appears in Find Command or Folder… without further work. `keywordKeys` adds words
+  from Windows and Finder. `CommandFinderMatcher` and `CommandFinderRanking` are pure functions.
+- `CommandFinder` (ExplorerModel) holds the entries all windows share, `CommandFinderModel` one use of
+  the panel. The model keeps the `CommandContext` of the moment before the panel became key; commands
+  run through `CommandDispatcher` with it.
+- `CommandFinderPanelController` (ExplorerChromeUI) is a child panel of the browser window. Folders,
+  tabs and files come back as payloads of `go.findCommandOrFolder`, typed paths go through
+  `go.goToFolder`, settings through `DialogPresenting.showSettings(_:)`. The app connects the lists of
+  the menus that are filled when they open (`CommandFinder.menuItems`).
+
 ## Persistence
 
 | Data | Location | Owner |
@@ -417,6 +431,7 @@ flowchart LR
 | Session (windows, tabs, history heads) | `session.json` | `SessionStore` |
 | Workspaces (saved sets of tabs) | `workspaces.json` | `WorkspaceStore` |
 | Address and search history | `address-history.json`, `search-history.json` | ExplorerStores |
+| Entries used in Find Command or Folder… | `command-usage.json` | `CommandUsageStore` |
 | Trash ledger | `trash-ledger.json` | ExplorerOperations `TrashLedger` |
 | Operation journals | `Operations/` | ExplorerOperations |
 | New item templates, Send To entries | `Templates/`, `SendTo/` | ExplorerOperations, ExplorerCommands |

@@ -89,9 +89,35 @@ enum WindowSnapshot {
             if let buttons = window.standardWindowButton(.closeButton)?.superview, buttons !== content, !buttons.isDescendant(of: content) {
                 draw(buttons, in: context)
             }
+            // A panel that takes the keyboard (Find Command or Folder…) belongs to the picture.
+            for panel in window.childWindows ?? [] where panel.isVisible && panel.canBecomeKey {
+                draw(panel, over: window, in: context)
+            }
         }
         NSGraphicsContext.restoreGraphicsState()
         return context.makeImage()
+    }
+
+    /// Draws a child panel at its place over the window, with a shadow.
+    private static func draw(_ panel: NSWindow, over window: NSWindow, in context: CGContext) {
+        guard let content = panel.contentView else { return }
+        content.layoutSubtreeIfNeeded()
+        content.displayIfNeeded()
+        let bounds = NSRect(origin: .zero, size: panel.frame.size)
+        let radius = (content as? GlassSurfaceView)?.cornerRadius ?? 0
+        let shape = CGPath(roundedRect: bounds, cornerWidth: radius, cornerHeight: radius, transform: nil)
+        context.saveGState()
+        context.translateBy(x: panel.frame.minX - window.frame.minX, y: panel.frame.minY - window.frame.minY)
+        context.saveGState()
+        context.setShadow(offset: CGSize(width: 0, height: -10), blur: 50, color: NSColor.black.withAlphaComponent(0.45).cgColor)
+        context.addPath(shape)
+        context.setFillColor(NSColor.windowBackgroundColor.cgColor)
+        context.fillPath()
+        context.restoreGState()
+        context.addPath(shape)
+        context.clip()
+        draw(content, in: context)
+        context.restoreGState()
     }
 
     /// Draws a view and its subviews at their window positions.

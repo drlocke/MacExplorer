@@ -122,6 +122,8 @@ public final class ExplorerWindowController: NSWindowController, NSWindowDelegat
     private var shownContentTabIDs: [UUID] = []
     /// The two sides of a tab with two folders (TAB-083), built when first needed.
     private(set) lazy var splitContent = SplitContentViewController(windowModel: windowModel, dependencies: dependencies)
+    /// Find Command or Folder… (PAL-001), built when first needed.
+    private(set) var commandFinder: CommandFinderPanelController?
     /// The active tab the key-view loop was last chained for.
     private var keyLoopTabID: UUID?
     private var snapshotView: NSImageView?
@@ -919,6 +921,17 @@ public final class ExplorerWindowController: NSWindowController, NSWindowDelegat
         navigationBar.buttons.showHistoryMenu(direction)
     }
 
+    /// Find Command or Folder… (`go.findCommandOrFolder`, PAL-001); a second time closes it.
+    public func toggleCommandFinder(text: String) {
+        if let commandFinder, commandFinder.isShown {
+            commandFinder.close()
+        } else if let window {
+            let finder = commandFinder ?? CommandFinderPanelController(windowModel: windowModel, dependencies: dependencies)
+            commandFinder = finder
+            finder.show(over: window, text: text)
+        }
+    }
+
     /// F4 (`address.showHistory`): the address history (NAV-063).
     public func showAddressHistory() {
         showChromeTemporarily()
@@ -1078,6 +1091,7 @@ public final class ExplorerWindowController: NSWindowController, NSWindowDelegat
 
     public func windowWillClose(_ notification: Notification) {
         placement.cancel()
+        commandFinder?.close(returnsFocus: false)
         panes.tearDown()
         if windowModel.preview === self { windowModel.preview = nil }
         navigationBar.addressBar.hideSuggestions()
@@ -1096,6 +1110,7 @@ public final class ExplorerWindowController: NSWindowController, NSWindowDelegat
 
     public func windowDidResize(_ notification: Notification) {
         rootView.needsLayout = true
+        commandFinder?.windowDidResize()
         if window?.inLiveResize == false { placement.windowFrameChanged() }
     }
 

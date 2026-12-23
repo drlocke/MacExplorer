@@ -90,6 +90,9 @@ shot   preview-picture-dark      en dark  Pictures  --snapshot-layout largeIcons
 shot   preview-text-light        en light Documents --snapshot-layout details --snapshot-pane preview --snapshot-select "Meeting notes.md" --snapshot-width 1400
 # The details pane with a selected file (wider window, like the Markdown preview).
 shot   details-pane-light        en light Documents --snapshot-layout details --snapshot-pane details --snapshot-select "Budget 2026.csv" --snapshot-width 1400
+# Find Command or Folder… with a typed text and a selected file.
+shot   command-finder-light      en light Documents --snapshot-layout details --snapshot-select "Budget 2026.csv" --snapshot-state command-finder --snapshot-text "new"
+shot   command-finder-dark       en dark  Documents --snapshot-layout details --snapshot-select "Budget 2026.csv" --snapshot-state command-finder --snapshot-text "new"
 # Other layouts.
 shot   layout-tiles-light        en light Documents --snapshot-layout tiles
 shot   layout-content-light      en light Documents --snapshot-layout content

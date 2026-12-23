@@ -116,6 +116,9 @@ public final class AppModel {
     /// Canonical and effective shortcuts (MENUS-G2).
     public var keyBindings: KeyBindingRegistry { storageKeyBindings }
     @ObservationIgnored private var storageKeyBindings: KeyBindingRegistry! // lint:allow implicitly unwrapped "…Registry!", not try!
+    /// The entries of Find Command or Folder… (PAL-002).
+    public var commandFinder: CommandFinder { storageCommandFinder }
+    @ObservationIgnored private var storageCommandFinder: CommandFinder!
     /// The start location (NAV-120, TAB-035).
     public var startLocations: StartLocationResolver { storageStartLocations }
     @ObservationIgnored private var storageStartLocations: StartLocationResolver!
@@ -304,6 +307,7 @@ public final class AppModel {
         storageClipboard = FileClipboard(app: self)
         storageDispatcher = CommandDispatcher(app: self)
         storageKeyBindings = KeyBindingRegistry(app: self)
+        storageCommandFinder = CommandFinder(app: self)
         storageOpenIntents = OpenIntentResolver(app: self)
         storageOpenRouter = OpenRequestRouter(app: self)
         storageLinks = LinkOpening(app: self)
@@ -1532,6 +1536,7 @@ public final class AppModel {
     public func clearHistory() {
         stores.clearHistory()
         closedItems.clear()
+        commandFinder.forgetHistory()
         onHistoryCleared?()
         modelEvents.send(.historyCleared)
     }

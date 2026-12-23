@@ -58,7 +58,7 @@ The four search check boxes of the Windows 7 dialog (partial matches, natural la
 | General | Start location, how folders and tabs open, clicking, startup and session restore, the global shortcuts, windows on several displays, notifications and sounds, language |
 | View | Folder views, the Windows "Advanced settings" list (hidden items, file name extensions, check boxes…), sorting, size and date formats, Details view, thumbnails, status bar, preview pane and Quick Look, network volumes |
 | Search | Spotlight index use, non-indexed locations, default search scope, typing behavior, name and content matching, the index overview |
-| Privacy | Recent files and frequent folders on Home, search and address history, Clear MacExplorer History… |
+| Privacy | Recent files and frequent folders on Home, search and address history (also what you used in Find Command or Folder…), Clear MacExplorer History… |
 | Navigation | Navigation pane contents and look, tags, This Mac and Network, address bar, Home sections, Gallery, Import Finder Sidebar… |
 | Files | Copy and move, Delete and Trash, naming of copies and aliases, Copy as Path, templates and Send To, archives and disk images, drag and drop, undo, context menus |
 | Keyboard | The shortcut preset (Windows or Finder-compatible), Return and Delete key behavior, mouse and drag, the shortcut editor |

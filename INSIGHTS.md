@@ -1177,3 +1177,15 @@ platform integration. Newest entries at the top of each section.
 - A view that takes over new models must re-read them through its `ObservationTracker`
   (`updateNow()`). A plain `update()` call shows the right values once but keeps observing the old
   models: the sides of a second split tab stayed at "0 items" until a click.
+
+## Findings (command finder)
+
+- A key-capable child panel passes chords it does not handle on to the menu bar, and the commands then
+  act on the browser window behind it: `⌘⌫` in a text field of the panel would move the selection to the
+  Trash. `CommandFinderPanelController` keeps every chord with `⌘` or `⌃` and lets a short list pass.
+- `NSPanel.hidesOnDeactivate` hides the panel in snapshots and hosted tests, where the app is not
+  active. Close it in `windowDidResignKey` instead.
+- Capture the `CommandContext` before the panel becomes key. Afterwards the first responder is the
+  field of the panel, and every command that needs the file list is unavailable.
+- `LocalizationOverride` is task-local: a detached task that prepares texts in both languages has to
+  set the language itself.

@@ -374,7 +374,11 @@ final class SnapshotSession {
                 await Self.show(pane, in: window, controller: assembly.controller, environment: environment)
             }
             if let state = request.state {
-                await Self.enter(state, tab: tab, window: window, controller: assembly.controller, environment: environment)
+                if state == .commandFinder {
+                    await Self.showCommandFinder(typing: request.text ?? "new", controller: assembly.controller, environment: environment)
+                } else {
+                    await Self.enter(state, tab: tab, window: window, controller: assembly.controller, environment: environment)
+                }
             }
             try? await Task.sleep(for: .milliseconds(600))
             await Self.waitForThumbnails(environment.thumbnailService)
@@ -505,7 +509,19 @@ final class SnapshotSession {
             await showDiskSpace(.duplicates, tab: tab, until: deadline)
         case .comparison, .comparisonText:
             await showComparison(in: window, innerPath: state == .comparisonText ? "Texts/Offer.md" : "")
+        case .commandFinder:
+            await showCommandFinder(typing: "new", controller: controller, environment: environment)
         }
+    }
+
+    /// Opens Find Command or Folder… with a text; the picture includes the panel.
+    private static func showCommandFinder(typing text: String, controller: ExplorerWindowController, environment: AppEnvironment) async {
+        environment.app.keyWindowID = controller.windowModel.id
+        controller.window?.makeKeyAndOrderFront(nil)
+        controller.toggleCommandFinder(text: text)
+        // Pins, recent folders and the items of the menus arrive a moment after the panel.
+        try? await Task.sleep(for: .seconds(1))
+        if controller.window?.childWindows?.contains(where: \.canBecomeKey) != true { Log.app.error("Snapshot: Find Command or Folder… did not open") }
     }
 
     /// Analyses the tab's folder and shows a list of the finished analysis.

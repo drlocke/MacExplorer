@@ -205,6 +205,25 @@ enum ChromeMenuEntries {
     }
 }
 
+/// ExplorerCommands' dynamic menu entries as entries of Find Command or Folder… (PAL-004): the
+/// templates of New ▸, the apps of Open With ▸, the columns of Sort By ▸ …
+enum CommandFinderMenuItems {
+    /// The provider over the command handlers' lists; disabled items stay out.
+    static func provider(_ menus: DynamicCommandMenus) -> (CommandFinderCatalog.DynamicList, CommandContext) async -> [CommandFinderMenuItem] {
+        { list, context in
+            guard DynamicCommandMenus.supportedSources.contains(list.source) else { return [] }
+            return await menus.entries(for: list.source, parent: list.command, in: context).compactMap(item)
+        }
+    }
+
+    /// One entry.
+    static func item(_ entry: CommandMenuEntry) -> CommandFinderMenuItem? {
+        guard entry.kind == .item, entry.isEnabled, let command = entry.command else { return nil }
+        let icon: CommandFinderEntry.Icon? = entry.iconURL.map { .file($0) } ?? entry.symbolName.map { .symbol($0) }
+        return CommandFinderMenuItem(command: command, payload: entry.payload, title: entry.title, icon: icon)
+    }
+}
+
 // MARK: - Application actions
 
 /// The app's `ApplicationActionPerforming`: ExplorerCommands' AppKit actions, with the window
