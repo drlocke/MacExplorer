@@ -11,6 +11,8 @@
 # fixture home ("alex", neutral sample files and pictures) with default settings and no access to
 # your own files, settings, history or pasteboard. Build the app first (`make build` or
 # `make debug`); this script never builds. Look at every image before committing it.
+#
+# The windows open on a Retina display (`--snapshot-scale 2`), so one has to be connected and awake.
 set -euo pipefail
 ROOT=${0:A:h:h}
 APP="$ROOT/build/Products.noindex/MacExplorer.app/Contents/MacOS/MacExplorer"
@@ -37,7 +39,7 @@ render() {
   local NAME=$1 LANGUAGE=$2 APPEARANCE=$3 LOCATION=$4
   shift 4
   rm -f "$WORK/$NAME".{png,json,log}
-  if "$APP" --snapshot "$WORK" --snapshot-name "$NAME" --snapshot-location "$LOCATION" --snapshot-appearance "$APPEARANCE" "$@" \
+  if "$APP" --snapshot "$WORK" --snapshot-name "$NAME" --snapshot-location "$LOCATION" --snapshot-appearance "$APPEARANCE" --snapshot-scale 2 "$@" \
        -MacExplorerLanguage "$LANGUAGE" -AppleLanguages "($LANGUAGE)" -ApplePersistenceIgnoreState YES > "$WORK/$NAME.log" 2>&1 \
      && [[ -s "$WORK/$NAME.png" ]]; then
     rm -f "$WORK/$NAME.log"
@@ -97,6 +99,21 @@ shot   home-dark                 en dark  home
 shot   this-mac-light            en light thismac
 shot   this-mac-dark             en dark  thismac
 shot   gallery-light             en light gallery
+# Two folders in one tab, and a saved set of tabs in the navigation pane (wider windows, so that the
+# Type columns stay visible).
+shot   two-folders-light         en light Downloads --snapshot-layout details --snapshot-state two-folders --snapshot-width 1320
+shot   two-folders-dark          en dark  Downloads --snapshot-layout details --snapshot-state two-folders --snapshot-width 1320
+shot   workspaces-light          en light Downloads --snapshot-layout details --snapshot-state workspaces --snapshot-width 1320
+shot   workspaces-dark           en dark  Downloads --snapshot-layout details --snapshot-state workspaces --snapshot-width 1320
+# Two versions of a folder, and of a text inside them.
+shot   comparison-light          en light Documents --snapshot-state comparison
+shot   comparison-dark           en dark  Documents --snapshot-state comparison
+shot   comparison-text-light     en light Documents --snapshot-state comparison-text
+shot   comparison-text-dark      en dark  Documents --snapshot-state comparison-text
+# What uses the space in the home folder.
+shot   disk-space-light          en light "~" --snapshot-state disk-space
+shot   disk-space-dark           en dark  "~" --snapshot-state disk-space
+shot   duplicates-light          en light "~" --snapshot-state duplicates
 # A German example (the UI follows the system language).
 shot   window-details-light-de   de light Documents --snapshot-layout details
 shot   home-light-de             de light home

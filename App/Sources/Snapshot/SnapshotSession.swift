@@ -7,6 +7,7 @@ import ExplorerDesign
 import ExplorerDialogsUI
 import ExplorerFileSystem
 import ExplorerModel
+import ExplorerPreview
 import Foundation
 import ImageIO
 import UniformTypeIdentifiers
@@ -77,7 +78,8 @@ enum SnapshotFixture {
         try Data("Installer notes\n".utf8).write(to: notes)
         try manager.setAttributes([.modificationDate: reference, .creationDate: reference], ofItemAtPath: notes.path)
         // A PDF for the preview pane's document states (A11Y-G135); the movie follows in
-        // ``writeMovie(in:)``. Downloads is in none of the documentation's screenshots.
+        // ``writeMovie(in:)``. The documentation's screenshots show Downloads only with the files
+        // of ``addDownloads(to:)``.
         let manual = downloads.appending(component: manualName) // posix-name: fixture file name
         try writePDF(to: manual, text: "MacExplorer Manual")
         try manager.setAttributes([.modificationDate: reference, .creationDate: reference], ofItemAtPath: manual.path)
@@ -88,6 +90,7 @@ enum SnapshotFixture {
         try manager.setAttributes([.modificationDate: reference, .creationDate: reference], ofItemAtPath: data.path)
         let alias = downloads.appending(component: aliasName) // posix-name: fixture file name
         try URL.writeBookmarkData(try notes.bookmarkData(options: .suitableForBookmarkFile, includingResourceValuesForKeys: nil, relativeTo: nil), to: alias)
+        try manager.setAttributes([.modificationDate: reference, .creationDate: reference], ofItemAtPath: alias.path)
         let pictures = home.appending(component: "Pictures", directoryHint: .isDirectory)
         for (index, picture) in Self.pictures.enumerated() {
             let url = pictures.appending(component: picture.name) // posix-name: fixture file names
@@ -134,7 +137,12 @@ enum SnapshotFixture {
 
     /// Makes the unreadable folder of an earlier fixture below `root` removable again.
     static func unlock(in root: URL) {
-        let locked = root.appending(components: "Users", "alex", lockedFolderName, directoryHint: .isDirectory) // posix-name: fixture folder name
+        unlock(home: root.appending(components: "Users", "alex", directoryHint: .isDirectory))
+    }
+
+    /// Makes the unreadable folder of a fixture home removable.
+    static func unlock(home: URL) {
+        let locked = home.appending(component: lockedFolderName, directoryHint: .isDirectory) // posix-name: fixture folder name
         try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: locked.path)
     }
 
@@ -333,12 +341,19 @@ final class SnapshotSession {
             await SnapshotFixture.seed(environment, home: home)
             fixtureTime += ContinuousClock.now - seedStart
             let location = Self.location(for: request.location, home: home)
+            // Home names the parent folder of each pin: "/Users" on a Mac, but the temporary folder
+            // for the fixture's home folder, which no picture may show.
+            if location == .home { environment.app.stores.quickAccess.unpin(home) }
             let window = await environment.app.openWindow(at: location)
             guard let assembly = environment.windowFactory.assembly(for: window.id), let nsWindow = assembly.window, let tab = window.activeTab else {
                 return nil
             }
             nsWindow.setContentSize(NSSize(width: request.width.map { CGFloat($0) } ?? Self.windowSize.width, height: Self.windowSize.height))
-            nsWindow.center()
+            if let scale = request.scale {
+                guard Self.center(nsWindow, onDisplayWithScale: scale) else { return nil }
+            } else {
+                nsWindow.center()
+            }
             await Self.waitUntilLoaded(tab)
             // `--snapshot-tabs`: more tabs at the location, the first stays active.
             for _ in 1..<max(request.tabCount, 1) { window.openTab(at: location, activate: false) }
@@ -362,12 +377,13 @@ final class SnapshotSession {
                 await Self.enter(state, tab: tab, window: window, controller: assembly.controller, environment: environment)
             }
             try? await Task.sleep(for: .milliseconds(600))
+            await Self.waitForThumbnails(environment.thumbnailService)
             nsWindow.displayIfNeeded()
             // The stem names the language the window was rendered in (forced, else the one macOS chose).
             let language = arguments.language ?? Bundle.main.preferredLocalizations.first
             let stem = request.fileStem(language: language)
             let file = request.outputDirectory.appending(component: stem + ".png") // posix-name: sanitized file stem
-            guard WindowSnapshot.write(nsWindow, to: file) else { return nil }
+            guard WindowSnapshot.write(nsWindow, to: file, webPictures: await WindowSnapshot.webPictures(in: nsWindow)) else { return nil }
             // The reviewed dialogs are rendered as `<stem>-<window>.png` (A11Y-G135).
             let outputDirectory = request.outputDirectory
             SnapshotDialogs.picture = { name, window in
@@ -396,6 +412,17 @@ final class SnapshotSession {
             Log.app.error("The snapshot fixture could not be created: \(error.localizedDescription, privacy: .public)")
             return nil
         }
+    }
+
+    /// Centers the window on a display with at least `scale` pixels per point (`--snapshot-scale`;
+    /// `NSWindow.center()` always takes the main display). `false` when no such display is connected.
+    private static func center(_ window: NSWindow, onDisplayWithScale scale: Double) -> Bool {
+        guard let screen = NSScreen.screens.first(where: { $0.backingScaleFactor >= scale }) else {
+            Log.app.error("Snapshot: no display with \(scale) pixels per point is connected")
+            return false
+        }
+        window.setFrameOrigin(NSPoint(x: screen.visibleFrame.midX - window.frame.width / 2, y: screen.visibleFrame.midY - window.frame.height / 2))
+        return true
     }
 
     /// Opens Properties of the tab's selected item (else "Meeting notes.md" of Documents) and
@@ -484,6 +511,11 @@ final class SnapshotSession {
     /// Analyses the tab's folder and shows a list of the finished analysis.
     private static func showDiskSpace(_ mode: StorageView.Mode, tab: TabModel, until deadline: ContinuousClock.Instant) async {
         guard let folder = tab.folderURL else { return }
+        do {
+            try SnapshotFixture.addLargeFiles(to: tab.app.homeDirectory)
+        } catch {
+            Log.app.error("Snapshot: the large files could not be created: \(ExplorerError.logDescription(of: error), privacy: .public)")
+        }
         await tab.analyzeDiskSpace(of: folder)
         await tab.showStorageList(mode)
         let storage = tab.app.storage
@@ -495,42 +527,34 @@ final class SnapshotSession {
         try? await Task.sleep(for: .milliseconds(800))
     }
 
-    /// Opens Downloads beside the tab's folder.
+    /// Opens the Invoices folder beside the tab's folder (Downloads) and selects a new invoice.
     private static func showSecondFolder(in window: WindowModel) async {
-        guard let home = window.activeTab?.folderURL?.deletingLastPathComponent() else { return }
-        let downloads = home.appending(component: "Downloads", directoryHint: .isDirectory) // posix-name: standard folder name of the fixture
-        guard let side = window.openSplit(at: .folder(downloads)) else { return }
-        await waitUntilLoaded(side)
+        guard let tab = window.activeTab else { return }
+        do {
+            let invoices = try SnapshotFixture.addDownloads(to: tab.app.homeDirectory)
+            guard let side = window.openSplit(at: .folder(invoices)) else { return }
+            await waitUntilLoaded(side)
+            await select(SnapshotFixture.newInvoiceName, in: tab)
+        } catch {
+            Log.app.error("Snapshot: the downloads could not be created: \(ExplorerError.logDescription(of: error), privacy: .public)")
+        }
     }
 
     /// Creates two versions of a project beside the tab's folder and compares them in the tab.
     private static func showComparison(in window: WindowModel, innerPath: String) async {
         guard let tab = window.activeTab, let folder = tab.folderURL else { return }
-        let roots = ["Project", "Project Backup"].map { folder.appending(component: $0, directoryHint: .isDirectory) } // posix-name: fixture folder names
-        let offer = "# Offer 1001\n\nWebsite with a shop and a blog.\n\nThe price is 4,800 euros.\nDelivery on March 14.\n\nWith kind regards\n"
-        let newOffer = offer.replacingOccurrences(of: "4,800", with: "5,200").replacingOccurrences(of: "\n\nWith", with: "\nPayment within 30 days.\n\nWith")
-        // The left contents, the right contents, and which side is newer (0 = same date).
-        let files: [(path: String, left: String?, right: String?, newer: Double)] = [
-            ("Images/Logo.txt", "logo", "logo", 0), ("Images/Banner.txt", "banner", nil, 0), ("Invoices/Invoice 1001.txt", "Invoice", "Invoice", 0),
-            ("Texts/Offer.md", offer, newOffer, 1), ("Texts/Contact.md", "Contact: alex", "Contact", -1), ("Texts/Imprint.md", "Imprint", "Imprint", 0),
-            ("Notes.txt", nil, "Notes of the first meeting", 0), ("Plan.txt", "Plan A", "Plan B", 0),
-        ]
-        let reference = Date(timeIntervalSinceReferenceDate: 812_000_000)
-        for file in files {
-            for (side, contents) in [file.left, file.right].enumerated() {
-                guard let contents else { continue }
-                let url = roots[side].appending(path: file.path)
-                try? FileManager.default.createDirectory(at: url.deletingLastPathComponent(), withIntermediateDirectories: true)
-                try? Data(contents.utf8).write(to: url)
-                let isNewer = file.newer == (side == 0 ? -1 : 1)
-                try? FileManager.default.setAttributes([.modificationDate: reference.addingTimeInterval(isNewer ? 90_000 : 0)], ofItemAtPath: url.path)
-            }
+        let roots: [URL]
+        do {
+            roots = try SnapshotFixture.makeComparedFolders(in: folder)
+        } catch {
+            Log.app.error("Snapshot: the compared folders could not be created: \(ExplorerError.logDescription(of: error), privacy: .public)")
+            return
         }
         _ = await tab.navigate(to: .comparison(ComparisonRequest(left: roots[0], right: roots[1], innerPath: innerPath)))
         guard let comparison = tab.comparison else { return }
         comparison.activate()
         await comparison.waitUntilComplete()
-        if innerPath.isEmpty { comparison.select(["Plan.txt"]) } else { comparison.step(forward: true) }
+        if innerPath.isEmpty { comparison.select(["Schedule.txt"]) } else { comparison.step(forward: true) }
         try? await Task.sleep(for: .milliseconds(500))
     }
 
@@ -543,7 +567,16 @@ final class SnapshotSession {
             store.save(window.captureWorkspace(name: name, symbolName: symbol))
         }
         if let first = store.workspaces.first { window.openWorkspace(first) }
-        for side in window.activeStripTab?.sides ?? [] { await waitUntilLoaded(side) }
+        let sides = window.activeStripTab?.sides ?? []
+        for side in sides { await waitUntilLoaded(side) }
+        // Works around an app bug: when the window already showed a tab with two folders,
+        // `SplitContentViewController.show(_:)` updates outside its tracker, and the sides read
+        // "0 items" until something it observes changes. Making each side active once does that;
+        // remove this loop when the bug is fixed.
+        for side in sides.reversed() {
+            window.focusSide(side)
+            try? await Task.sleep(for: .milliseconds(200))
+        }
         window.navigationTree.workspacesChanged()
     }
 
@@ -649,6 +682,18 @@ final class SnapshotSession {
                 try? await Task.sleep(for: .milliseconds(50))
             }
         }
+    }
+
+    /// Waits until no thumbnail is outstanding (bounded): on a busy Mac they take longer than the
+    /// window, and the picture would show the generic icons.
+    static func waitForThumbnails(_ service: ThumbnailService) async {
+        guard await service.pendingJobCount > 0 else { return }
+        let deadline = ContinuousClock.now.advanced(by: .seconds(30))
+        while await service.pendingJobCount > 0, ContinuousClock.now < deadline {
+            try? await Task.sleep(for: .milliseconds(50))
+        }
+        // The cells fade the last thumbnail in.
+        try? await Task.sleep(for: .milliseconds(400))
     }
 
     /// Waits until the tab's view settings are resolved for its location (bounded).

@@ -2,6 +2,7 @@ import AppKit
 import ExplorerCore
 import ExplorerDesign
 import Foundation
+import WebKit
 
 /// Renders a window's content into a PNG (the snapshot mode of `make snapshots` and Debug ▸
 /// Render Window Snapshot).
@@ -14,19 +15,54 @@ import Foundation
 /// left out (the window background shows through) and its subviews are rendered one by one, each
 /// clipped to its visible part. Flipped views get the flip applied to the context, because a
 /// layer tree is laid out top-down only relative to its superlayer. The image starts with the
-/// window background colour.
+/// window background colour. Web views draw in another process, so their layers are empty here;
+/// ``webPictures(in:)`` asks WebKit for their pictures.
 enum WindowSnapshot {
+    /// The picture of a web view and its place in the window.
+    struct WebPicture {
+        var frame: NSRect
+        var image: CGImage
+    }
+
+    /// The pictures of the window's visible web views (rendered web and Markdown previews).
+    static func webPictures(in window: NSWindow) async -> [WebPicture] {
+        func webViews(in view: NSView) -> [WKWebView] {
+            if view.isHidden { return [] }
+            if let web = view as? WKWebView { return [web] }
+            return view.subviews.flatMap(webViews)
+        }
+        var pictures: [WebPicture] = []
+        for view in window.contentView.map(webViews) ?? [] {
+            // The page loads once its process runs and the content rules are compiled, which takes
+            // long on a busy Mac.
+            let deadline = ContinuousClock.now + .seconds(60)
+            while view.url == nil || view.isLoading, ContinuousClock.now < deadline { try? await Task.sleep(for: .milliseconds(50)) }
+            if view.url == nil || view.isLoading { Log.app.error("Snapshot: a web view did not finish loading") }
+            do {
+                let picture = try await view.takeSnapshot(configuration: nil)
+                guard let image = picture.cgImage(forProposedRect: nil, context: nil, hints: nil) else { continue }
+                pictures.append(WebPicture(frame: view.convert(view.bounds, to: nil), image: image))
+            } catch {
+                Log.app.error("A web view could not be rendered: \(ExplorerError.logDescription(of: error), privacy: .public)")
+            }
+        }
+        return pictures
+    }
+
     /// The PNG of a window, `nil` when it has no content or no bitmap could be allocated.
-    static func pngData(of window: NSWindow) -> Data? {
-        guard let image = image(of: window) else { return nil }
+    static func pngData(of window: NSWindow) -> Data? { pngData(of: window, webPictures: []) }
+
+    /// The PNG of a window with the pictures of its web views.
+    static func pngData(of window: NSWindow, webPictures: [WebPicture]) -> Data? {
+        guard let image = image(of: window, webPictures: webPictures) else { return nil }
         let bitmap = NSBitmapImageRep(cgImage: image)
         bitmap.size = window.frame.size
         return bitmap.representation(using: .png, properties: [:])
     }
 
     /// The rendered image of a window at its backing scale: the window background, the content
-    /// view's subtree, then the title-bar buttons.
-    static func image(of window: NSWindow) -> CGImage? {
+    /// view's subtree, then the pictures of its web views and the title-bar buttons.
+    static func image(of window: NSWindow, webPictures: [WebPicture] = []) -> CGImage? {
         guard let content = window.contentView, let frameView = content.superview ?? Optional(content) else { return nil }
         frameView.layoutSubtreeIfNeeded()
         frameView.displayIfNeeded()
@@ -49,6 +85,7 @@ enum WindowSnapshot {
             for view in content.subviews {
                 draw(view, in: context)
             }
+            for picture in webPictures { context.draw(picture.image, in: picture.frame) }
             if let buttons = window.standardWindowButton(.closeButton)?.superview, buttons !== content, !buttons.isDescendant(of: content) {
                 draw(buttons, in: context)
             }
@@ -139,8 +176,8 @@ enum WindowSnapshot {
 
     /// Writes the PNG of a window to `url`; returns whether it was written.
     @discardableResult
-    static func write(_ window: NSWindow, to url: URL) -> Bool {
-        guard let data = pngData(of: window) else {
+    static func write(_ window: NSWindow, to url: URL, webPictures: [WebPicture] = []) -> Bool {
+        guard let data = pngData(of: window, webPictures: webPictures) else {
             Log.app.error("The window snapshot could not be rendered")
             return false
         }
