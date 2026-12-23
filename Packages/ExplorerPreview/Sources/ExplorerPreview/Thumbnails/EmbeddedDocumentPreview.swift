@@ -1,4 +1,3 @@
-import Compression
 import ExplorerCore
 import Foundation
 import UniformTypeIdentifiers
@@ -51,93 +50,5 @@ enum EmbeddedDocumentPreview {
             if let data = archive.data(at: path, maximumSize: maximumImageSize) { return data }
         }
         return nil
-    }
-}
-
-/// A minimal read-only ZIP reader for the embedded preview of iWork documents: the central
-/// directory is parsed with ExplorerCore's `ZipFormat`, stored and deflated entries are read.
-struct EmbeddedZip {
-    enum ReaderError: Error {
-        case notZip
-        case truncated
-        case corrupt
-    }
-
-    let url: URL
-    let fileSize: UInt64
-    private let records: [String: ZipFormat.CentralDirectoryEntry]
-
-    /// Reads the central directory (blocking).
-    init(url: URL) throws {
-        self.url = url
-        let handle = try FileHandle(forReadingFrom: url)
-        defer { try? handle.close() }
-        guard let head = try handle.read(upToCount: 4), head.elementsEqual([0x50, 0x4B, 0x03, 0x04]) else { throw ReaderError.notZip }
-        let size = try handle.seekToEnd()
-        fileSize = size
-        let tailLength = min(UInt64(ZipFormat.maximumTailLength), size)
-        try handle.seek(toOffset: size - tailLength)
-        let tail = try handle.read(upToCount: Int(tailLength)) ?? Data()
-        var end = try ZipFormat.locateEndOfCentralDirectory(inTail: tail, tailOffset: size - tailLength)
-        if let zip64Offset = end.zip64RecordOffset {
-            try handle.seek(toOffset: zip64Offset)
-            let record = try handle.read(upToCount: ZipFormat.zip64EndOfCentralDirectoryLength) ?? Data()
-            try end.applyZip64EndOfCentralDirectory(record)
-        }
-        guard end.centralDirectoryOffset + end.centralDirectorySize <= size else { throw ReaderError.truncated }
-        try handle.seek(toOffset: end.centralDirectoryOffset)
-        let directory = try handle.read(upToCount: Int(end.centralDirectorySize)) ?? Data()
-        var records: [String: ZipFormat.CentralDirectoryEntry] = [:]
-        for record in try ZipFormat.parseCentralDirectory(directory, expectedCount: Int(end.totalEntries)) {
-            let name = record.name()
-            records[name.hasPrefix("/") ? String(name.drop { $0 == "/" }) : name] = record
-        }
-        self.records = records
-    }
-
-    /// The uncompressed bytes of the entry at `path`; `nil` when it is missing, encrypted,
-    /// larger than `maximumSize` or unreadable.
-    func data(at path: String, maximumSize: Int) -> Data? {
-        guard let record = records[path], !record.isEncrypted, record.uncompressedSize <= UInt64(maximumSize) else { return nil }
-        guard let handle = try? FileHandle(forReadingFrom: url) else { return nil }
-        defer { try? handle.close() }
-        do {
-            try handle.seek(toOffset: record.localHeaderOffset)
-            guard let header = try handle.read(upToCount: ZipFormat.localFileHeaderLength), header.count == ZipFormat.localFileHeaderLength,
-                  header.prefix(4).elementsEqual([0x50, 0x4B, 0x03, 0x04]) else { return nil }
-            let nameLength = UInt64(header[header.startIndex + 26]) | UInt64(header[header.startIndex + 27]) << 8
-            let extraLength = UInt64(header[header.startIndex + 28]) | UInt64(header[header.startIndex + 29]) << 8
-            let dataOffset = record.localHeaderOffset + UInt64(ZipFormat.localFileHeaderLength) + nameLength + extraLength
-            guard dataOffset + record.compressedSize <= fileSize else { return nil }
-            try handle.seek(toOffset: dataOffset)
-            let compressed = try handle.read(upToCount: Int(record.compressedSize)) ?? Data()
-            guard compressed.count == Int(record.compressedSize) else { return nil }
-            switch record.method {
-            case .stored: return compressed
-            case .deflated: return try Self.inflate(compressed, maximumSize: maximumSize)
-            default: return nil
-            }
-        } catch {
-            return nil
-        }
-    }
-
-    /// Inflates a raw DEFLATE stream (RFC 1951, `COMPRESSION_ZLIB`).
-    static func inflate(_ data: Data, maximumSize: Int) throws -> Data {
-        var output = Data()
-        let filter = try OutputFilter(.decompress, using: .zlib) { chunk in
-            if let chunk { output.append(chunk) }
-        }
-        var offset = 0
-        let step = 256 * 1_024
-        while offset < data.count {
-            let end = min(offset + step, data.count)
-            try filter.write(data[data.startIndex + offset..<data.startIndex + end])
-            offset = end
-            guard output.count <= maximumSize else { throw ReaderError.corrupt }
-        }
-        try filter.finalize()
-        guard output.count <= maximumSize else { throw ReaderError.corrupt }
-        return output
     }
 }

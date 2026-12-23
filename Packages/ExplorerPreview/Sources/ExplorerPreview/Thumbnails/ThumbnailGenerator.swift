@@ -65,15 +65,17 @@ public struct SystemQuickLookThumbnailer: QuickLookThumbnailing {
     }
 }
 
-/// The production thumbnail pipeline (VIEW-151…VIEW-154, VIEW-158, PANE-080):
+/// The production thumbnail pipeline (VIEW-151…VIEW-154, VIEW-158, VIEW-159, PANE-080):
 ///
+/// 0. STL models are drawn by ``ModelThumbnailRenderer``, because Quick Look shows only a flat grey
+///    front view of them; Quick Look follows when that fails.
 /// 1. Quick Look (`QLThumbnailGenerator`, representation `.thumbnail`, icon mode for
 ///    documents), which also covers third-party thumbnail extensions and File Provider
 ///    thumbnails of dataless files.
 /// 2. Local fallbacks when Quick Look has none — never for dataless files: the embedded
 ///    preview of iWork documents, ImageIO for images (EXIF orientation applied), the first PDF
 ///    page, a video frame at min(10 % of the duration, 3 s), embedded audio artwork, a rendered
-///    text page. Encrypted PDFs get no thumbnail.
+///    text page, the picture or the model of a 3MF file. Encrypted PDFs get no thumbnail.
 ///
 /// Fallback reads run on private serial queues with the dataless policy off
 /// (``BlockingWorkQueue``); the number of content reads is counted for tests (VIEW-158:
@@ -81,6 +83,9 @@ public struct SystemQuickLookThumbnailer: QuickLookThumbnailing {
 public final class SystemThumbnailGenerator: ThumbnailGenerating {
     private let quickLook: any QuickLookThumbnailing
     private let queue: BlockingWorkQueue
+    /// 3D models have their own two queues: a large one takes a second and much memory, and must
+    /// not hold up the thumbnails of other files.
+    private let modelQueue: BlockingWorkQueue
     private let contentReadCount = Atomic<Int>(0)
     /// Whether the local fallbacks run (tests of the Quick Look path turn them off).
     public let usesFallbacks: Bool
@@ -88,6 +93,7 @@ public final class SystemThumbnailGenerator: ThumbnailGenerating {
     public init(quickLook: any QuickLookThumbnailing = SystemQuickLookThumbnailer(), queueWidth: Int = ProcessInfo.processInfo.activeProcessorCount, usesFallbacks: Bool = true) {
         self.quickLook = quickLook
         self.queue = BlockingWorkQueue(label: "de.macexplorer.preview.thumbnails", width: max(1, queueWidth), qos: .utility)
+        self.modelQueue = BlockingWorkQueue(label: "de.macexplorer.preview.thumbnails.models", width: min(2, max(1, queueWidth)), qos: .utility)
         self.usesFallbacks = usesFallbacks
     }
 
@@ -106,6 +112,14 @@ public final class SystemThumbnailGenerator: ThumbnailGenerating {
         let isDataless = request.isDataless ? true : try await queue.run { _ in FileProbe.isCloudPlaceholder(url) }
         try Task.checkCancellation()
 
+        if usesFallbacks, !isDataless, ModelFile(url: url) == .stl {
+            do {
+                return try await modelThumbnail(.stl, for: request)
+            } catch is ModelFileError {
+                // Damaged or very large: Quick Look may still have a picture.
+            }
+            try Task.checkCancellation()
+        }
         if let (image, lowQuality) = try await quickLook.thumbnail(for: url, pointSize: request.pointSize, scale: request.scale, iconMode: style == .document) {
             var thumbnail = ThumbnailImage(cgImage: image, scale: request.scale, source: .quickLook, isDocumentStyle: style == .document, isLowQuality: lowQuality)
             if request.includesMediaDuration, !isDataless { thumbnail.mediaDuration = await Self.mediaDuration(of: url, type: request.contentType) }
@@ -124,6 +138,13 @@ public final class SystemThumbnailGenerator: ThumbnailGenerating {
         let pixels = request.pixelSize
         let url = request.url
         let scale = request.scale
+        if ModelFile(url: url) == .threeMF {
+            do {
+                return try await modelThumbnail(.threeMF, for: request)
+            } catch is ModelFileError {
+                throw ThumbnailGenerationError.noThumbnail
+            }
+        }
         if EmbeddedDocumentPreview.handles(url, contentType: request.contentType) {
             contentReadCount.add(1, ordering: .relaxed)
             let image = try await queue.run { flag in try Self.embeddedPreviewThumbnail(url: url, pixelSize: pixels, flag: flag) }
@@ -155,6 +176,19 @@ public final class SystemThumbnailGenerator: ThumbnailGenerating {
             return ThumbnailImage(cgImage: image, scale: scale, source: .textPage, isDocumentStyle: true)
         }
         throw ThumbnailGenerationError.noThumbnail
+    }
+
+    /// The picture a slicer stored in a 3MF file, else the model drawn from its triangles (VIEW-159).
+    private func modelThumbnail(_ format: ModelFile, for request: ThumbnailRequest) async throws -> ThumbnailImage {
+        contentReadCount.add(1, ordering: .relaxed)
+        let url = request.url, pixels = request.pixelSize
+        let (image, source) = try await modelQueue.run { flag -> (CGImage, ThumbnailSource) in
+            try flag.check()
+            if format == .threeMF, let picture = try ModelPicture.read(url: url, pixelSize: pixels, flag: flag) { return (picture, .embeddedPreview) }
+            let geometry = try format.geometry(of: url, flag: flag)
+            return (try ModelThumbnailRenderer.render(geometry, pixelSize: pixels, flag: flag), .model)
+        }
+        return ThumbnailImage(cgImage: image, scale: request.scale, source: source)
     }
 
     /// An ImageIO thumbnail with the EXIF orientation applied and the aspect ratio kept.

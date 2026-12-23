@@ -143,7 +143,9 @@ public enum ThumbnailSource: String, Sendable, Hashable {
     case audioArtwork
     /// A rendered text page.
     case textPage
-    /// The preview image a document embeds (Pages, Keynote, Numbers; VIEW-153).
+    /// A 3D model drawn by MacExplorer (STL, 3MF; VIEW-159).
+    case model
+    /// The preview image a document embeds (Pages, Keynote, Numbers, VIEW-153; 3MF, VIEW-159).
     case embeddedPreview
     /// A composite folder icon with contents previews (VIEW-155).
     case folderComposite

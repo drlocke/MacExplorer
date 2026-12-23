@@ -11,7 +11,7 @@ import WebKit
 @testable import ExplorerPreview
 
 /// A11Y-G049: no keyboard traps. With focus inside each preview type (HTML, PDF, text, image,
-/// video, Quick Look), F6 and ⇧F6 move focus out of the pane, because the pane hands them to
+/// video, Quick Look, 3D model), F6 and ⇧F6 move focus out of the pane, because the pane hands them to
 /// the menu's Move Focus to Next/Previous Pane items before the embedded view sees them.
 @Suite(.timeLimit(.minutes(3)))
 @MainActor
@@ -68,7 +68,7 @@ struct PreviewKeyboardTrapTests {
     }
 
     enum Kind: String, CaseIterable, Sendable {
-        case html, pdf, text, image, video, quickLook
+        case html, pdf, text, image, video, quickLook, model
     }
 
     /// The fixture file of a preview kind.
@@ -86,6 +86,8 @@ struct PreviewKeyboardTrapTests {
             return try await MediaFixtures.writeMovie(to: folder.url("clip.mov"), seconds: 1)
         case .quickLook:
             return try FormatFixtures.writeDOCX(to: folder.url("report.docx"))
+        case .model:
+            return try ModelFixtures.writeBox3MF(to: folder.url("box.3mf"), in: folder)
         }
     }
 
@@ -96,7 +98,7 @@ struct PreviewKeyboardTrapTests {
         case .html: return ViewTesting.subviews(of: WKWebView.self, in: root).first
         case .pdf: return ViewTesting.subviews(of: PDFView.self, in: root).first
         case .text: return ViewTesting.subviews(of: NSTextView.self, in: root).first
-        case .image: return content.preferredFocusView
+        case .image, .model: return content.preferredFocusView
         case .video: return ViewTesting.subviews(of: AVPlayerView.self, in: root).first
         case .quickLook: return ViewTesting.subviews(of: QLPreviewView.self, in: root).first
         }
