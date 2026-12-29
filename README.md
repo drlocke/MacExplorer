@@ -91,8 +91,10 @@ time.
 - **Find Command or Folder…** (⌥⌘P): one search field for every command, folder, open tab and setting,
   also with the words you know from Windows.
 - **Servers**: your servers in groups, with their status and every way in. Files open in MacExplorer,
-  the rest opens Terminal, the Windows App or Screen Sharing.
-- **Home, Gallery, This Mac and Network** pages and a navigation pane tree with Quick access.
+  the rest opens Terminal, the Windows App or Screen Sharing. Passwords for files and Terminal can be
+  saved in your keychain.
+- **Home, Gallery, This Mac and Network** pages and a navigation pane tree with Quick access, whose
+  sections you fold and put in your own order.
 
 **Views and panes**
 

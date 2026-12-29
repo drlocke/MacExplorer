@@ -43,7 +43,8 @@
 <h2 id="servers">Your servers</h2>
 <p>Servers at the bottom of the navigation pane keeps your servers in groups, with every way into them. Click the + button to add one: type its address or paste a link such as <code>smb://nas/photos</code>, and MacExplorer suggests the ways in. A click on a server uses the first one; the arrow next to it shows the others. To put Servers or Workspaces somewhere else in the pane, drag the title. Files open in MacExplorer, Terminal, Remote Desktop and Screen Sharing open their app.</p>
 <p>A click on a group shows its servers with their status and a button for each way in. MacExplorer checks a server only when you open it, when its group is shown, or when you choose Check Again. A way in that does not answer is named; the server itself may still be running.</p>
-<p>MacExplorer never stores passwords: they stay in your keychain, in your SSH keys or in the other app. Go ▸ Servers ▸ Import from SSH Configuration… takes over the hosts you check from <code>~/.ssh/config</code>, which is only read.</p>
+<p>Files and Terminal can have a password. MacExplorer keeps it in your keychain, never shows it again and signs in with it; when the server refuses it, macOS asks for the right one. Remote Desktop and Screen Sharing keep passwords in their own app.</p>
+<p>Go ▸ Servers ▸ Import from SSH Configuration… takes over the hosts you check from <code>~/.ssh/config</code>, which is only read.</p>
 
 <h2 id="search-syntax">Search syntax</h2>
 <p>Type into the search field (<kbd data-mx-command="search.find">⌘F</kbd>) to search the current folder and its subfolders. Words find names and contents; properties narrow the search:</p>
@@ -66,6 +67,7 @@
 <p>MacExplorer is free and open source under the GNU General Public License, version 3. The source code, the issue tracker and the releases are on <a href="https://github.com/drlocke/MacExplorer">GitHub</a>.</p>
 
 <h2 id="whats-new">What’s new</h2>
+<p>MacExplorer 1.1.0 brings bigger tools: two folders side by side in one tab, workspaces that save all tabs of a window, comparing folders and files, disk space analysis with duplicates, automatic rules, and Go ▸ Find Command or Folder… for everything MacExplorer can do. Your servers have their own section in the navigation pane, with passwords in your keychain, and files in the cloud can give back their space once they are uploaded. 3MF and STL files show their model, searches in a folder answer much faster, and you can put the sections of the navigation pane in your own order.</p>
 <p>MacExplorer 1.0.4 updates itself: once you allow it, it checks for a new version once a day, and MacExplorer ▸ Check for Updates… checks at once. A new version installs after you choose Install and Relaunch, with Homebrew if you installed MacExplorer that way.</p>
 <p>MacExplorer 1.0.3 no longer quits when you drag a file out of a ZIP archive into apps such as 3D slicers.</p>
 <p>MacExplorer 1.0.2 shows the icons in context menus again on macOS 27 and, where macOS keeps folders with Finder, still opens “Show in Finder” requests from other apps.</p>
