@@ -1316,3 +1316,8 @@ entitlements, because macOS refuses to launch an app that has them without a mat
   beside `NSEvent.mouseLocation`.
 - A fixed `Date` is another day in another time zone. Tests of "today" and "yesterday" start from noon of the
   current calendar.
+- The release workflow builds with the newest Xcode of the macos-26 runner (26.6, Swift 6.3), which rejects
+  code that Swift 6.4 accepts, for example tasks of a group that capture a local `Mutex`. Run *Actions ▸ CI ▸
+  Run workflow* with only the release build before you push a tag.
+- `scripts/test.sh ExplorerFileSystem` runs suites at the same time, unlike the test plan; on a busy Mac
+  `cancellingStopsTheWalk()` then misses its 3 seconds.

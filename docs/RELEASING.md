@@ -61,7 +61,8 @@ Open Anyway). Published releases come from the release workflow, signed and nota
 2. `DISTRIBUTION=1 make dmg`, then work through the [checklist](#checklist) on that build and commit
    the release record.
 3. Give the version its date in CHANGELOG.md (`scripts/bump-version.sh --mark-released YYYY-MM-DD`)
-   and commit.
+   and commit. Push `main` and run *Actions ▸ CI ▸ Run workflow* with only the release build: the runner's
+   Xcode can be older than yours and reject code that builds locally.
 4. Tag the commit and push the tag:
 
    ```sh
