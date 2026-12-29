@@ -419,6 +419,11 @@ kbd {
   padding: 1.25rem 1.25rem 1rem;
 }
 
+/* A single card in the last row fills it instead of leaving a gap. */
+.card:last-child:nth-child(12n + 1) {
+  grid-column: 1 / -1;
+}
+
 .card h3 {
   font-size: 1.08rem;
   margin: 0 0 0.35rem;
