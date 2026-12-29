@@ -115,6 +115,74 @@ import Testing
         }
     }
 
+    // MARK: Saved passwords (SRV-011)
+
+    private var filesKey: ServerPasswordKey { get throws { try #require(ServerPasswordKey(host: "box.local", way: files)) } }
+    private var shellKey: ServerPasswordKey { get throws { try #require(ServerPasswordKey(host: "box.local", way: shell)) } }
+
+    private func save(_ keys: [ServerPasswordKey], in fixture: CommandFixture) async throws {
+        let password = try #require(ServerPassword("geheim"))
+        try await fixture.app.services.serverPasswords?.apply(Dictionary(uniqueKeysWithValues: keys.map { ($0, .save(password)) }))
+    }
+
+    @Test func terminalSignsInWithTheSavedPassword() async throws {
+        let (fixture, window) = try await setup()
+        try await save([try shellKey], in: fixture)
+        try await perform(.serverOpen, on: .way(shell.id, server: serverID), in: fixture, window)
+        let login = try #require(fixture.terminal.logins.first)
+        #expect(login.account == "ssh://root@box.local:2222" && login.port == 2222 && login.password.value == "geheim")
+        #expect(fixture.network.calls.isEmpty, "not opened a second time through the link")
+        // A keychain that may not be read opens the login as before.
+        fixture.fakes.passwordStore.setFailure(ExplorerError(.cancelled))
+        try await perform(.serverOpen, on: .way(shell.id, server: serverID), in: fixture, window)
+        #expect(fixture.terminal.logins.count == 1 && fixture.network.calls == ["open:ssh://root@box.local:2222"])
+    }
+
+    @Test func aRefusedPasswordIsNamed() async throws {
+        let (fixture, window) = try await setup()
+        fixture.fakes.mounter.setRefusesPassword(true)
+        try await perform(.serverOpen, on: .server(serverID), in: fixture, window)
+        #expect(message(fixture, window) == CommandTexts.savedPasswordRefused("box.local"))
+    }
+
+    @Test func theEditorKnowsWhichPasswordsAreSavedAndChangesThem() async throws {
+        let (fixture, window) = try await setup()
+        try await save([try filesKey, try shellKey], in: fixture)
+        let files = try filesKey, shell = try shellKey
+        let new = try #require(ServerPassword("neu"))
+        fixture.dialogs.editServerAnswer = { request in
+            #expect(request.savedPasswords == [files, shell])
+            var changed = request.server
+            changed.ways.removeAll { $0.kind == .ssh }
+            return ServerEditorResult(server: changed, groupName: "Office", passwordChanges: [files: .save(new)])
+        }
+        try await perform(.serverEdit, on: .server(serverID), in: fixture, window)
+        #expect(fixture.fakes.passwordStore.serverPasswords == [files.account: "neu"], "the password of the removed way is gone")
+        // Another host is another login: its old password goes too.
+        fixture.dialogs.editServerAnswer = { request in
+            var changed = request.server
+            changed.address = "other.local"
+            return ServerEditorResult(server: changed, groupName: "Office")
+        }
+        try await perform(.serverEdit, on: .server(serverID), in: fixture, window)
+        #expect(fixture.fakes.passwordStore.serverPasswords.isEmpty)
+    }
+
+    @Test func removingAServerDeletesItsPasswordsUnlessAnotherUsesThem() async throws {
+        let (fixture, window) = try await setup()
+        try await save([try filesKey, try shellKey], in: fixture)
+        let twin = ServerEntry(name: "Twin", address: "box.local", system: .nas, ways: [ServerWay(kind: .smb, userName: "alex", path: "photos")])
+        fixture.app.servers.update(.importServers) { $0.save(twin) }
+        var text: String?
+        fixture.dialogs.alertResponse = { request in
+            text = request.informativeText
+            return AlertResponse(buttonID: "remove")
+        }
+        try await perform(.serverRemove, on: .server(serverID), in: fixture, window)
+        #expect(text?.contains(CommandTexts.removeServerPasswords) == true)
+        #expect(fixture.fakes.passwordStore.serverPasswords.keys.sorted() == [try filesKey.account])
+    }
+
     // MARK: Reachability (SRV-008)
 
     @Test func connectingChecksTheServerAndNamesTheReason() async throws {

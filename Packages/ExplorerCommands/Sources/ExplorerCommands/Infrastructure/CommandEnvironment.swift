@@ -340,6 +340,8 @@ public protocol TerminalLaunching: AnyObject {
     func openTab(at folder: URL, terminalBundleIdentifier: String) async throws(ExplorerError)
     /// Runs a command line in a terminal at a folder (NAV-047: a 0700 `.command` file).
     func runCommand(_ commandLine: String, in folder: URL, terminalBundleIdentifier: String) async throws(ExplorerError)
+    /// Opens an SSH login and answers its password question with the saved password (SRV-011).
+    func openSSH(_ key: ServerPasswordKey, port: Int?, password: ServerPassword, terminalBundleIdentifier: String) async throws(ExplorerError)
 }
 
 /// The production ``TerminalLaunching`` over ExplorerSystem's `TerminalLauncher`.
@@ -361,6 +363,10 @@ public final class LiveTerminalLauncher: TerminalLaunching {
 
     public func runCommand(_ commandLine: String, in folder: URL, terminalBundleIdentifier: String) async throws(ExplorerError) {
         _ = try await launcher.runCommand(commandLine, in: folder, terminalBundleIdentifier: terminalBundleIdentifier)
+    }
+
+    public func openSSH(_ key: ServerPasswordKey, port: Int?, password: ServerPassword, terminalBundleIdentifier: String) async throws(ExplorerError) {
+        _ = try await launcher.openSSH(key, port: port, password: password, terminalBundleIdentifier: terminalBundleIdentifier)
     }
 }
 

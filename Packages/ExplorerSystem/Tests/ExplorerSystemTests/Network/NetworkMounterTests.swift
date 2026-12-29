@@ -88,10 +88,9 @@ struct NetworkMounterTests {
         #expect(loopback.mountOptions[NetFSKeys.mountAtMountDirectory] as? Bool == true)
     }
 
-    /// DEV-046: MacExplorer never handles an SMB password.
-    @Test func noPasswordParameterExists() {
-        let labels = Mirror(reflecting: NetFSMountOptions(mode: .allowUI)).children.compactMap(\.label).map { $0.lowercased() }
-        #expect(!labels.contains { $0.contains("password") || $0.contains("credential") })
+    /// DEV-046: the system asks for the password; only a login saved for a server brings one (SRV-011).
+    @Test func noModeBringsAPassword() {
+        #expect(NetworkAuthenticationMode.allCases.allSatisfy { NetFSMountOptions(mode: $0).credentials == nil })
         #expect(NetFSKeys.uiOptionKey == "UIOption")
         #expect([NetFSKeys.noUI, NetFSKeys.allowUI, NetFSKeys.forceUI] == ["NoUI", "AllowUI", "ForceUI"])
         #expect(NetFSKeys.forceNewSession == "ForceNewSession")
@@ -152,6 +151,68 @@ struct NetworkMounterTests {
         let result = try await reused.mount(Self.address("smb://server/share"))
         #expect(result.wasAlreadyMounted)
         #expect(result.mountPoint.path == "/Volumes/share-1")
+    }
+
+    // MARK: Saved passwords (SRV-011)
+
+    @Test func aSavedPasswordSignsInWithoutADialog() async throws {
+        let harness = try Harness()
+        let password = try #require(ServerPassword("geheim"))
+        let result = try await harness.mounter.mount("smb://WORK;alex@server/share/sub", password: password)
+        let options = try #require(harness.netFS.calls.first?.options)
+        #expect(harness.netFS.calls.count == 1 && options.uiOption == NetFSKeys.noUI && !options.usesGuest)
+        #expect(options.credentials == NetFSCredentials(user: "WORK;alex", password: password))
+        #expect(!result.refusedPassword && result.navigationURL.path == "/Volumes/share/sub")
+        #expect(!"\(options)".contains("geheim"))
+        // Another login on purpose, and an address without a user, never use it.
+        _ = try await harness.mounter.mount("smb://alex@server/share", mode: .forceUI, password: password)
+        _ = try await harness.mounter.mount("smb://server/share", password: password)
+        #expect(harness.netFS.calls.dropFirst().allSatisfy { $0.options.credentials == nil })
+    }
+
+    @Test func aRefusedPasswordLeadsToTheDialog() async throws {
+        let harness = try Harness()
+        harness.netFS.refuseCredentials(status: EAUTH)
+        let result = try await harness.mounter.mount("smb://alex@server/share", password: ServerPassword("alt"))
+        #expect(result.refusedPassword)
+        #expect(harness.netFS.calls.map(\.options.uiOption) == [NetFSKeys.noUI, NetFSKeys.allowUI])
+        #expect(harness.netFS.calls.last?.options.credentials == nil)
+    }
+
+    @Test func aServerThatDoesNotAnswerIsNotAskedTwice() async throws {
+        let harness = try Harness()
+        harness.netFS.refuseCredentials(status: ETIMEDOUT)
+        await #expect(throws: ExplorerError.self) { try await harness.mounter.mount("smb://alex@server/share", password: ServerPassword("p")) }
+        #expect(harness.netFS.calls.count == 1)
+        #expect(!NetworkMounter.asksAfterFailure(ExplorerError(.network(.userCancelled))), "Cancel is an answer")
+    }
+
+    /// `smb://alex@server`: the system lists the shares and asks which one.
+    @Test func aUserWithoutAShareChoosesOne() async throws {
+        let harness = try Harness()
+        let password = try #require(ServerPassword("geheim"))
+        let result = try await harness.mounter.mount("smb://alex@server", password: password)
+        let call = try #require(harness.netFS.calls.first)
+        #expect(call.url.absoluteString == "smb://alex@server" && call.options.uiOption == NetFSKeys.allowUI)
+        #expect(call.options.credentials?.password == password && result.navigationURL.path == "/Volumes/share")
+        await #expect(throws: ExplorerError.self) { try await harness.mounter.mount("smb://server") }
+        harness.netFS.setFallback(.success([]))
+        await #expect(throws: ExplorerError.network(.userCancelled, server: "server")) { try await harness.mounter.mount("smb://alex@server") }
+    }
+
+    @Test func savedPasswordsAreKeptPerLogin() async throws {
+        let store = DeviceMemoryPasswordStore()
+        let passwords = ServerPasswords(store: store)
+        let files = try #require(ServerPasswordKey(host: "nas", way: ServerWay(kind: .smb, userName: "alex", path: "media")))
+        let shell = try #require(ServerPasswordKey(host: "nas", way: ServerWay(kind: .ssh, userName: "alex")))
+        try await passwords.apply([files: .save(try #require(ServerPassword("geheim")))])
+        #expect(store.label(service: DevicePasswordKeys.serverService, account: "smb://alex@nas:445") == "MacExplorer: alex@nas")
+        #expect(await passwords.saved(among: [files, shell]) == [files])
+        #expect(await passwords.password(forAddress: try #require(URL(string: "smb://alex@NAS/photos")))?.value == "geheim")
+        #expect(await passwords.password(forAddress: try #require(URL(string: "smb://eva@nas/photos"))) == nil)
+        try await passwords.apply([files: .remove, shell: .remove])
+        #expect(store.count == 0)
+        #expect(MacExplorerKeychain.services.contains(DevicePasswordKeys.serverService), "uninstalling removes them")
     }
 
     // MARK: Protocol support (DEV-051)

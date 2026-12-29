@@ -3,8 +3,8 @@ import ExplorerSystem
 import Foundation
 
 // The network services of the `network.*` commands (DEV-043 … DEV-057, DEVICES-G1 … G5):
-// disconnecting shares, Connect As…, saved passwords and the remote-access apps. MacExplorer
-// never handles a password: authentication happens in the system dialogs and the client apps.
+// disconnecting shares, Connect As…, saved passwords and the remote-access apps. Authentication
+// happens in the system dialogs and the client apps; ``ServerPasswords`` holds those of the list.
 
 /// Network shares and remote access (ExplorerSystem's `NetworkMounter`, `NetworkCredentials`
 /// and `RemoteAccessLauncher`).

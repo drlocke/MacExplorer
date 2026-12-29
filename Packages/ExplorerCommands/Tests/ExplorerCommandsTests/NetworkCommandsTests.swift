@@ -313,6 +313,21 @@ import Testing
         #expect(request.buttons.first?.role == .destructive)
     }
 
+    /// A password saved for the server in the list (SRV-011) is forgotten as well; the one for its
+    /// Terminal login is not.
+    @Test func forgetPasswordAlsoDeletesTheOneOfTheServerList() async throws {
+        let (fixture, window) = try await setup()
+        let server = ServerEntry(name: "NAS", address: "nas.local", system: .nas,
+                                 ways: [ServerWay(kind: .smb, userName: "alex"), ServerWay(kind: .ssh, userName: "alex")])
+        fixture.app.servers.update(.addServer) { $0.save(server) }
+        let password = try #require(ServerPassword("geheim"))
+        try await fixture.app.services.serverPasswords?.apply(Dictionary(uniqueKeysWithValues: server.passwordKeys.map { ($0, .save(password)) }))
+        fixture.dialogs.alertResponse = { _ in AlertResponse(buttonID: "forget") }
+        await fixture.app.dispatcher.perform(.networkForgetPassword, in: volumeContext(fixture, window))
+        #expect(fixture.fakes.passwordStore.serverPasswords.keys.sorted() == ["ssh://alex@nas.local:22"])
+        #expect(fixture.network.calls.isEmpty, "the keychain of macOS had none")
+    }
+
     // MARK: DEVICES-G2, DEVICES-G3, DEVICES-G4
 
     @Test func shareScreenNeedsTheCapability() async throws {

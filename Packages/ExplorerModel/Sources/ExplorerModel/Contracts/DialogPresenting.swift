@@ -632,9 +632,12 @@ public nonisolated struct ServerEditorRequest: Hashable, Sendable {
     public var groups: [String]
     /// The name of the server's group, empty without one.
     public var groupName: String
+    /// The logins with a saved password (SRV-011).
+    public var savedPasswords: Set<ServerPasswordKey>
 
     /// A request.
-    public init(server: ServerEntry, isNew: Bool, groups: [String] = [], groupName: String = "") {
+    public init(server: ServerEntry, isNew: Bool, groups: [String] = [], groupName: String = "", savedPasswords: Set<ServerPasswordKey> = []) {
+        self.savedPasswords = savedPasswords
         self.server = server
         self.isNew = isNew
         self.groups = groups
@@ -648,9 +651,12 @@ public nonisolated struct ServerEditorResult: Hashable, Sendable {
     public var server: ServerEntry
     /// The group chosen or typed, empty for none. A new name makes a new group.
     public var groupName: String
+    /// The passwords to save and to delete (SRV-011).
+    public var passwordChanges: [ServerPasswordKey: ServerPasswordChange]
 
     /// A result.
-    public init(server: ServerEntry, groupName: String = "") {
+    public init(server: ServerEntry, groupName: String = "", passwordChanges: [ServerPasswordKey: ServerPasswordChange] = [:]) {
+        self.passwordChanges = passwordChanges
         self.server = server
         self.groupName = groupName
     }

@@ -14,6 +14,8 @@ public protocol DevicePasswordStoring: Sendable {
     func setPassword(_ password: DiskPassword, service: String, account: String, label: String) throws
     /// Deletes a saved password (no error when none exists).
     func deletePassword(service: String, account: String) throws
+    /// The accounts with a saved password. Reads names only, so the Keychain never asks.
+    func accounts(service: String) throws -> Set<String>
 }
 
 /// Keychain service names and accounts of the device passwords.
@@ -22,6 +24,8 @@ public enum DevicePasswordKeys {
     public static let diskImageService = "de.macexplorer.MacExplorer.diskimage"
     /// Encrypted APFS volume passwords (account = volume UUID, DEV-024).
     public static let volumeService = "de.macexplorer.MacExplorer.volume"
+    /// Passwords of the servers in the list (account = `ServerPasswordKey`, SRV-011).
+    public static let serverService = "de.macexplorer.MacExplorer.server"
 
     /// The account of a disk image: the SHA-256 (hex) of its standardized path, so the path
     /// itself is not stored in the Keychain item.
@@ -69,6 +73,18 @@ public struct KeychainPasswordStore: DevicePasswordStoring {
         guard status == errSecSuccess || status == errSecItemNotFound else { throw Self.error(status) }
     }
 
+    public func accounts(service: String) throws -> Set<String> {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword, kSecAttrService as String: service,
+            kSecReturnAttributes as String: true, kSecMatchLimit as String: kSecMatchLimitAll,
+        ]
+        var result: CFTypeRef?
+        let status = SecItemCopyMatching(query as CFDictionary, &result)
+        if status == errSecItemNotFound { return [] }
+        guard status == errSecSuccess else { throw Self.error(status) }
+        return Set(((result as? [[String: Any]]) ?? []).compactMap { $0[kSecAttrAccount as String] as? String })
+    }
+
     static func error(_ status: OSStatus) -> ExplorerError {
         let message = SecCopyErrorMessageString(status, nil) as String?
         return ExplorerError(status == errSecUserCanceled ? .cancelled : .accessDenied, domain: NSOSStatusErrorDomain, code: Int(status),
@@ -76,17 +92,17 @@ public struct KeychainPasswordStore: DevicePasswordStoring {
     }
 }
 
-/// The Keychain items MacExplorer created itself: the remembered passwords of disk images and
-/// encrypted volumes (``DevicePasswordKeys``). The uninstall flow (DialogsUI) and the headless
-/// `--reset-integration` (``IntegrationReset``'s `keychainCleaner`) share this cleanup. Network
-/// passwords are shared with Finder and the system's file sharing and are never removed here.
+/// The Keychain items MacExplorer created itself: the remembered passwords of disk images,
+/// encrypted volumes and the servers of the list (``DevicePasswordKeys``). The uninstall flow
+/// (DialogsUI) and the headless `--reset-integration` (``IntegrationReset``'s `keychainCleaner`)
+/// share this cleanup. Network passwords saved in the macOS dialog are shared with Finder and are never removed here.
 public struct MacExplorerKeychain: Sendable {
     /// Deletes the items matching a query and returns the status (`SecItemDelete`; tests inject a
     /// fake and never touch the user's Keychain).
     public typealias Deleting = @Sendable ([String: String]) -> OSStatus
 
     /// The Keychain services of MacExplorer's generic-password items.
-    public static let services = [DevicePasswordKeys.diskImageService, DevicePasswordKeys.volumeService]
+    public static let services = [DevicePasswordKeys.diskImageService, DevicePasswordKeys.volumeService, DevicePasswordKeys.serverService]
 
     private let delete: Deleting
 

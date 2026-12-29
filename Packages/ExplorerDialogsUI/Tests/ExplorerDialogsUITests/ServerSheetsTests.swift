@@ -85,6 +85,32 @@ struct ServerEditorModelTests {
         #expect(model.problems[.ways] == .noWays && model.result == nil)
     }
 
+    @Test func aPasswordBelongsToItsUserAndServer() throws {
+        let way = ServerWay(kind: .smb, userName: "alex", path: "media"), shell = ServerWay(kind: .ssh)
+        let existing = ServerEntry(name: "NAS", address: "nas", system: .nas, ways: [way, shell])
+        let key = try #require(ServerPasswordKey(host: "nas", way: way))
+        let model = ServerEditorModel(request: ServerEditorRequest(server: existing, isNew: false, savedPasswords: [key]))
+        #expect(model.passwordState(of: model.ways[0]) == .saved && model.passwordState(of: model.ways[1]) == .needsUser)
+        #expect(model.result?.passwordChanges.isEmpty == true, "saving without touching it leaves it alone")
+        model.setAddress("other")
+        #expect(model.passwordState(of: model.ways[0]) == .empty, "it is not taken along to another server")
+        model.setAddress("nas")
+        model.setPassword("neu", way: way.id)
+        #expect(model.passwordState(of: model.ways[0]) == .typed)
+        #expect(model.result?.passwordChanges == [key: .save(try #require(ServerPassword("neu")))])
+        model.setPassword("", way: way.id)
+        #expect(model.passwordState(of: model.ways[0]) == .saved)
+        model.removePassword(way: way.id)
+        #expect(model.passwordState(of: model.ways[0]) == .empty && model.result?.passwordChanges == [key: .remove])
+        // The user typed after the password counts.
+        model.setPassword("geheim", way: shell.id)
+        model.setUserName("root", way: shell.id)
+        let root = try #require(ServerPasswordKey(host: "nas", way: ServerWay(kind: .ssh, userName: "root")))
+        let result = try #require(model.result)
+        #expect(result.passwordChanges[root] == .save(try #require(ServerPassword("geheim"))))
+        #expect(!String(decoding: try JSONEncoder().encode(result.server), as: UTF8.self).contains("geheim"))
+    }
+
     @Test func waysOfANewerVersionStay() throws {
         let sftp = ServerWay(kind: ServerWayKind(rawValue: "sftp"))
         let existing = ServerEntry(name: "NAS", address: "nas", system: ServerSystem(rawValue: "bsd"), ways: [sftp, ServerWay(kind: .smb)])
@@ -157,11 +183,38 @@ struct ServerSheetsTests {
         #expect(saved.id == Self.server.id)
     }
 
-    @Test func thereIsNoPasswordField() async throws {
+    @Test func thePasswordFieldFollowsTheUserAndNeverShowsASavedOne() async throws {
         let fixture = try await CoordinatorFixture.make()
-        let (task, sheet) = try await start(fixture, ServerEditorRequest(server: Self.server, isNew: false))
-        func fields(in view: NSView) -> [NSView] { view.subviews.flatMap { [$0] + fields(in: $0) } }
-        #expect(!fields(in: try #require(sheet.window.contentView)).contains { $0 is NSSecureTextField })
+        try await inLanguage("de") {
+            let key = try #require(ServerPasswordKey(host: "nas.local", way: Self.ways[0]))
+            let (task, sheet) = try await start(fixture, ServerEditorRequest(server: Self.server, isNew: false, savedPasswords: [key]))
+            let files = sheet.wayRows[0], shell = sheet.wayRows[2]
+            let saved = try #require(files.passwordField), empty = try #require(shell.passwordField)
+            #expect(saved.stringValue.isEmpty && saved.placeholderString == "Im Schlüsselbund gesichert" && files.removePasswordButton?.isHidden == false)
+            #expect(!empty.isEnabled && shell.removePasswordButton?.isHidden == true)
+            let user = try #require(shell.userField)
+            user.stringValue = "root"
+            shell.controlTextDidChange(Notification(name: NSControl.textDidChangeNotification, object: user))
+            #expect(empty.isEnabled)
+            empty.stringValue = "geheim"
+            shell.controlTextDidChange(Notification(name: NSControl.textDidChangeNotification, object: empty))
+            shell.upButton.performClick(nil)
+            #expect(sheet.wayRows[1].passwordField?.stringValue == "geheim", "moving the way keeps what was typed")
+            files.removePasswordButton?.performClick(nil)
+            sheet.wayRows[0].removePasswordButton?.performClick(nil)
+            #expect(sheet.wayRows[0].removePasswordButton?.isHidden == true)
+            sheet.saveButton.performClick(nil)
+            let changes = try #require(await task.value).passwordChanges
+            let login = try #require(ServerPasswordKey(host: "nas.local", way: ServerWay(kind: .ssh, userName: "root", port: 2222)))
+            #expect(changes == [key: .remove, login: .save(try #require(ServerPassword("geheim")))])
+        }
+    }
+
+    @Test func appsWithTheirOwnPasswordsHaveNoField() async throws {
+        let fixture = try await CoordinatorFixture.make()
+        let ways = [ServerWay(kind: .remoteDesktop), ServerWay(kind: .screenSharing), ServerWay(kind: .nfs, path: "x"), ServerWay(kind: .ssh, sshAlias: "web")]
+        let (task, sheet) = try await start(fixture, ServerEditorRequest(server: ServerEntry(name: "A", address: "a", system: .mac, ways: ways), isNew: false))
+        #expect(sheet.wayRows.allSatisfy { $0.passwordField == nil })
         sheet.cancelButton.performClick(nil)
         #expect(await task.value == nil)
     }

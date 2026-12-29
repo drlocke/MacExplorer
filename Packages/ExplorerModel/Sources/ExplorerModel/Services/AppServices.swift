@@ -34,6 +34,8 @@ public struct AppServices {
     public var volumes: (any VolumeEventSource)?
     /// Remounting network shares (`nil` = Reconnect is not offered).
     public var networkMounter: (any NetworkMounting)?
+    /// The saved passwords of the servers (SRV-011; `nil` = none are saved).
+    public var serverPasswords: ServerPasswords?
     /// The file operation engine.
     public var operations: any FileOperationRunning
     /// Job construction.
@@ -227,6 +229,7 @@ public struct AppServices {
         let volumeService = VolumeService(dependencies: VolumeService.Dependencies(diskArbitration: diskArbitration))
         let monitor = VolumeMonitor(service: volumeService, notificationSource: WorkspaceVolumeNotificationSource(), diskArbitration: diskArbitration)
         let mounter = NetworkMounter(unmounter: SystemVolumeUnmounter(runner: processRunner), mountedShares: { await volumeService.volumes().mountedShares })
+        let serverPasswords = ServerPasswords()
         // SRCH-106: opened and fed by the model's NameIndexController while the setting is on.
         let nameIndex = NameIndex(directory: applicationSupportDirectory.appending(component: "NameIndex", directoryHint: .isDirectory),
                                   enumerator: fileSystem)
@@ -241,7 +244,7 @@ public struct AppServices {
             addressProbe: LiveAddressProbe(fileSystem: fileSystem, lister: fileSystem.lister, details: fileSystem),
             cloud: LiveCloudStatus(service: cloudService, monitor: uploads),
             volumes: monitor,
-            networkMounter: LiveNetworkMounter(mounter: mounter),
+            networkMounter: LiveNetworkMounter(mounter: mounter, passwords: serverPasswords),
             operations: engine,
             jobs: LiveJobFactory(services: operationServices, archiveReader: archives, processRunner: processRunner, passwords: passwords),
             undo: LiveUndoExecutor(services: operationServices),
@@ -293,6 +296,7 @@ public struct AppServices {
         // DEV-210: nothing is freed before a cloud's setting, a rule or the user asks for it.
         services.cloudSpace = LiveCloudSpace(status: cloudService)
         // SRV-008, SRV-009: both work only when the user opens a server or the import.
+        services.serverPasswords = serverPasswords
         services.servers = ServerServices(checker: ServerProber(), sshConfig: SSHConfigReader(homeDirectory: home))
         return services
     }

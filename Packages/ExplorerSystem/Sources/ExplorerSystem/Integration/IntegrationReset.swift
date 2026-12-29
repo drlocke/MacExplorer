@@ -62,8 +62,8 @@ public struct IntegrationResetOptions: Sendable, Hashable {
     /// "Also remove my data" (default off; `PURGE=1` for `make uninstall`).
     public var removesUserData: Bool
     /// Remove the Keychain items MacExplorer created itself: the remembered passwords of disk
-    /// images and encrypted volumes (``MacExplorerKeychain``). Network passwords are shared with
-    /// Finder and stay. Set only on the user's explicit request: the purge variant (`--purge`,
+    /// images, encrypted volumes and servers (``MacExplorerKeychain``). Network passwords saved in
+    /// the macOS dialog are shared with Finder and stay. Set only on the user's explicit request: the purge variant (`--purge`,
     /// `PURGE=1`) or the in-app confirmation.
     public var removesKeychainItems: Bool
     /// The in-app flow moves the app to the Trash at the end; the headless form does not.
@@ -180,8 +180,8 @@ public final class IntegrationReset: Sendable {
     ///   - dynamicServices: `NSUpdateDynamicServices`.
     ///   - workspace: moves the app to the Trash.
     ///   - homeDirectory, temporaryDirectory: the roots of the data locations (tests: temporary folders).
-    ///   - keychainCleaner: removes the Keychain items MacExplorer created (the disk image and
-    ///     volume passwords of ``MacExplorerKeychain``; network passwords shared with Finder are
+    ///   - keychainCleaner: removes the Keychain items MacExplorer created (the disk image,
+    ///     volume and server passwords of ``MacExplorerKeychain``; network passwords shared with Finder are
     ///     never touched). It runs only for options with `removesKeychainItems`; tests inject a
     ///     fake or `nil` (the step then reports "not needed").
     public init(

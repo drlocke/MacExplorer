@@ -10,8 +10,8 @@ import Foundation
 /// Connect with SSH…, Open Device Webpage, Copy Server Address, Reconnect at Login and Network
 /// Settings…. Connect to Server… is a Go command (``GoCommands``).
 ///
-/// MacExplorer never handles a password: Connect As… uses the system's authentication dialog,
-/// the remote-access apps authenticate themselves.
+/// Connect As… uses the system's authentication dialog, the remote-access apps authenticate
+/// themselves. Only the servers of the list can have a password saved here (SRV-011).
 final class NetworkCommands: CommandHandler {
     let environment: CommandEnvironment
 
@@ -325,6 +325,7 @@ final class NetworkCommands: CommandHandler {
         do {
             let mounted = try await ConnectionProgress.mount(url, usingDifferentCredentials: usingDifferentCredentials, mounter: mounter,
                                                              environment: environment, anchor: context.dialogAnchor)
+            if mounted.refusedPassword { context.report(CommandTexts.savedPasswordRefused(ConnectionProgress.serverName(of: url))) }
             return .mounted(mountPoint: mounted.mountPoint, folder: mounted.folder)
         } catch {
             let failure = error.asExplorerError
@@ -434,7 +435,13 @@ final class NetworkCommands: CommandHandler {
         let app = context.app
         guard let network = environment.network, let server = Self.serverURL(in: context) else { return .unavailable }
         let name = server.host(percentEncoded: false) ?? server.absoluteString
-        guard await network.hasSavedPassword(for: server) else {
+        let passwords = app.services.serverPasswords
+        // Those saved for the server in the list (SRV-011), whichever user they belong to.
+        let logins = app.servers.list.passwordKeys.union(Self.shareURL(in: context).flatMap { ServerPasswordKey(address: $0) }.map { [$0] } ?? [])
+        let host = server.host()?.lowercased(), scheme = (server.scheme ?? "smb") + "://"
+        let own = await passwords?.saved(among: logins.filter { $0.host == host && $0.account.hasPrefix(scheme) }) ?? []
+        let inSystem = await network.hasSavedPassword(for: server)
+        guard inSystem || !own.isEmpty else {
             context.report(CommandTexts.noSavedPassword(name))
             return .performed
         }
@@ -444,8 +451,9 @@ final class NetworkCommands: CommandHandler {
             ], style: .warning)
             guard await dialogs.showAlert(request, anchor: context.dialogAnchor).buttonID == "forget" else { return .cancelled }
         }
-        do throws(ExplorerError) {
-            _ = try await network.forgetPassword(for: server)
+        do {
+            if inSystem { _ = try await network.forgetPassword(for: server) }
+            try await passwords?.apply(Dictionary(uniqueKeysWithValues: own.map { ($0, .remove) }))
         } catch {
             context.report(error)
         }

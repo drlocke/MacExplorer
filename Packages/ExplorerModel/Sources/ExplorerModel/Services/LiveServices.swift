@@ -164,27 +164,36 @@ public nonisolated struct LiveCloudRoots: CloudRootProviding {
 
 nonisolated extension VolumeMonitor: VolumeEventSource {}
 
-/// ``NetworkMounting`` over ExplorerSystem's `NetworkMounter`.
+/// ``NetworkMounting`` over ExplorerSystem's `NetworkMounter`. An address with a user signs in with
+/// the password saved for it, wherever the address comes from: the server list, a reconnect or the
+/// address bar (SRV-011).
 public nonisolated struct LiveNetworkMounter: NetworkMounting {
     /// The mounter.
     public let mounter: NetworkMounter
+    private let passwords: ServerPasswords?
 
-    /// A mounter.
-    public init(mounter: NetworkMounter) {
+    /// A mounter; without `passwords` the system's keychain and dialog sign in.
+    public init(mounter: NetworkMounter, passwords: ServerPasswords? = nil) {
         self.mounter = mounter
+        self.passwords = passwords
     }
 
     public func mount(_ url: URL) async throws -> URL {
-        try await mounter.mount(url.absoluteString).mountPoint
+        try await result(of: url, usingDifferentCredentials: false).mountPoint
     }
 
     public func mount(_ url: URL, usingDifferentCredentials: Bool) async throws -> URL {
-        try await mounter.mount(url.absoluteString, mode: usingDifferentCredentials ? .forceUI : .allowUI).mountPoint
+        try await result(of: url, usingDifferentCredentials: usingDifferentCredentials).mountPoint
     }
 
     public func connect(to url: URL, usingDifferentCredentials: Bool) async throws -> MountedAddress {
-        let result = try await mounter.mount(url.absoluteString, mode: usingDifferentCredentials ? .forceUI : .allowUI)
-        return MountedAddress(mountPoint: result.mountPoint, folder: result.navigationURL)
+        let result = try await result(of: url, usingDifferentCredentials: usingDifferentCredentials)
+        return MountedAddress(mountPoint: result.mountPoint, folder: result.navigationURL, refusedPassword: result.refusedPassword)
+    }
+
+    private func result(of url: URL, usingDifferentCredentials: Bool) async throws -> NetworkMountResult {
+        if usingDifferentCredentials { return try await mounter.mount(url.absoluteString, mode: .forceUI) }
+        return try await mounter.mount(url.absoluteString, password: passwords?.password(forAddress: url))
     }
 }
 

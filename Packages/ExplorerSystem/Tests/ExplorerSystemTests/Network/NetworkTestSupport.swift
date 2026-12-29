@@ -111,17 +111,21 @@ final class DeviceFakeNetFS: NetFSMounting, @unchecked Sendable {
     private let lock = NSLock()
     private var log: [Call] = []
     private var results: [String: Result<[URL], NetFSMountFailure>] = [:]
+    private var refusal: Int32?
     private var fallback: Result<[URL], NetFSMountFailure> = .success([URL(fileURLWithPath: "/Volumes/share", isDirectory: true)])
 
     var calls: [Call] { lock.withLock { log } }
 
     /// The result for mounts of a host.
     func set(_ result: Result<[URL], NetFSMountFailure>, forHost host: String) { lock.withLock { results[host.lowercased()] = result } }
+    /// Mounts with a saved login fail with this status (SRV-011).
+    func refuseCredentials(status: Int32) { lock.withLock { refusal = status } }
     func setFallback(_ result: Result<[URL], NetFSMountFailure>) { lock.withLock { fallback = result } }
 
     func mount(_ url: URL, at mountPath: URL?, options: NetFSMountOptions) async throws -> [URL] {
         let result = lock.withLock { () -> Result<[URL], NetFSMountFailure> in
             log.append(Call(url: url, mountPath: mountPath, options: options))
+            if let refusal, options.credentials != nil { return .failure(NetFSMountFailure(status: refusal)) }
             return results[url.host(percentEncoded: false)?.lowercased() ?? ""] ?? fallback
         }
         return try result.get()
