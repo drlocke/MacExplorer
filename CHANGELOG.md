@@ -5,20 +5,22 @@ All notable changes to MacExplorer are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and MacExplorer
 uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.1.0] - Unreleased
+
+Two folders side by side, workspaces, comparing, disk space analysis, automatic rules and a list of your
+servers: MacExplorer 1.1 adds tools for the bigger jobs, and searches answer much faster.
 
 ### Added
 
-- **The sections of the navigation pane can be put in any order**: drag a title, choose **Move Up** or
-  **Move Down** in its context menu, or use the list in *Settings ▸ Navigation*. **Workspaces** and
-  **Servers** are now at the bottom and folded at first; they unfold when you add something. The order
-  and the folded sections are remembered for all windows.
 - **Servers** in the navigation pane keep your servers in groups, with every way into them. Files over
   SMB, WebDAV, NFS and FTP open in MacExplorer; Terminal, Remote Desktop and Screen Sharing open their
   app. A group shows all its servers with their status and a button for each way in. Paste a link to
   fill in a new server, add computers from the Network page, or import hosts from your SSH
-  configuration. MacExplorer checks whether a server answers only when you open it, and never stores a
-  password.
+  configuration. MacExplorer checks whether a server answers only when you open it.
+- **Passwords for your servers.** Save a password for the user of a server, and files and Terminal sign
+  in without asking. It is kept in your keychain, is never shown again, and is not part of exported
+  settings. Mapped drives use it when they reconnect. When a server refuses it, macOS asks for the right
+  one. The Windows App and Screen Sharing keep their own passwords.
 - **Find Command or Folder…** (⌥⌘P, Go menu) is one search field for everything MacExplorer can do or
   open. Type a few letters of a command, folder, open tab, workspace, saved search or setting and press
   Return. German, English and Windows names work, commands act on your selection, and the shortcut of
@@ -33,6 +35,10 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **Workspaces** in the navigation pane save all tabs of a window with their folders and views. A
   click, or ⌥⇧⌘1 to ⌥⇧⌘9, replaces the tabs of the window with the saved ones; ⇧⌘T brings back the
   previous tabs. A workspace changes only when you choose **Update with Current Tabs**.
+- The sections of the navigation pane go in the order you like: drag a title, choose **Move Up** or
+  **Move Down** in its context menu, or use the list in *Settings ▸ Navigation*. **Workspaces** and
+  **Servers** start at the bottom and folded, and unfold when you add something. The order and the
+  folded sections are the same in all windows and are remembered.
 - 3D models: `.3mf` and `.stl` files show the model as their thumbnail in every layout and in the
   details pane; a 3MF file shows the picture its slicer stored in it. The preview pane shows 3MF
   files, too: rotate, move and zoom the model with the mouse, the trackpad or the keyboard, and see
