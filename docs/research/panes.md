@@ -1400,6 +1400,14 @@ This document catalogues every feature of Windows File Explorer (Windows 11 24H2
 - **Feasibility:** full
 - **Priority:** P1
 
+#### PANE-169: Order and folding of the sections
+- **Windows:** The order of the groups in the navigation pane is fixed; only pins can be moved.
+- **Shortcut:** none by default
+- **Mac:** Drag a section heading, Move Up / Move Down in its menu and as VoiceOver actions, a list in Settings ▸ Navigation. Sections that are empty at first (Workspaces, Servers) stand at the bottom and are folded.
+- **Design:** See the specification in `docs/plan/features/05-panes.md`.
+- **Feasibility:** full (Mac extension)
+- **Priority:** P1
+
 ---
 
 ### Sources

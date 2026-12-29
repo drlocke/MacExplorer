@@ -314,7 +314,7 @@ Remote Desktop and Screen Sharing open the app for the job with the right addres
 
 ### Add a server
 
-Click **+** next to **Servers** in the navigation pane, or choose **Go ▸ Servers ▸ New Server…**:
+Click **+** next to **Servers** at the bottom of the navigation pane, or choose **Go ▸ Servers ▸ New Server…**:
 
 1. Type the **Address**, for example `nas.local` or `192.168.1.20`. You can also paste a link such as
    `smb://nas/photos`, `\\server\share`, `ssh://admin@web1:2222` or `rdp://office-pc`; MacExplorer puts

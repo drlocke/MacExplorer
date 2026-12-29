@@ -495,7 +495,7 @@ and are run by hand only when the suite has a known issue for that row.
 | K9 | Drop onto the Trash or a drive | ⌘⌫ or ⌦; Move To ▸ <volume> |
 | K10 | Drag a tab to reorder | Window ▸ Move Tab Left / Right (⌃⇧PgUp / ⌃⇧PgDn) |
 | K11 | Tear a tab out, merge windows | Window ▸ Move Tab to New Window; Window ▸ Merge All Windows |
-| K12 | Drag a pin to reorder | Context menu (⇧⌘M) Move Up / Move Down |
+| K12 | Drag a pin or a section heading to reorder | Context menu (⇧⌘M) Move Up / Move Down; sections in Settings ▸ Navigation |
 | K13 | Drag a column header | Header menu Move Column Left / Right; Choose Details Move Up / Move Down |
 | K14 | Drag a column divider | Choose Details width field; Size Column to Fit; Size All Columns to Fit (⌃+) |
 | K15 | Double-click a column divider | Focus the header, ⇧⌘M ▸ Size Column to Fit |

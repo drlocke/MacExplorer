@@ -23,11 +23,11 @@ This area covers a list of the user's servers with every way into them: files, T
 
 **SRV-001 · Servers in the navigation pane** — `P1` · `full` · owner: ExplorerModel(NavigationTreeModel) with ExplorerChromeUI(NavigationPaneViewController) and ExplorerCore(ServerList)
 - Behaviour:
-  - The section Servers stands between Quick access and the locations: groups with their servers, then the servers without a group. The chevron of a server shows its ways in; a server with one way has no chevron. Without servers the section has the row New Server….
+  - The section Servers is the last one of the pane and folded by default; its place and folding can be changed (PANE-169). It lists groups with their servers, then the servers without a group. The chevron of a server shows its ways in; a server with one way has no chevron. Without servers the section has the row New Server….
   - A click on a server connects over its first way in, a click on a way in uses that one, a click on a group shows its overview. The arrow keys only move the selection; `↩` connects. After a click the selection returns to the open folder.
   - The heading has a + button for a new server. The section can be hidden (`navigation.pane.showServers`). Which groups are folded is kept and is the same in every window.
   - Files dropped on a server or a way in are copied into its mounted folder. When nothing is mounted, the drop is refused; a drag never connects.
-- Mac implementation: `NavigationSection.servers`; node kinds `server`, `serverGroup`, `serverWay`, `newServer`.
+- Mac implementation: `AppSettings.NavigationPaneSection.servers`; node kinds `server`, `serverGroup`, `serverWay`, `newServer`.
 - Notes: Mac extension; the closest relatives are the site lists of transfer programs and the connection lists of remote desktop apps.
 
 **SRV-002 · Order, groups, names and removing** — `P1` · `full` · owner: ExplorerModel(ServerCenter) with ExplorerCommands(ServerCommands)

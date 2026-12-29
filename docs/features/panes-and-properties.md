@@ -4,7 +4,7 @@
 
 [Features](../FEATURES.md) › Navigation pane, Home, Gallery, details pane, preview pane, status bar, Properties
 
-155 features: 120 full, 25 partial, 10 not applicable. The status and the columns are explained in [How to read the tables](../FEATURES.md#how-to-read-the-tables).
+156 features: 121 full, 25 partial, 10 not applicable. The status and the columns are explained in [How to read the tables](../FEATURES.md#how-to-read-the-tables).
 
 **Sections:** [Navigation pane: structure and root nodes](#navigation-pane-structure-and-root-nodes) · [Navigation pane: behavior, keyboard, drag and drop, context menus](#navigation-pane-behavior-keyboard-drag-and-drop-context-menus) · [Home page and Quick access](#home-page-and-quick-access) · [Gallery](#gallery) · [Details pane](#details-pane) · [Preview pane](#preview-pane) · [Status bar](#status-bar) · [Properties: framework and file General tab](#properties-framework-and-file-general-tab) · [Properties: Security tab](#properties-security-tab) · [Properties: Details, Previous Versions and other file tabs](#properties-details-previous-versions-and-other-file-tabs) · [Properties: folders and multiple items](#properties-folders-and-multiple-items) · [Properties: volumes](#properties-volumes) · [Properties: aliases, links and special locations](#properties-aliases-links-and-special-locations) · [Cross-cutting concerns for the panes](#cross-cutting-concerns-for-the-panes) · [Covered by other entries](#covered-by-other-entries)
 
@@ -232,6 +232,7 @@
 | <a id="pane-165"></a>PANE-165 | Localization of pane strings and formats | Full | Every pane label, section heading, property name, message, placeholder and tooltip exists in English and German; the system language decides, English is the fallback. |
 | <a id="pane-167"></a>PANE-167 | Accessibility of panes and dialogs | Full | Every custom control has a VoiceOver label, value and help: tree rows, Home sections as headed groups, Gallery thumbnails ("…, …" name and date) and scrubber (adjustable), details-pane rows ("Label, value"), the rating control (adjustable … |
 | <a id="pane-168"></a>PANE-168 | Terminology (Windows vs Mac wording) | Full | There is **no terminology setting**: one vocabulary per language, fixed. |
+| <a id="pane-169"></a>PANE-169 | Order and folding of the sections | Full | Move Up<br>Move Down<br>View ▸ Navigation Pane ▸ Restore Default Section Order |
 
 ## Covered by other entries
 

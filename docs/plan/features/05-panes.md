@@ -176,6 +176,7 @@ This area covers everything around the content view of a tab: the **navigation p
 | PANE-166 | TCC onboarding for panes | — | — | → DEV-200 |
 | PANE-167 | Accessibility of panes and dialogs | P1 | full | all UI packages |
 | PANE-168 | Terminology (Windows vs Mac wording) | P1 | full | ExplorerCore |
+| PANE-169 | Order and folding of the sections | P1 | full | ExplorerModel |
 
 #### 6.5.1 Navigation pane: structure and root nodes
 
@@ -185,7 +186,7 @@ This area covers everything around the content view of a tab: the **navigation p
 - Notes: Windows has no default shortcut; `⌃⌘S` is the AppKit/Finder sidebar toggle. Related: VIEW-080.
 
 **PANE-002 · Root node order, grouping and separators** — `P0` · `full` · owner: ExplorerModel(NavigationTreeModel)
-- Behaviour: Windows 11 order, top to bottom: **Home**, **Gallery**, cloud roots (iCloud Drive first, then File Provider domains sorted by display name) · separator · **Quick access pins** in pin order · separator · **This Mac**, removable drives at top level (PANE-008), connected devices (PANE-014), system root `/` (PANE-010, off by default), **Network**, **Libraries** (off by default) · separator · **Tags** (MAC-G020; tag rows open `Location.tag(TagRef)`, "All Tags…" opens `Location.allTags`, D-52) · **Trash**. There is no Searches node: saved searches appear in the tree only when they are pinned to Quick access (D-59). Hidden roots (PANE-017) leave no empty separator (two adjacent separators collapse into one; no separator at the top or bottom). Frequent folders never appear in the tree (only on Home, PANE-042). With `navigation.pane.sectionStyle = headings` the separators are replaced by section headings "Cloud", "Quick access", "Locations", "Tags" (German „Cloud“, „Schnellzugriff“, „Orte“, „Tags“), each collapsible like a Finder sidebar section.
+- Behaviour: Windows 11 order, top to bottom: **Home**, **Gallery**, cloud roots (iCloud Drive first, then File Provider domains sorted by display name) · separator · **Quick access pins** in pin order · separator · **This Mac**, removable drives at top level (PANE-008), connected devices (PANE-014), system root `/` (PANE-010, off by default), **Network**, **Libraries** (off by default) · separator · **Tags** (MAC-G020; tag rows open `Location.tag(TagRef)`, "All Tags…" opens `Location.allTags`, D-52) · **Trash** · **Workspaces** (TAB-085) · **Servers** (SRV-001). Workspaces and Servers have a heading in every style and are folded by default; the user can change the order of the sections and what is folded (PANE-169). There is no Searches node: saved searches appear in the tree only when they are pinned to Quick access (D-59). Hidden roots (PANE-017) leave no empty separator (two adjacent separators collapse into one; no separator at the top or bottom). Frequent folders never appear in the tree (only on Home, PANE-042). With `navigation.pane.sectionStyle = headings` the separators are replaced by section headings "Cloud", "Quick access", "Locations", "Tags" (German „Cloud“, „Schnellzugriff“, „Orte“, „Tags“), and the Trash belongs to Locations; each heading is collapsible like a Finder sidebar section.
 - Mac implementation: `NavigationTreeModel` (`@Observable`, `@MainActor`) produces sections `.home, .gallery, .cloud([CloudRoot]), .pinned([Pin]), .thisMac, .removable([Volume]), .devices([Device]), .systemRoot, .network, .libraries, .tags, .trash`; separators are non-selectable rows with a custom row view. Device roots open `Location.device(DeviceID)` (D-52). Settings: `navigation.pane.layout` (windows11), `navigation.pane.sectionStyle` (separators). Pins are bookmark records in `QuickAccessStore` (PANE-006).
 - Notes: Tags and Trash are Mac additions (Trash is shown by default, PANE-012). "Show all folders" replaces the structure (PANE-013); the Windows 10 layout inserts a Quick access node (PANE-015).
 
@@ -237,7 +238,7 @@ This area covers everything around the content view of a tab: the **navigation p
 - Notes: Finder's `⌥⇧⌘⌫` (empty without confirmation) is not offered (D-10; Appendix A open issue 5).
 
 **PANE-013 · "Show all folders" mode** — `P2` · `full` · owner: ExplorerModel(NavigationTreeModel)
-- Behaviour: Off by default. When on, Home, Gallery and the pins stay on top, and the rest of the tree becomes one hierarchy rooted at **Desktop**: its children are the user's home folder, iCloud Drive, This Mac, Libraries, Network, System Settings (a leaf that opens System Settings, the Control Panel equivalent), Trash, then the folders on the desktop. Hidden folders appear only when hidden items are shown.
+- Behaviour: Off by default. When on, Home, Gallery and the pins stay on top, and the rest of the tree becomes one hierarchy rooted at **Desktop**: its children are the user's home folder, iCloud Drive, This Mac, Libraries, Network, System Settings (a leaf that opens System Settings, the Control Panel equivalent), Trash, then the folders on the desktop. The Desktop root takes the place of the section Locations in the order of PANE-169; Workspaces and Servers stay sections of their own. Hidden folders appear only when hidden items are shown.
 - Mac implementation: Alternative tree model; System Settings leaf → `NSWorkspace.open(URL(string: "x-apple.systempreferences:")!)`. Setting `navigation.pane.showAllFolders` (default false), command `nav.showAllFolders` (View ▸ Navigation Pane and the pane background menu).
 - Notes: Control Panel is launched, not embedded.
 
@@ -247,7 +248,7 @@ This area covers everything around the content view of a tab: the **navigation p
 - Notes: Partial: no MTP file system, no iPhone app file sharing (private framework).
 
 **PANE-015 · Windows 10 layout (Quick access node)** — `P2` · `full` · owner: ExplorerModel(NavigationTreeModel)
-- Behaviour: Optional layout: the tree starts with a **Quick access** node (star icon) that expands to the pins (with pin glyph) followed by the frequent folders (up to `navigation.home.frequentFolderLimit`, no glyph); Home and Gallery rows are replaced by it; clicking the node opens Home. The rest of the order is unchanged.
+- Behaviour: Optional layout: the tree starts with a **Quick access** node (star icon) that expands to the pins (with pin glyph) followed by the frequent folders (up to `navigation.home.frequentFolderLimit`, no glyph); Home and Gallery rows are replaced by it; clicking the node opens Home. The node stays at the top; the rest of the order is unchanged (PANE-002, PANE-169).
 - Mac implementation: `navigation.pane.layout = windows10` (default `windows11`); section `.quickAccessGroup` fed by `QuickAccessStore` and `RecentItemsStore` (PANE-042).
 - Notes: Windows 11 shows this layout only when Home is disabled by policy.
 
@@ -259,7 +260,7 @@ This area covers everything around the content view of a tab: the **navigation p
 **PANE-017 · Showing and hiding root nodes** — `P1` · `full` · owner: ExplorerModel(NavigationTreeModel)
 - Behaviour: One switch per root, applied immediately to all windows: Home, Gallery, cloud providers, Quick access pins, This Mac, removable drives at top level, connected devices, system root, Network, Libraries, Tags, Trash. Hiding a root never deletes its data (pins stay stored). If the active tab shows a hidden root's location, the tab keeps it; only the tree row disappears.
 - Mac implementation: Keys `navigation.pane.showHome`, `.showGallery`, `.showCloudProviders`, `.showQuickAccess`, `.showThisMac`, `.removableDrivesAtTopLevel`, `.showDevices`, `.showSystemRoot`, `.showNetwork`, `.showLibraries`, `.showTags`, `.showTrash` (Settings ▸ Navigation ▸ Navigation pane, Windows group first). Toggles `nav.showHome`, `nav.showGallery`, `nav.showThisMac`, `nav.showNetwork`, `nav.showLibraries`, `nav.showTags`, `nav.showTrash` in View ▸ Navigation Pane and the pane background menu; `nav.settings` opens the Navigation tab.
-- Notes: Reordering of sections (a research proposal) is not adopted; the order is fixed (PANE-002).
+- Notes: A hidden section keeps its place in the order of PANE-169.
 
 #### 6.5.2 Navigation pane: behaviour, keyboard, drag and drop, context menus
 
@@ -309,14 +310,14 @@ This area covers everything around the content view of a tab: the **navigation p
 - Notes: Windows Shift/Ctrl/Alt map to macOS modifiers (§5.8, OPS-023); the research's `⌃`-drag menu is superseded (Appendix A §7 row 32). OPS-028.
 
 **PANE-027 · Spring-loaded expansion while dragging** — `P1` · `full` · owner: ExplorerChromeUI(NavigationPaneViewController)
-- Behaviour: Hovering a drag over a collapsed node for the system spring-loading delay expands it; `Space` or a force click springs immediately; hovering near the top or bottom edge auto-scrolls. Nodes expanded only by the drag collapse again after the drop or when the drag leaves or is cancelled.
+- Behaviour: Hovering a drag over a collapsed node for the system spring-loading delay expands it; `Space` or a force click springs immediately; hovering near the top or bottom edge auto-scrolls. Nodes expanded only by the drag collapse again after the drop or when the drag leaves or is cancelled; a section that the drag unfolded stays folded in the settings (PANE-169).
 - Mac implementation: `NSOutlineView` drag auto-expansion with the delay from the system setting; `outlineView(_:shouldCollapseAutoExpandedItemsForDeposited:)` returns true. Trigger follows `accessibility.springLoading` (followSystem · off · spaceBarOnly); tree hover springing is always on (Appendix B open issue 3).
 - Notes: Collapsing after the drop is fixed behaviour (Appendix B §B.6). NAV-G014.
 
 **PANE-028 · Pin by drag and reorder pins** — `P1` · `full` · owner: ExplorerChromeUI(NavigationPaneViewController)
 - Behaviour: Dropping one or more **folders** between pin rows (insertion line) pins them at that position ("Pin to Quick access" caption); files dropped there are refused. Dragging a pin up or down reorders it. Dropping **onto** a pin moves or copies into the target folder (PANE-026). Keyboard/VoiceOver alternative: `nav.movePinUp` / `nav.movePinDown` "Move Up" / „Nach oben verschieben“, "Move Down" / „Nach unten verschieben“ (disabled at the ends).
 - Mac implementation: In `validateDrop` a child index inside the pinned section with external folders = `.link` (pin), with the internal pin pasteboard type (`de.macexplorer.pin`) = `.move` (reorder); `QuickAccessStore.move(from:to:)`.
-- Notes: Order syncs to Home tiles and all windows immediately.
+- Notes: Order syncs to Home tiles and all windows immediately. The drop area is where the pins are, wherever the user put the section Quick access (PANE-169); a dragged section heading is never taken for a pin.
 
 **PANE-029 · Context menu: folder node** — `P0` · `full` · owner: ExplorerCore(ContextMenuLayout)
 - Behaviour: Appendix A §5.19 "Folder (tree child)": Expand/Collapse · Open group (Open, Open in New Tab, Open in New Window) · Cut, Copy, Paste, Rename · Pin to Quick Access (or Unpin), Share ▸, Compress to ▸, Copy as Path · Open in Terminal · New Folder (inside this folder) · Tags · More Options ▸ · Move to Trash · Properties…. One Mac menu, no "Show more options" split. Opened by secondary click, `⌃`-click, `⇧F10`, Menu key or `⇧⌘M`.
@@ -354,7 +355,7 @@ This area covers everything around the content view of a tab: the **navigation p
 - Notes: Partial: provider-specific commands (View online, Version history, Manage backup) are replaced by "Open %@". Pin to Start n/a.
 
 **PANE-036 · Context menu: empty pane area** — `P1` · `full` · owner: ExplorerCore(ContextMenuLayout)
-- Behaviour: Secondary click below the last row (or on no row) shows the check items of Appendix A §5.19 "Pane background": Show Libraries, Show All Folders, Expand to Open Folder · Show Home, Show Gallery, Show This Mac, Show Network, Show Tags, Show Trash · Restore Default Pinned Folders, Import Finder Sidebar Favorites… · Navigation Pane Settings…. Check marks reflect the current keys.
+- Behaviour: Secondary click below the last row (or on no row) shows the check items of Appendix A §5.19 "Pane background": Show Libraries, Show All Folders, Expand to Open Folder · Show Home, Show Gallery, Show This Mac, Show Network, Show Tags, Show Trash · Restore Default Section Order (PANE-169) · Restore Default Pinned Folders, Import Finder Sidebar Favorites… · Navigation Pane Settings…. Check marks reflect the current keys.
 - Mac implementation: `NSOutlineView.menu` when `clickedRow == -1`.
 - Notes: Windows 24H2 set plus the Mac additions.
 
@@ -369,7 +370,7 @@ This area covers everything around the content view of a tab: the **navigation p
 - Notes: A11Y-G007, A11Y-G047.
 
 **PANE-039 · Tree nodes as drag sources** — `P1` · `full` · owner: ExplorerChromeUI(NavigationPaneViewController)
-- Behaviour: Folder, pin, cloud and volume nodes can be dragged into the item list, other windows, tabs, the Dock or other apps (move/copy/alias per the PANE-026 modifiers). Virtual nodes (Home, Gallery, This Mac, Network, Libraries root, Trash) cannot be dragged. Dragging a pin out of the pane onto empty space does **not** unpin it (Windows; Finder would remove it). Volume nodes dropped into a folder create an alias (Windows creates a shortcut to the drive).
+- Behaviour: Folder, pin, cloud and volume nodes can be dragged into the item list, other windows, tabs, the Dock or other apps (move/copy/alias per the PANE-026 modifiers). Virtual nodes (Home, Gallery, This Mac, Network, Libraries root, Trash) cannot be dragged. A section heading is dragged only within the pane (PANE-169). Dragging a pin out of the pane onto empty space does **not** unpin it (Windows; Finder would remove it). Volume nodes dropped into a folder create an alias (Windows creates a shortcut to the drive).
 - Mac implementation: `outlineView(_:pasteboardWriterForItem:)` returns the `NSURL` for real folders and volumes, nil for virtual nodes; drag image = node icon + label.
 - Notes: —
 
@@ -1011,12 +1012,24 @@ This area covers everything around the content view of a tab: the **navigation p
 - Mac implementation: Terms are ordinary catalog strings; a glossary test in `LocalizationAudit` fails when a pane string uses a banned variant (for example „Element“, „Informationen“ for Properties, „Get Info“).
 - Notes: Research proposal of a Windows/Mac wording switch is superseded (D-12). OPS-G036.
 
+**PANE-169 · Order and folding of the sections** — `P1` · `full` · owner: ExplorerModel(NavigationTreeModel) with ExplorerChromeUI(NavigationPaneViewController) and ExplorerCore(NavigationSectionOrder)
+- Behaviour:
+  - The sections are Cloud, Quick access, Locations, Tags, Workspaces and Servers, by default in this order. Home and Gallery stay on top and are no section. Workspaces and Servers are the last rows of the pane in every style and layout, below the Trash.
+  - The user drags a section by its heading: an insertion line shows only between sections, never inside one, and the section moves with its rows. Every section has a heading with *Headings*; with *Lines* these are Workspaces and Servers, which can be put between any two groups. Dropping a heading at its own place does nothing. A heading is never taken for a pin, a server or a file, and none of these for a section.
+  - The menu of a heading has **Move Up** / „Nach oben bewegen“ and **Move Down** / „Nach unten bewegen“ (disabled at the ends) and **Restore Default Section Order** / „Standardreihenfolge der Abschnitte wiederherstellen“, which is also in View ▸ Navigation Pane and in the menu of the pane background. VoiceOver has the moves as actions of the heading and announces the new position. For the keyboard, Settings ▸ Navigation ▸ Navigation pane lists all sections with buttons to move them.
+  - The order is one setting for all windows and applies at once. A section that is hidden or empty keeps its place; a move in the pane goes past it, so that every move is visible. Names this version does not know (from a newer one) stay in the setting; sections it lacks are added at their default place.
+  - The Trash is the last row of Locations with *Headings*. With *Lines* it stands below Tags, or below Locations when the user puts Locations further down.
+  - Workspaces and Servers are folded by default, whether they have rows or not; the other sections are unfolded. What the user folds or unfolds is saved, is the same in every tab and window and survives a relaunch. A section that a drag or *Expand to Current Folder* unfolds is not saved as unfolded.
+  - A new workspace, server or server group unfolds its section, so that the new row is visible and can be renamed. The + button of the Servers heading works while the section is folded.
+- Mac implementation: `navigation.pane.sectionOrder` and `ui.navigationPane.expandedSections`; `NavigationSectionOrder` (ExplorerCore) reads the stored names, `NavigationTreeModel.sectionSpans` maps the root rows to sections. Private pasteboard type `de.macexplorer.navigationSection`; the drop position comes from the pointer and the middle of the sections, and `setDropItem(nil, dropChildIndex:)` puts the line between them. Commands `nav.moveSectionUp`, `nav.moveSectionDown`, `nav.resetSectionOrder`. The rows glide with `moveItem(at:inParent:to:inParent:)`; with Reduce Motion they change at once.
+- Notes: Mac extension (the order of Windows is fixed); replaces the fixed order of D-48 (D-136). The menu of the first breadcrumb chevron (NAV-013) keeps its fixed order.
+
 #### 6.5.15 Open issues
 
 1. **Middle-click background tab.** Appendix A §3.5 says middle-click on a navigation-pane node, breadcrumb segment, Home tile or folder opens a **background** tab, while Appendix B `general.tabs.openInBackground` (default false) states that tabs from middle-click and ⌘-click open in the foreground. PANE-024 and PANE-041 follow Appendix B; the two appendices must agree.
 2. **German label of Expand to Open Folder.** Appendix A titles `nav.expandToOpenFolder` „Erweitern, um Ordner zu öffnen“; Appendix B labels `navigation.pane.expandToOpenFolder` „Zum geöffneten Ordner erweitern“. One wording (German Windows uses „Erweitern, um Ordner zu öffnen“) must be chosen for both.
 3. **"Put Back" vs "Restore".** Appendix C §C.2.4 names the details-pane button of Trash items [Put Back], while Appendix A's `trash.restore` is titled "Restore" / „Wiederherstellen“. PANE-079 and PANE-161 use the command title; Appendix C should be aligned.
-4. **Settings the research proposes but the catalog lacks.** Treated as fixed behaviour here: automatic folder size in the details pane (on for local, "Calculate" link on network volumes, PANE-077); no autoplay in the media preview (PANE-087); no reordering of navigation-pane sections (PANE-017); Properties always OK/Cancel/Apply (PANE-107). If any of these should be user-configurable, Appendix B needs keys.
+4. **Settings the research proposes but the catalog lacks.** Treated as fixed behaviour here: automatic folder size in the details pane (on for local, "Calculate" link on network volumes, PANE-077); no autoplay in the media preview (PANE-087); Properties always OK/Cancel/Apply (PANE-107). If any of these should be user-configurable, Appendix B needs keys.
 5. **Gallery size slider default.** Plan §5.5 describes Gallery with a size slider, but the slider lives in the status bar and `view.statusBar.iconSizeSlider` defaults to off (Appendix B). PANE-061 follows Appendix B (pinch, ⌘-scroll and ⌘+/⌘− always work); decide whether Gallery should show the slider regardless of the key.
 6. **Finder's `⌃⌘I` (Show Summary Info).** Research PANE-142 maps it to the combined multi-item Properties window; Appendix A binds nothing to `⌃⌘I`. Adding it as a hidden alternate of `file.properties` in the Finder preset would keep Finder muscle memory.
 7. **Finder comment writing (D-25).** Finder displays the comment stored in `.DS_Store`; the `kMDItemFinderComment` xattr alone is visible to Spotlight and MacExplorer but not in Finder's Get Info. PANE-075 adds an Apple Event to Finder when Automation permission is granted; confirm that this optional Automation prompt is acceptable under §4.10.

@@ -9,6 +9,10 @@ uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- **The sections of the navigation pane can be put in any order**: drag a title, choose **Move Up** or
+  **Move Down** in its context menu, or use the list in *Settings ▸ Navigation*. **Workspaces** and
+  **Servers** are now at the bottom and folded at first; they unfold when you add something. The order
+  and the folded sections are remembered for all windows.
 - **Servers** in the navigation pane keep your servers in groups, with every way into them. Files over
   SMB, WebDAV, NFS and FTP open in MacExplorer; Terminal, Remote Desktop and Screen Sharing open their
   app. A group shows all its servers with their status and a button for each way in. Paste a link to

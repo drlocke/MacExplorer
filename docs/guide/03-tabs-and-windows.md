@@ -246,8 +246,9 @@ grouping and columns.
   <img src="../images/workspaces-light.png" alt="The Workspaces section of the navigation pane with Taxes 2026, 3D Printing and Website and their shortcuts; the tabs of Taxes 2026 are open">
 </picture>
 
-- **Save**: open the tabs you want, then click **Save Current Tabs** under **Workspaces** in the
-  navigation pane. Type a name and press ↩.
+- **Save**: open the tabs you want, then click **Save Current Tabs** under **Workspaces** at the
+  bottom of the navigation pane (click the arrow in front of the title if the section is folded), or
+  choose **Window ▸ Workspaces ▸ Save Current Tabs**. Type a name and press ↩.
 - **Switch**: click the workspace, press **⌥⇧⌘1** to **⌥⇧⌘9**, or use **Window ▸ Workspaces**. Its tabs
   take the place of the tabs in the window. **⇧⌘T** brings the previous tabs back if they were not
   saved. ⌘-click opens the workspace in a new window.

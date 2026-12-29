@@ -510,6 +510,9 @@ Every command of the app, grouped by category in the fixed category order. Colum
 | nav.movePinUp | Move Up | Nach oben verschieben | arrow.up.circle | — (drag the pin) |  | drag the pin | action | PANE-028, PANE-030, A11Y-G043 |
 | nav.movePinDown | Move Down | Nach unten verschieben | arrow.down.circle | — (drag the pin) |  | drag the pin | action | PANE-028, PANE-030, A11Y-G043 |
 | nav.resetDefaultPins | Restore Default Pinned Folders | Standardordner wieder anheften | pin.circle | — |  | — | action | PANE-006, PANE-030 |
+| nav.moveSectionUp | Move Up | Nach oben bewegen | arrow.up | — (drag the heading) |  | — | action | PANE-169, A11Y-G043 |
+| nav.moveSectionDown | Move Down | Nach unten bewegen | arrow.down | — (drag the heading) |  | — | action | PANE-169, A11Y-G043 |
+| nav.resetSectionOrder | Restore Default Section Order | Standardreihenfolge der Abschnitte wiederherstellen | arrow.up.arrow.down.circle | — |  | — | action | PANE-169 |
 | nav.importFinderFavorites | Import Finder Sidebar Favorites… | Favoriten der Finder-Seitenleiste importieren … | square.and.arrow.down.on.square | — |  | — | action | MAC-G030, MAC-G031 |
 | nav.renameTag | Rename Tag… | Tag umbenennen … | tag | — |  | — | action | MAC-G022, MAC-G023, SEARCH-G014 |
 | nav.deleteTag | Delete Tag… | Tag löschen … | tag.slash | — |  | — | action | MAC-G023, SEARCH-G014 |
@@ -877,7 +880,7 @@ Rules:
 - `[⌥]` = Option alternate of the item above (same key character). `▸` = submenu. `⟨dynamic⟩` = children computed at runtime from the named source. `---` = separator.
 - Menu items show SF Symbols (macOS 26 menus show item images).
 - The Help menu's search field (system) finds every item, which replaces the Windows ribbon KeyTips (CMD-049).
-- Commands that are **not** in the menu bar by design: the containers of the command bar and context menus (`view.layoutMenu`, `view.seeMore`, `file.moreOptionsMenu`, `file.manageFileMenu`, `cloud.providerMenu`), `share.share` (the menu bar offers the same services through `share.shareMenu`), `workspace.open` (the menu bar opens workspaces by name through `workspace.select1` … `workspace.select9`), and the global hotkeys `app.globalNewWindow` and `app.globalSearch` (configured in *Settings ▸ General ▸ Global shortcuts*). Every other command appears at least once below.
+- Commands that are **not** in the menu bar by design: the containers of the command bar and context menus (`view.layoutMenu`, `view.seeMore`, `file.moreOptionsMenu`, `file.manageFileMenu`, `cloud.providerMenu`), `share.share` (the menu bar offers the same services through `share.shareMenu`), `workspace.open` (the menu bar opens workspaces by name through `workspace.select1` … `workspace.select9`), `nav.moveSectionUp` and `nav.moveSectionDown` (they act on the heading that was clicked, which cannot be selected; Settings ▸ Navigation has the order for the keyboard, PANE-169), and the global hotkeys `app.globalNewWindow` and `app.globalSearch` (configured in *Settings ▸ General ▸ Global shortcuts*). Every other command appears at least once below.
 
 ### MacExplorer
 
@@ -1201,6 +1204,7 @@ Rules:
   - `nav.movePinUp`
   - `nav.movePinDown`
   - `nav.resetDefaultPins`
+  - `nav.resetSectionOrder`
   - ---
   - `nav.renameTag`
   - `nav.tagColor` ▸
@@ -1893,13 +1897,13 @@ The boot volume shows no Format, Encrypt/Decrypt or Eject.
 | Network host | §5.14 |
 | Libraries root | [OPEN-FOLDER] \| `tools.newLibrary` · `tools.restoreDefaultLibraries` \| `nav.showLibraries` |
 | Library | [OPEN-FOLDER] \| `tools.manageLibrary` · `tools.setSaveLocation` ▸ · `tools.optimizeLibraryFor` ▸ \| `edit.paste` *(into the save location)* \| `tools.libraryShowInNavigationPane` · `tools.changeLibraryIcon` · `tools.restoreLibrarySettings` \| `file.rename` · `tools.deleteLibrary` \| `file.properties` |
-| Workspaces section header, "Save Current Tabs" row | `workspace.saveTabs` \| `nav.showWorkspaces` \| `nav.settings` |
+| Workspaces section header, "Save Current Tabs" row | `workspace.saveTabs` \| `nav.showWorkspaces` \| `nav.moveSectionUp` · `nav.moveSectionDown` · `nav.resetSectionOrder` *(heading)* \| `nav.settings` |
 | Workspace | `workspace.open` · `workspace.openInNewWindow` \| `workspace.update` \| `workspace.rename` · `workspace.symbol` ▸ \| `workspace.moveUp` · `workspace.moveDown` \| `workspace.delete` |
 | Servers section header, "New Server…" row; server; group; way in | §5.30 |
-| Tags section header | `nav.showTags` \| `nav.settings` |
+| Tags section header | `nav.showTags` \| `nav.moveSectionUp` · `nav.moveSectionDown` · `nav.resetSectionOrder` *(heading)* \| `nav.settings` |
 | Tag | [OPEN-FOLDER] *(opens the tag view)* \| `nav.renameTag` · `nav.tagColor` ▸ · `nav.deleteTag` \| `nav.removeFromNavigationPane` \| `search.save` *(save the tag view)* |
 | Trash | [OPEN-FOLDER] \| `file.pinToQuickAccess` \| `trash.empty` \| `trash.settings` \| `nav.showTrash` |
-| Pane background | `nav.showLibraries` · `nav.showAllFolders` · `nav.expandToOpenFolder` \| `nav.showHome` · `nav.showGallery` · `nav.showThisMac` · `nav.showNetwork` · `nav.showServers` · `nav.showWorkspaces` · `nav.showTags` · `nav.showTrash` \| `nav.resetDefaultPins` · `nav.importFinderFavorites` \| `nav.settings` |
+| Pane background, other section headers | `nav.showLibraries` · `nav.showAllFolders` · `nav.expandToOpenFolder` \| `nav.showHome` · `nav.showGallery` · `nav.showThisMac` · `nav.showNetwork` · `nav.showServers` · `nav.showWorkspaces` · `nav.showTags` · `nav.showTrash` \| `nav.moveSectionUp` · `nav.moveSectionDown` *(heading)* · `nav.resetSectionOrder` \| `nav.resetDefaultPins` · `nav.importFinderFavorites` \| `nav.settings` |
 
 ### 5.20 Breadcrumb segment and address bar
 
@@ -2019,7 +2023,7 @@ Same list as the Library node in §5.19.
 
 **Way in**: `server.open` · `server.openInNewTab` *(files)* | `server.makeDefault` · `server.checkAgain` · `server.disconnect` *(mounted)* | `server.edit` · `server.copyAddress`.
 
-**Section header, background of the overview, "New Server…" row**: `server.showAll` · `server.checkAgain` | `server.new` · `server.newGroup` · `server.importSSH` | `nav.showServers` | `nav.settings`.
+**Section header, background of the overview, "New Server…" row**: `server.showAll` · `server.checkAgain` | `server.new` · `server.newGroup` · `server.importSSH` | `nav.showServers` | `nav.moveSectionUp` · `nav.moveSectionDown` · `nav.resetSectionOrder` *(heading)* | `nav.settings`.
 
 ---
 

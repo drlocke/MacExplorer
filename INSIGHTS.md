@@ -1277,3 +1277,17 @@ entitlements, because macOS refuses to launch an app that has them without a mat
 - "Files doesn't answer" is wrong in both languages: names of buttons do not work as subjects of a
   sentence. `ServerEntry.subject(of:)` says "File access".
 - `lldb` in the `PATH` can be the one of the Android NDK; use `/usr/bin/xcrun lldb`.
+
+## Findings (sections of the navigation pane)
+
+- A group row of a source list that `shouldSelectItem` refuses can still be dragged: `NSOutlineView` asks
+  for its pasteboard writer on a drag anyway. No own mouse tracking is needed for the headings.
+- `validateDrop` proposes a row or a gap near the pointer. For something that may only land between
+  groups of rows, compute the gap from `draggingLocation` and the middle of each group, and call
+  `setDropItem(nil, dropChildIndex:)`. The proposed item flips between rows and gaps on the way.
+- `AppModel.settings` follows the settings store asynchronously. Code that writes a setting and shows the
+  result in the same event (order and folding of the sections) reads `stores.settings` directly; the tree
+  also applies the change from its own observation, for the other windows.
+- Expanding a row in the outline and a saved "unfolded" are different things: springing open during a drag
+  and revealing the open folder expand rows as well. Only the way through the user's click, key or command
+  (`expand(_:byUser: true)`) writes the setting.

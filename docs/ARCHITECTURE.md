@@ -241,6 +241,10 @@ flowchart TB
   position, plus the view of every folder. `WindowModel.captureWorkspace` records it;
   `openWorkspace` replaces the tabs and puts the previous ones, unless a workspace already holds
   them, on the list of closed items, so *Reopen Closed Tab* brings them back.
+- `NavigationTreeModel` builds the root rows of the navigation pane from sections in the order of
+  `navigation.pane.sectionOrder`. `sectionSpans` says which rows belong to which section; dragging,
+  the drop area of the pins and the move commands use it instead of fixed positions. Whether a
+  section is folded is a setting of the app; the folding of every other row belongs to the tab.
 - Recents is not a location (decision D-33): *Go ▸ Recents* opens Home with the *Recent* section
   focused.
 

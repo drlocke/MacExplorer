@@ -352,7 +352,7 @@ Conventions used in this section: *push* = a navigation that adds a history entr
   1. Collapsed ancestors, when the path overflows (NAV-014), root first, followed by a separator.
   2. The top-level locations in navigation pane order: Home, Gallery, iCloud Drive and the other cloud roots, This Mac, the home folder (shown with the user name), Desktop, Documents, Downloads, Applications (the union location, D-52), the mounted volumes, Network, Libraries and Trash.
   
-  The list mirrors the navigation pane: a location hidden there through its `navigation.pane.show*` key is omitted here as well. Libraries is therefore listed only when `navigation.pane.showLibraries` is on. The order is fixed, because navigation-pane sections cannot be reordered (D-48).
+  The list mirrors the navigation pane: a location hidden there through its `navigation.pane.show*` key is omitted here as well. Libraries is therefore listed only when `navigation.pane.showLibraries` is on. The order is fixed; it does not follow the order of the sections the user chose for the pane (PANE-169, D-136).
 - Mac implementation: volumes come from `VolumeService` (`FileManager.default.mountedVolumeURLs(includingResourceValuesForKeys:options: [.skipHiddenVolumes])`). Titles are localised (NAV-161).
 - Notes: Windows lists Home, Gallery, OneDrive, This PC, Libraries, Network, Control Panel, Recycle Bin, the profile folder and Desktop. Control Panel has no equivalent (NAV-170).
 

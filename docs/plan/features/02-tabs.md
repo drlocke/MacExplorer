@@ -384,7 +384,7 @@ This area covers the Windows 11 tab strip in the title-bar row and every tab com
 **TAB-085 · Workspaces: saved sets of tabs** — `P1` · `full` · owner: ExplorerModel(WindowWorkspaces) with ExplorerStores(WorkspaceStore)
 - Behaviour:
   - A workspace holds the tabs of a window in order: each tab's folder, the second folder of a split tab with the divider position, the active tab, and the view of every folder (layout, sort order, grouping, columns, icon size). It holds no history, selection or scroll position.
-  - The navigation pane lists them in the section Workspaces above Quick access, with symbol, name and shortcut, followed by Save Current Tabs. The section can be hidden (`navigation.pane.showWorkspaces`).
+  - The navigation pane lists them in the section Workspaces below the Trash, with symbol, name and shortcut, followed by Save Current Tabs. The section is folded by default and unfolds when a workspace is saved; its place can be changed (PANE-169). It can be hidden (`navigation.pane.showWorkspaces`).
   - A click, `↩`, the shortcut or the Window menu shows a workspace: its tabs replace the tabs of the window. Tabs that are not part of the workspace being left go to the reopen stack as one entry (TAB-080). The arrow keys only move the selection. A middle-click or `⌘`-click opens it in a new window.
   - The open workspace is emphasized, also after a relaunch. Working in it never changes what was saved; only Update with Current Tabs does (TAB-086).
   - A folder that no longer exists opens as an error page in its tab, like after a relaunch.

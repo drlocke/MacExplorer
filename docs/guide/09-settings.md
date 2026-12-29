@@ -233,7 +233,7 @@ The **Index** section also lists every volume with its Spotlight status, **Rebui
 
 ## Navigation
 
-**Navigation pane**: choose what the pane shows (Home, Gallery, pinned folders, iCloud Drive and cloud providers, This Mac, Network, tags, Trash, connected devices; libraries, all folders and the system root `/` are off by default), whether it expands to the open folder (off) and how it looks:
+**Navigation pane**: choose what the pane shows (Home, Gallery, pinned folders, iCloud Drive and cloud providers, This Mac, Network, tags, Trash, connected devices; libraries, all folders and the system root `/` are off by default), whether it expands to the open folder (off), the order of its sections and how it looks:
 
 | Setting | Default |
 |---|---|

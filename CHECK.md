@@ -1019,7 +1019,7 @@ This checklist is the acceptance list for MacExplorer 1.0. It contains the Defin
 ### TAB-085 · Workspaces: saved sets of tabs (P1)
 - [x] Saving keeps the order of the tabs, the second folder of a split tab, the active tab and the view of each folder; opening restores them.
 - [x] Opening replaces every tab of the window; tabs that were not saved come back with `⇧⌘T`; an unchanged workspace leaves nothing to reopen.
-- [x] The section is above Quick access with symbol and shortcut; a click opens, the arrow keys do not; the open workspace is marked.
+- [x] The section shows each workspace with symbol and shortcut (its place: PANE-169); a click opens, the arrow keys do not; the open workspace is marked.
 - [x] The saved state changes only with Update with Current Tabs; the workspaces and the marked one survive a relaunch.
 - [x] Verified by: ExplorerModelTests/WorkspaceTests, ExplorerStoresTests/WorkspaceStoreTests, ExplorerChromeUITests/NavigationPaneWorkspacesTests, ExplorerCommandsTests/WorkspaceCommandsTests, AppTests/WorkspacesE2ETests.
 
@@ -3304,7 +3304,7 @@ Acceptance criteria for PLAN.md §6.5. Test suites follow `<Package>Tests/<Compo
 - [x] Verified by: ExplorerChromeUITests/NavigationPaneTests, ExplorerChromeUITests/NavigationPaneAcceptanceTests, ExplorerChromeUITests/WindowPanesTests, ExplorerCommandsTests/ViewCommandHandlerTests, ExplorerCoreTests/CommandCatalogTests
 
 ### PANE-002 · Root node order, grouping and separators (P0)
-- [x] With default settings the root rows appear in the order Home, Gallery, cloud roots, separator, pins, separator, This Mac, removable drives, connected devices, Network, separator, Tags, Trash (Libraries and `/` absent).
+- [x] With default settings the root rows appear in the order Home, Gallery, cloud roots, separator, pins, separator, This Mac, removable drives, connected devices, Network, separator, Tags, Trash (Libraries and `/` absent), then the sections of PANE-169.
 - [x] Hiding every root between two separators never produces two adjacent separators or a separator at the top or bottom.
 - [x] Frequent folders never appear as tree rows (only pinned folders do).
 - [x] With a fake iCloud Drive root and fake `OneDrive-Personal` and `Dropbox` folders in an injected CloudStorage root, the cloud roots read iCloud Drive, Dropbox, "OneDrive – Personal" (iCloud Drive first, then by display name; label with an en dash per DEV-061).
@@ -4301,6 +4301,18 @@ Acceptance criteria for PLAN.md §6.5. Test suites follow `<Package>Tests/<Compo
 - [x] The glossary test finds none of the banned variants („Element“, „Informationen“ for Properties, "Get Info") in the pane and Properties catalogs.
 - [x] The ⌘I menu item reads "Properties…" / „Eigenschaften …“ with U+00A0 before the ellipsis in German.
 - [x] Verified by: ExplorerCoreTests/LocalizationAuditTests
+
+### PANE-169 · Order and folding of the sections (P1)
+- [ ] With default settings Workspaces and Servers are the last rows of the pane, below the Trash, and folded, with lines, with headings, with Show All Folders and in the Windows 10 layout.
+- [ ] Dragging a heading shows the insertion line only between sections and moves the section with its rows; a drop at its own place changes nothing. With *Lines* only Workspaces and Servers can be dragged.
+- [ ] A dragged heading never pins, moves or copies anything; a dragged pin, server or file never moves a section.
+- [ ] Move Up and Move Down are disabled at the ends and skip hidden and empty sections, which keep their place. VoiceOver has them as actions and announces the new position.
+- [ ] The order is the same in all windows at once, survives a relaunch, is exported with the settings and is reset by Restore Default Section Order.
+- [ ] A name of a newer version stays in the setting; a missing section appears at its default place.
+- [ ] Folding is the same in every tab and window and survives a relaunch; unfolding by a dragged item or by Expand to Current Folder is not saved.
+- [ ] Saving a workspace and adding a server or group unfold their section; the + button works while Servers is folded.
+- [ ] Folders dropped between pins are pinned at the right place for every order of the sections.
+- [ ] Verified by: ExplorerCoreTests/NavigationSectionOrderTests, ExplorerModelTests/NavigationSectionsTests, ExplorerModelTests/NavigationTreeModelTests, ExplorerChromeUITests/NavigationPaneSectionsTests, ExplorerCommandsTests/ReorderCommandsTests, ExplorerDialogsUITests/SettingsNavigationSectionsTests
 
 
 ## 6. Search and filtering

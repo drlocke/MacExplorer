@@ -361,11 +361,14 @@ The navigation pane on the left lists the places you need most. From top to bott
 |---|---|
 | **Home** and **Gallery** | The start page and your photo timeline |
 | **Cloud** | iCloud Drive, then other cloud storage (OneDrive, Dropbox, Google Drive…) when installed |
-| **Workspaces** | Your saved sets of tabs and **Save Current Tabs**; see [Workspaces](03-tabs-and-windows.md#workspaces-save-sets-of-tabs) |
 | **Quick access** | Your pinned folders. At first: your home folder, Desktop, Downloads, Documents, Pictures, Music, Movies |
-| **Servers** | Your own servers in groups, with every way into them; see [Your servers](08-locations-and-devices.md#your-servers) |
 | **Locations** | **This Mac** (standard folders and drives), USB drives and memory cards, connected iPhones and cameras, **Network**, and **Libraries** when you turn them on |
 | **Tags** and **Trash** | Your Finder tags (with **All Tags…**) and the Trash |
+| **Workspaces** | Your saved sets of tabs and **Save Current Tabs**; see [Workspaces](03-tabs-and-windows.md#workspaces-save-sets-of-tabs) |
+| **Servers** | Your own servers in groups, with every way into them; see [Your servers](08-locations-and-devices.md#your-servers) |
+
+Workspaces and Servers are folded at first: click the arrow in front of the title to open them. You
+can also [change the order](#changing-the-order-of-the-sections).
 
 ### Using it
 
@@ -380,7 +383,7 @@ The navigation pane on the left lists the places you need most. From top to bott
 | Drop files on an entry | Moves or copies them there; hold the files over a folder to expand it (with *Open folders while dragging over them* turned on in **Settings ▸ Files ▸ Drag and drop**, it also opens) |
 | Drop a folder between two pinned folders | Pins it at that position |
 | Right-click an entry | Commands for that entry (open, pin, eject, properties…) |
-| Right-click the empty area | Which sections to show, Restore Default Pinned Folders, Import Finder Sidebar Favorites… |
+| Right-click the empty area | Which sections to show, Restore Default Section Order, Restore Default Pinned Folders, Import Finder Sidebar Favorites… |
 
 **Expand to Current Folder** (⇧⌘E) reveals the current folder in the pane and selects it. With
 **View ▸ Navigation Pane ▸ Expand to Open Folder** turned on, the pane does that after every
@@ -407,6 +410,19 @@ Files cannot be pinned; add them to **Favorites** on [Home](#home) instead.
 
 > **Coming from Finder.** Quick access is MacExplorer's version of Finder's sidebar
 > Favorites. ⌃⌘T pins the selected folder, just as it adds it to Finder's sidebar.
+
+### Changing the order of the sections
+
+- Drag a section by its title. A line shows where it goes, and the section moves with everything in it.
+- Or right-click the title and choose **Move Up** or **Move Down**.
+- Or use the list **Order of the sections** in **Settings ▸ Navigation ▸ Navigation pane**, which has
+  every section.
+
+Workspaces and Servers always have a title. The other sections have one when **Separate sections with**
+is set to *Headings*. Home and Gallery stay at the top.
+
+**Restore Default Section Order** (in a title's right-click menu and in **View ▸ Navigation Pane**) goes
+back to the order above. MacExplorer remembers the order and which sections are folded, for all windows.
 
 ### Showing, hiding and resizing
 
@@ -436,6 +452,7 @@ Navigation Pane Settings…** opens it):
 | Always show availability status | On | Cloud status symbols on cloud folders |
 | Layout | Windows 11 (Home and pinned folders) | *Windows 10 (Quick access node)* puts the pins and frequent folders under one Quick access entry |
 | Separate sections with | Lines | *Headings* shows collapsible section titles like Finder's sidebar |
+| Order of the sections | As in the table above | [Moves sections up and down](#changing-the-order-of-the-sections) |
 | Icons | Symbols in the accent color | *Full-color icons* uses the real folder icons |
 | Show disclosure triangles | Always | *When pointing at the pane* hides the arrows until you point at the pane |
 | Show compressed files as folders | On | ZIP and other archives can be expanded like folders |
