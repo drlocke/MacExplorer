@@ -14,6 +14,7 @@ import Testing
         let fixture = try await ChromeFixture.make()
         let workspace = Workspace(name: "Taxes", symbolName: "percent", tabs: [TabState(history: NavigationHistory(location: fixture.location("Downloads")))])
         fixture.app.stores.workspaces.save(workspace)
+        fixture.app.setNavigationSection(.workspaces, expanded: true)
         let log = fixture.log
         fixture.app.commands.register(BlockCommandHandler([.workspaceOpen, .workspaceOpenInNewWindow, .workspaceSaveTabs, .workspaceRename, .workspaceDelete],
                                                           state: { _, _ in .enabled }, perform: { command, context in

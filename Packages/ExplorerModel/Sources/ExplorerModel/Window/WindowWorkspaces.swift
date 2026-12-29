@@ -18,7 +18,8 @@ public extension WindowModel {
                          selectedIndex: activeIndex ?? 0, views: views)
     }
 
-    /// Saves the window's tabs as a new workspace, named after the active folder.
+    /// Saves the window's tabs as a new workspace, named after the active folder. Its section in
+    /// the navigation pane unfolds, so the new row can be seen and renamed (PANE-169).
     @discardableResult
     func saveWorkspace() -> Workspace? {
         guard let active = activeTab else { return nil }
@@ -32,6 +33,7 @@ public extension WindowModel {
         }
         let workspace = captureWorkspace(name: name)
         store.save(workspace)
+        app.setNavigationSection(.workspaces, expanded: true)
         workspaceID = workspace.id
         app.sessionDidChange()
         return workspace

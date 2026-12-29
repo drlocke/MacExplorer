@@ -2,23 +2,6 @@ import ExplorerCore
 import ExplorerSystem
 import Foundation
 
-/// A section of the navigation pane (PANE-002 headings style).
-public nonisolated enum NavigationSection: String, Hashable, Sendable, CaseIterable {
-    case cloud, workspaces, quickAccess, servers, locations, tags
-
-    /// "Cloud", "Quick access", "Locations", "Tags" / „Cloud“, „Schnellzugriff“, „Orte“, „Tags“.
-    public var title: String {
-        switch self {
-        case .cloud: loc("navigationPane.section.cloud")
-        case .workspaces: loc("navigationPane.section.workspaces")
-        case .quickAccess: loc("navigationPane.section.quickAccess")
-        case .servers: loc("navigationPane.section.servers")
-        case .locations: loc("navigationPane.section.locations")
-        case .tags: loc("navigationPane.section.tags")
-        }
-    }
-}
-
 /// What a navigation-pane row is.
 public nonisolated enum NavigationNodeKind: Hashable, Sendable {
     /// A non-selectable separator row.

@@ -56,7 +56,7 @@ public extension ExplorerWindowController {
         let pane = panes.navigationPane
         let tree = windowModel.navigationTree
         tree.workspacesChanged()
-        if !tree.isExpanded(NavigationTreeModel.workspacesHeadingID) { tree.expand(NavigationTreeModel.workspacesHeadingID) }
+        if !tree.isExpanded(NavigationTreeModel.workspacesHeadingID) { tree.expand(NavigationTreeModel.workspacesHeadingID, byUser: false) }
         guard let node = tree.node(NavigationTreeModel.nodeID(ofWorkspace: id)) else { return false }
         pane.beginRename(node)
         return pane.renamingNodeID == node.id
@@ -69,7 +69,7 @@ public extension ExplorerWindowController {
         let tree = windowModel.navigationTree
         tree.serversChanged()
         guard let id = tree.nodeID(of: target) else { return false }
-        if !tree.isExpanded(NavigationTreeModel.serversHeadingID) { tree.expand(NavigationTreeModel.serversHeadingID) }
+        if !tree.isExpanded(NavigationTreeModel.serversHeadingID) { tree.expand(NavigationTreeModel.serversHeadingID, byUser: false) }
         if let parent = tree.parentID(of: id), !tree.isExpanded(parent) { tree.expand(parent) }
         guard let node = tree.node(id) else { return false }
         pane.beginRename(node)

@@ -276,7 +276,25 @@ struct ContextMenuLayoutTests {
         #expect(text(.serverGroup) == "server.open server.openInNewTab | server.new server.checkAgain | server.rename server.moveUp server.moveDown | server.remove")
         #expect(text(.serverWay) == "server.open server.openInNewTab | server.makeDefault server.checkAgain server.disconnect | server.edit server.copyAddress")
         #expect(text(.navigationTrash) == "file.open file.openInNewTab file.openInNewWindow | file.pinToQuickAccess | trash.empty | trash.settings | nav.showTrash")
-        #expect(text(.navigationBackground) == "nav.showLibraries nav.showAllFolders nav.expandToOpenFolder | nav.showHome nav.showGallery nav.showThisMac nav.showNetwork nav.showServers nav.showWorkspaces nav.showTags nav.showTrash | nav.resetDefaultPins nav.importFinderFavorites | nav.settings")
+        #expect(text(.navigationBackground) == "nav.showLibraries nav.showAllFolders nav.expandToOpenFolder | nav.showHome nav.showGallery nav.showThisMac nav.showNetwork nav.showServers nav.showWorkspaces nav.showTags nav.showTrash | nav.resetSectionOrder | nav.resetDefaultPins nav.importFinderFavorites | nav.settings")
+    }
+
+    /// PANE-169: only the heading of a section offers the moves; the other rows and pages with the
+    /// same menu don't.
+    @Test func sectionHeadingsOfTheNavigationPane() {
+        let order = "nav.moveSectionUp nav.moveSectionDown nav.resetSectionOrder"
+        #expect(text(.navigationTagsHeader, facts: [.sectionHeading]) == "nav.showTags | \(order) | nav.settings")
+        #expect(text(.navigationWorkspacesHeader, facts: [.sectionHeading]) == "workspace.saveTabs | nav.showWorkspaces | \(order) | nav.settings")
+        #expect(text(.serversHeader, facts: [.sectionHeading]).hasSuffix("| nav.showServers | \(order) | nav.settings"))
+        #expect(text(.navigationBackground, facts: [.sectionHeading]).contains("nav.showTrash | \(order) | nav.resetDefaultPins"))
+        #expect(MenuLayout.menuBarContains(.navResetSectionOrder))
+        for command: CommandID in [.navMoveSectionUp, .navMoveSectionDown] {
+            #expect(MenuLayout.menuBarExclusions.contains(command) && !MenuLayout.menuBarContains(command))
+            LocalizationOverride.withLanguage("de") {
+                let server: CommandID = command == .navMoveSectionUp ? .serverMoveUp : .serverMoveDown
+                #expect(CommandCatalog.descriptor(for: command)?.title == CommandCatalog.descriptor(for: server)?.title, "the wording of the servers")
+            }
+        }
     }
 
     /// PANE-029: the folder node.

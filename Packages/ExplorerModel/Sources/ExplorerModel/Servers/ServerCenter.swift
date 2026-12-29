@@ -80,6 +80,9 @@ public final class ServerCenter {
     public nonisolated enum Action: Hashable, Sendable {
         case addServer, editServer, addGroup, rename, move, remove, importServers
 
+        /// Whether the change may bring servers or groups that the list did not have.
+        var addsEntries: Bool { self == .addServer || self == .addGroup || self == .importServers }
+
         /// "Add Server", "Remove Server" …
         public var title: String {
             switch self {
@@ -98,9 +101,24 @@ public final class ServerCenter {
     @discardableResult
     public func update(_ action: Action, windowID: UUID? = nil, tabID: UUID? = nil, _ body: (inout ServerList) -> Void) -> Bool {
         guard let undo = store.update(body) else { return false }
+        if action.addsEntries { unfoldNewEntries() }
         adopt(store.list)
         app?.undo.register(step(action.title, applying: undo), windowID: windowID, tabID: tabID)
         return true
+    }
+
+    /// The section and the groups of new entries unfold in the navigation pane, so their rows can
+    /// be seen and renamed (PANE-169). Call it before the list is adopted.
+    private func unfoldNewEntries() {
+        let new = store.list
+        let servers = new.servers.filter { list.server($0.id) == nil }
+        guard !servers.isEmpty || new.groups.contains(where: { list.group($0.id) == nil }) else { return }
+        app?.setNavigationSection(.servers, expanded: true)
+        let folded = Set(servers.compactMap { new.groupID(of: $0) }.filter { new.group($0)?.isCollapsed == true })
+        guard !folded.isEmpty else { return }
+        store.update { list in
+            for index in list.groups.indices where folded.contains(list.groups[index].id) { list.groups[index].isCollapsed = false }
+        }
     }
 
     /// Renames a server or a group; an empty name changes nothing.

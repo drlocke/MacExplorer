@@ -466,6 +466,7 @@ extension MenuLayout {
             .command(.navMovePinUp),
             .command(.navMovePinDown),
             .command(.navResetDefaultPins),
+            .command(.navResetSectionOrder),
             .separator,
             .command(.navRenameTag),
             .dynamicSubmenu(.navTagColor, .tagColors),

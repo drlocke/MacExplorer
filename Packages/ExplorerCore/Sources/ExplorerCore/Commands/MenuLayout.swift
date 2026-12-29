@@ -241,6 +241,8 @@ public enum MenuLayout {
         case offersScreenSharing, offersRemoteDesktop, offersSSH, offersWebpage, connected
         /// View states of the clicked node, breadcrumb segment or Trash.
         case nodeExpanded, currentSegment, trashGroupedByVolume
+        /// The clicked row of the navigation pane is the heading of a section (PANE-169).
+        case sectionHeading
         /// The selection groups of the command bar.
         case hasSelection, hostSelected, mountedShareSelected, archiveSelected, diskImagesSelected, ejectableVolumesSelected
         /// The active folder lies in iCloud Drive, or in another File Provider domain (OneDrive,
@@ -394,6 +396,9 @@ public enum MenuLayout {
         .fileOpenAsAdministrator, .fileGetAccessPermanently,
         // The default item of a workspace row; the menu bar opens workspaces by name (TAB-085).
         .workspaceOpen,
+        // The section moves act on the heading that was clicked; a heading cannot be selected
+        // (PANE-169). Settings ▸ Navigation has the order for the keyboard.
+        .navMoveSectionUp, .navMoveSectionDown,
     ]
 
     /// Every command reachable from the menu bar (items, submenu children and alternates, all presets).

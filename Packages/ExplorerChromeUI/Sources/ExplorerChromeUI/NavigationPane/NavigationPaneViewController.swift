@@ -86,6 +86,8 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
     public static let pinPasteboardType = NSPasteboard.PasteboardType("de.macexplorer.pin")
     /// A dragged server or group (SRV-002): `server:<id>` or `group:<id>`.
     static let serverPasteboardType = NSPasteboard.PasteboardType("de.macexplorer.server")
+    /// The heading of a dragged section (PANE-169): the section's name.
+    static let sectionPasteboardType = NSPasteboard.PasteboardType("de.macexplorer.navigationSection")
     /// The height of separator rows.
     static let separatorHeight: CGFloat = 10
 
@@ -149,7 +151,7 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         outlineView.delegate = self
         outlineView.target = self
         outlineView.doubleAction = #selector(doubleClicked(_:))
-        outlineView.registerForDraggedTypes(ChromeDropSupport.registeredTypes + [Self.pinPasteboardType, Self.serverPasteboardType])
+        outlineView.registerForDraggedTypes(ChromeDropSupport.registeredTypes + [Self.pinPasteboardType, Self.serverPasteboardType, Self.sectionPasteboardType])
         outlineView.setDraggingSourceOperationMask([.copy, .move, .link, .generic], forLocal: false)
         outlineView.setDraggingSourceOperationMask(.every, forLocal: true)
         scrollView.documentView = outlineView
@@ -302,7 +304,7 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         }
         switch change {
         case .roots:
-            reloadAll()
+            if !moveSectionsInPlace() { reloadAll() }
         case .children(let parentID, let renamed):
             guard let parent = rows[parentID], outlineView.row(forItem: parent) >= 0 || tree.parentID(of: parentID) == nil else {
                 reloadAll()
@@ -341,6 +343,60 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
             restoreSelection(selectedID)
         }
         scheduleProbe()
+    }
+
+    /// The sections glide to their new places (PANE-169).
+    static let sectionMove = Motion.Site(id: "navigationPane.sectionMove", featureID: "PANE-169", normal: .animate(duration: 0.25), reduced: .instant)
+
+    /// Moves the root rows when nothing but the order of the sections changed, which keeps the
+    /// scroll position and VoiceOver's place. Returns `false` when the rows need a reload.
+    private func moveSectionsInPlace() -> Bool {
+        let level = Motion.level(in: dependencies.environment)
+        guard Motion.animates(Self.sectionMove, level: level) else { return false }
+        func isPlace(_ id: String) -> Bool { rows[id]?.isSeparator == false }
+        let target = tree.rootNodes.map(\.id)
+        let shown = (0..<outlineView.numberOfRows).compactMap { index -> String? in
+            guard outlineView.level(forRow: index) == 0 else { return nil }
+            return (outlineView.item(atRow: index) as? NavigationRow)?.id
+        }
+        guard shown.filter(isPlace) != target.filter(isPlace), Set(shown.filter(isPlace)) == Set(target.filter(isPlace)) else { return false }
+        isSyncing += 1
+        childCache[key(of: nil)] = tree.rootNodes.map { row(for: $0) }
+        Motion.animate(Self.sectionMove, level: level) { _ in
+            outlineView.beginUpdates()
+            moveRoots(from: shown, to: target)
+            outlineView.endUpdates()
+        }
+        isSyncing -= 1
+        // Rows inside the sections may have changed as well.
+        func rowIDs(of parent: NavigationRow?) -> [String] {
+            computeChildren(of: parent).flatMap { row -> [String] in
+                guard let node = row.node, tree.isExpanded(node.id) else { return [row.id] }
+                return [row.id] + rowIDs(of: row)
+            }
+        }
+        let displayed = (0..<outlineView.numberOfRows).compactMap { (outlineView.item(atRow: $0) as? NavigationRow)?.id }
+        guard displayed == rowIDs(of: nil) else { return false }
+        for index in 0..<outlineView.numberOfRows { configureCell(atRow: index) }
+        return true
+    }
+
+    /// Each update counts from the rows that the one before it left.
+    private func moveRoots(from shown: [String], to target: [String]) {
+        var current = shown
+        for index in current.indices.reversed() where !target.contains(current[index]) {
+            outlineView.removeItems(at: IndexSet(integer: index), inParent: nil, withAnimation: .effectFade)
+            current.remove(at: index)
+        }
+        for (index, id) in target.enumerated() where index >= current.count || current[index] != id {
+            if let source = current.firstIndex(of: id) {
+                outlineView.moveItem(at: source, inParent: nil, to: index, inParent: nil)
+                current.insert(current.remove(at: source), at: index)
+            } else {
+                outlineView.insertItems(at: IndexSet(integer: index), inParent: nil, withAnimation: .effectFade)
+                current.insert(id, at: index)
+            }
+        }
     }
 
     // MARK: Network sharing (PANE-016)
@@ -592,8 +648,7 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         }
         if row.isHeading, let node = row.node {
             let view = (outlineView.makeView(withIdentifier: NavigationHeadingView.identifier, owner: self) as? NavigationHeadingView) ?? NavigationHeadingView()
-            view.configure(title: node.title, isExpanded: tree.isExpanded(node.id))
-            view.onAdd = node.kind == .heading(.servers) ? { [weak self] in self?.perform(.serverNew, on: node, surface: .pane) } : nil
+            configure(view, heading: node)
             return view
         }
         switch row.content {
@@ -633,15 +688,24 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
     }
 
     private func configureCell(atRow index: Int) {
-        guard index >= 0, index < outlineView.numberOfRows, let row = outlineView.item(atRow: index) as? NavigationRow, let node = row.node,
-              let cell = outlineView.view(atColumn: 0, row: index, makeIfNecessary: false) as? NavigationCellView else { return }
-        configure(cell, node: node, row: index)
+        guard index >= 0, index < outlineView.numberOfRows, let row = outlineView.item(atRow: index) as? NavigationRow, let node = row.node else { return }
+        switch outlineView.view(atColumn: 0, row: index, makeIfNecessary: false) {
+        case let cell as NavigationCellView: configure(cell, node: node, row: index)
+        case let view as NavigationHeadingView: configure(view, heading: node)
+        default: break
+        }
     }
 
     private func configure(_ cell: NavigationCellView, node: NavigationNode, row index: Int) {
         cell.accessibilityActions = accessibilityActions(for: node)
         cell.onEject = { [weak self] node in self?.eject(node) }
         cell.configure(node, context: cellContext(for: node, row: index), icons: dependencies.icons)
+    }
+
+    private func configure(_ view: NavigationHeadingView, heading node: NavigationNode) {
+        view.configure(title: node.title, isExpanded: tree.isExpanded(node.id))
+        view.onAdd = node.kind == .heading(.servers) ? { [weak self] in self?.perform(.serverNew, on: node, surface: .pane) } : nil
+        view.accessibilityActions = headingAccessibilityActions(for: node)
     }
 
     /// How a row presents its node now (settings, hover, selection, eject state).
@@ -934,7 +998,8 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
 
     /// The commands that name the row they act on: the tree commands of ExplorerCommands resolve
     /// the node from `.string(<node id>)` (the clicked location alone is ambiguous for pins).
-    static let nodePayloadCommands: [CommandID] = [.navExpand, .navCollapse, .navExpandAll, .navCollapseAll, .navMovePinUp, .navMovePinDown]
+    static let nodePayloadCommands: [CommandID] = [.navExpand, .navCollapse, .navExpandAll, .navCollapseAll, .navMovePinUp, .navMovePinDown,
+                                                    .navMoveSectionUp, .navMoveSectionDown]
 
     /// The default payloads of a node's commands.
     func nodePayloads(for node: NavigationNode) -> [CommandID: CommandPayload] {
@@ -1237,6 +1302,7 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
                                                  modifierFlags: NSApp?.currentEvent?.modifierFlags ?? [])
         var extraFacts: Set<MenuLayout.Fact> = []
         if tree.isExpanded(node.id) { extraFacts.insert(.nodeExpanded) }
+        if case .heading = node.kind { extraFacts.insert(.sectionHeading) }
         var sections = ContextMenuDynamicSections()
         if node.kind == .tag, case .tag(let ref)? = node.location {
             if app.stores.tags.entries.contains(where: { $0.tagRef == ref && $0.favoriteSlot != nil }) { extraFacts.insert(.favoriteTag) }
@@ -1295,15 +1361,27 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
 
     // MARK: Accessibility actions (A11Y-G007)
 
+    private static func accessibilityAction(_ name: String, _ body: @escaping @MainActor () -> Void) -> NSAccessibilityCustomAction {
+        NSAccessibilityCustomAction(name: AccessibleControlLabel.removingEllipsis(name)) {
+            MainActor.assumeIsolated { body() }
+            return true
+        }
+    }
+
+    /// Move Up and Move Down of a section, as far as it can move (PANE-169), and the menu.
+    private func headingAccessibilityActions(for node: NavigationNode) -> [NSAccessibilityCustomAction] {
+        guard case .heading(let section) = node.kind else { return [] }
+        let moves = [(CommandID.navMoveSectionUp, -1), (.navMoveSectionDown, 1)].filter { tree.canMoveSection(section, by: $0.1) }
+        return moves.map { command, _ in
+            Self.accessibilityAction(CommandCatalog.title(of: command)) { [weak self] in _ = self?.perform(command, on: node, surface: .pane) }
+        } + [Self.accessibilityAction(loc("navigationPane.accessibility.showMenu")) { [weak self] in self?.showContextMenu(for: node, invocation: nil) }]
+    }
+
     private func accessibilityActions(for node: NavigationNode) -> [NSAccessibilityCustomAction] {
         guard node.isSelectable else { return [] }
         var actions: [NSAccessibilityCustomAction] = []
         func add(_ command: CommandID, _ body: @escaping @MainActor () -> Void) {
-            let name = AccessibleControlLabel.removingEllipsis(CommandCatalog.title(of: command))
-            actions.append(NSAccessibilityCustomAction(name: name) {
-                MainActor.assumeIsolated { body() }
-                return true
-            })
+            actions.append(Self.accessibilityAction(CommandCatalog.title(of: command), body))
         }
         add(.fileOpen) { [weak self] in self?.open(node, gesture: .primary, modifiers: []) }
         add(.fileOpenInNewTab) { [weak self] in self?.open(node, gesture: .openInNewTab, modifiers: []) }
@@ -1571,6 +1649,10 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         default:
             break
         }
+        if case .heading(let section) = node.kind {
+            pasteboardItem.setString(section.rawValue, forType: Self.sectionPasteboardType)
+            hasContent = true
+        }
         return hasContent ? pasteboardItem : nil
     }
 
@@ -1597,6 +1679,8 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         case moveServer(UUID, group: UUID?, index: Int)
         /// Moves a group of servers.
         case moveServerGroup(UUID, index: Int)
+        /// Moves a section to a gap between the listed ones (PANE-169).
+        case moveSection(NavigationSection, gap: Int)
         /// Refused.
         case refused
 
@@ -1607,6 +1691,7 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
             case (.movePin(let a, let x), .movePin(let b, let y)): a == b && x == y
             case (.moveServer(let a, let g, let x), .moveServer(let b, let h, let y)): a == b && g == h && x == y
             case (.moveServerGroup(let a, let x), .moveServerGroup(let b, let y)): a == b && x == y
+            case (.moveSection(let a, let x), .moveSection(let b, let y)): a == b && x == y
             case (.refused, .refused): true
             default: false
             }
@@ -1617,6 +1702,10 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
     func dropPlan(for info: any NSDraggingInfo, item: Any?, childIndex: Int) -> DropPlan {
         let pasteboard = info.draggingPasteboard
         if ChromeDropSupport.isTabDrag(pasteboard) { return .refused }
+        if let section = Self.draggedSection(on: pasteboard) {
+            let gap = sectionGap(at: outlineView.convert(info.draggingLocation, from: nil))
+            return tree.canMoveSection(section, toGap: gap) ? .moveSection(section, gap: gap) : .refused
+        }
         let parentRow = item as? NavigationRow
         if let dragged = pasteboard.string(forType: Self.serverPasteboardType) { return serverDropPlan(dragged, onto: parentRow?.node, childIndex: childIndex) }
         if childIndex != NSOutlineViewDropOnItemIndex {
@@ -1641,6 +1730,25 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         let decision = dropSupport.decision(for: info, target: target, isSecondaryButton: isSecondaryButtonDrag)
         guard !decision.isRefused else { return .refused }
         return .onto(node, decision)
+    }
+
+    /// The section whose heading is dragged (PANE-169).
+    static func draggedSection(on pasteboard: NSPasteboard) -> NavigationSection? {
+        pasteboard.string(forType: sectionPasteboardType).flatMap(NavigationSection.init(rawValue:))
+    }
+
+    /// The gap between the sections that is nearest to a point: a dragged section never lands
+    /// inside another one, wherever the pointer is.
+    func sectionGap(at point: NSPoint) -> Int {
+        let roots = tree.rootNodes
+        for (gap, span) in tree.sectionSpans.enumerated() {
+            let first = rowIndex(of: roots[span.rows.lowerBound].id)
+            let below = span.rows.upperBound < roots.count ? rowIndex(of: roots[span.rows.upperBound].id) : outlineView.numberOfRows
+            guard first >= 0, below > first else { continue }
+            let frame = outlineView.rect(ofRow: first).union(outlineView.rect(ofRow: below - 1))
+            if point.y < frame.midY { return gap }
+        }
+        return tree.sectionSpans.count
     }
 
     /// Where a dragged server or group lands: between the servers of a group, on a group, among
@@ -1678,6 +1786,14 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
     public func outlineView(_ outlineView: NSOutlineView, validateDrop info: any NSDraggingInfo, proposedItem item: Any?, proposedChildIndex index: Int) -> NSDragOperation {
         isDragging = true
         var plan = dropPlan(for: info, item: item, childIndex: index)
+        if Self.draggedSection(on: info.draggingPasteboard) != nil {
+            dropSupport.hideHUD()
+            guard case .moveSection(_, let gap) = plan else { return [] }
+            // The line stands between two sections, never inside one.
+            let spans = tree.sectionSpans
+            outlineView.setDropItem(nil, dropChildIndex: gap < spans.count ? spans[gap].insertionIndex : tree.rootNodes.count)
+            return .move
+        }
         if plan == .refused, index != NSOutlineViewDropOnItemIndex, let row = item as? NavigationRow, row.node != nil {
             // Between rows outside the pins: the drop lands on the row the insertion belongs to.
             outlineView.setDropItem(row, dropChildIndex: NSOutlineViewDropOnItemIndex)
@@ -1690,7 +1806,7 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         case .pin:
             dropSupport.hideHUD()
             return .link
-        case .movePin, .moveServer, .moveServerGroup:
+        case .movePin, .moveServer, .moveServerGroup, .moveSection:
             dropSupport.hideHUD()
             return .move
         case .refused:
@@ -1725,6 +1841,9 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
         case .moveServerGroup(let id, let index):
             finishDrag()
             return app.servers.update(.move, windowID: windowModel.id, tabID: windowModel.activeTab?.id) { $0.moveGroup(id, to: index) }
+        case .moveSection(let section, let gap):
+            finishDrag()
+            return tree.moveSection(section, toGap: gap)
         case .refused:
             finishDrag()
             return false
@@ -1763,7 +1882,8 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
     /// (`accessibility.springLoading` decides hover or Space only).
     func springOptions(forRow index: Int, info: any NSDraggingInfo) -> NSSpringLoadingOptions {
         isDragging = true
-        guard let node = node(atRow: index), node.isExpandable, !ChromeDropSupport.isTabDrag(info.draggingPasteboard) else { return [] }
+        guard let node = node(atRow: index), node.isExpandable, !ChromeDropSupport.isTabDrag(info.draggingPasteboard),
+              Self.draggedSection(on: info.draggingPasteboard) == nil else { return [] }
         if let row = rows[node.id], outlineView.isItemExpanded(row), !app.settings[AppSettings.Keys.filesDragSpringLoadedFolders] { return [] }
         springLoading.configuration = SpringLoadingController.Configuration(settings: app.settings, environment: dependencies.environment)
         return springLoading.options(for: .navigationNode)

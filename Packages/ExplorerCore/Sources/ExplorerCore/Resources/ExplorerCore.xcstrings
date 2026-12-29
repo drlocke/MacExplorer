@@ -8985,6 +8985,42 @@
         }
       }
     },
+    "command.nav.moveSectionDown.title": {
+      "comment": "Sections of the navigation pane (PANE-169).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach unten bewegen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Down"
+          }
+        }
+      }
+    },
+    "command.nav.moveSectionUp.title": {
+      "comment": "Sections of the navigation pane (PANE-169).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nach oben bewegen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Move Up"
+          }
+        }
+      }
+    },
     "command.nav.removeFromNavigationPane.title": {
       "extractionState": "manual",
       "localizations": {
@@ -9032,6 +9068,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Restore Default Pinned Folders"
+          }
+        }
+      }
+    },
+    "command.nav.resetSectionOrder.title": {
+      "comment": "Sections of the navigation pane (PANE-169).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Standardreihenfolge der Abschnitte wiederherstellen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore Default Section Order"
           }
         }
       }

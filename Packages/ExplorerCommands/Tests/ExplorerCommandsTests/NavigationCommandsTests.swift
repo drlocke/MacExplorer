@@ -296,6 +296,32 @@ extension ReorderCommandsTests {
         #expect(fixture.app.dispatcher.state(of: .navMovePinUp, in: other).isHidden)
     }
 
+    /// PANE-169: a heading's section moves past the listed ones; Restore Default Section Order undoes it.
+    @Test func moveSectionUpAndDownReorderTheSectionsAndAnnounceThePosition() async throws {
+        let fixture = try await CommandFixture.make()
+        let window = try await fixture.openWindow(at: "Documents")
+        let tree = window.navigationTree, dispatcher = fixture.app.dispatcher
+        func context(_ nodeID: String?) -> CommandContext {
+            var context = dispatcher.contextMenuContext(tab: window.activeTab, window: window, targetKind: .serversHeader)
+            context.payload = nodeID.map(CommandPayload.string)
+            return context
+        }
+        let servers = context(NavigationTreeModel.serversHeadingID)
+        #expect(!dispatcher.state(of: .navMoveSectionDown, in: servers).isEnabled && !dispatcher.state(of: .navMoveSectionDown, in: servers).isHidden)
+        #expect(!dispatcher.state(of: .navResetSectionOrder, in: servers).isEnabled)
+        #expect(await dispatcher.perform(.navMoveSectionUp, in: servers) == .performed)
+        #expect(tree.sectionSpans.map(\.section).suffix(2) == [.servers, .workspaces])
+        let count = tree.sectionSpans.count
+        #expect(fixture.postedAnnouncements().contains(CommandTexts.itemMoved(NavigationSection.servers.title, position: count - 1, of: count)))
+        #expect(dispatcher.state(of: .navMoveSectionDown, in: servers).isEnabled)
+        for other in [nil, NavigationTreeModel.RootID.thisMac] {
+            #expect(dispatcher.state(of: .navMoveSectionUp, in: context(other)).isHidden, "no heading was clicked")
+        }
+        #expect(dispatcher.state(of: .navResetSectionOrder, in: servers).isEnabled)
+        #expect(await dispatcher.perform(.navResetSectionOrder, in: servers) == .performed)
+        #expect(fixture.app.navigationSectionOrder.isStandard)
+    }
+
     @Test func movePinFromTheMenuBarMovesThePinOfTheCurrentFolder() async throws {
         let fixture = try await CommandFixture.make()
         try await fixture.openWindow(at: "Documents")

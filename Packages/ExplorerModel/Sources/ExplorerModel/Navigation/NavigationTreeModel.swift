@@ -5,8 +5,8 @@ import Foundation
 import Observation
 
 /// The navigation pane's tree of one window (PANE-002 … PANE-037, MAC-G020): the root rows in
-/// the fixed Windows 11 order (or the Windows 10 layout, Show All Folders, headings style), the
-/// lazily loaded children of every node, the per-tab expansion, Expand to Open Folder, pin
+/// the Windows 11 order or the one the user gave the sections (or the Windows 10 layout, Show All
+/// Folders, headings style), the lazily loaded children of every node, the per-tab expansion, Expand to Open Folder, pin
 /// insertion and reordering, drag expansion and live updates from the stores, volumes, cloud
 /// roots, devices, the network browser and the watched folders.
 ///
@@ -17,6 +17,8 @@ import Observation
 public final class NavigationTreeModel {
     /// The root rows (with separators or headings).
     public private(set) var rootNodes: [NavigationNode] = []
+    /// The sections in ``rootNodes``, top to bottom (PANE-169). Empty and hidden ones are missing.
+    public private(set) var sectionSpans: [NavigationSectionSpan] = []
     /// The expanded nodes.
     public private(set) var expandedIDs: Set<String> = []
     /// Increments with every change.
@@ -42,7 +44,10 @@ public final class NavigationTreeModel {
     @ObservationIgnored private var pinTask: Task<Void, Never>?
     @ObservationIgnored private var isActive = false
     @ObservationIgnored private var pinsArea: (parentID: String?, start: Int)?
-    @ObservationIgnored private var collapsedHeadings: Set<String> = []
+    /// The order that ``rootNodes`` shows.
+    @ObservationIgnored private var shownOrder = NavigationSectionOrder.standard
+    /// Sections that a reveal or a drag unfolded for now; the setting still has them folded.
+    @ObservationIgnored private var unfoldedForNow: Set<NavigationSection> = []
     @ObservationIgnored private var shareTasks: [String: Task<Void, Never>] = [:]
 
     /// The identities of the fixed roots.
@@ -158,8 +163,11 @@ public final class NavigationTreeModel {
                 if keys.contains(AppSettings.Keys.navigationPaneLayout.name) || keys.contains(AppSettings.Keys.navigationHomeFrequentFolderLimit.name) {
                     refreshFrequentFolders()
                 }
-                setNeedsRebuild()
+                // The order of the sections alone needs no new rows: it applies at once.
+                if keys != [AppSettings.Keys.navigationPaneSectionOrder.name] { setNeedsRebuild() }
             }
+            if app.navigationSectionOrder.sections != shownOrder.sections { rebuildRoots() }
+            syncSectionFolds()
         case .volumesChanged, .cloudRootsChanged:
             setNeedsRebuild()
         case .volume, .didBecomeActive, .fullDiskAccessChanged, .memoryPressure, .historyCleared:
@@ -238,13 +246,14 @@ public final class NavigationTreeModel {
     /// Whether a node is expanded.
     public func isExpanded(_ id: String) -> Bool { expandedIDs.contains(id) }
 
-    // MARK: Roots (PANE-002, PANE-013, PANE-015, PANE-017)
+    // MARK: Roots (PANE-002, PANE-013, PANE-015, PANE-017, PANE-169)
 
     private func rebuildRoots() {
         let settings = app.settings
         let showAllFolders = settings[AppSettings.Keys.navigationPaneShowAllFolders]
         let windows10 = settings[AppSettings.Keys.navigationPaneLayout] == .windows10
         let headings = settings[AppSettings.Keys.navigationPaneSectionStyle] == .headings && !showAllFolders && !windows10
+        let order = app.navigationSectionOrder
 
         var top: [NavigationNode] = []
         if windows10 {
@@ -253,8 +262,82 @@ public final class NavigationTreeModel {
             if settings[AppSettings.Keys.navigationPaneShowHome] { top.append(virtualNode(RootID.home, kind: .home, location: .home)) }
             if settings[AppSettings.Keys.navigationPaneShowGallery] { top.append(virtualNode(RootID.gallery, kind: .gallery, location: .gallery)) }
         }
-        let cloud = settings[AppSettings.Keys.navigationPaneShowCloudProviders] ? cloudNodes() : []
-        let pins = (!windows10 && settings[AppSettings.Keys.navigationPaneShowQuickAccess]) ? pinNodes(parentID: nil) : []
+        let showsPins = !windows10 && settings[AppSettings.Keys.navigationPaneShowQuickAccess]
+
+        // Home, Gallery and the pins stay beside the Desktop tree of Show All Folders; everything
+        // else lives under Desktop (PANE-013).
+        var groups: [NavigationSection: [NavigationNode]] = [
+            .quickAccess: showsPins ? pinNodes(parentID: nil) : [],
+            .workspaces: settings[AppSettings.Keys.navigationPaneShowWorkspaces] ? [headingNode(.workspaces, members: workspaceRows())] : [],
+            .servers: settings[AppSettings.Keys.navigationPaneShowServers] ? [headingNode(.servers, members: serverRows())] : [],
+        ]
+        if showAllFolders {
+            groups[.locations] = [desktopRootNode()]
+        } else {
+            groups[.cloud] = settings[AppSettings.Keys.navigationPaneShowCloudProviders] ? cloudNodes() : []
+            groups[.locations] = locationNodes()
+            let showsTags = settings[AppSettings.Keys.navigationPaneShowTags]
+            let trash = settings[AppSettings.Keys.navigationPaneShowTrash] ? [trashNode()] : []
+            if headings {
+                groups[.locations, default: []] += trash
+                for section in [NavigationSection.cloud, .quickAccess, .locations] {
+                    if let members = groups[section], !members.isEmpty { groups[section] = [headingNode(section, members: members)] }
+                }
+                if showsTags { groups[.tags] = [headingNode(.tags, members: tagRows(parentID: Self.nodeID(of: .tags)))] }
+            } else {
+                groups[.tags] = showsTags ? [tagsNode()] : []
+                // The Trash ends the list of places: it follows the lower one of these two sections.
+                let lower = order.sections.last { $0 == .locations || $0 == .tags } ?? .tags
+                groups[lower, default: []] += trash
+            }
+        }
+
+        // Separators only between non-empty groups: hidden roots never leave two adjacent
+        // separators or one at the top or bottom (PANE-017).
+        var rows = top
+        var spans: [NavigationSectionSpan] = []
+        for section in order.sections {
+            guard let group = groups[section], let first = group.first else { continue }
+            // A heading separates its group by itself; the cloud continues Home and Gallery.
+            let hasHeading = if case .heading = first.kind { true } else { false }
+            let hasSeparator = !rows.isEmpty && !hasHeading && !(section == .cloud && spans.isEmpty)
+            if hasSeparator { rows.append(separatorNode(rows.filter { $0.kind == .separator }.count + 1)) }
+            spans.append(NavigationSectionSpan(section: section, rows: rows.count..<(rows.count + group.count), hasSeparator: hasSeparator, hasHeading: hasHeading))
+            rows += group
+        }
+
+        if windows10 {
+            pinsArea = (RootID.quickAccess, 0)
+        } else if headings {
+            pinsArea = spans.contains { $0.section == .quickAccess } ? (Self.nodeID(of: .quickAccess), 0) : nil
+        } else if let span = spans.first(where: { $0.section == .quickAccess }) {
+            pinsArea = (nil, span.rows.lowerBound)
+        } else if showsPins, let place = order.sections.firstIndex(of: .quickAccess) {
+            // No pins yet: the first one goes above the section that follows.
+            let below = Set(order.sections[place...])
+            pinsArea = (nil, spans.first { below.contains($0.section) }?.rows.lowerBound ?? rows.count)
+        } else {
+            pinsArea = nil
+        }
+
+        let current = Set(rows.map(\.id))
+        for old in rootNodes where !current.contains(old.id) {
+            forget(old.id)
+            expandedIDs = expandedIDs.filter { $0 != old.id && !$0.hasPrefix(old.id + "/") }
+        }
+        for node in rows {
+            nodes[node.id] = node
+            parents[node.id] = nil
+        }
+        rootNodes = rows
+        sectionSpans = spans
+        shownOrder = order
+        send(.roots)
+    }
+
+    /// This Mac, drives, devices, Network and Libraries.
+    private func locationNodes() -> [NavigationNode] {
+        let settings = app.settings
         var locations: [NavigationNode] = []
         if settings[AppSettings.Keys.navigationPaneShowThisMac] { locations.append(thisMacNode()) }
         if settings[AppSettings.Keys.navigationPaneRemovableDrivesAtTopLevel] { locations += removableVolumeNodes() }
@@ -267,65 +350,76 @@ public final class NavigationTreeModel {
         if settings[AppSettings.Keys.navigationPaneShowLibraries] {
             locations.append(virtualNode(RootID.libraries, kind: .libraries, location: .libraries, expandable: !app.stores.libraries.navigationPaneLibraries.isEmpty))
         }
-        let showsTags = settings[AppSettings.Keys.navigationPaneShowTags]
-        let trash = settings[AppSettings.Keys.navigationPaneShowTrash] ? [trashNode()] : []
+        return locations
+    }
 
-        let workspaces = settings[AppSettings.Keys.navigationPaneShowWorkspaces] ? [headingNode(.workspaces, members: workspaceRows())] : []
-        let servers = settings[AppSettings.Keys.navigationPaneShowServers] ? [headingNode(.servers, members: serverRows())] : []
-        // The position of the pins in `groups` while they are root rows.
-        let pinGroup = 2
+    // MARK: Order of the sections (PANE-169)
 
-        var groups: [[NavigationNode]]
-        if showAllFolders {
-            // Home, Gallery and the pins stay on top; everything else lives under Desktop (PANE-013).
-            groups = [top, workspaces, pins, servers, [desktopRootNode()]]
-        } else if headings {
-            var rows = top
-            if !cloud.isEmpty { rows.append(headingNode(.cloud, members: cloud)) }
-            rows += workspaces
-            if !pins.isEmpty { rows.append(headingNode(.quickAccess, members: pins)) }
-            rows += servers
-            if !(locations + trash).isEmpty { rows.append(headingNode(.locations, members: locations + trash)) }
-            if showsTags { rows.append(headingNode(.tags, members: tagRows(parentID: "heading:tags"))) }
-            groups = [rows]
-        } else {
-            groups = [top + cloud, workspaces, pins, servers, locations, (showsTags ? [tagsNode()] : []) + trash]
+    /// The row of a section's heading.
+    public nonisolated static func nodeID(of section: NavigationSection) -> String { "heading:" + section.rawValue }
+
+    /// The place of a section among the listed ones.
+    public func sectionPosition(_ section: NavigationSection) -> (index: Int, count: Int)? {
+        sectionSpans.firstIndex { $0.section == section }.map { ($0, sectionSpans.count) }
+    }
+
+    /// Whether the user can move a section by `offset` places: it shows a heading and has a listed
+    /// section on that side.
+    public func canMoveSection(_ section: NavigationSection, by offset: Int) -> Bool {
+        guard app.canOrderNavigationSections, let position = sectionPosition(section), sectionSpans[position.index].hasHeading else { return false }
+        return sectionSpans.indices.contains(position.index + offset)
+    }
+
+    /// Moves a section past the listed ones next to it and saves the order for every window.
+    /// Returns the new place.
+    public func moveSection(_ section: NavigationSection, by offset: Int) -> (index: Int, count: Int)? {
+        guard canMoveSection(section, by: offset), let position = sectionPosition(section) else { return nil }
+        // Gaps count before the move.
+        return moveSection(section, toGap: offset > 0 ? position.index + offset + 1 : position.index + offset) ? sectionPosition(section) : nil
+    }
+
+    /// Whether a section can move to a gap between the listed ones: 0 lies above the first one,
+    /// `sectionSpans.count` below the last one. The gaps beside its own place are none.
+    public func canMoveSection(_ section: NavigationSection, toGap gap: Int) -> Bool {
+        app.canOrderNavigationSections && sectionSpans.contains { $0.section == section && $0.hasHeading }
+            && shownOrder.moving(section, toGap: gap, among: sectionSpans.map(\.section)) != nil
+    }
+
+    /// Moves a section to a gap between the listed ones (drag and drop).
+    @discardableResult
+    public func moveSection(_ section: NavigationSection, toGap gap: Int) -> Bool {
+        guard canMoveSection(section, toGap: gap), let order = shownOrder.moving(section, toGap: gap, among: sectionSpans.map(\.section)),
+              app.stores.settings.set(order.names, for: AppSettings.Keys.navigationPaneSectionOrder) else { return false }
+        rebuildRoots()
+        return true
+    }
+
+    // MARK: Folding the sections (PANE-169)
+
+    private func isUnfolded(_ section: NavigationSection) -> Bool {
+        app.isNavigationSectionExpanded(section) || unfoldedForNow.contains(section)
+    }
+
+    /// Follows the saved folding, which another window or an import may have changed.
+    private func syncSectionFolds() {
+        unfoldedForNow = unfoldedForNow.filter { !app.isNavigationSectionExpanded($0) }
+        var changed = false
+        for case .heading(let section) in rootNodes.map(\.kind) {
+            let id = Self.nodeID(of: section)
+            guard isUnfolded(section) != expandedIDs.contains(id) else { continue }
+            if isUnfolded(section) { expandedIDs.insert(id) } else { expandedIDs.remove(id) }
+            changed = true
         }
-        // Separators only between non-empty groups: hidden roots never leave two adjacent
-        // separators or one at the top or bottom (PANE-017).
-        var rows: [NavigationNode] = []
-        var pinStart: Int?
-        let pinsAreRoots = !headings && !windows10
-        for (index, group) in groups.enumerated() {
-            if group.isEmpty {
-                if index == pinGroup, pinsAreRoots { pinStart = rows.isEmpty ? 0 : rows.count + 1 }
-                continue
-            }
-            // A heading separates its group by itself.
-            let startsWithHeading = if case .heading? = group.first?.kind { true } else { false }
-            if !rows.isEmpty, !startsWithHeading { rows.append(separatorNode(rows.filter { $0.kind == .separator }.count + 1)) }
-            if index == pinGroup, pinsAreRoots { pinStart = rows.count }
-            rows += group
+        if changed { send(.expansion) }
+    }
+
+    /// Unfolds the section of a row that is about to be shown, for now only.
+    private func unfoldSection(of id: String) {
+        var ancestor = parents[id]
+        while let current = ancestor {
+            if case .heading? = nodes[current]?.kind, !expandedIDs.contains(current) { expand(current, byUser: false) }
+            ancestor = parents[current]
         }
-        if headings {
-            let heading = "heading:" + NavigationSection.quickAccess.rawValue
-            pinsArea = rows.contains { $0.id == heading } ? (heading, 0) : nil
-        } else if windows10 {
-            pinsArea = (RootID.quickAccess, 0)
-        } else {
-            pinsArea = pinStart.map { (nil, $0) }
-        }
-        let current = Set(rows.map(\.id))
-        for old in rootNodes where !current.contains(old.id) {
-            forget(old.id)
-            expandedIDs = expandedIDs.filter { $0 != old.id && !$0.hasPrefix(old.id + "/") }
-        }
-        for node in rows {
-            nodes[node.id] = node
-            parents[node.id] = nil
-        }
-        rootNodes = rows
-        send(.roots)
     }
 
     /// Lists the workspaces again at once (a new row is about to be renamed).
@@ -336,7 +430,7 @@ public final class NavigationTreeModel {
     }
 
     /// The row of the workspaces' heading; both section styles show it.
-    public nonisolated static let workspacesHeadingID = "heading:" + NavigationSection.workspaces.rawValue
+    public nonisolated static let workspacesHeadingID = nodeID(of: .workspaces)
 
     /// The row of a workspace.
     public nonisolated static func nodeID(ofWorkspace id: UUID) -> String { workspacesHeadingID + "/" + id.uuidString }
@@ -362,7 +456,7 @@ public final class NavigationTreeModel {
     // MARK: Servers (SRV-001)
 
     /// The row of the servers' heading; both section styles show it.
-    public nonisolated static let serversHeadingID = "heading:" + NavigationSection.servers.rawValue
+    public nonisolated static let serversHeadingID = nodeID(of: .servers)
 
     /// The row of a server or group as it is listed now.
     public func nodeID(of target: ServerTarget) -> String? {
@@ -453,15 +547,14 @@ public final class NavigationTreeModel {
     }
 
     private func headingNode(_ section: NavigationSection, members: [NavigationNode]) -> NavigationNode {
-        let id = "heading:" + section.rawValue
+        let id = Self.nodeID(of: section)
         let node = NavigationNode(id: id, kind: .heading(section), title: section.title,
                                   item: VirtualItems.item(id: VirtualItems.id("heading", section.rawValue), target: nil, name: section.title),
                                   location: nil, isExpandable: true, accessibilityLabel: section.title)
         setChildren(of: id, to: members)
-        if !expandedIDs.contains(id), !collapsedHeadings.contains(id) { expandedIDs.insert(id) }
+        if isUnfolded(section) { expandedIDs.insert(id) } else { expandedIDs.remove(id) }
         return node
     }
-
 
     private func virtualNode(_ id: String, kind: NavigationNodeKind, location: Location, expandable: Bool = false, title: String? = nil) -> NavigationNode {
         let name = title ?? app.titles.info(for: location, cachedTitle: nil).baseTitle
@@ -964,16 +1057,21 @@ public final class NavigationTreeModel {
     /// Expands a node: folder children load lazily; This Mac, Network (discovery starts), hosts
     /// (share lists), Libraries, Tags and the Quick access group compute theirs. `byUser` is
     /// `false` for restored and revealed expansions, which never load a folder that is only in
-    /// the cloud (DEV-067).
+    /// the cloud (DEV-067) and unfold a section only for now (PANE-169).
     public func expand(_ id: String, byUser: Bool = true) {
+        expand(id, loadsCloudOnly: byUser, savesFold: byUser)
+    }
+
+    private func expand(_ id: String, loadsCloudOnly: Bool, savesFold: Bool) {
         guard let node = nodes[id], node.isExpandable || node.kind == .network || treeKeys[id] != nil else { return }
         expandedIDs.insert(id)
-        collapsedHeadings.remove(id)
         if case .group(let group)? = node.serverTarget { app.servers.setCollapsed(false, group: group) }
         if let key = treeKeys[id] {
-            tree.expand(key, loadsCloudOnly: byUser)
+            tree.expand(key, loadsCloudOnly: loadsCloudOnly)
         }
         switch node.kind {
+        case .heading(let section):
+            if savesFold { app.setNavigationSection(section, expanded: true) } else { unfoldedForNow.insert(section) }
         case .network:
             if networkToken == nil { networkToken = app.network.beginBrowsing() }
         case .networkHost:
@@ -989,7 +1087,10 @@ public final class NavigationTreeModel {
     /// Collapses a node.
     public func collapse(_ id: String) {
         guard expandedIDs.remove(id) != nil else { return }
-        if case .heading? = nodes[id]?.kind { collapsedHeadings.insert(id) }
+        if case .heading(let section)? = nodes[id]?.kind {
+            unfoldedForNow.remove(section)
+            app.setNavigationSection(section, expanded: false)
+        }
         if case .group(let group)? = nodes[id]?.serverTarget { app.servers.setCollapsed(true, group: group) }
         if let key = treeKeys[id] { tree.collapse(key) }
         if nodes[id]?.kind == .network, !expandedIDs.contains(where: { nodes[$0]?.kind == .network }) {
@@ -1040,27 +1141,40 @@ public final class NavigationTreeModel {
     }
 
     private func saveExpansion() {
-        window?.activeTab?.navigationPaneExpansion = expandedIDs.sorted()
+        window?.activeTab?.navigationPaneExpansion = expandedIDs.filter { !isFoldedEverywhereAlike($0) }.sorted()
+    }
+
+    /// Sections and server groups are folded alike in every tab and window: the settings and the
+    /// server list keep their state, not the tab.
+    private func isFoldedEverywhereAlike(_ id: String) -> Bool {
+        switch nodes[id]?.kind {
+        case .heading, .serverGroup: true
+        default: false
+        }
     }
 
     /// Applies a tab's saved expansion (tab switch, B.3.3): nodes are expanded parents first as
     /// their children load.
     public func adoptExpansion(_ ids: [String]) async {
         let wanted = Set(ids)
-        for id in expandedIDs.subtracting(wanted).sorted(by: { $0.count > $1.count }) where !id.hasPrefix("heading:") {
+        for id in expandedIDs.subtracting(wanted).sorted(by: { $0.count > $1.count }) where !isFoldedEverywhereAlike(id) {
             collapse(id)
         }
         for id in wanted.sorted(by: { $0.count < $1.count }) where !expandedIDs.contains(id) {
-            guard nodes[id] != nil else { continue }
+            guard nodes[id] != nil, !isFoldedEverywhereAlike(id) else { continue }
             await expandAndWait(id)
         }
         send(.expansion)
     }
 
     /// Recursive expansion below a node (⌥→, keypad `*`; PANE-023): breadth-first within the
-    /// limits of ``DirectoryTree/expandRecursively(from:rowLimit:depthLimit:)``.
+    /// limits of ``DirectoryTree/expandRecursively(from:rowLimit:depthLimit:)``. A row without a
+    /// folder behind it, such as a heading or This Mac, only expands itself.
     public func expandRecursively(_ id: String, rowLimit: Int = 10_000) async -> DirectoryTreeExpansion? {
-        guard let key = treeKeys[id] else { return nil }
+        guard let key = treeKeys[id] else {
+            expand(id)
+            return nil
+        }
         // A collapsed node's own children count towards the limit (they become visible now).
         let wasExpanded = expandedIDs.contains(id)
         expand(id)
@@ -1097,13 +1211,17 @@ public final class NavigationTreeModel {
     /// the drag ends.
     public func expandForDrag(_ id: String) {
         guard !expandedIDs.contains(id) else { return }
-        expand(id)
+        expand(id, loadsCloudOnly: true, savesFold: false)
         dragExpanded.append(id)
     }
 
     /// The drag ended (dropped, left or cancelled): nodes expanded by it collapse again.
     public func endDrag() {
-        for id in dragExpanded.reversed() { collapse(id) }
+        for id in dragExpanded.reversed() {
+            // A section that got a new row meanwhile stays unfolded.
+            if case .heading(let section)? = nodes[id]?.kind, app.isNavigationSectionExpanded(section) { continue }
+            collapse(id)
+        }
         let changed = !dragExpanded.isEmpty
         dragExpanded.removeAll()
         if changed { send(.expansion) }
@@ -1147,9 +1265,23 @@ public final class NavigationTreeModel {
     }
 
     /// Expands the tree to a location and returns the row to select (Expand to Open Folder,
-    /// Expand to Current Folder): a pin equal to the folder wins, then a cloud root, then This
-    /// Mac ▸ volume ▸ path components; virtual locations select their root.
+    /// Expand to Current Folder): a pin equal to the folder wins unless the pins are folded, then a cloud root, then This
+    /// Mac ▸ volume ▸ path components; virtual locations select their root. A folded section of the
+    /// row unfolds for now.
     public func reveal(_ location: Location) async -> String? {
+        guard let id = await locate(location) else { return nil }
+        unfoldSection(of: id)
+        return id
+    }
+
+    /// The root rows, and the rows below the headings.
+    private var topRows: [NavigationNode] {
+        rootNodes.flatMap { node in
+            if case .heading = node.kind { children(of: node.id) } else { [node] }
+        }
+    }
+
+    private func locate(_ location: Location) async -> String? {
         switch location {
         case .folder(let url):
             return await revealFolder(url.modelPath)
@@ -1168,13 +1300,13 @@ public final class NavigationTreeModel {
         case .comparison:
             return nil
         case .gallery, .thisMac, .network, .trash, .libraries:
-            return visibleNodeID(for: location) ?? rootNodes.first { $0.location == location }?.id
+            return visibleNodeID(for: location) ?? topRows.first { $0.location == location }?.id
         case .library:
             guard nodes[RootID.libraries] != nil else { return nil }
             await expandAndWait(RootID.libraries)
             return children(of: RootID.libraries).first { $0.location == location }?.id
         case .tag, .allTags:
-            let parent = nodes[RootID.tags] != nil ? RootID.tags : "heading:tags"
+            let parent = nodes[RootID.tags] != nil ? RootID.tags : Self.nodeID(of: .tags)
             guard nodes[parent] != nil else { return nil }
             if !expandedIDs.contains(parent) { await expandAndWait(parent) }
             return children(of: parent).first { $0.location?.identityKey == location.identityKey }?.id
@@ -1184,7 +1316,6 @@ public final class NavigationTreeModel {
             return children(of: RootID.network).first { $0.location?.identityKey == location.identityKey }?.id
         case .servers(let group):
             guard let group, let id = nodeID(of: .group(group)), nodes[id] != nil else { return nil }
-            if !expandedIDs.contains(Self.serversHeadingID) { expand(Self.serversHeadingID) }
             return id
         case .device(let id, _):
             return nodes["device:" + id.rawValue] != nil ? "device:" + id.rawValue : nil
@@ -1199,10 +1330,13 @@ public final class NavigationTreeModel {
         // 1. A pin equal to the folder.
         let pinParent = pinsArea?.parentID
         let pinRows = pinParent.map { children(of: $0) } ?? rootNodes
-        if let pin = pinRows.first(where: { $0.kind == .pin && $0.isAvailable && $0.folderURL?.modelPath == target }) { return pin.id }
+        let pin = pinRows.first { $0.kind == .pin && $0.isAvailable && $0.folderURL?.modelPath == target }
+        // Folded pins stay folded while the folder has another row.
+        if let pin, pinParent.map(expandedIDs.contains) ?? true { return pin.id }
         // 2. A cloud root, 3. This Mac ▸ volume.
+        let topRows = self.topRows
         var start: (id: String, root: String)?
-        if let cloud = rootNodes.first(where: { $0.kind == .cloudRoot && (target == $0.item.url.modelPath || target.hasPrefix($0.item.url.modelPath + "/")) }) {
+        if let cloud = topRows.first(where: { $0.kind == .cloudRoot && (target == $0.item.url.modelPath || target.hasPrefix($0.item.url.modelPath + "/")) }) {
             start = (cloud.id, cloud.item.url.modelPath)
         } else if nodes[RootID.thisMac] != nil, let volume = app.volumes.volume(containing: URL(filePath: target)) {
             await expandAndWait(RootID.thisMac)
@@ -1211,10 +1345,10 @@ public final class NavigationTreeModel {
                 start = (node.id, mount)
             }
         } else if let volume = app.volumes.volume(containing: URL(filePath: target)),
-                  let node = rootNodes.first(where: { $0.kind == .volume && $0.item.url.modelPath == volume.mountPoint.modelPath }) {
+                  let node = topRows.first(where: { $0.kind == .volume && $0.item.url.modelPath == volume.mountPoint.modelPath }) {
             start = (node.id, volume.mountPoint.modelPath)
         }
-        guard let start else { return nil }
+        guard let start else { return pin?.id }
         guard target != start.root else { return start.id }
         let relative = start.root == "/" ? String(target.dropFirst()) : String(target.dropFirst(start.root.count + 1))
         var id = start.id

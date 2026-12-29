@@ -252,6 +252,14 @@ extension AppSettings {
     /// style type.
     public typealias NetworkPathStyle = NetworkPathParser.PathStyle
 
+    /// The sections of the navigation pane below Home and Gallery, in their default order (PANE-169).
+    public enum NavigationPaneSection: String, SettingEnum {
+        case cloud, quickAccess, locations, tags, workspaces, servers
+
+        /// Workspaces and servers start folded; the other sections start unfolded.
+        public var isExpandedByDefault: Bool { self != .workspaces && self != .servers }
+    }
+
     /// The sections of Home (PANE-040).
     public enum HomeSectionID: String, SettingEnum {
         case recommended, quickAccess, tags, favorites, recent, shared

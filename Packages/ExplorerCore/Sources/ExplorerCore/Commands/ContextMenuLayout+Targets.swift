@@ -55,10 +55,10 @@ extension ContextMenuLayout {
         case .navigationNetworkHost: networkHostMenu
         case .navigationLibrariesRoot: openFolder + [.separator, .command(.toolsNewLibrary), .command(.toolsRestoreDefaultLibraries), .separator, .command(.navShowLibraries)]
         case .navigationLibrary, .library: libraryMenu
-        case .navigationTagsHeader: [.command(.navShowTags), .separator, .command(.navSettings)]
+        case .navigationTagsHeader: [.command(.navShowTags), .separator] + sectionOrder + [.separator, .command(.navSettings)]
         case .navigationTag: navigationTagMenu
         case .navigationWorkspace: navigationWorkspaceMenu
-        case .navigationWorkspacesHeader: [.command(.workspaceSaveTabs), .separator, .command(.navShowWorkspaces), .separator, .command(.navSettings)]
+        case .navigationWorkspacesHeader: [.command(.workspaceSaveTabs), .separator, .command(.navShowWorkspaces), .separator] + sectionOrder + [.separator, .command(.navSettings)]
         case .server: serverMenu
         case .serverGroup: serverGroupMenu
         case .serverWay: serverWayMenu
@@ -803,7 +803,18 @@ extension ContextMenuLayout {
             .separator,
             .command(.navShowServers),
             .separator,
+        ] + sectionOrder + [
+            .separator,
             .command(.navSettings),
+        ]
+    }
+
+    /// The order commands in the menu of a section's heading (PANE-169). Other rows and pages that
+    /// share the menu don't have them.
+    static var sectionOrder: [Element] {
+        [
+            .command(.navMoveSectionUp, when: .has(.sectionHeading)), .command(.navMoveSectionDown, when: .has(.sectionHeading)),
+            .command(.navResetSectionOrder, when: .has(.sectionHeading)),
         ]
     }
 
@@ -813,6 +824,9 @@ extension ContextMenuLayout {
             .separator,
             .command(.navShowHome), .command(.navShowGallery), .command(.navShowThisMac), .command(.navShowNetwork),
             .command(.navShowServers), .command(.navShowWorkspaces), .command(.navShowTags), .command(.navShowTrash),
+            .separator,
+            .command(.navMoveSectionUp, when: .has(.sectionHeading)), .command(.navMoveSectionDown, when: .has(.sectionHeading)),
+            .command(.navResetSectionOrder),
             .separator,
             .command(.navResetDefaultPins), .command(.navImportFinderFavorites),
             .separator,

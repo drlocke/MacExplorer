@@ -932,6 +932,12 @@ extension AppSettings {
             set { settings[Keys.navigationPaneSectionStyle] = newValue }
         }
 
+        /// `navigation.pane.sectionOrder`
+        public var paneSectionOrder: [String] {
+            get { settings[Keys.navigationPaneSectionOrder] }
+            set { settings[Keys.navigationPaneSectionOrder] = newValue }
+        }
+
         /// `navigation.pane.iconStyle`
         public var paneIconStyle: NavigationPaneIconStyle {
             get { settings[Keys.navigationPaneIconStyle] }
@@ -1650,6 +1656,12 @@ extension AppSettings {
         public var navigationPaneWidth: Double {
             get { settings[Keys.uiNavigationPaneWidth] }
             set { settings[Keys.uiNavigationPaneWidth] = newValue }
+        }
+
+        /// `ui.navigationPane.expandedSections`
+        public var navigationPaneExpandedSections: [String: Bool] {
+            get { settings[Keys.uiNavigationPaneExpandedSections] }
+            set { settings[Keys.uiNavigationPaneExpandedSections] = newValue }
         }
 
         /// `ui.rightPane`

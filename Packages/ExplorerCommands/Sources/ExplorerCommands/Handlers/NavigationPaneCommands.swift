@@ -6,8 +6,8 @@ import Foundation
 
 /// The navigation pane commands (PANE-003 … PANE-037, PANE-021, A11Y-G043, MAC-G020, MAC-G030):
 /// the root-node toggles, Expand to Open Folder, Expand to Current Folder (⇧⌘E), the node's
-/// Expand / Collapse (recursive with ⌥), Move Up / Move Down of Quick access pins, Restore
-/// Default Pinned Folders, Import Finder Sidebar Favorites…, Remove from Navigation Pane and
+/// Expand / Collapse (recursive with ⌥), Move Up / Move Down of Quick access pins and of whole
+/// sections (PANE-169), Restore Default Pinned Folders, Restore Default Section Order, Import Finder Sidebar Favorites…, Remove from Navigation Pane and
 /// Navigation Pane Settings…. The tag rows' commands are ``TagCommands``.
 ///
 /// The node a command acts on is, in this order: the payload `.string(<node id>)` the pane
@@ -37,7 +37,7 @@ final class NavigationPaneCommands: CommandHandler {
 
     var commandIDs: [CommandID] {
         [.navMenu, .navExpandToCurrentFolder, .navSettings, .navExpand, .navCollapse, .navExpandAll, .navCollapseAll, .navMovePinUp,
-         .navMovePinDown, .navResetDefaultPins, .navImportFinderFavorites, .navRemoveFromNavigationPane]
+         .navMovePinDown, .navMoveSectionUp, .navMoveSectionDown, .navResetSectionOrder, .navResetDefaultPins, .navImportFinderFavorites, .navRemoveFromNavigationPane]
             + Array(Self.paneToggles.keys).sorted()
     }
 
@@ -66,6 +66,11 @@ final class NavigationPaneCommands: CommandHandler {
             guard let pin = Self.pin(in: context) else { return context.surface == .contextMenu ? .hidden : .disabled }
             let store = app.stores.quickAccess
             return .enabledIf(command == .navMovePinUp ? store.canMoveUp(pin.id) : store.canMoveDown(pin.id))
+        case .navMoveSectionUp, .navMoveSectionDown:
+            guard let (tree, section) = Self.section(in: context) else { return context.surface == .contextMenu ? .hidden : .disabled }
+            return .enabledIf(tree.canMoveSection(section, by: command == .navMoveSectionUp ? -1 : 1))
+        case .navResetSectionOrder:
+            return .enabledIf(app.canOrderNavigationSections && !app.navigationSectionOrder.isStandard)
         case .navResetDefaultPins:
             return .enabled
         case .navImportFinderFavorites:
@@ -106,6 +111,10 @@ final class NavigationPaneCommands: CommandHandler {
             tree.collapseAll(below: node.id)
         case .navMovePinUp, .navMovePinDown:
             return movePin(up: command == .navMovePinUp, in: context)
+        case .navMoveSectionUp, .navMoveSectionDown:
+            return moveSection(up: command == .navMoveSectionUp, in: context)
+        case .navResetSectionOrder:
+            app.stores.settings.reset(AppSettings.Keys.navigationPaneSectionOrder)
         case .navResetDefaultPins:
             _ = await app.stores.quickAccess.restoreDefaultPins()
         case .navImportFinderFavorites:
@@ -248,6 +257,22 @@ final class NavigationPaneCommands: CommandHandler {
             let url = URL(filePath: bookmark.path, directoryHint: .isDirectory)
             return app.displayName(ofFolder: url)
         }
+    }
+
+    // MARK: Sections (PANE-169, A11Y-G043)
+
+    /// The section whose heading the pane names in the payload.
+    static func section(in context: CommandContext) -> (NavigationTreeModel, NavigationSection)? {
+        guard case .string? = context.payload, let (tree, node) = node(in: context), case .heading(let section) = node.kind else { return nil }
+        return (tree, section)
+    }
+
+    private func moveSection(up: Bool, in context: CommandContext) -> CommandResult {
+        guard let (tree, section) = Self.section(in: context), let position = tree.moveSection(section, by: up ? -1 : 1) else { return .unavailable }
+        let text = CommandTexts.itemMoved(section.title, position: position.index + 1, of: position.count)
+        context.app.announcements.announce(Announcement(category: .navigation, key: "section", text: text, priority: .medium,
+                                                        scope: context.window.map { .window($0.id) } ?? .global))
+        return .performed
     }
 
     // MARK: Finder favorites (MAC-G030)

@@ -2685,6 +2685,27 @@ extension CommandCatalog {
             titleKeys: [.standard: locKey("command.nav.resetDefaultPins.title")]
         ))
         list.append(CommandDescriptor(
+            id: .navMoveSectionUp,
+            kind: .action,
+            symbolName: "arrow.up",
+            featureIDs: ["PANE-169", "A11Y-G043"],
+            titleKeys: [.standard: locKey("command.nav.moveSectionUp.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .navMoveSectionDown,
+            kind: .action,
+            symbolName: "arrow.down",
+            featureIDs: ["PANE-169", "A11Y-G043"],
+            titleKeys: [.standard: locKey("command.nav.moveSectionDown.title")]
+        ))
+        list.append(CommandDescriptor(
+            id: .navResetSectionOrder,
+            kind: .action,
+            symbolName: "arrow.up.arrow.down.circle",
+            featureIDs: ["PANE-169"],
+            titleKeys: [.standard: locKey("command.nav.resetSectionOrder.title")]
+        ))
+        list.append(CommandDescriptor(
             id: .navImportFinderFavorites,
             kind: .action,
             symbolName: "square.and.arrow.down.on.square",

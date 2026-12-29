@@ -851,6 +851,12 @@ enum SettingsCatalog {
             featureIDs: ["PANE-002"]
         ),
         SettingDescriptor(
+            key: Keys.navigationPaneSectionOrder.name,
+            valueType: .list(.string(.text)),
+            defaultValue: Keys.navigationPaneSectionOrder.defaultValue.settingValue,
+            featureIDs: ["PANE-169"]
+        ),
+        SettingDescriptor(
             key: Keys.navigationPaneIconStyle.name,
             valueType: .enumeration(AppSettings.NavigationPaneIconStyle.storedValues),
             defaultValue: Keys.navigationPaneIconStyle.defaultValue.settingValue,
@@ -1568,6 +1574,14 @@ enum SettingsCatalog {
             resetByRestoreDefaults: false,
             unit: .points,
             featureIDs: ["PANE-001"]
+        ),
+        SettingDescriptor(
+            key: Keys.uiNavigationPaneExpandedSections.name,
+            valueType: .dictionary(keys: .strings(.text), values: .bool),
+            defaultValue: Keys.uiNavigationPaneExpandedSections.defaultValue.settingValue,
+            resetByRestoreDefaults: false,
+            mergesWithDefault: true,
+            featureIDs: ["PANE-169"]
         ),
         SettingDescriptor(
             key: Keys.uiRightPane.name,

@@ -105,15 +105,16 @@ import Testing
         #expect(names(restored) == ["A", "C"], "the tabs stay")
     }
 
-    @Test func theNavigationTreeListsTheWorkspacesAboveQuickAccess() async throws {
+    @Test func theNavigationTreeListsTheWorkspacesBelowTheTrash() async throws {
         let (fixture, window, workspace) = try await setup()
         let tree = window.navigationTree
         tree.workspacesChanged()
         let heading = NavigationTreeModel.workspacesHeadingID
         let roots = tree.rootNodes.map(\.id)
         let own = try #require(roots.firstIndex(of: heading))
-        let pin = try #require(tree.rootNodes.firstIndex { $0.kind == .pin })
-        #expect(own < pin)
+        let trash = try #require(tree.rootNodes.firstIndex { $0.kind == .trash })
+        #expect(own == trash + 1)
+        #expect(tree.isExpanded(heading), "saving a workspace unfolded the section")
         #expect(tree.children(of: heading).map(\.kind) == [.workspace, .saveWorkspace])
         let row = try #require(tree.node(NavigationTreeModel.nodeID(ofWorkspace: workspace.id)))
         #expect(row.title == "C")

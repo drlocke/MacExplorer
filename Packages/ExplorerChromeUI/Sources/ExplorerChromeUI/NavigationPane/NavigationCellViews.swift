@@ -444,6 +444,11 @@ final class NavigationHeadingView: NSTableCellView {
         return nil
     }
 
+    /// The custom actions of the heading (VoiceOver).
+    var accessibilityActions: [NSAccessibilityCustomAction] = [] {
+        didSet { setAccessibilityCustomActions(accessibilityActions) }
+    }
+
     /// Shows a heading.
     func configure(title: String, isExpanded: Bool) {
         titleField.stringValue = title

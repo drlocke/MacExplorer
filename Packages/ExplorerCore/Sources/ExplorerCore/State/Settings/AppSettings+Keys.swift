@@ -296,6 +296,8 @@ extension AppSettings {
         public static let navigationPaneLayout = SettingKey<NavigationPaneLayout>("navigation.pane.layout", default: .windows11)
         /// `navigation.pane.sectionStyle`
         public static let navigationPaneSectionStyle = SettingKey<NavigationPaneSectionStyle>("navigation.pane.sectionStyle", default: .separators)
+        /// `navigation.pane.sectionOrder`: the sections from top to bottom; names of a newer version are kept.
+        public static let navigationPaneSectionOrder = SettingKey<[String]>("navigation.pane.sectionOrder", default: NavigationPaneSection.storedValues)
         /// `navigation.pane.iconStyle`
         public static let navigationPaneIconStyle = SettingKey<NavigationPaneIconStyle>("navigation.pane.iconStyle", default: .symbols)
         /// `navigation.pane.disclosureTriangles`
@@ -540,6 +542,8 @@ extension AppSettings {
         public static let uiNavigationPaneVisible = SettingKey<Bool>("ui.navigationPane.visible", default: true)
         /// `ui.navigationPane.width`
         public static let uiNavigationPaneWidth = SettingKey<Double>("ui.navigationPane.width", default: 220)
+        /// `ui.navigationPane.expandedSections`
+        public static let uiNavigationPaneExpandedSections = SettingKey<[String: Bool]>("ui.navigationPane.expandedSections", default: AppSettings.defaultExpandedNavigationSections)
         /// `ui.rightPane`
         public static let uiRightPane = SettingKey<RightPane>("ui.rightPane", default: .none)
         /// `ui.detailsPane.width`

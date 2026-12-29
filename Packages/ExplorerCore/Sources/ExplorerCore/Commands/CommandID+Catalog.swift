@@ -696,6 +696,12 @@ public extension CommandID {
     static let navMovePinDown = CommandID("nav.movePinDown")
     /// Restore Default Pinned Folders
     static let navResetDefaultPins = CommandID("nav.resetDefaultPins")
+    /// Move Up (a section of the navigation pane)
+    static let navMoveSectionUp = CommandID("nav.moveSectionUp")
+    /// Move Down (a section of the navigation pane)
+    static let navMoveSectionDown = CommandID("nav.moveSectionDown")
+    /// Restore Default Section Order
+    static let navResetSectionOrder = CommandID("nav.resetSectionOrder")
     /// Import Finder Sidebar Favorites…
     static let navImportFinderFavorites = CommandID("nav.importFinderFavorites")
     /// Rename Tag…

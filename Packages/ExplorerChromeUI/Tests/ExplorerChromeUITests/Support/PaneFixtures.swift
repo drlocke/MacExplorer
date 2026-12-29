@@ -96,7 +96,7 @@ extension ChromeFixture {
         let log = log
         let app = app
         let commands: [CommandID] = [.navExpand, .navCollapse, .navExpandAll, .navCollapseAll, .navMovePinUp, .navMovePinDown, .navRenameTag,
-                                     .viewCommandBarLabels]
+                                     .navMoveSectionUp, .navMoveSectionDown, .navResetSectionOrder, .viewCommandBarLabels]
         func node(_ context: CommandContext) -> (NavigationTreeModel, NavigationNode)? {
             guard let tree = context.window?.navigationTree, case .string(let id)? = context.payload, let node = tree.node(id) else { return nil }
             return (tree, node)
@@ -105,9 +105,18 @@ extension ChromeFixture {
             guard let (_, node) = node(context), let pinID = node.pinID, app.stores.quickAccess.index(of: pinID) != nil else { return nil }
             return pinID
         }
+        func section(_ context: CommandContext) -> (NavigationTreeModel, NavigationSection)? {
+            guard let (tree, node) = node(context), case .heading(let section) = node.kind else { return nil }
+            return (tree, section)
+        }
         let handler = BlockCommandHandler(commands, state: { command, context in
             if let state = log.states[command] { return state }
             switch command {
+            case .navMoveSectionUp, .navMoveSectionDown:
+                guard let (tree, section) = section(context) else { return .hidden }
+                return tree.canMoveSection(section, by: command == .navMoveSectionUp ? -1 : 1) ? .enabled : .disabled
+            case .navResetSectionOrder:
+                return app.navigationSectionOrder.isStandard ? .disabled : .enabled
             case .navExpand, .navCollapse, .navExpandAll, .navCollapseAll:
                 guard let (tree, node) = node(context) else { return .disabled }
                 let expanded = tree.isExpanded(node.id)
@@ -129,6 +138,9 @@ extension ChromeFixture {
         }, perform: { command, context in
             log.record(command, context: context)
             switch command {
+            case .navMoveSectionUp, .navMoveSectionDown:
+                if let (tree, section) = section(context) { _ = tree.moveSection(section, by: command == .navMoveSectionUp ? -1 : 1) }
+            case .navResetSectionOrder: app.stores.settings.reset(AppSettings.Keys.navigationPaneSectionOrder)
             case .navExpand: if let (tree, node) = node(context) { tree.expand(node.id) }
             case .navCollapse: if let (tree, node) = node(context) { tree.collapse(node.id) }
             case .navCollapseAll: if let (tree, node) = node(context) { tree.collapseAll(below: node.id) }

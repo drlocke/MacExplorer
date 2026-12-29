@@ -49,7 +49,7 @@ struct NavigationTreeModelTests {
     @Test func defaultRootsFollowTheWindows11Order() async throws {
         let fixture = try await makeFixture()
         let (_, tree) = try await tree(fixture)
-        #expect(kinds(tree) == ["home", "gallery", "#workspaces", "|", "pin", "pin", "pin", "pin", "pin", "pin", "pin", "#servers", "|", "thisMac", "network", "|", "tags", "trash"])
+        #expect(kinds(tree) == ["home", "gallery", "|", "pin", "pin", "pin", "pin", "pin", "pin", "pin", "|", "thisMac", "network", "|", "tags", "trash", "#workspaces", "#servers"])
         #expect(tree.rootNodes.filter { $0.kind == .pin }.dropFirst().map(\.title) == ["Desktop", "Downloads", "Documents", "Pictures", "Music", "Movies"])
         #expect(tree.rootNodes.filter { $0.kind == .pin }.allSatisfy { $0.isPinned && $0.isAvailable })
         #expect(!tree.rootNodes.contains { $0.kind == .libraries || $0.kind == .systemRoot })
@@ -135,12 +135,12 @@ struct NavigationTreeModelTests {
     @Test func headingsReplaceTheSeparators() async throws {
         let fixture = try await makeFixture(settings: [AppSettings.Keys.navigationPaneSectionStyle.name: .string("headings")])
         let (_, tree) = try await tree(fixture)
-        #expect(kinds(tree) == ["home", "gallery", "#workspaces", "#quickAccess", "#servers", "#locations", "#tags"])
+        #expect(kinds(tree) == ["home", "gallery", "#quickAccess", "#locations", "#tags", "#workspaces", "#servers"])
         #expect(tree.isExpanded("heading:quickAccess"))
         #expect(tree.children(of: "heading:quickAccess").count == 7)
         #expect(tree.children(of: "heading:locations").map(\.kind) == [.thisMac, .network, .trash])
-        #expect(LocalizationOverride.withLanguage("de") { NavigationSection.allCases.map(\.title) } == ["Cloud", "Arbeitsbereiche", "Schnellzugriff", "Server", "Orte", "Tags"])
-        #expect(LocalizationOverride.withLanguage("en") { NavigationSection.allCases.map(\.title) } == ["Cloud", "Workspaces", "Quick access", "Servers", "Locations", "Tags"])
+        #expect(LocalizationOverride.withLanguage("de") { NavigationSection.allCases.map(\.title) } == ["Cloud", "Schnellzugriff", "Orte", "Tags", "Arbeitsbereiche", "Server"])
+        #expect(LocalizationOverride.withLanguage("en") { NavigationSection.allCases.map(\.title) } == ["Cloud", "Quick access", "Locations", "Tags", "Workspaces", "Servers"])
         tree.collapse("heading:quickAccess")
         #expect(!tree.isExpanded("heading:quickAccess"))
     }
@@ -247,7 +247,7 @@ struct NavigationTreeModelTests {
         fixture.fileSystem.addFolder(fixture.home + "/Desktop/Screenshots")
         fixture.fileSystem.addFolder(fixture.home + "/Desktop/.hidden")
         let (_, tree) = try await tree(fixture)
-        #expect(kinds(tree) == ["home", "gallery", "#workspaces", "|", "pin", "pin", "pin", "pin", "pin", "pin", "pin", "#servers", "|", "desktopRoot"])
+        #expect(kinds(tree) == ["home", "gallery", "|", "pin", "pin", "pin", "pin", "pin", "pin", "pin", "|", "desktopRoot", "#workspaces", "#servers"])
         await tree.expandAndWait(NavigationTreeModel.RootID.desktop)
         let children = tree.children(of: NavigationTreeModel.RootID.desktop)
         #expect(children.map(\.kind) == [.folder, .thisMac, .libraries, .network, .systemSettings, .trash, .folder])
@@ -262,7 +262,7 @@ struct NavigationTreeModelTests {
         let projects = try fixture.realFolder("Projects")
         for _ in 0..<3 { _ = await fixture.app.stores.recentItems.recordFolderVisit(projects, origin: .user) }
         let (_, tree) = try await tree(fixture)
-        #expect(kinds(tree).first == "quickAccessGroup")
+        #expect(kinds(tree) == ["quickAccessGroup", "|", "thisMac", "network", "|", "tags", "trash", "#workspaces", "#servers"])
         #expect(!tree.rootNodes.contains { $0.kind == .home || $0.kind == .gallery || $0.kind == .pin })
         let group = try #require(tree.rootNodes.first)
         #expect(group.location == .home && group.symbolName == "star")

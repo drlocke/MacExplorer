@@ -46,6 +46,11 @@ extension AppSettings {
     public static let defaultExpandedHomeSections: [String: Bool] = Dictionary(
         uniqueKeysWithValues: HomeSectionID.allCases.map { ($0.rawValue, true) }
     )
+
+    /// `ui.navigationPane.expandedSections` default: everything but workspaces and servers (PANE-169).
+    public static let defaultExpandedNavigationSections: [String: Bool] = Dictionary(
+        uniqueKeysWithValues: NavigationPaneSection.allCases.map { ($0.rawValue, $0.isExpandedByDefault) }
+    )
 }
 
 // MARK: - Convenience accessors for structured values

@@ -603,6 +603,7 @@ final class SnapshotSession {
         for (name, symbol) in [("Taxes 2026", "percent"), ("3D Printing", "cube"), ("Website", "globe")] { // lint:allow sample names a user types, not texts of the app
             store.save(window.captureWorkspace(name: name, symbolName: symbol))
         }
+        environment.app.setNavigationSection(.workspaces, expanded: true)
         if let first = store.workspaces.first { window.openWorkspace(first) }
         for side in window.activeStripTab?.sides ?? [] { await waitUntilLoaded(side) }
         window.navigationTree.workspacesChanged()

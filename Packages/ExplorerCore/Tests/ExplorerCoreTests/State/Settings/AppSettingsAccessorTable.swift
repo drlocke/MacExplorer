@@ -143,6 +143,7 @@ extension AppSettingsAccessorTests {
         "navigation.pane.showSystemRoot",
         "navigation.pane.layout",
         "navigation.pane.sectionStyle",
+        "navigation.pane.sectionOrder",
         "navigation.pane.iconStyle",
         "navigation.pane.disclosureTriangles",
         "navigation.pane.archivesAsFolders",
@@ -257,6 +258,7 @@ extension AppSettingsAccessorTests {
         "ui.updates.skippedVersion",
         "ui.navigationPane.visible",
         "ui.navigationPane.width",
+        "ui.navigationPane.expandedSections",
         "ui.rightPane",
         "ui.detailsPane.width",
         "ui.previewPane.width",
@@ -423,6 +425,7 @@ extension AppSettingsAccessorTests {
         result["navigation.pane.showSystemRoot"] = settings.navigation.paneShowSystemRoot.settingValue
         result["navigation.pane.layout"] = settings.navigation.paneLayout.settingValue
         result["navigation.pane.sectionStyle"] = settings.navigation.paneSectionStyle.settingValue
+        result["navigation.pane.sectionOrder"] = settings.navigation.paneSectionOrder.settingValue
         result["navigation.pane.iconStyle"] = settings.navigation.paneIconStyle.settingValue
         result["navigation.pane.disclosureTriangles"] = settings.navigation.paneDisclosureTriangles.settingValue
         result["navigation.pane.archivesAsFolders"] = settings.navigation.paneArchivesAsFolders.settingValue
@@ -537,6 +540,7 @@ extension AppSettingsAccessorTests {
         result["ui.updates.skippedVersion"] = settings.ui.updatesSkippedVersion.settingValue
         result["ui.navigationPane.visible"] = settings.ui.navigationPaneVisible.settingValue
         result["ui.navigationPane.width"] = settings.ui.navigationPaneWidth.settingValue
+        result["ui.navigationPane.expandedSections"] = settings.ui.navigationPaneExpandedSections.settingValue
         result["ui.rightPane"] = settings.ui.rightPane.settingValue
         result["ui.detailsPane.width"] = settings.ui.detailsPaneWidth.settingValue
         result["ui.previewPane.width"] = settings.ui.previewPaneWidth.settingValue
