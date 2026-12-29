@@ -448,6 +448,7 @@ final class NavigationHeadingView: NSTableCellView {
         addSubview(disclosureButton)
         titleField.font = NSFont.systemFont(ofSize: NSFont.smallSystemFontSize, weight: .semibold)
         titleField.textColor = .secondaryLabelColor
+        titleField.lineBreakMode = .byTruncatingTail
         titleField.setAccessibilityElement(false)
         addSubview(titleField)
         setAccessibilityElement(true)
