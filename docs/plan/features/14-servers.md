@@ -4,7 +4,7 @@
 
 ### 6.14 Servers
 
-This area covers a list of the user's servers with every way into them: files, Terminal, Remote Desktop and Screen Sharing (D-134). Files open inside MacExplorer, everything else opens the right app. Mapped drives, network locations and the Network page (area 8) stay as they are. Not included: SFTP, a terminal or remote screen inside MacExplorer, saved passwords, and any check in the background.
+This area covers a list of the user's servers with every way into them: files, Terminal, Remote Desktop and Screen Sharing (D-134). Files open inside MacExplorer, everything else opens the right app. Mapped drives, network locations and the Network page (area 8) stay as they are. Not included: SFTP, a terminal or remote screen inside MacExplorer, and any check in the background.
 
 | ID | Name | Priority | Feasibility | Owner package |
 |---|---|---|---|---|
@@ -18,6 +18,7 @@ This area covers a list of the user's servers with every way into them: files, T
 | SRV-008 | Whether a server answers | P1 | full | ExplorerModel |
 | SRV-009 | Taking over servers | P1 | full | ExplorerCommands |
 | SRV-010 | Undo, saving and transfer | P1 | full | ExplorerStores |
+| SRV-011 | Saved passwords | P1 | partial | ExplorerSystem |
 
 #### 6.14.1 Specification
 
@@ -40,8 +41,8 @@ This area covers a list of the user's servers with every way into them: files, T
 
 **SRV-003 · Connecting** — `P1` · `full` · owner: ExplorerCommands(ServerCommands)
 - Behaviour:
-  - Files mount like in Connect to Server… and open in the tab, or in a new one. A folder that is mounted already opens at once. SMB without a shared folder, user and port shows the shares of the computer.
-  - Terminal, Remote Desktop and Screen Sharing open their app with address, user and port. The app asks for the password.
+  - Files mount like in Connect to Server… and open in the tab, or in a new one. A folder that is mounted already opens at once. SMB without a shared folder, user and port shows the shares of the computer; with a user macOS signs in and asks which share to open.
+  - Terminal, Remote Desktop and Screen Sharing open their app with address, user and port. The app asks for the password, unless one is saved for Terminal (SRV-011).
   - Connect Using ▸ lists all ways in. Find Command or Folder… finds servers by name, group and address.
   - The connection starts at once. When it fails, the message names the likely reason (SRV-008).
   - Host and user names are checked before anything reaches another app: values that could be read as an option of `ssh` or add a line to an `.rdp` file are refused with a message.
@@ -70,14 +71,14 @@ This area covers a list of the user's servers with every way into them: files, T
   - One sheet for new and existing servers: address, name, system, group (chosen or typed) and the ways in with their order and details. Without a name the address is the name.
   - The system proposes the ways in: Linux Terminal; Windows Remote Desktop and SMB; Mac SMB, Screen Sharing and Terminal; NAS or cloud SMB and WebDAV. Ways the user changed are not replaced.
   - A problem is named below its field, in words, after the field was left or Add was pressed. The focus goes to the first one.
-  - There is no password field; a line says where passwords are kept.
+  - Files and Terminal have a password field (SRV-011); a line says where passwords are kept.
 - Mac implementation: `server.new`, `server.edit`, `server.duplicate`.
 - Notes: None.
 
 **SRV-007 · Addresses fill in the fields** — `P1` · `full` · owner: ExplorerCore(ServerAddressParser)
 - Behaviour:
   - `smb://`, `nfs://`, `http(s)://`, `ftp://`, `ssh://`, `rdp://`, `vnc://`, `\\server\share`, `user@host` and `host:port` are understood in the address field, also IPv6 in brackets. The parts go to their fields and the host stays.
-  - A password inside an address is dropped at once and never saved.
+  - A password inside an address is dropped at once and never saved; it has to be typed into its field.
   - An address of an unknown kind says so instead of guessing.
 - Mac implementation: `ServerAddressParser`, `ServerValidation`.
 - Notes: None.
@@ -106,3 +107,15 @@ This area covers a list of the user's servers with every way into them: files, T
   - One entry that cannot be read does not take the others along.
 - Mac implementation: `servers.json` in the application support folder; unknown fields are written back.
 - Notes: None.
+
+**SRV-011 · Saved passwords** — `P1` · `partial` · owner: ExplorerSystem(ServerPasswords, SSHPasswordSession, NetworkMounter) with ExplorerDialogsUI(ServerEditorSheet) and ExplorerCommands(ServerCommands)
+- Behaviour:
+  - SMB, WebDAV, FTP and Terminal ways in with a user name can have a password (optional). It is kept in the login keychain and used without asking, also when a share is reconnected or its address is typed.
+  - A saved password is never shown: the field says "Saved in your keychain" / „Im Schlüsselbund gesichert“. Typing replaces it, Delete removes it, and leaving the field empty changes nothing. Nothing reaches the keychain before Save.
+  - A password belongs to the login: kind, user, server and port. Two shares of one user have one password; another server or user name never gets it.
+  - When a server refuses the password, the dialog of macOS opens, and a message says that the saved one was refused. When the server cannot be reached, nothing asks for a password.
+  - Terminal: MacExplorer answers only the password question of the named user on the named server, once. Host keys, key passphrases, one-time codes, jump hosts and a second question stay with the user.
+  - Removing a server, a way in or a login deletes its password unless another server uses the same login; the question before removing says so. Undo brings the server back without its password. Forget Password… on a connected share deletes it too.
+  - Passwords are never written to the server list, the exported settings or the log. Uninstalling with "Also remove my data" removes them.
+- Mac implementation: generic-password items with the service `de.macexplorer.MacExplorer.server` and the login as account; `NetFSMountURLAsync` with user and password and `kNAUIOptionNoUI`, then `kNAUIOptionAllowUI`; `SSH_ASKPASS` with `SSH_ASKPASS_REQUIRE=force` and a named pipe in a private folder that is withdrawn after 120 seconds.
+- Notes: partial: Remote Desktop and Screen Sharing take no password from other apps and can remember it themselves; NFS has none; entries of `~/.ssh/config` sign in as that file says. SSH keys stay the better way into a server.

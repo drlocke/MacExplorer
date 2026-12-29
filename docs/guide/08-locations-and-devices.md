@@ -238,8 +238,9 @@ no, a bar says "Local network access is turned off" and takes you to the privacy
 Open a computer to see its shared folders. A strip at the top shows whether you are connected
 (**Not Connected**, **Connected as: Guest**, **Connected as:** *name*) and buttons as available:
 **Share Screen…**, **Remote Desktop…** (Windows PCs, needs the Windows App), **Connect As…** and
-**Disconnect**. Opening a shared folder connects to it. Name and password are always entered in the
-macOS dialog, which can save them in your keychain; MacExplorer never sees your password.
+**Disconnect**. Opening a shared folder connects to it. Name and password are entered in the macOS
+dialog, which can save them in your keychain; MacExplorer doesn't see them. Only for
+[your servers](#your-servers) you can save a password in MacExplorer itself.
 
 ### Connect to a server or map a network drive
 
@@ -332,8 +333,25 @@ Click **+** next to **Servers** in the navigation pane, or choose **Go ▸ Serve
 | Remote Desktop | The Windows App |
 | Screen Sharing | Screen Sharing |
 
-MacExplorer never stores passwords. They stay in your keychain, in your SSH keys or in the other app. A
-password inside a pasted link is dropped.
+### Save a password
+
+Files (SMB, WebDAV, FTP) and Terminal have a **Password** field below the user. It is optional: enter a
+user, then the password, and MacExplorer signs in without asking from then on.
+
+- The password goes to your **keychain**, not to the server list and not into exported settings. A saved
+  one is never shown; type a new one to replace it, or click **Delete**.
+- It belongs to this user on this server. After you change the address, the user or the port, enter it again.
+- If the server refuses it, for example because it was changed, macOS asks for the right one. Change the
+  saved one with **Edit Server…**.
+- **Terminal:** MacExplorer answers the password question once. Everything else, such as a new host key or
+  a one-time code, is yours to answer.
+- **Remote Desktop** and **Screen Sharing** can't take a password from MacExplorer. Let the Windows App or
+  Screen Sharing remember it. NFS has no passwords, and servers from your SSH configuration sign in as
+  that file says.
+- macOS may ask once whether MacExplorer may use the saved password, also after an update. Choose
+  **Always Allow**.
+
+A password inside a pasted link is dropped; type it into the field.
 
 ### Connect
 
@@ -349,7 +367,8 @@ password inside a pasted link is dropped.
 
 Drag servers and groups to put them in order or to move a server into another group. **Remove…** only
 takes the entry off the list; nothing changes on the server. When you remove a group, MacExplorer asks
-whether its servers stay in the list without a group or go too. **Edit ▸ Undo** brings everything back.
+whether its servers stay in the list without a group or go too. **Edit ▸ Undo** brings everything back,
+except saved passwords: those are deleted from your keychain with the server.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../images/servers-dark.png">

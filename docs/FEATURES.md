@@ -100,8 +100,8 @@ Each area has a page with every feature of that area.
 | [Comparing folders and files](features/comparing.md) | 13 | 13 | 0 | 0 |
 | [Automatic rules](features/automatic-rules.md) | 14 | 13 | 1 | 0 |
 | [Finding commands and folders](features/finding-commands-and-folders.md) | 7 | 7 | 0 | 0 |
-| [Servers](features/servers.md) | 10 | 9 | 1 | 0 |
-| **All areas** | **1,267** | **1,043** | **179** | **45** |
+| [Servers](features/servers.md) | 11 | 9 | 2 | 0 |
+| **All areas** | **1,268** | **1,043** | **180** | **45** |
 
 The counts include 22 engineering and quality items (tests, audits, performance budgets), which each page lists in a table of its own. Another 369 entries of the specification only point to a feature that is specified in another place, mostly the Windows 10 ribbon commands; each page lists them in one line at its end, with a link to the feature that covers them.
 

@@ -97,7 +97,7 @@ tccutil reset All de.macexplorer.MacExplorer
 | "*server* doesn't answer." | The computer is off, asleep or on another network. Check the name or use its IP address. |
 | "*server* is reachable but refuses file sharing connections." | File sharing (SMB) is turned off on the server, or a firewall blocks it. |
 | "*server* is reachable. The problem may be the share name or your permissions." | Check the share name and your account on the server. |
-| A wrong password is stored | **Tools ▸ Network ▸ Forget Password…**, then connect again; or check *Connect using different credentials* when you connect. |
+| A wrong password is stored | **Tools ▸ Network ▸ Forget Password…**, then connect again; or check *Connect using different credentials* when you connect. For one of your servers: **Edit Server…**. |
 | Shares ending in `$` are missing | Turn on **Settings ▸ Navigation ▸ Show hidden shares ($)**. |
 | A mapped drive doesn't come back after login | Check *Reconnect at login* when you map it (or **Tools ▸ Network ▸ Reconnect at Login** on the drive). Reconnecting happens when MacExplorer starts, so turn on **Settings ▸ General ▸ Open MacExplorer at login**. A failure is reported as *Couldn't reconnect all network drives.* |
 | Browsing a server is slow | See **Settings ▸ View ▸ Network and slow volumes**: turn off thumbnails and reading file contents for columns. |
@@ -291,7 +291,7 @@ The uninstall runs these steps; a failing step never stops the others:
 4. Remove the MacExplorer helper
 5. Remove MacExplorer from the list of apps that open folders
 6. Reset MacExplorer's privacy permissions
-7. With *Also remove my data*: remove your data (settings, pins, history, caches). Passwords saved in your keychain stay; remove them first with **Tools ▸ Network ▸ Forget Password…** or in Keychain Access.
+7. With *Also remove my data*: remove your data (settings, pins, history, caches). The passwords you saved in MacExplorer (disk images, encrypted drives, servers) go too. Passwords saved in the macOS dialog stay; remove them first with **Tools ▸ Network ▸ Forget Password…** or in Keychain Access.
 8. Move MacExplorer to the Trash
 
 ### With Homebrew
@@ -309,7 +309,7 @@ make uninstall           # resets the integration and removes the app
 make uninstall PURGE=1   # also removes settings, data, caches, logs and temporary files
 ```
 
-`make uninstall` quits MacExplorer, runs the same reset as the in-app uninstall (steps 1–6) with the installed app, and deletes `MacExplorer.app` from `/Applications` and `~/Applications` (set `PREFIX=…` for another folder). With `PURGE=1` it also removes the data locations listed [above](#where-macexplorer-keeps-its-data); passwords in your keychain stay. If the app is missing or damaged, the script warns that Finder and the other settings could not be reset: reinstall MacExplorer and uninstall again.
+`make uninstall` quits MacExplorer, runs the same reset as the in-app uninstall (steps 1–6) with the installed app, and deletes `MacExplorer.app` from `/Applications` and `~/Applications` (set `PREFIX=…` for another folder). With `PURGE=1` it also removes the data locations listed [above](#where-macexplorer-keeps-its-data); it also removes the passwords you saved in MacExplorer; those saved in the macOS dialog stay. If the app is missing or damaged, the script warns that Finder and the other settings could not be reset: reinstall MacExplorer and uninstall again.
 
 The headless reset can also be run on its own, without opening a window:
 

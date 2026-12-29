@@ -85,3 +85,11 @@ Windows File Explorer lists computers under Network and keeps mapped drives and 
 - **design:** See the specification in `docs/plan/features/14-servers.md`.
 - **feasibility:** full (Mac extension)
 - **priority:** P1
+
+#### SRV-011 · Saved passwords
+- **id:** SRV-011
+- **name:** Saved passwords
+- **windows:** *Remember my credentials* when connecting to a network drive; the Credential Manager keeps them.
+- **design:** See the specification in `docs/plan/features/14-servers.md`.
+- **feasibility:** partial (not for Remote Desktop, Screen Sharing and NFS)
+- **priority:** P1
