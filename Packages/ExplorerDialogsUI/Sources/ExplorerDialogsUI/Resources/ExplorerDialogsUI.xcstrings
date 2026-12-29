@@ -27892,6 +27892,23 @@
         }
       }
     },
+    "setting.navigation.pane.sectionOrder.label" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Order of the sections:"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reihenfolge der Abschnitte:"
+          }
+        }
+      }
+    },
     "setting.navigation.pane.sectionStyle.label" : {
       "extractionState" : "manual",
       "localizations" : {

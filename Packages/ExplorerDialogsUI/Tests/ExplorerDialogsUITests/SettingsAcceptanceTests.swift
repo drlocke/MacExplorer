@@ -186,6 +186,26 @@ struct SettingsFolderViewsTests {
     }
 }
 
+/// Settings ▸ Navigation ▸ Navigation pane (PANE-169: the order of the sections without a mouse).
+@Suite(.limitedConcurrency, .timeLimit(.suiteTimeLimit))
+@MainActor
+struct SettingsNavigationSectionsTests {
+    @Test func theArrowsMoveASectionAndUndoRestoresTheOrder() async throws {
+        let key = AppSettings.Keys.navigationPaneSectionOrder
+        let stored = ["cloud", "quickAccess", "locations", "tags", "workspaces", "timeline", "servers"]
+        let fixture = try await SettingsFixture.make(settings: [key.name: stored.settingValue])
+        let model = fixture.model
+        #expect(SettingsLayout.sections(for: .navigation).contains { $0.rows.contains { $0.control == .custom(.navigationSections) && $0.key == key.name } })
+        #expect(model.navigationSections == [.cloud, .quickAccess, .locations, .tags, .workspaces, .servers])
+        model.moveNavigationSection(.servers, by: -1)
+        #expect(fixture.store.settings[key] == ["cloud", "quickAccess", "locations", "tags", "servers", "workspaces", "timeline"], "the unknown section stays")
+        model.moveNavigationSection(.cloud, by: -1)
+        #expect(fixture.store.settings[key].first == "cloud", "the first one cannot move up")
+        model.undoManager.undo()
+        #expect(fixture.store.settings[key].last == "servers")
+    }
+}
+
 /// Settings ▸ Navigation ▸ Home (PANE-040: Customize Home… hides a section and moves Recent
 /// above Quick access).
 @Suite(.limitedConcurrency, .timeLimit(.suiteTimeLimit))

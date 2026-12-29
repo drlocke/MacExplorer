@@ -30,6 +30,7 @@ struct SettingsCustomRow: View {
         case .nameIndexLocations: BookmarkListRow(model: model, row: row)
         case .clearHistory: ClearHistoryRow(model: model)
         case .tags: TagRegistryRow(tags: models.tags)
+        case .navigationSections: NavigationSectionsRow(model: model, row: row)
         case .homeSections: HomeSectionsRow(model: model, row: row)
         case .galleryCollection: GalleryCollectionRow(model: model, row: row)
         case .importFinderSidebar: ImportFinderSidebarRow(model: model)

@@ -54,6 +54,8 @@ public nonisolated enum SettingsCustomControl: String, Hashable, Sendable, CaseI
     // Navigation
     /// The tag registry editor and the Favorite Tags strip (MAC-G022, MAC-G023).
     case tags
+    /// The order of the navigation pane's sections (`navigation.pane.sectionOrder`, PANE-169).
+    case navigationSections
     /// The Home sections (`navigation.home.sections`, PANE-040).
     case homeSections
     /// The Gallery collection with [Manage Collection…] (`navigation.gallery.collection`, PANE-059).
@@ -379,12 +381,14 @@ public nonisolated enum SettingsLayout {
         SettingsSection(.navigation, "pane", rows: toggles([
             "navigation.pane.alwaysShowAvailabilityStatus", "navigation.pane.expandToOpenFolder", "navigation.pane.showAllFolders",
             "navigation.pane.showLibraries", "navigation.pane.showNetwork", "navigation.pane.showThisMac", "navigation.pane.showHome",
-            "navigation.pane.showGallery", "navigation.pane.showCloudProviders", "navigation.pane.showWorkspaces", "navigation.pane.showQuickAccess", "navigation.pane.showServers",
+            "navigation.pane.showGallery", "navigation.pane.showCloudProviders", "navigation.pane.showQuickAccess",
             "navigation.pane.removableDrivesAtTopLevel", "navigation.pane.showTags", "navigation.pane.showRecentTags",
-            "navigation.pane.showTrash", "navigation.pane.showDevices", "navigation.pane.showSystemRoot",
+            "navigation.pane.showTrash", "navigation.pane.showWorkspaces", "navigation.pane.showServers",
+            "navigation.pane.showDevices", "navigation.pane.showSystemRoot",
         ]) + [
             SettingsRow("navigation.pane.layout", .radio),
             SettingsRow("navigation.pane.sectionStyle", .popUp),
+            SettingsRow("navigation.pane.sectionOrder", .custom(.navigationSections)),
             SettingsRow("navigation.pane.iconStyle", .popUp),
             SettingsRow("navigation.pane.disclosureTriangles", .popUp),
             SettingsRow("navigation.pane.archivesAsFolders", .toggle),

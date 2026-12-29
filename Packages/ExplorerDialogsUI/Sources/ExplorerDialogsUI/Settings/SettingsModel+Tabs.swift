@@ -280,6 +280,18 @@ extension SettingsModel {
         await perform(.toolsClearHistory, modifiers: optionHeld ? [.option] : [])
     }
 
+    /// The sections of the navigation pane in their order (`navigation.pane.sectionOrder`).
+    public var navigationSections: [NavigationSection] { NavigationSectionOrder(stored: settings.navigation.paneSectionOrder).sections }
+
+    /// Moves a section of the navigation pane up (`-1`) or down (`+1`).
+    public func moveNavigationSection(_ section: NavigationSection, by offset: Int) {
+        let sections = navigationSections
+        guard let index = sections.firstIndex(of: section), sections.indices.contains(index + offset),
+              let order = NavigationSectionOrder(stored: settings.navigation.paneSectionOrder)
+                  .moving(section, toGap: offset > 0 ? index + offset + 1 : index + offset, among: sections) else { return }
+        set(order.names, for: AppSettings.Keys.navigationPaneSectionOrder)
+    }
+
     /// The Home sections in their order (`navigation.home.sections`).
     public var homeSections: [AppSettings.HomeSection] { settings[AppSettings.Keys.navigationHomeSections] }
 

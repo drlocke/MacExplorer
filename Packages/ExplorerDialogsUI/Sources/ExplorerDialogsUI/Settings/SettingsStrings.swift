@@ -147,6 +147,7 @@ nonisolated enum SettingsStrings {
         "navigation.pane.showSystemRoot": locKey("setting.navigation.pane.showSystemRoot.label"),
         "navigation.pane.layout": locKey("setting.navigation.pane.layout.label"),
         "navigation.pane.sectionStyle": locKey("setting.navigation.pane.sectionStyle.label"),
+        "navigation.pane.sectionOrder": locKey("setting.navigation.pane.sectionOrder.label"),
         "navigation.pane.iconStyle": locKey("setting.navigation.pane.iconStyle.label"),
         "navigation.pane.disclosureTriangles": locKey("setting.navigation.pane.disclosureTriangles.label"),
         "navigation.pane.archivesAsFolders": locKey("setting.navigation.pane.archivesAsFolders.label"),

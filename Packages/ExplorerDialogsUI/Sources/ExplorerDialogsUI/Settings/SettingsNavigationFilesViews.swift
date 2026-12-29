@@ -236,22 +236,58 @@ struct HomeSectionsRow: View {
                     .toggleStyle(.checkbox)
                     .accessibilityIdentifier("setting.\(key).\(section.id.rawValue)")
                     Spacer()
-                    Button { model.moveHomeSection(section.id, by: -1) } label: {
-                        Image(systemName: "chevron.up").accessibilityLabel(loc("settings.homeSections.moveUp"))
-                    }
-                    .buttonStyle(.borderless)
-                    .disabled(index == 0)
-                    .help(loc("settings.homeSections.moveUp"))
-                    Button { model.moveHomeSection(section.id, by: 1) } label: {
-                        Image(systemName: "chevron.down").accessibilityLabel(loc("settings.homeSections.moveDown"))
-                    }
-                    .buttonStyle(.borderless)
-                    .disabled(index == sections.count - 1)
-                    .help(loc("settings.homeSections.moveDown"))
+                    SectionMoveButtons(index: index, count: sections.count) { model.moveHomeSection(section.id, by: $0) }
                 }
             }
             SettingsRowNotes(model: model, row: row)
         }
+    }
+}
+
+/// The sections of the navigation pane in their order (PANE-169).
+struct NavigationSectionsRow: View {
+    let model: SettingsModel
+    let row: SettingsRow
+
+    var body: some View {
+        let key = AppSettings.Keys.navigationPaneSectionOrder.name
+        let sections = model.navigationSections
+        VStack(alignment: .leading, spacing: 4) {
+            Text(SettingsStrings.plainLabel(for: key))
+            ForEach(Array(sections.enumerated()), id: \.element) { index, section in
+                HStack {
+                    Text(section.title)
+                    Spacer()
+                    SectionMoveButtons(index: index, count: sections.count) { model.moveNavigationSection(section, by: $0) }
+                }
+                .accessibilityElement(children: .contain)
+                .accessibilityLabel(section.title)
+                .accessibilityIdentifier("setting.\(key).\(section.rawValue)")
+            }
+            SettingsRowNotes(model: model, row: row)
+        }
+    }
+}
+
+/// The arrows that move a section of a list up or down.
+private struct SectionMoveButtons: View {
+    let index: Int
+    let count: Int
+    let move: (Int) -> Void
+
+    var body: some View {
+        Button { move(-1) } label: {
+            Image(systemName: "chevron.up").accessibilityLabel(loc("settings.homeSections.moveUp"))
+        }
+        .buttonStyle(.borderless)
+        .disabled(index == 0)
+        .help(loc("settings.homeSections.moveUp"))
+        Button { move(1) } label: {
+            Image(systemName: "chevron.down").accessibilityLabel(loc("settings.homeSections.moveDown"))
+        }
+        .buttonStyle(.borderless)
+        .disabled(index == count - 1)
+        .help(loc("settings.homeSections.moveDown"))
     }
 }
 
