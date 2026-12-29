@@ -348,7 +348,8 @@ struct PreviousVersionsAcceptanceTests {
     @Test func versionsAreGroupedByDateBuckets() async throws {
         let fixture = try await PropertiesFixture.make()
         let url = fixture.file("Documents/Report.txt")
-        let now = Date(timeIntervalSinceReferenceDate: 812_000_000)
+        // Noon in every time zone: an hour earlier is still today.
+        let now = Calendar.current.startOfDay(for: Date(timeIntervalSinceReferenceDate: 812_000_000)).addingTimeInterval(43_200)
         fixture.dataSource.setVersions(versions(for: url, now: now), for: url)
         let controller = try await inLanguage("en") { try await fixture.open([url], tab: .previousVersions) }
         let tab = try #require(controller.tab(.previousVersions) as? PreviousVersionsTab)
