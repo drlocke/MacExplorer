@@ -249,16 +249,17 @@ public final class DuplicateSearch {
     /// the search compared, and only files that did not change since. `skipped` counts the rest.
     func filesToTrash() async -> (files: [URL], skipped: Int) {
         let affected = groups.filter { group in group.files.contains { marks.contains(ItemID(url: $0.url)) } }
-        let marks = marks
+        // Another name: Swift 6.3 takes `marks` in the closure above for this constant.
+        let marked = marks
         let changed = await finder.changedFiles(among: affected.flatMap(\.files))
         var files: [URL] = []
         var skipped = 0
         for group in affected {
-            let marked = group.files.filter { marks.contains(ItemID(url: $0.url)) }
-            let keepsOne = group.files.contains { !marks.contains(ItemID(url: $0.url)) && !changed.contains($0.path) }
-            let ready = keepsOne ? marked.filter { !changed.contains($0.path) } : []
+            let chosen = group.files.filter { marked.contains(ItemID(url: $0.url)) }
+            let keepsOne = group.files.contains { !marked.contains(ItemID(url: $0.url)) && !changed.contains($0.path) }
+            let ready = keepsOne ? chosen.filter { !changed.contains($0.path) } : []
             files += ready.map(\.url)
-            skipped += marked.count - ready.count
+            skipped += chosen.count - ready.count
         }
         return (files, skipped)
     }
