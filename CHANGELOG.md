@@ -5,7 +5,7 @@ All notable changes to MacExplorer are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and MacExplorer
 uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [1.1.0] - Unreleased
+## [1.1.0] - 2026-12-29
 
 Two folders side by side, workspaces, comparing, disk space analysis, automatic rules and a list of your
 servers: MacExplorer 1.1 adds tools for the bigger jobs, and searches answer much faster.
