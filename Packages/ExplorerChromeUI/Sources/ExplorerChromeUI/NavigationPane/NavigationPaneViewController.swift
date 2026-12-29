@@ -705,6 +705,8 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
     private func configure(_ view: NavigationHeadingView, heading node: NavigationNode) {
         view.configure(title: node.title, isExpanded: tree.isExpanded(node.id))
         view.onAdd = node.kind == .heading(.servers) ? { [weak self] in self?.perform(.serverNew, on: node, surface: .pane) } : nil
+        view.onToggle = { [weak self] in self?.toggle(node.id) }
+        view.disclosureButton.alphaValue = showsDisclosureTriangles ? 1 : 0
         view.accessibilityActions = headingAccessibilityActions(for: node)
     }
 
@@ -837,7 +839,13 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
 
     @objc private func doubleClicked(_ sender: Any?) {
         let index = outlineView.clickedRow
-        guard let node = node(atRow: index), node.isExpandable, let row = outlineView.item(atRow: index) else { return }
+        guard let node = node(atRow: index), node.isExpandable else { return }
+        toggle(node.id)
+    }
+
+    /// Expands or collapses a row like a click on its disclosure triangle.
+    private func toggle(_ id: String) {
+        guard let row = rows[id] else { return }
         if outlineView.isItemExpanded(row) { outlineView.collapseItem(row) } else { outlineView.expandItem(row) }
     }
 
@@ -884,7 +892,8 @@ public final class NavigationPaneViewController: NSViewController, NSOutlineView
 
     private func applyDisclosureVisibility(to rowView: NSTableRowView, animated: Bool) {
         let alpha: CGFloat = showsDisclosureTriangles ? 1 : 0
-        for subview in rowView.subviews where subview.identifier == NSOutlineView.disclosureButtonIdentifier {
+        let headings: [NSView] = rowView.subviews.compactMap { ($0 as? NavigationHeadingView)?.disclosureButton }
+        for subview in rowView.subviews.filter({ $0.identifier == NSOutlineView.disclosureButtonIdentifier }) + headings {
             guard subview.alphaValue != alpha else { continue }
             if animated, !dependencies.environment.reducesMotion {
                 NSAnimationContext.runAnimationGroup { context in

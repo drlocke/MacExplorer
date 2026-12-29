@@ -412,6 +412,11 @@ final class NavigationHeadingView: NSTableCellView {
     let titleField = NSTextField(labelWithString: "")
     /// Adds an entry to the section; hidden without ``onAdd``.
     let addButton = AccessibleButton(symbolName: "plus", label: AccessibleControlLabel(command: .serverNew))
+    /// Folds and unfolds the section. AppKit's own button of group rows shows only under the
+    /// pointer, so a folded section would look empty, and it would lie on the + button.
+    let disclosureButton = NSButton()
+    /// What the disclosure button does.
+    var onToggle: (() -> Void)?
     /// What the + button does.
     var onAdd: (() -> Void)? {
         didSet {
@@ -432,6 +437,15 @@ final class NavigationHeadingView: NSTableCellView {
         addButton.action = #selector(add(_:))
         addButton.isHidden = true
         addSubview(addButton)
+        disclosureButton.isBordered = false
+        disclosureButton.imagePosition = .imageOnly
+        disclosureButton.contentTintColor = .secondaryLabelColor
+        disclosureButton.refusesFirstResponder = true
+        disclosureButton.target = self
+        disclosureButton.action = #selector(toggle(_:))
+        // The heading itself says whether it is expanded.
+        disclosureButton.setAccessibilityElement(false)
+        addSubview(disclosureButton)
         titleField.font = NSFont.systemFont(ofSize: NSFont.smallSystemFontSize, weight: .semibold)
         titleField.textColor = .secondaryLabelColor
         titleField.setAccessibilityElement(false)
@@ -452,6 +466,7 @@ final class NavigationHeadingView: NSTableCellView {
     /// Shows a heading.
     func configure(title: String, isExpanded: Bool) {
         titleField.stringValue = title
+        disclosureButton.image = SymbolCatalog.image(isExpanded ? "chevron.down" : "chevron.forward", accessibilityDescription: nil, pointSize: 10)
         setAccessibilityLabel(title)
         setAccessibilityExpanded(isExpanded)
     }
@@ -459,12 +474,18 @@ final class NavigationHeadingView: NSTableCellView {
     override func layout() {
         super.layout()
         let height = ceil(titleField.intrinsicContentSize.height)
-        let button: CGFloat = addButton.isHidden ? 0 : 20
-        titleField.frame = mirroredIfNeeded(NSRect(x: 2, y: ((bounds.height - height) / 2).rounded(), width: max(0, bounds.width - 4 - button), height: height))
-        addButton.frame = mirroredIfNeeded(NSRect(x: bounds.width - button - 2, y: ((bounds.height - button) / 2).rounded(), width: button, height: button))
+        let button: CGFloat = 20, y = ((bounds.height - button) / 2).rounded()
+        // The chevron stands below the pins of Quick access, the + button before it.
+        let disclosure = bounds.width - button - 11
+        let trailing = addButton.isHidden ? disclosure : disclosure - button
+        titleField.frame = mirroredIfNeeded(NSRect(x: 2, y: ((bounds.height - height) / 2).rounded(), width: max(0, trailing - 2), height: height))
+        disclosureButton.frame = mirroredIfNeeded(NSRect(x: disclosure, y: y, width: button, height: button))
+        addButton.frame = mirroredIfNeeded(NSRect(x: disclosure - button, y: y, width: button, height: button))
     }
 
     @objc private func add(_ sender: Any?) { onAdd?() }
+
+    @objc private func toggle(_ sender: Any?) { onToggle?() }
 
     override func accessibilityChildren() -> [Any]? { addButton.isHidden ? [] : [addButton] }
 

@@ -194,12 +194,15 @@ import Testing
         #expect(!view.isAccessibilityExpanded() && !view.addButton.isHidden)
         view.addButton.performClick(nil)
         try await eventuallyOnMain("server.new") { fixture.log.last(.serverNew) != nil }
-        // The triangle: the row unfolds, and the choice is saved.
-        let row = try #require(pane.rowObject(id))
-        pane.outlineView.expandItem(row)
+        // The chevron shows without the pointer and does not lie on the + button.
+        view.layoutSubtreeIfNeeded()
+        #expect(!view.disclosureButton.isHidden && view.disclosureButton.alphaValue == 1)
+        #expect(!view.disclosureButton.frame.intersects(view.addButton.frame) && !view.titleField.frame.intersects(view.addButton.frame))
+        // A click unfolds the section, and the choice is saved.
+        view.disclosureButton.performClick(nil)
         try await eventuallyOnMain("New Server… shows") { pane.visibleNodeIDs.contains { $0.hasPrefix(id + "/") } }
         #expect(fixture.app.isNavigationSectionExpanded(.servers) && view.isAccessibilityExpanded())
-        pane.outlineView.collapseItem(row)
+        view.disclosureButton.performClick(nil)
         #expect(!fixture.app.isNavigationSectionExpanded(.servers))
     }
 

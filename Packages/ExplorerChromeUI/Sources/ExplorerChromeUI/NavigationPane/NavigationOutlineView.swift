@@ -113,6 +113,13 @@ final class NavigationOutlineView: NSOutlineView, NSSpringLoadingDestination {
         return super.validateUserInterfaceItem(item)
     }
 
+    /// No show/hide button of AppKit in the headings: they have their own
+    /// (`NavigationHeadingView.disclosureButton`).
+    override func makeView(withIdentifier identifier: NSUserInterfaceItemIdentifier, owner: Any?) -> NSView? {
+        guard identifier != NSOutlineView.showHideButtonIdentifier else { return nil }
+        return super.makeView(withIdentifier: identifier, owner: owner)
+    }
+
     // MARK: Mouse
 
     override func mouseDown(with event: NSEvent) {
