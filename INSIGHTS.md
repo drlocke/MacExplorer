@@ -1306,3 +1306,13 @@ entitlements, because macOS refuses to launch an app that has them without a mat
   question and pass everything else on to `/dev/tty`.
 - After every ad-hoc signed build macOS asks again whether the app may read its keychain items. Listing
   accounts (`kSecReturnAttributes`) does not ask, reading the data does.
+
+## Findings (test runs, 1.1.0)
+
+- `xcodebuild build-for-testing` once, then several `test-without-building -xctestrun … -only-testing:<target>`
+  with their own `-derivedDataPath`, runs all suites in parallel. Hosted app tests have to be named
+  `MacExplorerTests/AppE2E/<Suite>`; an unknown name runs no test and still succeeds.
+- A real menu that a test opens under the pointer follows the pointer instead of the queued keys. Open it
+  beside `NSEvent.mouseLocation`.
+- A fixed `Date` is another day in another time zone. Tests of "today" and "yesterday" start from noon of the
+  current calendar.
