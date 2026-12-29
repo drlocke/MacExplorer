@@ -24,9 +24,9 @@ build, signature (and notarization, with a Developer ID), GitHub Release with th
 
 MacExplorer is open source under the GPL-3.0. A release is a tagged commit with a signed disk
 image attached, produced by the release workflow
-([`.github/workflows/release.yml`](../.github/workflows/release.yml)). The app has no update feed
-or self-updater: users update by installing the new disk image (or by building from source with
-`make install`). The repository holds no credentials or signing keys; the workflow takes them from
+([`.github/workflows/release.yml`](../.github/workflows/release.yml)). There is no
+separate update feed: the app reads the latest GitHub Release and offers it to users who allowed the
+check (D-16), so a published release reaches them within a day. The repository holds no credentials or signing keys; the workflow takes them from
 GitHub Actions secrets.
 
 ## Build
