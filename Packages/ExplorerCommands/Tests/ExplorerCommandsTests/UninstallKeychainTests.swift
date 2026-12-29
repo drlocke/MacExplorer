@@ -84,15 +84,15 @@ import UniformTypeIdentifiers
         return LiveToolServices(homeDirectory: home, folderActionsSetupPath: temp.url("none").path, reset: reset)
     }
 
-    @Test func removingMyDataAlsoRemovesTheSavedDiskPasswords() async throws {
+    @Test func removingMyDataAlsoRemovesTheSavedPasswords() async throws {
         let temp = try TemporaryDirectory(prefix: "UninstallKeychainTests")
-        let fake = FakeKeychain(items: [DevicePasswordKeys.diskImageService: 2, DevicePasswordKeys.volumeService: 1])
+        let fake = FakeKeychain(items: [DevicePasswordKeys.diskImageService: 2, DevicePasswordKeys.volumeService: 1, DevicePasswordKeys.serverService: 1])
         let tools = try services(keychain: fake.keychain, in: temp)
         let report = await tools.uninstall(HelpCommands.uninstallOptions(removesData: true))
         #expect(report.outcome(of: .removeKeychainItems) == .done)
         #expect(report.outcome(of: .removeUserData) == .done)
         let services = fake.queries.compactMap { $0[kSecAttrService as String] }
-        #expect(Set(services) == [DevicePasswordKeys.diskImageService, DevicePasswordKeys.volumeService], "only MacExplorer's own services")
+        #expect(Set(services) == [DevicePasswordKeys.diskImageService, DevicePasswordKeys.volumeService, DevicePasswordKeys.serverService], "only MacExplorer's own services")
         #expect(services.filter { $0 == DevicePasswordKeys.diskImageService }.count == 3, "two items, then “not found”")
         #expect(fake.queries.allSatisfy { $0[kSecClass as String] == kSecClassGenericPassword as String }, "no internet (network) passwords")
     }
