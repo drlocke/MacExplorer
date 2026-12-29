@@ -91,6 +91,12 @@ final class RecordingTerminal: TerminalLaunching {
     func runCommand(_ commandLine: String, in folder: URL, terminalBundleIdentifier: String) async throws(ExplorerError) {
         commands.append((commandLine, folder, terminalBundleIdentifier))
     }
+
+    private(set) var logins: [(account: String, port: Int?, password: ServerPassword)] = []
+
+    func openSSH(_ key: ServerPasswordKey, port: Int?, password: ServerPassword, terminalBundleIdentifier: String) async throws(ExplorerError) {
+        logins.append((key.account, port, password))
+    }
 }
 
 /// Fixed templates and a Templates folder.

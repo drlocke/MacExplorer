@@ -4,7 +4,7 @@
 
 [Features](../FEATURES.md) › Servers
 
-10 features: 9 full, 1 partial, 0 not applicable. The status and the columns are explained in [How to read the tables](../FEATURES.md#how-to-read-the-tables).
+11 features: 9 full, 2 partial, 0 not applicable. The status and the columns are explained in [How to read the tables](../FEATURES.md#how-to-read-the-tables).
 
 ## Specification
 
@@ -20,6 +20,7 @@
 | <a id="srv-008"></a>SRV-008 | Whether a server answers | Full | Go ▸ Servers ▸ Check Again |
 | <a id="srv-009"></a>SRV-009 | Taking over servers | Full | Go ▸ Servers ▸ Add to Servers…<br>Go ▸ Servers ▸ Import from SSH Configuration… |
 | <a id="srv-010"></a>SRV-010 | Undo, saving and transfer | Full | Adding, editing, moving, renaming, removing and importing can be undone and redone. Undo changes only the entries of that step. |
+| <a id="srv-011"></a>SRV-011 | Saved passwords | Partial | Remote Desktop and Screen Sharing take no password from other apps and can remember it themselves; NFS has none; entries of `~/.ssh/config` sign in as that file says. |
 
 ---
 

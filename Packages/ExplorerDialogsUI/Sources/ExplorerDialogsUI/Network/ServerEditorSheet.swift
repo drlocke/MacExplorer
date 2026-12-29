@@ -5,8 +5,8 @@ import ExplorerModel
 import Foundation
 
 /// The sheet for a new or an existing server (SRV-006): address, name, system, group and the ways
-/// in with their order. A pasted address fills in the rest. There is no password field: passwords
-/// stay in the keychain, in the SSH keys or in the other app.
+/// in with their order. A pasted address fills in the rest. File ways and Terminal can have a
+/// password, which goes to the keychain (SRV-011); the sheet never shows a saved one.
 public final class ServerEditorSheet: NSObject, NSTextFieldDelegate, NSComboBoxDelegate {
     /// Refusals and announcements (set by the dialog owner).
     public var feedback: DialogFeedback = .none
@@ -170,6 +170,11 @@ public final class ServerEditorSheet: NSObject, NSTextFieldDelegate, NSComboBoxD
             row.onUserName = { [weak self] text in self?.edit(way.id) { $0.setUserName(text, way: way.id) } }
             row.onPort = { [weak self] text in self?.edit(way.id) { $0.setPort(text, way: way.id) } }
             row.onPath = { [weak self] text in self?.edit(way.id) { $0.setPath(text, way: way.id) } }
+            row.onPassword = { [weak self] text in self?.edit(way.id) { $0.setPassword(text, way: way.id) } }
+            row.onRemovePassword = { [weak self] in
+                self?.edit(way.id) { $0.removePassword(way: way.id) }
+                self?.feedback.announce(loc("serverEditor.password.removed"))
+            }
             row.onSecure = { [weak self] isSecure in
                 self?.model.updateWay(way.id) { $0.isSecure = isSecure }
                 self?.update(rebuildsWays: true)
@@ -211,8 +216,9 @@ public final class ServerEditorSheet: NSObject, NSTextFieldDelegate, NSComboBoxD
         show(.address, in: addressProblem)
         show(.ways, in: waysProblem)
         for row in wayRows { show(.way(row.way.id), in: row.problemLabel) }
+        for row in wayRows { if let way = model.ways.first(where: { $0.id == row.way.id }) { row.showPassword(model.passwordState(of: way), text: model.passwordText(of: way)) } }
         waysStack.layoutSubtreeIfNeeded()
-        waysHeight.constant = min(300, max(24, waysStack.fittingSize.height))
+        waysHeight.constant = min(340, max(24, waysStack.fittingSize.height))
         SheetBuilder.fitToContent(window)
     }
 
@@ -310,10 +316,15 @@ public final class ServerWayRow: NSStackView, NSTextFieldDelegate {
     public let way: ServerWay
     /// The user name, `nil` for ways without one.
     public private(set) var userField: NSTextField?
+    private var userLabel: NSView?
     /// The port.
     public private(set) var portField: NSTextField?
     /// The shared folder of a file way.
     public private(set) var pathField: NSTextField?
+    /// The password, `nil` for ways that take none.
+    public private(set) var passwordField: NSSecureTextField?
+    /// Deletes the saved password.
+    public private(set) var removePasswordButton: NSButton?
     /// WebDAV over https.
     public private(set) var secureBox: NSButton?
     /// What is wrong with the way.
@@ -324,6 +335,8 @@ public final class ServerWayRow: NSStackView, NSTextFieldDelegate {
     var onUserName: ((String) -> Void)?
     var onPort: ((String) -> Void)?
     var onPath: ((String) -> Void)?
+    var onPassword: ((String) -> Void)?
+    var onRemovePassword: (() -> Void)?
     var onSecure: ((Bool) -> Void)?
     var onMove: ((Int) -> Void)?
     var onRemove: (() -> Void)?
@@ -413,6 +426,7 @@ public final class ServerWayRow: NSStackView, NSTextFieldDelegate {
             let user = field(way.userName ?? "", loc("serverEditor.user"), width: 130, identifier: "server.way.user", placeholder: loc("serverEditor.optional"))
             userField = user
             add(user, loc("serverEditor.user"))
+            userLabel = details.first
         }
         let usualPort = way.kind.defaultPort(isSecure: way.isSecure).map(String.init) ?? ""
         let port = field(portText, loc("serverEditor.port"), width: 58, identifier: "server.way.port", placeholder: usualPort)
@@ -425,12 +439,45 @@ public final class ServerWayRow: NSStackView, NSTextFieldDelegate {
             add(path, loc("serverEditor.path"))
         }
         addArrangedSubview(FormGridView.row(details, spacing: 6))
+        if way.kind.takesPassword { addPassword() }
         if way.kind == .webDAV {
             let box = makeCheckbox(loc("serverEditor.secure"), identifier: "server.way.secure", target: self, action: #selector(secureChanged(_:)))
             box.state = way.isSecure ? .on : .off
             secureBox = box
             addArrangedSubview(box)
         }
+    }
+
+    private func addPassword() {
+        let label = loc("serverEditor.password")
+        let text = NSTextField(labelWithString: label)
+        text.font = .systemFont(ofSize: NSFont.smallSystemFontSize)
+        text.textColor = .secondaryLabelColor
+        text.setAccessibilityElement(false)
+        let field = SheetBuilder.secureField(width: 200, identifier: "server.way.password", label: "\(label.trimmingColon), \(way.kind.detailedTitle)")
+        field.delegate = self
+        passwordField = field
+        let remove = makeButton(loc("serverEditor.password.remove"), identifier: "server.way.password.remove", target: self, action: #selector(removePasswordPressed),
+                                help: loc("serverEditor.password.remove.help"))
+        remove.controlSize = .small
+        remove.setAccessibleName("\(loc("serverEditor.password.remove.help")), \(way.kind.detailedTitle)") // lint:allow VoiceOver "action, way"
+        removePasswordButton = remove
+        addArrangedSubview(FormGridView.row([text, field, remove], spacing: 6))
+        // The fields of both lines start at the same place.
+        if let userLabel { userLabel.widthAnchor.constraint(equalTo: text.widthAnchor).isActive = true }
+    }
+
+    /// Shows whether a password is saved, typed or possible.
+    func showPassword(_ state: ServerEditorModel.PasswordState, text: String) {
+        guard let field = passwordField else { return }
+        if field.stringValue != text { field.stringValue = text }
+        field.isEnabled = state != .needsUser
+        field.placeholderString = switch state {
+        case .needsUser: loc("serverEditor.password.needsUser")
+        case .saved: loc("serverEditor.password.saved")
+        case .empty, .typed: loc("serverEditor.optional")
+        }
+        removePasswordButton?.isHidden = state != .saved
     }
 
     /// The control that gets the focus after the row was added or moved.
@@ -455,11 +502,17 @@ public final class ServerWayRow: NSStackView, NSTextFieldDelegate {
         if field === userField { onUserName?(field.stringValue) }
         if field === portField { onPort?(field.stringValue) }
         if field === pathField { onPath?(field.stringValue) }
+        if field === passwordField { onPassword?(field.stringValue) }
     }
 
     public func controlTextDidEndEditing(_ notification: Notification) { onEndEditing?() }
 
     @objc private func secureChanged(_ sender: NSButton) { onSecure?(sender.state == .on) }
+    @objc private func removePasswordPressed() {
+        onRemovePassword?()
+        // The button goes away; the focus stays in the row.
+        window?.makeFirstResponder(passwordField)
+    }
     @objc private func moveWayUp() { onMove?(-1) }
     @objc private func moveWayDown() { onMove?(1) }
     @objc private func removePressed() { onRemove?() }

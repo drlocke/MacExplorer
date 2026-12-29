@@ -140,6 +140,10 @@ nonisolated enum CommandTexts {
     static var removeServerGroupAndServersButton: String { loc("server.remove.group.all") }
     /// Only the entry goes.
     static var removeServerDetail: String { loc("server.remove.detail") }
+    /// "Its saved password is deleted from the keychain."
+    static var removeServerPasswords: String { loc("server.remove.passwords") }
+    /// "“nas” didn't accept the saved password. You can change it with Edit…."
+    static func savedPasswordRefused(_ server: String) -> String { loc("server.password.refused \(server)") }
     /// "Remove".
     static var removeServerButton: String { loc("server.remove.button") }
     /// No host to import.

@@ -60,7 +60,8 @@ enum SnapshotDialogs {
         case .serverEditor:
             let list = SnapshotFixture.servers()
             guard let nas = list.servers.first(where: { $0.address == "nas.local" }) else { return [:] }
-            let request = ServerEditorRequest(server: nas, isNew: false, groups: list.groups.map(\.name), groupName: list.groups.first?.name ?? "")
+            let request = ServerEditorRequest(server: nas, isNew: false, groups: list.groups.map(\.name), groupName: list.groups.first?.name ?? "",
+                                              savedPasswords: nas.passwordKeys)
             var reviews = await reviewSheet("serverEditor") { _ = await coordinator.editServer(request, anchor: anchor) }
             let new = ServerEditorRequest(server: ServerEntry(name: "", address: "", system: .linux, ways: [ServerWay(kind: .ssh)]), isNew: true, groups: request.groups)
             reviews.merge(await reviewSheet("serverEditor.new") { _ = await coordinator.editServer(new, anchor: anchor) }) { _, new in new }

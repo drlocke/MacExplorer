@@ -160,16 +160,24 @@ public nonisolated struct MountedAddress: Hashable, Sendable {
     public var mountPoint: URL
     /// The folder the address names: the mount point or a folder below it.
     public var folder: URL
+    /// The server refused the saved password; the user signed in another way (SRV-011).
+    public var refusedPassword: Bool
 
     /// A mounted address.
-    public init(mountPoint: URL, folder: URL) {
+    public init(mountPoint: URL, folder: URL, refusedPassword: Bool = false) {
         self.mountPoint = mountPoint
         self.folder = folder
+        self.refusedPassword = refusedPassword
     }
 }
 
 public extension NetworkMounting {
     func connect(to url: URL, usingDifferentCredentials: Bool) async throws -> MountedAddress {
+        try await defaultConnect(to: url, usingDifferentCredentials: usingDifferentCredentials)
+    }
+
+    /// Mounts and walks to the folder below the share, for mounters that only know mount points.
+    func defaultConnect(to url: URL, usingDifferentCredentials: Bool) async throws -> MountedAddress {
         let mountPoint = try await mount(url, usingDifferentCredentials: usingDifferentCredentials)
         var folder = mountPoint
         if case .address(let address)? = NetworkPathParser.parse(url.absoluteString) {
@@ -179,7 +187,6 @@ public extension NetworkMounting {
         }
         return MountedAddress(mountPoint: mountPoint, folder: folder)
     }
-
 
     func mount(_ url: URL, usingDifferentCredentials: Bool) async throws -> URL {
         try await mount(url)

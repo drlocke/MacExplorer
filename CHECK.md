@@ -6212,7 +6212,7 @@ Hardware-dependent items are verified with disk images created by the tests (`hd
 
 ### DEV-046 · Credentials and Keychain (P1)
 - [x] Connect As… passes `kNAUIOptionForceUI` and `kNetFSForceNewSessionKey` to NetFS (fake).
-- [x] No code path receives an SMB password (API review: the mounter has no password parameter besides NetFS UI).
+- [x] Connect As… and mounts without a saved server password leave the password to NetFS; the only password the mounter takes is one saved for a server (SRV-011).
 - [ ] Verified by: ExplorerSystemTests/NetworkMounterTests, manual: connect as a registered user with "Remember this password in my keychain" checked, disconnect, and reconnect without a password prompt
 
 ### DEV-047 · "Connect to a Web site…" link (P2)
@@ -8281,7 +8281,7 @@ Unless stated otherwise, every criterion is checked in English and German (`-App
 ### SRV-006 · Editor for a server (P1)
 - [ ] The system proposes the ways in until they are changed.
 - [ ] Problems show below their field and keep the sheet open.
-- [ ] There is no password field.
+- [ ] Only the ways in that take a password have a field for it.
 - [ ] Verified by: ExplorerDialogsUITests/ServerEditorModelTests, ExplorerDialogsUITests/ServerSheetsTests.
 
 ### SRV-007 · Addresses fill in the fields (P1)
@@ -8308,3 +8308,13 @@ Unless stated otherwise, every criterion is checked in English and German (`-App
 - [ ] The list survives a restart; an unreadable entry does not take the others along.
 - [ ] Export and import carry the list; merging keeps existing entries.
 - [ ] Verified by: ExplorerStoresTests/ServerListStoreTests, ExplorerStoresTests/SettingsTransferTests, ExplorerModelTests/ServerCenterTests, ExplorerCoreTests/ServerListTests.
+
+### SRV-011 · Saved passwords (P1)
+- [ ] A typed password is in the keychain after Save and signs in without a dialog; Cancel saves nothing.
+- [ ] A saved password is never shown, and is not used for another user, server, port or kind.
+- [ ] A refused password leads to the dialog of macOS and a message; an unreachable server asks nothing.
+- [ ] Reconnecting mapped drives uses a saved password, once per round.
+- [ ] Terminal answers only the password question of the named login, once; no script, argument or environment variable holds the password.
+- [ ] Removing a server or login deletes its password unless another server uses it; the list, the export and the log never hold one.
+- [ ] (manual) SMB, WebDAV and SSH sign in to a real server with a saved password, and after a changed password ask again.
+- [ ] Verified by: ExplorerCoreTests/ServerPasswordTests, ExplorerSystemTests/NetworkMounterTests, ExplorerSystemTests/NetworkReconnectorTests, ExplorerSystemTests/SSHPasswordSessionTests, ExplorerCommandsTests/ServerCommandsTests, ExplorerCommandsTests/NetworkCommandsTests, ExplorerDialogsUITests/ServerEditorModelTests, ExplorerDialogsUITests/ServerSheetsTests.

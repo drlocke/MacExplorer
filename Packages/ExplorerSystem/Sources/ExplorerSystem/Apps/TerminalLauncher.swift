@@ -186,10 +186,7 @@ public final class TerminalLauncher: Sendable {
     /// when the configured app does not run command files). Returns the script's URL.
     @discardableResult
     public func runCommand(_ commandLine: String, in folder: URL, terminalBundleIdentifier: String) async throws(ExplorerError) -> URL {
-        let resolution = try await resolve(bundleIdentifier: terminalBundleIdentifier)
-        let runner = resolution.terminal.runsCommandFiles
-            ? resolution
-            : try await resolve(bundleIdentifier: TerminalApp.terminal.bundleIdentifier)
+        let runner = try await commandRunner(terminalBundleIdentifier: terminalBundleIdentifier)
         let directory = commandDirectory
         let contents = Self.commandFileContents(commandLine: commandLine, folder: folder)
         let script: URL
@@ -206,20 +203,38 @@ public final class TerminalLauncher: Sendable {
         } catch {
             throw ExplorerError(error, url: directory)
         }
+        try await openScript(script, with: runner)
+        return script
+    }
+
+    /// The configured terminal when it runs command files, else Terminal.
+    func commandRunner(terminalBundleIdentifier: String) async throws(ExplorerError) -> TerminalResolution {
+        let resolution = try await resolve(bundleIdentifier: terminalBundleIdentifier)
+        return resolution.terminal.runsCommandFiles ? resolution : try await resolve(bundleIdentifier: TerminalApp.terminal.bundleIdentifier)
+    }
+
+    /// Opens a command file with a terminal.
+    func openScript(_ script: URL, with runner: TerminalResolution) async throws(ExplorerError) {
         do {
             try await workspace.open([script], withApplicationAt: runner.applicationURL, options: .userOpen)
         } catch {
             throw ExplorerError(error, url: script)
         }
-        return script
     }
 
-    /// Removes the `.command` files of earlier sessions (called at launch, NAV-047).
+    /// Runs blocking work with the folder of the command files on the launcher's queue.
+    func onQueue<T: Sendable>(_ work: @escaping @Sendable (_ commandDirectory: URL) throws -> T) async throws -> T {
+        let directory = commandDirectory
+        return try await IntegrationSupport.run(on: queue) { try work(directory) }
+    }
+
+    /// Removes the command files and SSH sessions of earlier launches (called at launch, NAV-047, SRV-011).
     public func removeStaleCommandFiles() async {
         let directory = commandDirectory
         await IntegrationSupport.run(on: queue) {
             guard let files = try? FileManager.default.contentsOfDirectory(at: directory, includingPropertiesForKeys: nil) else { return }
-            for file in files where file.pathExtension == "command" && file.lastPathComponent.hasPrefix("MacExplorer-") {
+            for file in files where file.lastPathComponent.hasPrefix(SSHPasswordSession.directoryPrefix)
+                || (file.pathExtension == "command" && file.lastPathComponent.hasPrefix("MacExplorer-")) {
                 try? FileManager.default.removeItem(at: file)
             }
         }

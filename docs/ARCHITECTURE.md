@@ -470,6 +470,7 @@ flowchart LR
 | Workspaces (saved sets of tabs) | `workspaces.json` | `WorkspaceStore` |
 | Cloud files whose space is still to be freed | `cloud-space.json` | `CloudSpaceStore` |
 | Servers and server groups (no passwords) | `servers.json` | `ServerListStore` |
+| Passwords of servers | Login keychain | `ServerPasswords` |
 | Automatic rules; activity list and handled items | `rules.json`; `rule-history.json` | `RulesStore` |
 | Address and search history | `address-history.json`, `search-history.json` | ExplorerStores |
 | Entries used in Find Command or Folder… | `command-usage.json` | `CommandUsageStore` |

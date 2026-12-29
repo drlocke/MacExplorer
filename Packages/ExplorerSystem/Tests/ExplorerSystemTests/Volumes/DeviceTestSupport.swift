@@ -555,6 +555,10 @@ final class DeviceMemoryPasswordStore: DevicePasswordStoring, @unchecked Sendabl
     func deletePassword(service: String, account: String) throws {
         lock.withLock { _ = items.removeValue(forKey: key(service, account)) }
     }
+
+    func accounts(service: String) throws -> Set<String> {
+        lock.withLock { Set(items.keys.filter { $0.hasPrefix(service + "|") }.map { String($0.dropFirst(service.count + 1)) }) }
+    }
 }
 
 /// Whether `hdiutil` can create and attach images in this environment (integration tests).

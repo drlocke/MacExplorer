@@ -9,7 +9,8 @@ import Foundation
 ///
 /// A command acts on the clicked server, group or way, else on the selected row of an overview,
 /// else on the group the tab shows. Files open in MacExplorer; Terminal, Remote Desktop and Screen
-/// Sharing open their app, which asks for the password itself.
+/// Sharing open their app. Files and Terminal sign in with the password saved for their user
+/// (SRV-011); the other apps ask themselves.
 final class ServerCommands: CommandHandler {
     let environment: CommandEnvironment
 
@@ -268,7 +269,15 @@ final class ServerCommands: CommandHandler {
         if way.kind.isFiles { return await openFiles(of: server, over: way, inNewTab: inNewTab, in: context) }
         guard let network = environment.network, let url = Self.url(of: way, in: server) else { return .unavailable }
         do throws(RemoteAccessFailure) {
-            if way.kind == .remoteDesktop {
+            if way.kind == .ssh, let terminal = environment.terminal, let key = ServerPasswordKey(host: server.address, way: way),
+               let password = await app.services.serverPasswords?.password(for: key) {
+                do throws(ExplorerError) {
+                    try await terminal.openSSH(key, port: way.port, password: password,
+                                               terminalBundleIdentifier: app.settings[AppSettings.Keys.integrationsTerminalApp])
+                } catch {
+                    throw .openFailed(error)
+                }
+            } else if way.kind == .remoteDesktop {
                 try await network.remoteDesktop(host: server.address, port: way.port.flatMap(UInt16.init(exactly:)), user: way.userName)
             } else {
                 try await network.openRemoteAddress(url, screenSharingApp: app.settings[AppSettings.Keys.integrationsScreenSharingApp])
@@ -315,8 +324,10 @@ final class ServerCommands: CommandHandler {
         let app = context.app
         guard let dialogs = app.dialogs else { return .unavailable }
         let list = app.servers.list
+        let passwords = app.services.serverPasswords
+        let saved = await passwords?.saved(among: list.passwordKeys) ?? []
         let request = ServerEditorRequest(server: server, isNew: isNew, groups: list.groups.map(\.name),
-                                          groupName: list.groupID(of: server).flatMap(list.group)?.name ?? "")
+                                          groupName: list.groupID(of: server).flatMap(list.group)?.name ?? "", savedPasswords: saved)
         guard let result = await dialogs.editServer(request, anchor: context.dialogAnchor) else { return .cancelled }
         app.servers.update(isNew ? .addServer : .editServer, windowID: context.window?.id, tabID: context.tab?.id) { list in
             var saved = result.server
@@ -325,6 +336,16 @@ final class ServerCommands: CommandHandler {
             saved.groupID = group
             list.save(saved)
             if moves { list.moveServer(saved.id, toGroup: group) }
+        }
+        // A login the server no longer uses takes its password along.
+        var changes = result.passwordChanges
+        for key in saved.intersection(server.passwordKeys).subtracting(app.servers.list.passwordKeys) { changes[key] = .remove }
+        do {
+            try await passwords?.apply(changes)
+        } catch {
+            // The server is in the list all the same.
+            context.report(error)
+            return .performed
         }
         if isNew { context.report(CommandTexts.serverAdded(result.server.name)) }
         return .performed
@@ -377,6 +398,13 @@ final class ServerCommands: CommandHandler {
                 ]
             }
         }
+        let removed: [ServerEntry] = switch target {
+        case .server(let id): app.servers.list.server(id).map { [$0] } ?? []
+        case .group(let id): app.servers.list.servers(in: id)
+        case .way: []
+        }
+        let saved = await app.services.serverPasswords?.saved(among: removed.reduce(into: []) { $0.formUnion($1.passwordKeys) }) ?? []
+        if !saved.isEmpty { request.informativeText = [request.informativeText, CommandTexts.removeServerPasswords].compactMap { $0 }.joined(separator: " ") }
         let answer = await dialogs.showAlert(request, anchor: context.dialogAnchor).buttonID
         guard answer == "remove" || answer == "keepServers" else { return .cancelled }
         app.servers.update(.remove, windowID: context.window?.id, tabID: context.tab?.id) { list in
@@ -385,6 +413,13 @@ final class ServerCommands: CommandHandler {
             case .group(let id): list.removeGroup(id, keepingServers: answer == "keepServers")
             case .way: break
             }
+        }
+        // Another server with the same login keeps the password.
+        do {
+            let unused = saved.subtracting(app.servers.list.passwordKeys)
+            try await app.services.serverPasswords?.apply(Dictionary(uniqueKeysWithValues: unused.map { ($0, .remove) }))
+        } catch {
+            context.report(error)
         }
         // The overview of a removed group shows nothing any more.
         if case .group(let id) = target {

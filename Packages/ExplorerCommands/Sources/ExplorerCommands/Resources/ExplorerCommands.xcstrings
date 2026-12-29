@@ -3237,6 +3237,24 @@
         }
       }
     },
+    "server.password.refused %@": {
+      "comment": "Saved server passwords (SRV-011).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„%@“ hat das gesicherte Passwort nicht akzeptiert. Du kannst es mit „Server bearbeiten …“ ändern."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“%@” didn’t accept the saved password. You can change it with Edit Server…."
+          }
+        }
+      }
+    },
     "server.remove.button": {
       "comment": "Servers (SRV-001).",
       "extractionState": "manual",
@@ -3365,6 +3383,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "Remove Group Only"
+          }
+        }
+      }
+    },
+    "server.remove.passwords": {
+      "comment": "Saved server passwords (SRV-011).",
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gesicherte Passwörter entfernter Server werden aus deinem Schlüsselbund gelöscht."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Passwords saved for removed servers are deleted from your keychain."
           }
         }
       }

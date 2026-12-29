@@ -1296,3 +1296,13 @@ entitlements, because macOS refuses to launch an app that has them without a mat
   `NavigationHeadingView` has its own chevron, and `makeView(withIdentifier:)` of the outline returns nil for
   `showHideButtonIdentifier`. `shouldShowOutlineCellForItem` = false is no way: `collapseItem` then does
   nothing.
+
+## Findings (saved server passwords)
+
+- `NetFSMountURLAsync` with user, password and `kNAUIOptionNoUI` never shows a dialog; a wrong password is
+  status 80 (`EAUTH`). A mirror test guards that only a saved server password sets `NetFSMountOptions.credentials`.
+- `ssh` reads a password only from the terminal or from `SSH_ASKPASS`. With `SSH_ASKPASS_REQUIRE=force`
+  every question goes to that program, also host keys and one-time codes, so the script has to compare the
+  question and pass everything else on to `/dev/tty`.
+- After every ad-hoc signed build macOS asks again whether the app may read its keychain items. Listing
+  accounts (`kSecReturnAttributes`) does not ask, reading the data does.

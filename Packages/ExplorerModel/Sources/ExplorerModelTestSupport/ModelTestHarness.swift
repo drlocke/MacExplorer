@@ -67,6 +67,8 @@ public final class FakeServices {
     public let networkBrowser = FakeNetworkBrowser()
     /// The reachability checks of the server list.
     public let serverChecker = FakeServerChecker()
+    /// The keychain of the server passwords (SRV-011).
+    public let passwordStore = FakePasswordStore()
     /// The hosts of the SSH configuration.
     public let sshConfig = FakeSSHConfig()
     /// Share lists.
@@ -172,6 +174,7 @@ public final class FakeServices {
         services.locations.burnFolderRoot = burnFolderRoot
         services.folderSizes = folderSizes
         services.git = git
+        services.serverPasswords = ServerPasswords(store: passwordStore)
         services.servers = ServerServices(checker: serverChecker, sshConfig: sshConfig)
         services.temporaryNames = temporaryNames
         services.foreignProgress = foreignProgress

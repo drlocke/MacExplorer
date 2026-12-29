@@ -23049,6 +23049,114 @@
         }
       }
     },
+    "serverEditor.password" : {
+      "comment" : "Saved server passwords (SRV-011).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passwort"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Password"
+          }
+        }
+      }
+    },
+    "serverEditor.password.needsUser" : {
+      "comment" : "Saved server passwords (SRV-011).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erst Benutzer eingeben"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter a user first"
+          }
+        }
+      }
+    },
+    "serverEditor.password.remove" : {
+      "comment" : "Saved server passwords (SRV-011).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "serverEditor.password.remove.help" : {
+      "comment" : "Saved server passwords (SRV-011).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gesichertes Passwort löschen"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete saved password"
+          }
+        }
+      }
+    },
+    "serverEditor.password.removed" : {
+      "comment" : "Saved server passwords (SRV-011).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das gesicherte Passwort wird gelöscht, wenn du den Server sicherst."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The saved password is deleted when you save the server."
+          }
+        }
+      }
+    },
+    "serverEditor.password.saved" : {
+      "comment" : "Saved server passwords (SRV-011).",
+      "extractionState" : "manual",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Im Schlüsselbund gesichert"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saved in your keychain"
+          }
+        }
+      }
+    },
     "serverEditor.passwords" : {
       "comment" : "Editor of a server (SRV-006).",
       "extractionState" : "manual",
@@ -23056,13 +23164,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacExplorer speichert keine Passwörter. Sie bleiben im Schlüsselbund, in deinen SSH-Schlüsseln oder in der anderen App."
+            "value" : "Passwörter werden in deinem Schlüsselbund gesichert. Remotedesktop und Bildschirmfreigabe fragen in ihrer eigenen App danach und können es dort sichern."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "MacExplorer never stores passwords. They stay in your keychain, in your SSH keys or in the other app."
+            "value" : "Passwords are saved in your keychain. Remote Desktop and Screen Sharing ask for theirs in their own app and can remember it there."
           }
         }
       }

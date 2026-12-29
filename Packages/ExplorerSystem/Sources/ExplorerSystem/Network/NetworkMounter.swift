@@ -98,6 +98,19 @@ public enum NetworkAuthenticationMode: String, Sendable, Hashable, CaseIterable 
     case guest
 }
 
+/// The user and password handed to `NetFSMountURLAsync` (SRV-011).
+public struct NetFSCredentials: Sendable, Hashable {
+    /// The user name; it replaces the one of the URL.
+    public var user: String
+    /// The password; its description never shows it.
+    public var password: ServerPassword
+
+    public init(user: String, password: ServerPassword) {
+        self.user = user
+        self.password = password
+    }
+}
+
 /// The open and mount options handed to `NetFSMountURLAsync`.
 public struct NetFSMountOptions: Sendable, Hashable {
     /// `kNAUIOptionAllowUI`, `kNAUIOptionNoUI` or `kNAUIOptionForceUI`.
@@ -112,8 +125,11 @@ public struct NetFSMountOptions: Sendable, Hashable {
     public var allowsLoopback: Bool
     /// `kNetFSMountAtMountDirKey`: mount exactly at the given path (tests).
     public var mountsAtMountDirectory: Bool
+    /// A saved login (SRV-011); `nil`: the Keychain, Kerberos or the dialog.
+    public var credentials: NetFSCredentials?
 
-    public init(mode: NetworkAuthenticationMode, softMount: Bool = true, allowsLoopback: Bool = false, mountsAtMountDirectory: Bool = false) {
+    public init(mode: NetworkAuthenticationMode, softMount: Bool = true, allowsLoopback: Bool = false, mountsAtMountDirectory: Bool = false,
+                credentials: NetFSCredentials? = nil) {
         switch mode {
         case .allowUI: uiOption = NetFSKeys.allowUI
         case .noUI: uiOption = NetFSKeys.noUI
@@ -125,6 +141,7 @@ public struct NetFSMountOptions: Sendable, Hashable {
         self.softMount = softMount
         self.allowsLoopback = allowsLoopback
         self.mountsAtMountDirectory = mountsAtMountDirectory
+        self.credentials = credentials
     }
 
     /// The open options dictionary.
@@ -182,8 +199,8 @@ public protocol NetFSMounting: Sendable {
     func mount(_ url: URL, at mountPath: URL?, options: NetFSMountOptions) async throws -> [URL]
 }
 
-/// `NetFSMountURLAsync` with the system authentication UI. MacExplorer never sees a password:
-/// credentials are entered in the NetAuth dialog or come from the Keychain and Kerberos.
+/// `NetFSMountURLAsync` with the system authentication UI. Credentials are entered in the NetAuth
+/// dialog, come from the Keychain and Kerberos, or are the saved login of a server (SRV-011).
 public struct SystemNetFSMounter: NetFSMounting {
     private let queue = DispatchQueue(label: "de.macexplorer.system.netfs")
 
@@ -197,7 +214,8 @@ public struct SystemNetFSMounter: NetFSMounting {
                 let open = NSMutableDictionary(dictionary: options.openOptions)
                 let mount = NSMutableDictionary(dictionary: options.mountOptions)
                 var requestID: AsyncRequestID?
-                let status = NetFSMountURLAsync(url as CFURL, mountPath as CFURL?, nil, nil, open as CFMutableDictionary,
+                let status = NetFSMountURLAsync(url as CFURL, mountPath as CFURL?, options.credentials?.user as CFString?,
+                                                options.credentials?.password.value as CFString?, open as CFMutableDictionary,
                                                 mount as CFMutableDictionary, &requestID, queue) { @Sendable status, _, mountPoints in
                     if status == 0 {
                         let paths = (mountPoints as? [String]) ?? []
@@ -250,6 +268,8 @@ public struct NetworkMountResult: Sendable, Hashable {
     public var navigationURL: URL
     /// The share was already mounted and is reused (`EEXIST`, DEV-053).
     public var wasAlreadyMounted: Bool
+    /// The server refused the saved password; the user signed in another way (SRV-011).
+    public var refusedPassword = false
 }
 
 /// Mounts and disconnects network shares (DEV-043, DEV-044, DEV-046, DEV-048, DEV-051,
@@ -290,7 +310,7 @@ public struct NetworkMounter: Sendable {
     /// Mounts the share of an address and returns where to navigate. Already mounted shares
     /// are reused without a new mount. Throws ``ExplorerError`` mapped per DEV-053
     /// (`network(.userCancelled)` when the user cancelled the dialog: no alert).
-    public func mount(_ address: NetworkPathParser.Address, mode: NetworkAuthenticationMode = .allowUI,
+    public func mount(_ address: NetworkPathParser.Address, mode: NetworkAuthenticationMode = .allowUI, credentials: NetFSCredentials? = nil,
                       mountDirectory: URL? = nil, allowsLoopback: Bool = false) async throws -> NetworkMountResult {
         guard let fileSystem = NetworkFileSystem(scheme: address.scheme), await isSupported(fileSystem) else {
             throw ExplorerError.network(.unsupportedServer, server: address.host)
@@ -299,7 +319,8 @@ public struct NetworkMounter: Sendable {
         if mode != .forceUI, let existing = NetworkPathParser.mountedFolder(for: address, mounts: await mountedShares()) {
             return NetworkMountResult(mountPoint: existing.mount.mountPoint, navigationURL: existing.folder, wasAlreadyMounted: true)
         }
-        let options = NetFSMountOptions(mode: mode, allowsLoopback: allowsLoopback, mountsAtMountDirectory: mountDirectory != nil)
+        let options = NetFSMountOptions(mode: mode, allowsLoopback: allowsLoopback, mountsAtMountDirectory: mountDirectory != nil,
+                                        credentials: credentials)
         do {
             let mountPoints = try await netFS.mount(url, at: mountDirectory, options: options)
             guard let mountPoint = mountPoints.first else { throw ExplorerError.network(.unreachable, server: address.host) }
@@ -318,10 +339,22 @@ public struct NetworkMounter: Sendable {
 
     /// Parses and mounts a typed address (Connect to Server, the address bar). Remote-access
     /// schemes are not mounted (``RemoteAccessLauncher``); `\\?\` paths are rejected.
-    public func mount(_ input: String, mode: NetworkAuthenticationMode = .allowUI) async throws -> NetworkMountResult {
+    ///
+    /// `password` is the saved one of the address's user (SRV-011). It is tried without a dialog;
+    /// when the server refuses it, the system's dialog asks and the result says so.
+    public func mount(_ input: String, mode: NetworkAuthenticationMode = .allowUI, password: ServerPassword? = nil) async throws -> NetworkMountResult {
         switch NetworkPathParser.parse(input) {
         case .address(let address)?:
-            if address.isHostOnly { throw ExplorerError.network(.invalidAddress, server: address.host) }
+            if address.isHostOnly {
+                // A computer with a user but no share: the system signs in and asks which share.
+                if mode == .allowUI, address.scheme == "smb", let user = address.hostURL?.user(percentEncoded: false), !user.isEmpty {
+                    return try await mountChosenShare(of: address, credentials: password.map { NetFSCredentials(user: user, password: $0) })
+                }
+                throw ExplorerError.network(.invalidAddress, server: address.host)
+            }
+            if mode == .allowUI, let password, let user = address.connectionURL?.user(percentEncoded: false), !user.isEmpty {
+                return try await mount(address, credentials: NetFSCredentials(user: user, password: password))
+            }
             return try await mount(address, mode: mode)
         case .remoteAccess?:
             throw ExplorerError(.unsupported, itemName: input)
@@ -332,6 +365,42 @@ public struct NetworkMounter: Sendable {
                 throw ExplorerError.network(.unsupportedServer, server: input)
             }
             throw ExplorerError.network(.invalidAddress, server: input)
+        }
+    }
+
+    /// Mounts with a saved login first, then with the system's dialog when that did not sign in.
+    private func mount(_ address: NetworkPathParser.Address, credentials: NetFSCredentials) async throws -> NetworkMountResult {
+        do {
+            return try await mount(address, mode: .noUI, credentials: credentials)
+        } catch let error as ExplorerError where Self.asksAfterFailure(error) {
+            var result = try await mount(address, mode: .allowUI)
+            result.refusedPassword = Self.isRefusedLogin(error) && !result.wasAlreadyMounted
+            return result
+        }
+    }
+
+    /// Lets the system list the shares of a computer; the user chooses one in its dialog (SRV-003).
+    private func mountChosenShare(of address: NetworkPathParser.Address, credentials: NetFSCredentials?) async throws -> NetworkMountResult {
+        guard await isSupported(.smb), let url = address.hostURL else { throw ExplorerError.network(.unsupportedServer, server: address.host) }
+        do {
+            let mountPoints = try await netFS.mount(url, at: nil, options: NetFSMountOptions(mode: .allowUI, credentials: credentials))
+            guard let mountPoint = mountPoints.first else { throw ExplorerError.network(.userCancelled, server: address.host) }
+            reportSuccessfulConnection(to: address.host)
+            return NetworkMountResult(mountPoint: mountPoint, navigationURL: mountPoint, wasAlreadyMounted: false)
+        } catch let failure as NetFSMountFailure {
+            throw await mapError(failure.status, host: address.host, mode: .allowUI)
+        }
+    }
+
+    /// Whether the server refused user or password.
+    static func isRefusedLogin(_ error: ExplorerError) -> Bool { error.kind == .network(.authenticationFailed) }
+
+    /// Whether the system's dialog can help after a login without one: not when the user gave up
+    /// or the server does not answer.
+    static func asksAfterFailure(_ error: ExplorerError) -> Bool {
+        switch error.kind {
+        case .cancelled, .privacyDenied, .timeout, .network(.userCancelled), .network(.unreachable), .network(.unsupportedServer), .network(.invalidAddress): false
+        default: true
         }
     }
 

@@ -31,6 +31,22 @@ public final class ServerEditorModel {
     /// The proposals of the system replace ways nobody touched.
     private var waysAreProposed: Bool
     private var nameIsProposed: Bool
+    /// The passwords typed, by way.
+    private var typedPasswords: [UUID: String] = [:]
+    /// The saved passwords to delete.
+    private var removedPasswords: Set<ServerPasswordKey> = []
+
+    /// What the password field of a way shows (SRV-011).
+    public enum PasswordState: Hashable, Sendable {
+        /// A password belongs to a user, and there is none yet.
+        case needsUser
+        /// Nothing is saved.
+        case empty
+        /// The keychain has one for this user on this server.
+        case saved
+        /// A new one was typed.
+        case typed
+    }
 
     /// A model for `request`.
     public init(request: ServerEditorRequest) {
@@ -101,6 +117,7 @@ public final class ServerEditorModel {
         waysAreProposed = false
         ways.removeAll { $0.id == id }
         invalidPorts[id] = nil
+        typedPasswords[id] = nil
     }
 
     /// Moves a way in by one place; the first one is the default.
@@ -139,6 +156,52 @@ public final class ServerEditorModel {
         updateWay(id) { $0.path = parts.joined(separator: "/") }
     }
 
+    // MARK: Passwords (SRV-011)
+
+    /// The login of a way. While the address is typed there is none.
+    private func passwordKey(of way: ServerWay) -> ServerPasswordKey? {
+        guard case .reading(let reading) = ServerAddressParser.parse(address) else { return nil }
+        return ServerPasswordKey(host: reading.host, way: way)
+    }
+
+    /// The state of the password field of a way.
+    public func passwordState(of way: ServerWay) -> PasswordState {
+        guard way.userName?.isEmpty == false else { return .needsUser }
+        if typedPasswords[way.id] != nil { return .typed }
+        guard let key = passwordKey(of: way), request.savedPasswords.contains(key), !removedPasswords.contains(key) else { return .empty }
+        return .saved
+    }
+
+    /// The password typed for a way. A saved one is never read for the editor.
+    public func passwordText(of way: ServerWay) -> String { typedPasswords[way.id] ?? "" }
+
+    /// The password as typed; an empty field leaves a saved one as it is.
+    public func setPassword(_ text: String, way id: UUID) {
+        waysAreProposed = false
+        typedPasswords[id] = text.isEmpty ? nil : text
+    }
+
+    /// Deletes the saved password of a way when the server is saved.
+    public func removePassword(way id: UUID) {
+        typedPasswords[id] = nil
+        guard let way = ways.first(where: { $0.id == id }), let key = passwordKey(of: way) else { return }
+        removedPasswords.insert(key)
+    }
+
+    /// The changes to the keychain, for the logins the server has now.
+    private var passwordChanges: [ServerPasswordKey: ServerPasswordChange] {
+        var changes: [ServerPasswordKey: ServerPasswordChange] = [:]
+        for way in ways {
+            guard let key = passwordKey(of: way) else { continue }
+            if let password = typedPasswords[way.id].flatMap({ ServerPassword($0) }) {
+                changes[key] = .save(password)
+            } else if removedPasswords.contains(key), changes[key] == nil {
+                changes[key] = .remove
+            }
+        }
+        return changes
+    }
+
     // MARK: Result
 
     /// What is wrong, per field.
@@ -168,6 +231,7 @@ public final class ServerEditorModel {
         server.address = address
         server.system = system
         server.ways = ways
-        return ServerEditorResult(server: server, groupName: groupName.trimmingCharacters(in: .whitespacesAndNewlines))
+        return ServerEditorResult(server: server, groupName: groupName.trimmingCharacters(in: .whitespacesAndNewlines),
+                                  passwordChanges: passwordChanges)
     }
 }

@@ -103,6 +103,7 @@ extension AppConfiguration {
                 services.locations.tagUsage = nil
                 services.locations.screenshots = nil
                 services.servers = ServerServices()
+                services.serverPasswords = ServerPasswords(store: FakePasswordStore())
                 services.knownFolders = .fixture(home: home)
                 services.useCrawlerSearch()
             },

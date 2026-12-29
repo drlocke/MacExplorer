@@ -154,7 +154,7 @@ final class AppEnvironment {
         metricKit = configuration.purpose == .production ? MetricKitRecorder(directory: Self.metricKitDirectory(in: configuration)) : nil
         if let mounter = (services.networkMounter as? LiveNetworkMounter)?.mounter {
             networkReconnection = NetworkReconnection(
-                mounter: mounter, store: stores.networkLocations,
+                mounter: mounter, passwords: services.serverPasswords, store: stores.networkLocations,
                 mountedShares: { [weak app] in await MainActor.run { app?.volumes.mountedShares ?? [] } },
                 notifiesFailures: { [weak app] in
                     await MainActor.run { app?.settings[AppSettings.Keys.generalNotificationsNetworkDrivesNotReconnected] ?? false }

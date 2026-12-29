@@ -400,6 +400,16 @@ public nonisolated final class FakeNetworkMounter: NetworkMounting, @unchecked S
         lock.withLock { failure = error }
     }
 
+    private var refusesPassword = false
+    /// Lets the server refuse the saved password (SRV-011).
+    public func setRefusesPassword(_ refuses: Bool) { lock.withLock { refusesPassword = refuses } }
+
+    public func connect(to url: URL, usingDifferentCredentials: Bool) async throws -> MountedAddress {
+        var address = try await defaultConnect(to: url, usingDifferentCredentials: usingDifferentCredentials)
+        address.refusedPassword = lock.withLock { refusesPassword }
+        return address
+    }
+
     private var credentialRequests: [URL] = []
     /// The URLs mounted with "Connect using different credentials", in order.
     public var mountedWithDifferentCredentials: [URL] { lock.withLock { credentialRequests } }
