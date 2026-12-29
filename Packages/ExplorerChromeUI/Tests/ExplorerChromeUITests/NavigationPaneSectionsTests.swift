@@ -204,6 +204,12 @@ import Testing
         #expect(fixture.app.isNavigationSectionExpanded(.servers) && view.isAccessibilityExpanded())
         view.disclosureButton.performClick(nil)
         #expect(!fixture.app.isNavigationSectionExpanded(.servers))
+        // A title that fits needs no tooltip, one that is cut off shows in full.
+        #expect(view.titleField.toolTip == nil)
+        let long = String(repeating: "Workspaces ", count: 20)
+        view.configure(title: long, isExpanded: false)
+        view.layoutSubtreeIfNeeded()
+        #expect(view.titleField.toolTip == long)
     }
 
     @Test func aDragThatHoversOverAFoldedSectionSavesNothing() async throws {

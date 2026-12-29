@@ -469,6 +469,7 @@ final class NavigationHeadingView: NSTableCellView {
         disclosureButton.image = SymbolCatalog.image(isExpanded ? "chevron.down" : "chevron.forward", accessibilityDescription: nil, pointSize: 10)
         setAccessibilityLabel(title)
         setAccessibilityExpanded(isExpanded)
+        needsLayout = true
     }
 
     override func layout() {
@@ -479,6 +480,8 @@ final class NavigationHeadingView: NSTableCellView {
         let disclosure = bounds.width - button - 11
         let trailing = addButton.isHidden ? disclosure : disclosure - button
         titleField.frame = mirroredIfNeeded(NSRect(x: 2, y: ((bounds.height - height) / 2).rounded(), width: max(0, trailing - 2), height: height))
+        // A long title in a narrow pane shows in full under the pointer (PANE-165).
+        titleField.toolTip = titleField.intrinsicContentSize.width > titleField.frame.width ? titleField.stringValue : nil
         disclosureButton.frame = mirroredIfNeeded(NSRect(x: disclosure, y: y, width: button, height: button))
         addButton.frame = mirroredIfNeeded(NSRect(x: disclosure - button, y: y, width: button, height: button))
     }
