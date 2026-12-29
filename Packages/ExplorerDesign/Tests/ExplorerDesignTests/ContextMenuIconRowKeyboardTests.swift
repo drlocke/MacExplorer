@@ -69,7 +69,9 @@ struct ContextMenuIconRowKeyboardTests {
         }
         // A bound: the menu closes after 3 s whatever happens.
         menu.perform(#selector(NSMenu.cancelTracking), with: nil, afterDelay: 3, inModes: [.common, .eventTracking])
-        menu.popUp(positioning: nil, at: NSPoint(x: 300, y: 700), in: nil)
+        // A pointer that rests on the menu highlights the item below it: open the menu beside it.
+        let pointer = NSEvent.mouseLocation.x
+        menu.popUp(positioning: nil, at: NSPoint(x: pointer < 800 ? pointer + 100 : 100, y: 700), in: nil)
         NSObject.cancelPreviousPerformRequests(withTarget: menu)
         RunLoop.current.run(until: Date().addingTimeInterval(0.2))
         return (source.performedCommands, recorder.highlighted, drainKeyEvents())
