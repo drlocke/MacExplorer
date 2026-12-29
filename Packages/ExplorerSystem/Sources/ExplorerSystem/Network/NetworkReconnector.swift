@@ -121,6 +121,7 @@ public actor NetworkReconnector {
     public typealias NotificationSetting = @Sendable () async -> Bool
 
     private let mounter: NetworkMounter
+    private let passwords: ServerPasswords?
     private let mountedShares: NetworkMounter.MountedSharesProvider
     private let mappings: MappingsProvider
     private let notifiesFailures: NotificationSetting
@@ -131,10 +132,12 @@ public actor NetworkReconnector {
     private var triggerTask: Task<Void, Never>?
     private var lastStatus: [UUID: ExplorerError] = [:]
 
-    public init(mounter: NetworkMounter, mountedShares: @escaping NetworkMounter.MountedSharesProvider, mappings: @escaping MappingsProvider,
-                notifiesFailures: @escaping NotificationSetting, notifier: (any DeviceNotificationPosting)?,
+    /// `passwords` are the saved ones of the servers (SRV-011).
+    public init(mounter: NetworkMounter, passwords: ServerPasswords? = nil, mountedShares: @escaping NetworkMounter.MountedSharesProvider,
+                mappings: @escaping MappingsProvider, notifiesFailures: @escaping NotificationSetting, notifier: (any DeviceNotificationPosting)?,
                 clock: any MonitoringClock = SystemMonitoringClock()) {
         self.mounter = mounter
+        self.passwords = passwords
         self.mountedShares = mountedShares
         self.mappings = mappings
         self.notifiesFailures = notifiesFailures
@@ -182,13 +185,16 @@ public actor NetworkReconnector {
             }
             if case .connected = NetworkMappingStatus.status(of: mapping, mounts: await mountedShares()) { continue }
             var lastError: ExplorerError?
+            var credentials = await savedLogin(for: address)
             for attempt in 1...Self.maximumAttempts {
                 do {
-                    _ = try await mounter.mount(address, mode: .noUI)
+                    _ = try await mounter.mount(address, mode: .noUI, credentials: credentials)
                     lastError = nil
                     break
                 } catch {
                     lastError = ExplorerError(error)
+                    // Tried once per round only: servers lock accounts after wrong passwords.
+                    if let lastError, NetworkMounter.isRefusedLogin(lastError) { credentials = nil }
                     if case .network(.unsupportedServer) = lastError?.kind { break }
                     if case .network(.invalidAddress) = lastError?.kind { break }
                     if attempt < Self.maximumAttempts { try? await clock.sleep(for: Self.attemptSpacing) }
@@ -210,6 +216,13 @@ public actor NetworkReconnector {
         let report = ReconnectReport(trigger: trigger, connected: connected, failed: failed, postedNotification: posted)
         hub.publish(report)
         return report
+    }
+
+    /// The saved login of an address with a user.
+    private func savedLogin(for address: NetworkPathParser.Address) async -> NetFSCredentials? {
+        guard let url = address.connectionURL, let user = url.user(percentEncoded: false), !user.isEmpty,
+              let password = await passwords?.password(forAddress: url) else { return nil }
+        return NetFSCredentials(user: user, password: password)
     }
 
     /// "Couldn't reconnect all network drives." (DEV-045).

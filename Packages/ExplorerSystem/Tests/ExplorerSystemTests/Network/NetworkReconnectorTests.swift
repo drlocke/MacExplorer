@@ -28,16 +28,34 @@ struct NetworkReconnectorTests {
         let mounted: DeviceValueRecorder<NetworkPathParser.MountedShare>
         let reconnector: NetworkReconnector
 
-        init(mappings: [NetworkMapping], notifies: Bool = true, notifier withNotifier: Bool = true) throws {
+        init(mappings: [NetworkMapping], passwords: ServerPasswords? = nil, notifies: Bool = true, notifier withNotifier: Bool = true) throws {
             directory = try TemporaryDirectory()
             let support = try DeviceFakeProtocolSupport.make(in: directory.url, installed: [.smb])
             let mounted = DeviceValueRecorder<NetworkPathParser.MountedShare>()
             self.mounted = mounted
             let mounter = NetworkMounter(netFS: netFS, support: support, unmounter: DeviceFakeUnmounter(), mountedShares: { mounted.values },
                                          privacy: LocalNetworkPrivacyMonitor())
-            reconnector = NetworkReconnector(mounter: mounter, mountedShares: { mounted.values }, mappings: { mappings },
+            reconnector = NetworkReconnector(mounter: mounter, passwords: passwords, mountedShares: { mounted.values }, mappings: { mappings },
                                              notifiesFailures: { notifies }, notifier: withNotifier ? notifier : nil, clock: clock)
         }
+    }
+
+    /// A saved password signs in; a refused one is tried once, because servers lock accounts.
+    @Test func theSavedPasswordOfAServerIsUsedOncePerRound() async throws {
+        let url = try #require(URL(string: "smb://alex@nas/photos"))
+        let passwords = ServerPasswords(store: DeviceMemoryPasswordStore())
+        try await passwords.apply([try #require(ServerPasswordKey(address: url)): .save(try #require(ServerPassword("geheim")))])
+        let mapping = NetworkMapping(url: url)
+        let harness = try Harness(mappings: [mapping], passwords: passwords)
+        #expect(await harness.reconnector.reconnect(trigger: .launch).connected == [mapping.id])
+        #expect(harness.netFS.calls.map(\.options.credentials?.password.value) == ["geheim"] && harness.netFS.calls[0].options.uiOption == NetFSKeys.noUI)
+        let refusing = try Harness(mappings: [mapping], passwords: passwords)
+        refusing.netFS.refuseCredentials(status: EAUTH)
+        async let round = refusing.reconnector.reconnect(trigger: .launch)
+        try await refusing.clock.waitForSleepers()
+        refusing.clock.advance(by: NetworkReconnector.attemptSpacing)
+        _ = await round
+        #expect(refusing.netFS.calls.count { $0.options.credentials != nil } == 1)
     }
 
     @Test func atLaunchMappingsAreMountedWithoutUI() async throws {

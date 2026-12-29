@@ -8301,7 +8301,8 @@ Unless stated otherwise, every criterion is checked in English and German (`-App
 - [ ] A typed password is in the keychain after Save and signs in without a dialog; Cancel saves nothing.
 - [ ] A saved password is never shown, and is not used for another user, server, port or kind.
 - [ ] A refused password leads to the dialog of macOS and a message; an unreachable server asks nothing.
+- [ ] Reconnecting mapped drives uses a saved password, once per round.
 - [ ] Terminal answers only the password question of the named login, once; no script, argument or environment variable holds the password.
 - [ ] Removing a server or login deletes its password unless another server uses it; the list, the export and the log never hold one.
 - [ ] (manual) SMB, WebDAV and SSH sign in to a real server with a saved password, and after a changed password ask again.
-- [ ] Verified by: ExplorerCoreTests/ServerPasswordTests, ExplorerSystemTests/NetworkMounterTests, ExplorerSystemTests/SSHPasswordSessionTests, ExplorerCommandsTests/ServerCommandsTests, ExplorerCommandsTests/NetworkCommandsTests, ExplorerDialogsUITests/ServerEditorModelTests, ExplorerDialogsUITests/ServerSheetsTests.
+- [ ] Verified by: ExplorerCoreTests/ServerPasswordTests, ExplorerSystemTests/NetworkMounterTests, ExplorerSystemTests/NetworkReconnectorTests, ExplorerSystemTests/SSHPasswordSessionTests, ExplorerCommandsTests/ServerCommandsTests, ExplorerCommandsTests/NetworkCommandsTests, ExplorerDialogsUITests/ServerEditorModelTests, ExplorerDialogsUITests/ServerSheetsTests.

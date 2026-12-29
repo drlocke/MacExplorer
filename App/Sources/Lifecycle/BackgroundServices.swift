@@ -32,12 +32,13 @@ final class NetworkReconnection {
 
     /// - Parameters:
     ///   - mounter: mounts the shares (the live services' mounter).
+    ///   - passwords: the saved passwords of the servers.
     ///   - store: the mapped drives.
     ///   - mountedShares: the shares mounted now.
     ///   - notifiesFailures: `general.notifications.networkDrivesNotReconnected`.
     ///   - notifier: posts the failure notification (`nil` = none).
     ///   - clock: the attempt spacing and the wake delay (tests use a manual clock).
-    init(mounter: NetworkMounter, store: NetworkLocationStore, mountedShares: @escaping NetworkMounter.MountedSharesProvider,
+    init(mounter: NetworkMounter, passwords: ServerPasswords? = nil, store: NetworkLocationStore, mountedShares: @escaping NetworkMounter.MountedSharesProvider,
          notifiesFailures: @escaping NetworkReconnector.NotificationSetting, notifier: (any DeviceNotificationPosting)?,
          clock: any MonitoringClock = SystemMonitoringClock()) {
         self.store = store
@@ -45,8 +46,8 @@ final class NetworkReconnection {
         let mappings: NetworkReconnector.MappingsProvider = { [store] in
             store.mappingsToReconnect.map(NetworkReconnection.mapping(of:))
         }
-        reconnector = NetworkReconnector(mounter: mounter, mountedShares: mountedShares, mappings: mappings, notifiesFailures: notifiesFailures,
-                                         notifier: notifier, clock: clock)
+        reconnector = NetworkReconnector(mounter: mounter, passwords: passwords, mountedShares: mountedShares, mappings: mappings,
+                                         notifiesFailures: notifiesFailures, notifier: notifier, clock: clock)
     }
 
     isolated deinit {
