@@ -247,7 +247,7 @@ grouping and columns.
 </picture>
 
 - **Save**: open the tabs you want, then click **Save Current Tabs** under **Workspaces** at the
-  bottom of the navigation pane (click the arrow in front of the title if the section is folded), or
+  bottom of the navigation pane (click the arrow next to the title if the section is folded), or
   choose **Window ▸ Workspaces ▸ Save Current Tabs**. Type a name and press ↩.
 - **Switch**: click the workspace, press **⌥⇧⌘1** to **⌥⇧⌘9**, or use **Window ▸ Workspaces**. Its tabs
   take the place of the tabs in the window. **⇧⌘T** brings the previous tabs back if they were not

@@ -367,7 +367,7 @@ The navigation pane on the left lists the places you need most. From top to bott
 | **Workspaces** | Your saved sets of tabs and **Save Current Tabs**; see [Workspaces](03-tabs-and-windows.md#workspaces-save-sets-of-tabs) |
 | **Servers** | Your own servers in groups, with every way into them; see [Your servers](08-locations-and-devices.md#your-servers) |
 
-Workspaces and Servers are folded at first: click the arrow in front of the title to open them. You
+Workspaces and Servers are folded at first: click the arrow next to the title to open them. You
 can also [change the order](#changing-the-order-of-the-sections).
 
 ### Using it

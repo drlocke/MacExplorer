@@ -1291,3 +1291,8 @@ entitlements, because macOS refuses to launch an app that has them without a mat
 - Expanding a row in the outline and a saved "unfolded" are different things: springing open during a drag
   and revealing the open folder expand rows as well. Only the way through the user's click, key or command
   (`expand(_:byUser: true)`) writes the setting.
+- AppKit's show/hide button of a group row in a source list is at the trailing edge and hidden until the
+  pointer is over the row. It covers a button the cell has there, and a folded section looks empty.
+  `NavigationHeadingView` has its own chevron, and `makeView(withIdentifier:)` of the outline returns nil for
+  `showHideButtonIdentifier`. `shouldShowOutlineCellForItem` = false is no way: `collapseItem` then does
+  nothing.
