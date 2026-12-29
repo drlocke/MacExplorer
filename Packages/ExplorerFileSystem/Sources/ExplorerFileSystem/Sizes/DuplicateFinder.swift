@@ -331,24 +331,30 @@ public final class DuplicateFinder: Sendable {
         return groups.filter { $0.value.count > 1 }.map { DuplicateGroup(id: $0.key.digest, fileSize: $0.key.size, files: $0.value) }
     }
 
+    /// What the workers of ``digests(of:pass:folder:cancelled:advanced:)`` share. An object, because
+    /// Swift 6.3 does not let the tasks of a group capture a local `Mutex`.
+    private final class DigestWork: Sendable {
+        let next = Mutex(0)
+        let found = Mutex<[String: String]>([:])
+    }
+
     /// The digests by path; files that cannot be read or changed are missing.
     private func digests(of files: [DuplicateFile], pass: Pass, folder: URL, cancelled: CancellationFlag,
                          advanced: @escaping @Sendable (Int64) -> Void) async throws -> [String: String] {
         guard !files.isEmpty else { return [:] }
-        let next = Mutex(0)
-        let found = Mutex<[String: String]>([:])
+        let work = DigestWork()
         try await withThrowingTaskGroup(of: Void.self) { group in
             for _ in 0..<min(workerCount, files.count) {
                 group.addTask { [scheduler] in
                     try await scheduler.run(.analysis, for: folder) {
                         while !cancelled.isCancelled {
-                            let index = next.withLock { next in
+                            let index = work.next.withLock { next in
                                 defer { next += 1 }
                                 return next
                             }
                             guard index < files.count else { return }
                             let digest = Self.digest(of: files[index], pass: pass, cancelled: cancelled, advanced: advanced)
-                            if let digest { found.withLock { $0[files[index].path] = digest } }
+                            if let digest { work.found.withLock { $0[files[index].path] = digest } }
                         }
                         throw CancellationError()
                     }
@@ -356,7 +362,7 @@ public final class DuplicateFinder: Sendable {
             }
             try await group.waitForAll()
         }
-        return found.withLock { $0 }
+        return work.found.withLock { $0 }
     }
 
     private static func digest(of file: DuplicateFile, pass: Pass, cancelled: CancellationFlag, advanced: (Int64) -> Void) -> String? {
